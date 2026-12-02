@@ -35,13 +35,14 @@
     },
     {
       "slug": "360-gamer-magazine-uk",
-      "name": "360 Gamer Magazine UK",
+      "name": "360 Gamer",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "3davenue",
@@ -1715,7 +1716,7 @@
     },
     {
       "slug": "edge-magazine",
-      "name": "Edge Magazine",
+      "name": "Edge",
       "domain": "edge-online.com",
       "homepage": "https://edge-online.com/",
       "feed": null,
@@ -1905,23 +1906,25 @@
     },
     {
       "slug": "eurogamer-germany",
-      "name": "Eurogamer Germany",
+      "name": "Eurogamer",
       "domain": "eurogamer.de",
       "homepage": "https://eurogamer.de/",
       "feed": null,
       "sitemap": null,
       "scale_max": 5.0,
-      "language": "en"
+      "language": "en",
+      "country": "Germany"
     },
     {
       "slug": "eurogamer-italy",
-      "name": "Eurogamer Italy",
+      "name": "Eurogamer",
       "domain": "eurogamer.it",
       "homepage": "https://eurogamer.it/articles/",
       "feed": null,
       "sitemap": null,
       "scale_max": 5.0,
-      "language": "en"
+      "language": "en",
+      "country": "Italy"
     },
     {
       "slug": "eurogamer-poland",
@@ -1955,13 +1958,14 @@
     },
     {
       "slug": "eurogamer-spain",
-      "name": "Eurogamer Spain",
+      "name": "Eurogamer",
       "domain": "eurogamer.es",
       "homepage": "https://eurogamer.es/articles/",
       "feed": null,
       "sitemap": null,
       "scale_max": 5.0,
-      "language": "en"
+      "language": "en",
+      "country": "Spain"
     },
     {
       "slug": "eurogamer-sweden",
@@ -2385,13 +2389,14 @@
     },
     {
       "slug": "game-hype-uk",
-      "name": "Game Hype UK",
+      "name": "Game Hype",
       "domain": "gamehype.co.uk",
       "homepage": "https://gamehype.co.uk/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "game-informer",
@@ -2435,13 +2440,14 @@
     },
     {
       "slug": "game-power-australia",
-      "name": "Game Power Australia",
+      "name": "Game Power",
       "domain": "gamepower.com.au",
       "homepage": "https://gamepower.com.au/cgi-sys/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Australia"
     },
     {
       "slug": "game-rant",
@@ -2905,13 +2911,14 @@
     },
     {
       "slug": "gamepro-germany",
-      "name": "GamePro Germany",
+      "name": "GamePro",
       "domain": "gamepro.de",
       "homepage": "https://gamepro.de/artikel/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Germany"
     },
     {
       "slug": "gamepur",
@@ -3105,13 +3112,14 @@
     },
     {
       "slug": "gamereactor-spain",
-      "name": "Gamereactor Spain",
+      "name": "Gamereactor",
       "domain": "gamereactor.es",
       "homepage": "https://www.gamereactor.es/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Spain"
     },
     {
       "slug": "gamereactor-sweden",
@@ -3125,13 +3133,14 @@
     },
     {
       "slug": "gamereactor-uk",
-      "name": "Gamereactor UK",
+      "name": "Gamereactor",
       "domain": "gamereactor.eu",
       "homepage": "https://gamereactor.eu/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "gamereviewer",
@@ -3395,17 +3404,18 @@
     },
     {
       "slug": "games-master-uk",
-      "name": "Games Master UK",
+      "name": "GamesMaster",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "games-tm",
-      "name": "games(TM)",
+      "name": "games™",
       "domain": null,
       "homepage": null,
       "feed": null,
@@ -4395,13 +4405,14 @@
     },
     {
       "slug": "ibtimes-uk",
-      "name": "IBTimes UK",
+      "name": "IBTimes",
       "domain": "ibtimes.co.uk",
       "homepage": "https://ibtimes.co.uk/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "ic-games",
@@ -4505,23 +4516,25 @@
     },
     {
       "slug": "ign-espana",
-      "name": "IGN Spain",
+      "name": "IGN",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 10.0,
-      "language": "en"
+      "language": "en",
+      "country": "Spain"
     },
     {
       "slug": "ign-france",
-      "name": "IGN France",
+      "name": "IGN",
       "domain": "ign.com",
       "homepage": "https://fr.ign.com/",
       "feed": null,
       "sitemap": null,
       "scale_max": 10.0,
-      "language": "en"
+      "language": "en",
+      "country": "France"
     },
     {
       "slug": "ign-hungary",
@@ -4555,13 +4568,14 @@
     },
     {
       "slug": "ign-japan",
-      "name": "IGN Japan",
+      "name": "IGN",
       "domain": "ign.com",
       "homepage": "https://jp.ign.com/",
       "feed": null,
       "sitemap": null,
       "scale_max": 10.0,
-      "language": "en"
+      "language": "en",
+      "country": "Japan"
     },
     {
       "slug": "ign-korea",
@@ -4615,13 +4629,14 @@
     },
     {
       "slug": "ign-uk",
-      "name": "IGN UK",
+      "name": "IGN",
       "domain": "ign.com",
       "homepage": "https://www.ign.com/articles/",
       "feed": null,
       "sitemap": null,
       "scale_max": 10.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "imore",
@@ -4845,13 +4860,14 @@
     },
     {
       "slug": "jolt-online-gaming-uk",
-      "name": "Jolt Online Gaming UK",
+      "name": "Jolt Online Gaming",
       "domain": "jolt.co.uk",
       "homepage": "https://jolt.co.uk/index.php/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "joystiq",
@@ -5135,13 +5151,14 @@
     },
     {
       "slug": "level-czech-republic",
-      "name": "LEVEL (Czech Republic)",
+      "name": "Level",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Czech Republic"
     },
     {
       "slug": "level-down-games",
@@ -5295,13 +5312,14 @@
     },
     {
       "slug": "maxi-consolas-portugal",
-      "name": "Maxi Consolas (Portugal)",
+      "name": "Maxi Consolas",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Portugal"
     },
     {
       "slug": "maxim-online",
@@ -5405,13 +5423,14 @@
     },
     {
       "slug": "mgg-spain",
-      "name": "MGG Spain",
+      "name": "MGG",
       "domain": "millenium.gg",
       "homepage": "https://millenium.gg/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Spain"
     },
     {
       "slug": "minimap",
@@ -5575,13 +5594,14 @@
     },
     {
       "slug": "n-revolution-magazine-uk",
-      "name": "n-Revolution Magazine UK",
+      "name": "n-Revolution",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "nation-fusion",
@@ -6115,33 +6135,36 @@
     },
     {
       "slug": "official-nintendo-magazine-uk",
-      "name": "Official Nintendo Magazine UK",
+      "name": "Official Nintendo Magazine",
       "domain": "officialnintendomagazine.co.uk",
       "homepage": "https://officialnintendomagazine.co.uk/article.php/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "official-playstation-2-magazine-uk",
-      "name": "Official Playstation 2 Magazine UK",
+      "name": "Official Playstation 2 Magazine",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "official-playstation-magazine-benelux",
-      "name": "Official PlayStation Magazine Benelux",
+      "name": "Official PlayStation Magazine",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Benelux"
     },
     {
       "slug": "official-u-s-playstation-magazine",
@@ -6165,13 +6188,14 @@
     },
     {
       "slug": "official-xbox-magazine-uk",
-      "name": "Official Xbox Magazine UK",
+      "name": "Official Xbox Magazine",
       "domain": "oxm.co.uk",
       "homepage": "https://oxm.co.uk/article.php/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "old-man-mordaith",
@@ -6245,13 +6269,14 @@
     },
     {
       "slug": "otaku-gamers-uk",
-      "name": "Otaku Gamers UK",
+      "name": "Otaku Gamers",
       "domain": "otakugamers.uk",
       "homepage": "https://otakugamers.uk/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "output-lag",
@@ -6375,13 +6400,14 @@
     },
     {
       "slug": "pc-gamer-uk",
-      "name": "PC Gamer UK",
+      "name": "PC Gamer",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "pc-games",
@@ -6415,13 +6441,14 @@
     },
     {
       "slug": "pc-master-greece",
-      "name": "PC Master (Greece)",
+      "name": "PC Master",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Greece"
     },
     {
       "slug": "pc-powerplay",
@@ -6435,13 +6462,14 @@
     },
     {
       "slug": "pc-zone-uk",
-      "name": "PC Zone UK",
+      "name": "PC Zone",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "pcgamesn",
@@ -6495,23 +6523,25 @@
     },
     {
       "slug": "pelaaja-finland",
-      "name": "Pelaaja (Finland)",
+      "name": "Pelaaja",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Finland"
     },
     {
       "slug": "pelit-finland",
-      "name": "Pelit (Finland)",
+      "name": "Pelit",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Finland"
     },
     {
       "slug": "pennyworth-reviews",
@@ -6525,13 +6555,14 @@
     },
     {
       "slug": "persona-spain",
-      "name": "Persona Spain",
+      "name": "Persona",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Spain"
     },
     {
       "slug": "pgnx-media",
@@ -6665,13 +6696,14 @@
     },
     {
       "slug": "play-uk",
-      "name": "Play UK",
+      "name": "Play",
       "domain": "play-mag.co.uk",
       "homepage": "https://play-mag.co.uk/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "play-watch-read",
@@ -6795,33 +6827,36 @@
     },
     {
       "slug": "playstation-official-magazine-australia",
-      "name": "Playstation Official Magazine Australia",
+      "name": "Playstation Official Magazine",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Australia"
     },
     {
       "slug": "playstation-official-magazine-uk",
-      "name": "Playstation Official Magazine UK",
+      "name": "Playstation Official Magazine",
       "domain": "officialplaystationmagazine.co.uk",
       "homepage": "https://officialplaystationmagazine.co.uk/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "playstation-the-official-magazine-us",
-      "name": "Playstation: The Official Magazine (US)",
+      "name": "Playstation: The Official Magazine",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "US"
     },
     {
       "slug": "playstation-universe",
@@ -6855,23 +6890,25 @@
     },
     {
       "slug": "pocket-gamer-france",
-      "name": "Pocket Gamer France",
+      "name": "Pocket Gamer",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "France"
     },
     {
       "slug": "pocket-gamer-uk",
-      "name": "Pocket Gamer UK",
+      "name": "Pocket Gamer",
       "domain": "pocketgamer.co.uk",
       "homepage": "https://pocketgamer.co.uk/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "pocket-games",
@@ -7025,13 +7062,14 @@
     },
     {
       "slug": "press-start-australia",
-      "name": "Press Start Australia",
+      "name": "Press Start",
       "domain": "press-start.com.au",
       "homepage": "https://press-start.com.au/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Australia"
     },
     {
       "slug": "pressa2join",
@@ -7155,13 +7193,14 @@
     },
     {
       "slug": "psm3-magazine-uk",
-      "name": "PSM3 Magazine UK",
+      "name": "PSM3",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "psnstores",
@@ -7175,13 +7214,14 @@
     },
     {
       "slug": "psw-magazine-uk",
-      "name": "PSW Magazine UK",
+      "name": "PSW",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "psx-brasil",
@@ -7235,13 +7275,14 @@
     },
     {
       "slug": "pure-magazine-uk",
-      "name": "Pure Magazine UK",
+      "name": "Pure",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "pure-nintendo",
@@ -7385,13 +7426,14 @@
     },
     {
       "slug": "rapid-reviews-uk",
-      "name": "Rapid Reviews UK",
+      "name": "Rapid Reviews",
       "domain": "rapidreviewsuk.com",
       "homepage": "https://rapidreviewsuk.com/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "readers-gambit",
@@ -7425,13 +7467,14 @@
     },
     {
       "slug": "rebel-gaming-canada",
-      "name": "Rebel Gaming Canada",
+      "name": "Rebel Gaming",
       "domain": "rebelgamingcanada.com",
       "homepage": "https://rebelgamingcanada.com/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Canada"
     },
     {
       "slug": "rectify-gaming",
@@ -9795,13 +9838,14 @@
     },
     {
       "slug": "wired-uk",
-      "name": "Wired UK",
+      "name": "Wired",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "wolf-s-gaming-blog",
@@ -9845,13 +9889,14 @@
     },
     {
       "slug": "x-one-magazine-uk",
-      "name": "X-ONE Magazine UK",
+      "name": "X-ONE",
       "domain": "x360magazine.com",
       "homepage": "https://x360magazine.com/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "xbla-fans",
@@ -9905,13 +9950,14 @@
     },
     {
       "slug": "xbox-one-uk",
-      "name": "Xbox One UK",
+      "name": "Xbox One",
       "domain": null,
       "homepage": null,
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "xbox-solution",
@@ -9935,23 +9981,25 @@
     },
     {
       "slug": "xbox-world-360-magazine-uk",
-      "name": "Xbox World 360 Magazine UK",
+      "name": "Xbox World 360",
       "domain": "computerandvideogames.com",
       "homepage": "https://computerandvideogames.com/article.php/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "UK"
     },
     {
       "slug": "xbox-world-australia",
-      "name": "Xbox World Australia",
+      "name": "Xbox World",
       "domain": "xboxworld.com.au",
       "homepage": "https://xboxworld.com.au/games/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,
-      "language": "en"
+      "language": "en",
+      "country": "Australia"
     },
     {
       "slug": "xboxaddict",

@@ -1,0 +1,1395 @@
+{
+  "generated_at": "2026-12-02T16:55:15Z",
+  "totals": {
+    "recovered": 88,
+    "archived": 39,
+    "excluded": 3994
+  },
+  "outlets": {
+    "edge-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 228
+    },
+    "3dnews": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 138
+    },
+    "games-master-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 127
+    },
+    "cd-action": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 117
+    },
+    "level-czech-republic": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 116
+    },
+    "gamepro": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 115
+    },
+    "vandal": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 111
+    },
+    "games-tm": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 86
+    },
+    "gamemag": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 79
+    },
+    "pelit-finland": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 76
+    },
+    "meristation": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 75
+    },
+    "easy-allies": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 69
+    },
+    "game-revolution": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 67
+    },
+    "game-world-navigator-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 67
+    },
+    "playstation-official-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 66
+    },
+    "hardcore-gamer": {
+      "recovered": 1,
+      "archived": 0,
+      "excluded": 61
+    },
+    "electronic-gaming-monthly": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 57
+    },
+    "press-start": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 56
+    },
+    "play-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 50
+    },
+    "game-informer": {
+      "recovered": 2,
+      "archived": 0,
+      "excluded": 48
+    },
+    "game-over-online": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 41
+    },
+    "g4-tv": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 40
+    },
+    "my-gamer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 40
+    },
+    "4p-de": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 39
+    },
+    "gmr-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 38
+    },
+    "playstation-official-magazine-australia": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 38
+    },
+    "yahoo": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 36
+    },
+    "acegamez": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 34
+    },
+    "cheat-code-central": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 34
+    },
+    "gameplanet": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 34
+    },
+    "playsense": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 34
+    },
+    "boomtown": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 32
+    },
+    "comicbook-com": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 31
+    },
+    "critical-hit": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 31
+    },
+    "gamernode": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 31
+    },
+    "gamesradar": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 31
+    },
+    "jolt-online-gaming-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 30
+    },
+    "x-one-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 30
+    },
+    "total-video-games": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 29
+    },
+    "malditos-nerds": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 28
+    },
+    "gamefocus": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 27
+    },
+    "gamingtrend": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 27
+    },
+    "pc-powerplay": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 27
+    },
+    "carole-quintaine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 26
+    },
+    "but-why-tho": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 24
+    },
+    "official-u-s-playstation-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 24
+    },
+    "play": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 24
+    },
+    "xbox-achievements": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 22
+    },
+    "da-gameboyz": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 21
+    },
+    "eurogamer": {
+      "recovered": 2,
+      "archived": 0,
+      "excluded": 20
+    },
+    "cogconnected": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 20
+    },
+    "gamestyle": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 19
+    },
+    "kombo": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 19
+    },
+    "psx-brasil": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 19
+    },
+    "gamingbible": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 18
+    },
+    "ic-games": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 18
+    },
+    "nindie-spotlight": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 18
+    },
+    "eurogamer-pt": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 17
+    },
+    "guardian": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 17
+    },
+    "hyper-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 17
+    },
+    "nintendo-power": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 17
+    },
+    "official-xbox-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 17
+    },
+    "pc-gamer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 17
+    },
+    "psm-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 17
+    },
+    "areajugones": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 16
+    },
+    "gadgets-360": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 16
+    },
+    "nintendo-force-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 16
+    },
+    "entertainment-weekly": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 15
+    },
+    "gamespot": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 15
+    },
+    "metro-gamecentral": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 15
+    },
+    "videogamer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 15
+    },
+    "xbox-world-360-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 15
+    },
+    "cnet-gamecenter": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 14
+    },
+    "computer-games-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 14
+    },
+    "daily-radar": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 14
+    },
+    "gamesbeat": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 14
+    },
+    "official-xbox-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 14
+    },
+    "play-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 14
+    },
+    "thesixthaxis": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 14
+    },
+    "game-debate": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 13
+    },
+    "gamenow": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 13
+    },
+    "manual-dos-games": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 13
+    },
+    "armchair-empire": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 12
+    },
+    "console-gameworld": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 12
+    },
+    "game-power-australia": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 12
+    },
+    "gamespy": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 12
+    },
+    "game-fan": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 11
+    },
+    "totalplaystation": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 11
+    },
+    "gamewatcher": {
+      "recovered": 28,
+      "archived": 0,
+      "excluded": 10
+    },
+    "360-gamer-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 10
+    },
+    "digitalcentralmedia": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 10
+    },
+    "gameonly": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 10
+    },
+    "gaming-nexus": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 10
+    },
+    "maxi-consolas-portugal": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 10
+    },
+    "playboy": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 10
+    },
+    "totally360": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 10
+    },
+    "3davenue": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 9
+    },
+    "gamer-tv": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 9
+    },
+    "kill-screen": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 9
+    },
+    "pc-format": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 9
+    },
+    "player-one": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 9
+    },
+    "player2-net-au": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 9
+    },
+    "power-unlimited-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 9
+    },
+    "realgamer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 9
+    },
+    "spank": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 9
+    },
+    "antagonist": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "checkout": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "checkpoint": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "etoychest": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "gamer-2-0": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "megamers": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "next-generation-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "oyungezer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "pc-gamer-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "play-tm": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "playstation-the-official-magazine-us": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "psm3-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "weekly-famitsu": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 8
+    },
+    "rpg-fan": {
+      "recovered": 30,
+      "archived": 0,
+      "excluded": 7
+    },
+    "computer-gaming-world": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "cynamite": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "gamespot-au": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "kikizo": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "laps4": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "neosite": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "nintendo-news": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "nintendoworldreport": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "official-playstation-2-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "sirus-gaming": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "universo-nintendo": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "voxel": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "xbox-nation-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 7
+    },
+    "incgamers": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 6
+    },
+    "mgg": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 6
+    },
+    "nintendo-gamer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 6
+    },
+    "official-playstation-magazine-benelux": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 6
+    },
+    "alldreamcast": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "attack-of-the-fanboy": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "cloudchaser": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "dreamcast-hq": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "gamedaily": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "gaming-target": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "happy-puppy": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "nexus": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "pc-master-greece": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "pc-zone-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "power-unlimited": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "sega-x": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "the-indie-informer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 5
+    },
+    "bazicenter": {
+      "recovered": 20,
+      "archived": 0,
+      "excluded": 4
+    },
+    "dreamcast-net": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "elite-gamer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "gameplayer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "gametrailers": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "gaming-age": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "hot-games": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "merlin-in-kazan": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "nation-fusion": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "pc-games": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "polygon": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "sports-gaming-network": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "switchwatch": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "vgpub": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "words-about-games": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 4
+    },
+    "altgaming": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "cram-gaming": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "firing-squad": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "gamerweb-sony": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "gaming-maxx": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "next-gen-base": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "nintendo-insider": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "official-nintendo-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "pelaaja-finland": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "pocket-games": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "region-free": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "thunderbolt": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "xboxera": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 3
+    },
+    "8-bit-island": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "antagonist-ant-com": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "australian-gamepro": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "cincinnati-enquirer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "cpugamer": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "cublikefoot": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "cultura-geek": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "dc-swirl": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "destructoid": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "digital-chumps": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "electric-playground": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "everyeye-it": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "fandom": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "gamepen": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "gamepower": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "gamereactor-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "gamers-at": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "gamers-ftw": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "gamerweb-sega": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "ign": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "machinima": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "n-revolution-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "nintendojo": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "nintendorks": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "npr": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "post-arcade-national-post": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "press-start-australia": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "pure-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "pushstartplay": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "screen-rant": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "super-deformed-gamescast": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "switch-player": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "techradar-gaming": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "xbox-evolved": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 2
+    },
+    "dualshockers": {
+      "recovered": 1,
+      "archived": 0,
+      "excluded": 1
+    },
+    "cerealkillerz": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "cgmagazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "checkpoint-gaming": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "click-click-play": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "core-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "cultured-vultures": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "dexerto": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "elderplayers": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "eurogamer-germany": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gamecrate": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gamegrin": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gamekult": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gamer-nl": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gamer-no": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gamer-s-hell": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gameranx": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gamerweb-nintendo": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gamerweb-xbox": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "games-ch": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "games-domain": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gameshark": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gameskinny": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gaming-boulevard": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "gamingexcellence": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "glhf-on-sports-illustrated": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "hobby-consolas": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "hooked-gamers": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "ign-japan": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "indiantvcz": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "jeuxactu": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "jogazera": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "kakuchopurei": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "launcher-the-washington-post": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "level-down-games": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "levelup": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "modojo": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "netjak": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "nintendophiles": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "ninty-fresh-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "nookgaming": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "paste-magazine": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "pc-gameworld": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "peppage": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "planet-dreamcast": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "play-poland": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "psm2-magazine-uk": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "psx-extreme": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "red-value-gaming": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "shindig": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "softpedia": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "stevivor": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "the-escapist": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "total-pc-gaming": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "totalgames-net": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "variety": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "vdgms": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "vgamingnews": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "vgc": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "voodoo-extreme": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "washington-post": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "we-got-this-covered": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "xbox-tavern": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 1
+    },
+    "atomix": {
+      "recovered": 2,
+      "archived": 0,
+      "excluded": 0
+    },
+    "ign-portugal": {
+      "recovered": 1,
+      "archived": 0,
+      "excluded": 0
+    },
+    "the-wand-report": {
+      "recovered": 1,
+      "archived": 0,
+      "excluded": 0
+    }
+  }
+}

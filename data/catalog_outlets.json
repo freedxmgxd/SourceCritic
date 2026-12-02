@@ -199,7 +199,7 @@
     },
     "edge-magazine": {
       "slug": "edge-magazine",
-      "name": "Edge Magazine",
+      "name": "Edge",
       "homepage": "https://edge-online.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -555,7 +555,7 @@
     },
     "ign-france": {
       "slug": "ign-france",
-      "name": "IGN France",
+      "name": "IGN",
       "homepage": "https://fr.ign.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -564,7 +564,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "France"
     },
     "ign-deutschland": {
       "slug": "ign-deutschland",
@@ -676,7 +677,7 @@
     },
     "press-start-australia": {
       "slug": "press-start-australia",
-      "name": "Press Start Australia",
+      "name": "Press Start",
       "homepage": "https://press-start.com.au/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -685,7 +686,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Australia"
     },
     "playstation-universe": {
       "slug": "playstation-universe",
@@ -923,7 +925,7 @@
     },
     "eurogamer-germany": {
       "slug": "eurogamer-germany",
-      "name": "Eurogamer Germany",
+      "name": "Eurogamer",
       "homepage": "https://eurogamer.de/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -932,7 +934,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Germany"
     },
     "voxel": {
       "slug": "voxel",
@@ -1436,7 +1439,7 @@
     },
     "gamepro-germany": {
       "slug": "gamepro-germany",
-      "name": "GamePro Germany",
+      "name": "GamePro",
       "homepage": "https://gamepro.de/artikel/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -1445,7 +1448,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Germany"
     },
     "gamestar": {
       "slug": "gamestar",
@@ -1622,7 +1626,7 @@
     },
     "ign-japan": {
       "slug": "ign-japan",
-      "name": "IGN Japan",
+      "name": "IGN",
       "homepage": "https://jp.ign.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -1631,7 +1635,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Japan"
     },
     "noisy-pixel": {
       "slug": "noisy-pixel",
@@ -2748,7 +2753,7 @@
     },
     "eurogamer-spain": {
       "slug": "eurogamer-spain",
-      "name": "Eurogamer Spain",
+      "name": "Eurogamer",
       "homepage": "https://eurogamer.es/articles/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -2757,7 +2762,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Spain"
     },
     "armchair-empire": {
       "slug": "armchair-empire",
@@ -2839,7 +2845,7 @@
     },
     "ign-uk": {
       "slug": "ign-uk",
-      "name": "IGN UK",
+      "name": "IGN",
       "homepage": "https://www.ign.com/articles/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -2848,11 +2854,12 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "eurogamer-italy": {
       "slug": "eurogamer-italy",
-      "name": "Eurogamer Italy",
+      "name": "Eurogamer",
       "homepage": "https://eurogamer.it/articles/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -2861,7 +2868,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Italy"
     },
     "gameplanet": {
       "slug": "gameplanet",
@@ -2982,7 +2990,7 @@
     },
     "games-master-uk": {
       "slug": "games-master-uk",
-      "name": "Games Master UK",
+      "name": "GamesMaster",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -2991,7 +2999,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "game-over-online": {
       "slug": "game-over-online",
@@ -3034,7 +3043,7 @@
     },
     "official-nintendo-magazine-uk": {
       "slug": "official-nintendo-magazine-uk",
-      "name": "Official Nintendo Magazine UK",
+      "name": "Official Nintendo Magazine",
       "homepage": "https://officialnintendomagazine.co.uk/article.php/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3043,7 +3052,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "ign-au": {
       "slug": "ign-au",
@@ -3242,7 +3252,7 @@
     },
     "level-czech-republic": {
       "slug": "level-czech-republic",
-      "name": "LEVEL (Czech Republic)",
+      "name": "Level",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3251,7 +3261,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Czech Republic"
     },
     "hellbored": {
       "slug": "hellbored",
@@ -3268,7 +3279,7 @@
     },
     "official-xbox-magazine-uk": {
       "slug": "official-xbox-magazine-uk",
-      "name": "Official Xbox Magazine UK",
+      "name": "Official Xbox Magazine",
       "homepage": "https://oxm.co.uk/article.php/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3277,7 +3288,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "teamxbox": {
       "slug": "teamxbox",
@@ -3307,7 +3319,7 @@
     },
     "360-gamer-magazine-uk": {
       "slug": "360-gamer-magazine-uk",
-      "name": "360 Gamer Magazine UK",
+      "name": "360 Gamer",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3316,7 +3328,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "totally360": {
       "slug": "totally360",
@@ -3346,7 +3359,7 @@
     },
     "x-one-magazine-uk": {
       "slug": "x-one-magazine-uk",
-      "name": "X-ONE Magazine UK",
+      "name": "X-ONE",
       "homepage": "https://x360magazine.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3355,11 +3368,12 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "jolt-online-gaming-uk": {
       "slug": "jolt-online-gaming-uk",
-      "name": "Jolt Online Gaming UK",
+      "name": "Jolt Online Gaming",
       "homepage": "https://jolt.co.uk/index.php/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3368,7 +3382,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "gameplayer": {
       "slug": "gameplayer",
@@ -3476,7 +3491,7 @@
     },
     "maxi-consolas-portugal": {
       "slug": "maxi-consolas-portugal",
-      "name": "Maxi Consolas (Portugal)",
+      "name": "Maxi Consolas",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3485,7 +3500,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Portugal"
     },
     "wonderwallweb": {
       "slug": "wonderwallweb",
@@ -3502,7 +3518,7 @@
     },
     "xbox-world-360-magazine-uk": {
       "slug": "xbox-world-360-magazine-uk",
-      "name": "Xbox World 360 Magazine UK",
+      "name": "Xbox World 360",
       "homepage": "https://computerandvideogames.com/article.php/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3511,7 +3527,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "game-almighty": {
       "slug": "game-almighty",
@@ -3619,7 +3636,7 @@
     },
     "xbox-world-australia": {
       "slug": "xbox-world-australia",
-      "name": "Xbox World Australia",
+      "name": "Xbox World",
       "homepage": "https://xboxworld.com.au/games/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3628,7 +3645,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Australia"
     },
     "firing-squad": {
       "slug": "firing-squad",
@@ -3649,7 +3667,7 @@
     },
     "pelit-finland": {
       "slug": "pelit-finland",
-      "name": "Pelit (Finland)",
+      "name": "Pelit",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3658,7 +3676,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Finland"
     },
     "planet-xbox-360": {
       "slug": "planet-xbox-360",
@@ -3818,7 +3837,7 @@
     },
     "n-revolution-magazine-uk": {
       "slug": "n-revolution-magazine-uk",
-      "name": "n-Revolution Magazine UK",
+      "name": "n-Revolution",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -3827,7 +3846,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "gamers-europe": {
       "slug": "gamers-europe",
@@ -4091,7 +4111,7 @@
     },
     "ibtimes-uk": {
       "slug": "ibtimes-uk",
-      "name": "IBTimes UK",
+      "name": "IBTimes",
       "homepage": "https://ibtimes.co.uk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -4100,7 +4120,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "gamesbeat": {
       "slug": "gamesbeat",
@@ -4147,7 +4168,7 @@
     },
     "pocket-gamer-uk": {
       "slug": "pocket-gamer-uk",
-      "name": "Pocket Gamer UK",
+      "name": "Pocket Gamer",
       "homepage": "https://pocketgamer.co.uk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -4156,7 +4177,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "the-sydney-morning-herald": {
       "slug": "the-sydney-morning-herald",
@@ -4264,7 +4286,7 @@
     },
     "wired-uk": {
       "slug": "wired-uk",
-      "name": "Wired UK",
+      "name": "Wired",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -4273,7 +4295,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "gamegrin": {
       "slug": "gamegrin",
@@ -4927,7 +4950,7 @@
     },
     "rapid-reviews-uk": {
       "slug": "rapid-reviews-uk",
-      "name": "Rapid Reviews UK",
+      "name": "Rapid Reviews",
       "homepage": "https://rapidreviewsuk.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -4936,7 +4959,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "crazygamecommunity-it": {
       "slug": "crazygamecommunity-it",
@@ -6563,7 +6587,7 @@
     },
     "playstation-official-magazine-uk": {
       "slug": "playstation-official-magazine-uk",
-      "name": "Playstation Official Magazine UK",
+      "name": "Playstation Official Magazine",
       "homepage": "https://officialplaystationmagazine.co.uk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -6572,7 +6596,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "power-unlimited": {
       "slug": "power-unlimited",
@@ -6784,7 +6809,7 @@
     },
     "game-power-australia": {
       "slug": "game-power-australia",
-      "name": "Game Power Australia",
+      "name": "Game Power",
       "homepage": "https://gamepower.com.au/cgi-sys/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -6793,7 +6818,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Australia"
     },
     "gaming-illustrated": {
       "slug": "gaming-illustrated",
@@ -6888,7 +6914,7 @@
     },
     "gamereactor-spain": {
       "slug": "gamereactor-spain",
-      "name": "Gamereactor Spain",
+      "name": "Gamereactor",
       "homepage": "https://www.gamereactor.es/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -6897,7 +6923,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Spain"
     },
     "toucharcade": {
       "slug": "toucharcade",
@@ -6953,7 +6980,7 @@
     },
     "gamereactor-uk": {
       "slug": "gamereactor-uk",
-      "name": "Gamereactor UK",
+      "name": "Gamereactor",
       "homepage": "https://gamereactor.eu/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -6962,7 +6989,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "gameskinny": {
       "slug": "gameskinny",
@@ -7525,7 +7553,7 @@
     },
     "playstation-the-official-magazine-us": {
       "slug": "playstation-the-official-magazine-us",
-      "name": "Playstation: The Official Magazine (US)",
+      "name": "Playstation: The Official Magazine",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -7534,11 +7562,12 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "US"
     },
     "playstation-official-magazine-australia": {
       "slug": "playstation-official-magazine-australia",
-      "name": "Playstation Official Magazine Australia",
+      "name": "Playstation Official Magazine",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -7547,7 +7576,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Australia"
     },
     "realgamer": {
       "slug": "realgamer",
@@ -7577,7 +7607,7 @@
     },
     "play-uk": {
       "slug": "play-uk",
-      "name": "Play UK",
+      "name": "Play",
       "homepage": "https://play-mag.co.uk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -7586,7 +7616,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "gamewatcher": {
       "slug": "gamewatcher",
@@ -7603,7 +7634,7 @@
     },
     "psm3-magazine-uk": {
       "slug": "psm3-magazine-uk",
-      "name": "PSM3 Magazine UK",
+      "name": "PSM3",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -7612,7 +7643,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "9lives": {
       "slug": "9lives",
@@ -7850,7 +7882,7 @@
     },
     "mgg-spain": {
       "slug": "mgg-spain",
-      "name": "MGG Spain",
+      "name": "MGG",
       "homepage": "https://millenium.gg/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -7859,7 +7891,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Spain"
     },
     "play": {
       "slug": "play",
@@ -8019,7 +8052,7 @@
     },
     "official-playstation-2-magazine-uk": {
       "slug": "official-playstation-2-magazine-uk",
-      "name": "Official Playstation 2 Magazine UK",
+      "name": "Official Playstation 2 Magazine",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -8028,7 +8061,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "gamepower": {
       "slug": "gamepower",
@@ -8175,7 +8209,7 @@
     },
     "official-playstation-magazine-benelux": {
       "slug": "official-playstation-magazine-benelux",
-      "name": "Official PlayStation Magazine Benelux",
+      "name": "Official PlayStation Magazine",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -8184,7 +8218,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Benelux"
     },
     "nowgamer": {
       "slug": "nowgamer",
@@ -8318,7 +8353,7 @@
     },
     "pocket-gamer-france": {
       "slug": "pocket-gamer-france",
-      "name": "Pocket Gamer France",
+      "name": "Pocket Gamer",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -8327,11 +8362,12 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "France"
     },
     "pc-master-greece": {
       "slug": "pc-master-greece",
-      "name": "PC Master (Greece)",
+      "name": "PC Master",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -8340,7 +8376,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Greece"
     },
     "pc-powerplay": {
       "slug": "pc-powerplay",
@@ -8383,7 +8420,7 @@
     },
     "pelaaja-finland": {
       "slug": "pelaaja-finland",
-      "name": "Pelaaja (Finland)",
+      "name": "Pelaaja",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -8392,7 +8429,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Finland"
     },
     "altgaming": {
       "slug": "altgaming",
@@ -8448,7 +8486,7 @@
     },
     "psw-magazine-uk": {
       "slug": "psw-magazine-uk",
-      "name": "PSW Magazine UK",
+      "name": "PSW",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -8457,7 +8495,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "screen-hype": {
       "slug": "screen-hype",
@@ -9231,7 +9270,7 @@
     },
     "game-hype-uk": {
       "slug": "game-hype-uk",
-      "name": "Game Hype UK",
+      "name": "Game Hype",
       "homepage": "https://gamehype.co.uk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -9240,7 +9279,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "duuro-magazine": {
       "slug": "duuro-magazine",
@@ -9465,7 +9505,7 @@
     },
     "persona-spain": {
       "slug": "persona-spain",
-      "name": "Persona Spain",
+      "name": "Persona",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -9474,7 +9514,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Spain"
     },
     "maximum-utmost": {
       "slug": "maximum-utmost",
@@ -9764,7 +9805,7 @@
     },
     "pc-gamer-uk": {
       "slug": "pc-gamer-uk",
-      "name": "PC Gamer UK",
+      "name": "PC Gamer",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -9773,11 +9814,12 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "pc-zone-uk": {
       "slug": "pc-zone-uk",
-      "name": "PC Zone UK",
+      "name": "PC Zone",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -9786,7 +9828,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "kill-screen": {
       "slug": "kill-screen",
@@ -10115,7 +10158,7 @@
     },
     "games-tm": {
       "slug": "games-tm",
-      "name": "games(TM)",
+      "name": "games™",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -11633,7 +11676,7 @@
     },
     "otaku-gamers-uk": {
       "slug": "otaku-gamers-uk",
-      "name": "Otaku Gamers UK",
+      "name": "Otaku Gamers",
       "homepage": "https://otakugamers.uk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -11642,7 +11685,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "i-love-videogames": {
       "slug": "i-love-videogames",
@@ -11984,7 +12028,7 @@
     },
     "rebel-gaming-canada": {
       "slug": "rebel-gaming-canada",
-      "name": "Rebel Gaming Canada",
+      "name": "Rebel Gaming",
       "homepage": "https://rebelgamingcanada.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -11993,7 +12037,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "Canada"
     },
     "gaming-masters": {
       "slug": "gaming-masters",
@@ -12439,7 +12484,7 @@
     },
     "pure-magazine-uk": {
       "slug": "pure-magazine-uk",
-      "name": "Pure Magazine UK",
+      "name": "Pure",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -12448,7 +12493,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "game-freaks-365": {
       "slug": "game-freaks-365",
@@ -12621,7 +12667,7 @@
     },
     "xbox-one-uk": {
       "slug": "xbox-one-uk",
-      "name": "Xbox One UK",
+      "name": "Xbox One",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -12630,7 +12676,8 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "country": "UK"
     },
     "the-loot-gaming": {
       "slug": "the-loot-gaming",
@@ -13296,7 +13343,7 @@
     },
     "ign-espana": {
       "slug": "ign-espana",
-      "name": "IGN Spain",
+      "name": "IGN",
       "homepage": null,
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
@@ -13308,7 +13355,8 @@
       "last_scraped_at": null,
       "aliases": [
         "ign-spain"
-      ]
+      ],
+      "country": "Spain"
     },
     "ign-nordic": {
       "slug": "ign-nordic",

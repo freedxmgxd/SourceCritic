@@ -106,6 +106,8 @@ pub struct ReviewView {
     pub z_score: f64,
     pub excerpt: Option<String>,
     pub review_url: Option<String>,
+    pub archive_url: Option<String>,
+    pub verifiable: bool,
     pub platforms: Vec<String>,
     pub outlet_n: i64,
     pub mu: f64,
@@ -144,12 +146,15 @@ pub struct OutletReviewView {
     pub z_score: f64,
     pub excerpt: Option<String>,
     pub review_url: Option<String>,
+    pub archive_url: Option<String>,
+    pub verifiable: bool,
 }
 
 #[derive(Debug, Clone)]
 pub struct OutletView {
     pub slug: String,
     pub name: String,
+    pub country: Option<String>,
     pub n: i64,
     pub mu: f64,
     pub sigma: f64,
@@ -197,11 +202,15 @@ impl Database {
         ensure_column(&self.conn, "games", "platform_years", "TEXT")?;
         ensure_column(&self.conn, "reviews", "excerpt", "TEXT")?;
         ensure_column(&self.conn, "reviews", "review_url", "TEXT")?;
+        ensure_column(&self.conn, "reviews", "archive_url", "TEXT")?;
+        ensure_column(&self.conn, "reviews", "verifiable", "INTEGER NOT NULL DEFAULT 0")?;
         ensure_column(&self.conn, "reviews", "platforms", "TEXT")?;
         ensure_column(&self.conn, "reviews", "reviewed_on", "TEXT")?;
         ensure_column(&self.conn, "reviews", "reviewer", "TEXT")?;
+        ensure_column(&self.conn, "outlets", "country", "TEXT")?;
         drop_review_outlet_game_unique(&self.conn)?;
         dedupe_stored_reviews(&self.conn)?;
+        sync_verifiability(&self.conn)?;
         Ok(())
     }
 
@@ -348,19 +357,99 @@ pub(crate) fn is_hub_url(url: &str) -> bool {
     parts.iter().all(|part| SECTIONS.contains(&part.as_str()))
 }
 
-/// Same check the page uses before it prints "Original inaccessible".
+/// True when the page can print a working "Read original" link.
 pub(crate) fn openable_original(url: Option<&str>) -> bool {
-    url.is_some_and(|url| {
-        (url.starts_with("https://") || url.starts_with("http://"))
+    url.map(str::trim).filter(|url| !url.is_empty()).is_some_and(|url| {
+        !is_archive_url(url)
+            && (url.starts_with("https://") || url.starts_with("http://"))
             && !url.contains("savethechildren.org")
             && !is_hub_url(url)
     })
 }
 
+pub(crate) fn is_archive_url(url: &str) -> bool {
+    let lower = url.to_ascii_lowercase();
+    lower.contains("web.archive.org/web/") || lower.contains("archive.org/web/")
+}
+
+/// Extract the captured original URL from a Wayback snapshot link.
+pub(crate) fn archive_original_url(url: &str) -> Option<&str> {
+    let rest = url
+        .split_once("web.archive.org/web/")
+        .or_else(|| url.split_once("archive.org/web/"))?
+        .1;
+    let http = rest.find("http://").or_else(|| rest.find("https://"))?;
+    Some(&rest[http..])
+}
+
+/// True when `archive_url` is a Wayback snapshot of an article (not a hub).
+pub(crate) fn openable_archive(url: Option<&str>) -> bool {
+    url.map(str::trim).filter(|url| !url.is_empty()).is_some_and(|url| {
+        if !(url.starts_with("https://") || url.starts_with("http://")) || !is_archive_url(url) {
+            return false;
+        }
+        match archive_original_url(url) {
+            Some(original) => !is_hub_url(original),
+            None => false,
+        }
+    })
+}
+
+/// A review counts only with an article-level original URL or an archived snapshot.
+pub(crate) fn review_is_verifiable(
+    review_url: Option<&str>,
+    archive_url: Option<&str>,
+) -> bool {
+    openable_original(review_url) || openable_archive(archive_url)
+}
+
+/// Back-compat helper used by older call sites that only have `review_url`.
+#[allow(dead_code)]
+pub(crate) fn counts_toward_score(url: Option<&str>) -> bool {
+    review_is_verifiable(url, None) || openable_archive(url)
+}
+
+fn sync_verifiability(conn: &Connection) -> Result<(), DbError> {
+    // Move Wayback links that were stored as the only URL into archive_url.
+    conn.execute(
+        "UPDATE reviews
+         SET archive_url = review_url
+         WHERE (archive_url IS NULL OR trim(archive_url) = '')
+           AND review_url IS NOT NULL
+           AND (review_url LIKE '%web.archive.org/web/%' OR review_url LIKE '%archive.org/web/%')",
+        [],
+    )?;
+    let mut stmt = conn.prepare(
+        "SELECT id, review_url, archive_url FROM reviews",
+    )?;
+    let rows = stmt
+        .query_map([], |row| {
+            Ok((
+                row.get::<_, i64>(0)?,
+                row.get::<_, Option<String>>(1)?,
+                row.get::<_, Option<String>>(2)?,
+            ))
+        })?
+        .collect::<Result<Vec<_>, _>>()?;
+    drop(stmt);
+    for (id, review_url, archive_url) in rows {
+        let flag = i64::from(review_is_verifiable(
+            review_url.as_deref(),
+            archive_url.as_deref(),
+        ));
+        conn.execute(
+            "UPDATE reviews SET verifiable = ?1 WHERE id = ?2",
+            params![flag, id],
+        )?;
+    }
+    Ok(())
+}
+
 /// `μ_global` mudou, então todo veículo e todo jogo são reescritos.
 fn recompute(conn: &Connection) -> Result<(), DbError> {
+    sync_verifiability(conn)?;
     let mut stmt = conn.prepare(&format!(
-        "SELECT o.slug, g.slug, r.raw_score_norm, r.review_url
+        "SELECT o.slug, g.slug, r.raw_score_norm, r.review_url, r.archive_url, r.verifiable
          FROM reviews r
          JOIN outlets o ON o.id = r.outlet_id
          JOIN games g ON g.id = r.game_id
@@ -373,12 +462,17 @@ fn recompute(conn: &Connection) -> Result<(), DbError> {
                 row.get::<_, String>(1)?,
                 row.get::<_, f64>(2)?,
                 row.get::<_, Option<String>>(3)?,
+                row.get::<_, Option<String>>(4)?,
+                row.get::<_, i64>(5)?,
             ))
         })?
         .collect::<Result<Vec<_>, _>>()?
         .into_iter()
-        .filter(|(_, _, _, url)| openable_original(url.as_deref()))
-        .map(|(outlet_key, game_key, raw_score_norm, _)| ReviewInput {
+        .filter(|(_, _, _, review_url, archive_url, verifiable)| {
+            *verifiable != 0
+                || review_is_verifiable(review_url.as_deref(), archive_url.as_deref())
+        })
+        .map(|(outlet_key, game_key, raw_score_norm, _, _, _)| ReviewInput {
             outlet_key,
             game_key,
             raw_score_norm,
@@ -462,7 +556,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
                       g.synopsis, g.platform_years,
                       g.agg_score, g.simple_mean, g.review_count,
                       o.slug, o.name, r.raw_score, r.scale_max, r.raw_score_norm, r.z_score,
-                      r.excerpt, r.review_url, r.platforms,
+                      r.excerpt, r.review_url, r.archive_url, r.verifiable, r.platforms,
                       o.review_count, o.mu, o.sigma, o.mu_prime, o.sigma_prime,
                       g.released_on
                FROM games g
@@ -491,13 +585,15 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             z_score: row.get(15)?,
             excerpt: row.get(16)?,
             review_url: row.get(17)?,
-            review_platforms: row.get(18)?,
-            outlet_n: row.get(19)?,
-            mu: row.get(20)?,
-            sigma: row.get(21)?,
-            mu_prime: row.get(22)?,
-            sigma_prime: row.get(23)?,
-            released_on: row.get(24)?,
+            archive_url: row.get(18)?,
+            verifiable: row.get::<_, i64>(19)? != 0,
+            review_platforms: row.get(20)?,
+            outlet_n: row.get(21)?,
+            mu: row.get(22)?,
+            sigma: row.get(23)?,
+            mu_prime: row.get(24)?,
+            sigma_prime: row.get(25)?,
+            released_on: row.get(26)?,
         })
     })?;
 
@@ -537,6 +633,8 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             z_score: row.z_score,
             excerpt: row.excerpt.as_deref().map(decode_entities),
             review_url: row.review_url,
+            archive_url: row.archive_url,
+            verifiable: row.verifiable,
             platforms: parse_platforms(row.review_platforms.as_deref()),
             outlet_n: row.outlet_n,
             mu: row.mu,
@@ -726,15 +824,16 @@ fn upsert_review_row(
     drop(stmt);
 
     let Some(existing) = found else {
+        let verifiable = i64::from(review_is_verifiable(review.review_url.as_deref(), None));
         conn.execute(
             "INSERT INTO reviews (
                  outlet_id, game_id, raw_score, scale_max, raw_score_norm, z_score,
-                 excerpt, review_url, platforms, reviewed_on, reviewer
+                 excerpt, review_url, archive_url, verifiable, platforms, reviewed_on, reviewer
              )
              VALUES (
                  (SELECT id FROM outlets WHERE slug = ?1),
                  (SELECT id FROM games WHERE slug = ?2),
-                 ?3, ?4, ?5, 0, ?6, ?7, ?8, ?9, ?10
+                 ?3, ?4, ?5, 0, ?6, ?7, NULL, ?8, ?9, ?10, ?11
              )",
             params![
                 outlet_slug,
@@ -744,6 +843,7 @@ fn upsert_review_row(
                 review.raw_score_norm,
                 review.excerpt,
                 review.review_url,
+                verifiable,
                 platforms_json,
                 review.reviewed_on,
                 review.reviewer,
@@ -798,17 +898,19 @@ fn upsert_review_row(
                 coalesce_text(existing.reviewer.clone(), review.reviewer.clone()),
             )
         };
+    let verifiable = i64::from(review_is_verifiable(review_url.as_deref(), None));
     conn.execute(
         "UPDATE reviews
          SET raw_score = ?1, scale_max = ?2, raw_score_norm = ?3, excerpt = ?4,
-             review_url = ?5, platforms = ?6, reviewed_on = ?7, reviewer = ?8
-         WHERE id = ?9",
+             review_url = ?5, verifiable = ?6, platforms = ?7, reviewed_on = ?8, reviewer = ?9
+         WHERE id = ?10",
         params![
             raw_score,
             scale_max,
             raw_score_norm,
             excerpt,
             review_url,
+            verifiable,
             platforms,
             reviewed_on,
             reviewer,
@@ -1031,28 +1133,36 @@ fn ensure_column(
 fn global_moments(conn: &Connection) -> Result<(f64, f64), DbError> {
     // Same population the scorer uses. An unscored row must not move the baseline.
     let mut stmt = conn.prepare(&format!(
-        "SELECT r.raw_score_norm, r.review_url
+        "SELECT r.raw_score_norm, r.review_url, r.archive_url, r.verifiable
          FROM reviews r
          JOIN outlets o ON o.id = r.outlet_id
          WHERE {SCORED_REVIEW_WHERE}"
     ))?;
     let values = stmt
         .query_map([], |row| {
-            Ok((row.get::<_, f64>(0)?, row.get::<_, Option<String>>(1)?))
+            Ok((
+                row.get::<_, f64>(0)?,
+                row.get::<_, Option<String>>(1)?,
+                row.get::<_, Option<String>>(2)?,
+                row.get::<_, i64>(3)?,
+            ))
         })?
         .collect::<Result<Vec<_>, _>>()?
         .into_iter()
-        .filter(|(_, url)| openable_original(url.as_deref()))
-        .map(|(score, _)| score)
+        .filter(|(_, review_url, archive_url, verifiable)| {
+            *verifiable != 0
+                || review_is_verifiable(review_url.as_deref(), archive_url.as_deref())
+        })
+        .map(|(score, _, _, _)| score)
         .collect::<Vec<_>>();
     Ok(mean_and_population_std(&values))
 }
 
 fn load_outlets(conn: &Connection, slug: Option<&str>) -> Result<Vec<OutletView>, DbError> {
     let (mu_global, sigma_global) = global_moments(conn)?;
-    let sql = "SELECT o.slug, o.name, o.review_count, o.mu, o.sigma, o.mu_prime, o.sigma_prime,
+    let sql = "SELECT o.slug, o.name, o.country, o.review_count, o.mu, o.sigma, o.mu_prime, o.sigma_prime,
                       g.slug, g.title, r.raw_score, r.scale_max, r.raw_score_norm, r.z_score,
-                      r.excerpt, r.review_url
+                      r.excerpt, r.review_url, r.archive_url, r.verifiable
                FROM outlets o
                JOIN reviews r ON r.outlet_id = o.id
                JOIN games g ON g.id = r.game_id
@@ -1063,20 +1173,23 @@ fn load_outlets(conn: &Connection, slug: Option<&str>) -> Result<Vec<OutletView>
         Ok((
             row.get::<_, String>(0)?,
             row.get::<_, String>(1)?,
-            row.get::<_, i64>(2)?,
-            row.get::<_, f64>(3)?,
+            row.get::<_, Option<String>>(2)?,
+            row.get::<_, i64>(3)?,
             row.get::<_, f64>(4)?,
             row.get::<_, f64>(5)?,
             row.get::<_, f64>(6)?,
+            row.get::<_, f64>(7)?,
             OutletReviewView {
-                game_slug: row.get(7)?,
-                game_title: decode_entities(&row.get::<_, String>(8)?),
-                raw_score: row.get(9)?,
-                scale_max: row.get(10)?,
-                raw_score_norm: row.get(11)?,
-                z_score: row.get(12)?,
-                excerpt: row.get::<_, Option<String>>(13)?.as_deref().map(decode_entities),
-                review_url: row.get(14)?,
+                game_slug: row.get(8)?,
+                game_title: decode_entities(&row.get::<_, String>(9)?),
+                raw_score: row.get(10)?,
+                scale_max: row.get(11)?,
+                raw_score_norm: row.get(12)?,
+                z_score: row.get(13)?,
+                excerpt: row.get::<_, Option<String>>(14)?.as_deref().map(decode_entities),
+                review_url: row.get(15)?,
+                archive_url: row.get(16)?,
+                verifiable: row.get::<_, i64>(17)? != 0,
             },
         ))
     })?;
@@ -1084,7 +1197,7 @@ fn load_outlets(conn: &Connection, slug: Option<&str>) -> Result<Vec<OutletView>
     let mut outlets: Vec<OutletView> = Vec::new();
     let mut index: HashMap<String, usize> = HashMap::new();
     for row in rows {
-        let (outlet_slug, name, n, mu, sigma, mu_prime, sigma_prime, review) = row?;
+        let (outlet_slug, name, country, n, mu, sigma, mu_prime, sigma_prime, review) = row?;
         let name = decode_entities(&name);
         let position = if let Some(position) = index.get(&outlet_slug) {
             *position
@@ -1094,6 +1207,7 @@ fn load_outlets(conn: &Connection, slug: Option<&str>) -> Result<Vec<OutletView>
             outlets.push(OutletView {
                 slug: outlet_slug,
                 name,
+                country,
                 n,
                 mu,
                 sigma,
@@ -1129,6 +1243,8 @@ struct FlatRow {
     z_score: f64,
     excerpt: Option<String>,
     review_url: Option<String>,
+    archive_url: Option<String>,
+    verifiable: bool,
     review_platforms: Option<String>,
     outlet_n: i64,
     mu: f64,

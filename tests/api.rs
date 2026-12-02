@@ -123,7 +123,7 @@ async fn post_single_review_and_read_game() {
 }
 
 #[tokio::test]
-async fn a_review_without_an_openable_original_does_not_score() {
+async fn a_review_without_a_url_does_not_score() {
     let app = app(Database::open_in_memory().unwrap());
     let response = app
         .oneshot(
@@ -148,6 +148,50 @@ async fn a_review_without_an_openable_original_does_not_score() {
                                 "game_slug": "hades-2",
                                 "game_title": "Hades II",
                                 "raw_score_norm": 100.0
+                            }
+                        ]
+                    })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let created = body_json(response).await;
+    let game = &created["games"][0];
+    assert_eq!(game["review_count"], json!(1));
+    assert_eq!(game["agg_score"], json!(80.0));
+    assert_eq!(game["simple_mean"], json!(80.0));
+}
+
+#[tokio::test]
+async fn a_hub_url_does_not_score() {
+    let app = app(Database::open_in_memory().unwrap());
+    let response = app
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/reviews")
+                .header("content-type", "application/json")
+                .body(Body::from(
+                    json!({
+                        "reviews": [
+                            {
+                                "outlet_slug": "ign",
+                                "outlet_name": "IGN",
+                                "game_slug": "hades-2",
+                                "game_title": "Hades II",
+                                "raw_score_norm": 80.0,
+                                "review_url": "https://www.ign.com/articles/hades-2-review"
+                            },
+                            {
+                                "outlet_slug": "gamespot",
+                                "outlet_name": "GameSpot",
+                                "game_slug": "hades-2",
+                                "game_title": "Hades II",
+                                "raw_score_norm": 100.0,
+                                "review_url": "https://www.gamespot.com/reviews"
                             }
                         ]
                     })

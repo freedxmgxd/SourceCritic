@@ -60,6 +60,7 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
 
     let files = pages::render_all_pages(db).map_err(ExportError::Db)?;
     pages::audit_pages(&files).map_err(ExportError::Db)?;
+    pages::print_verifiability_report(db).map_err(ExportError::Db)?;
     eprintln!("writing {} pages", files.len());
     let mut html_pages = 0usize;
     let mut redirects: Vec<(String, String)> = Vec::new();

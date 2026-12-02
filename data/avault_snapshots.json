@@ -1,0 +1,1041 @@
+{
+  "outlet": "adrenaline-vault",
+  "index": "https://oldpcgaming.net/the-adrenaline-vault-archive/",
+  "reviews": {
+    "baldurs-gate-ii-shadows-of-amn": {
+      "game_slug": "baldurs-gate-ii-shadows-of-amn",
+      "game_title": "Baldur's Gate II: Shadows of Amn",
+      "code": "bg2soa",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Black Isle and Bioware have done it again, creating another RPG that celebrates all that is great about the genre and breaks new ground at the same time. Astounding graphics, sound, and storytelling combine to make the definitive fantasy RPG epic, one that will enthrall players f",
+      "url": "https://web.archive.org/web/20050830200247/http://www.avault.com/reviews/print_review.asp?game=bg2soa",
+      "verified_title": "Baldurâs Gate II: Shadows of Amn",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Switched to print_review snapshot; review_temp ASP leaked unrendered."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Black Isle and Bioware have done it again, creating another RPG that celebrates all that is great about the genre and breaks new ground at the same time. Astounding graphics, sound, and storytelling combine to make the definitive fantasy RPG epic, one that will enthrall players f",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet",
+      "readable_url": "https://web.archive.org/web/20050830200247/http://www.avault.com/reviews/print_review.asp?game=bg2soa"
+    },
+    "burnout-3-takedown": {
+      "game_slug": "burnout-3-takedown",
+      "game_title": "Burnout 3: Takedown",
+      "code": "takedown",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Like the similarly constructed campaign of Project Gotham Racing 2 , Burnouts World Tour circuit is both lengthy and addictive. However, once youve beaten all the competition, filled your garage to its fullest, and amassed a complete collection of trophies, the single-player ga",
+      "url": "https://web.archive.org/web/20060215002125/http://www.avault.com/consoles/reviews/xbox/print_review.asp?game=takedown",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": "Like the similarly constructed campaign of Project Gotham Racing 2 , Burnouts World Tour circuit is both lengthy and addictive. However, once youve beaten all the competition, filled your garage to its fullest, and amassed a complete collection of trophies, the single-player ga",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "diablo": {
+      "game_slug": "diablo",
+      "game_title": "Diablo",
+      "code": "diablo",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Diablo is about as close to Hell as you're going to get - whether you believe in it or not. Everything about this game just rules and it will blow you away. The gameplay is the easiest I've ever come across in an RPG which is just fantastic. If you've been looking for that one aw",
+      "url": "https://web.archive.org/web/20050405123537/http://www.avault.com/reviews/print_review.asp?game=diablo",
+      "verified_title": "Diablo",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 2.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Diablo is about as close to Hell as you're going to get - whether you believe in it or not. Everything about this game just rules and it will blow you away. The gameplay is the easiest I've ever come across in an RPG which is just fantastic. If you've been looking for that one aw",
+        "pages_fetched": 2,
+        "score_page": 2,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "eve-online": {
+      "game_slug": "eve-online",
+      "game_title": "EVE Online",
+      "code": "eveol",
+      "score": 70.0,
+      "scale_max": 5.0,
+      "excerpt": "EVE isn't for everyone. You must have patience and be excited about non-structured gameplay in order for it to be worth the price of admission. Action hungry thrill-mongers will do themselves a favor by steering clear of this one. Those who are willing to spend quality time inter",
+      "url": "https://web.archive.org/web/20050829114356/http://www.avault.com/reviews/print_review.asp?game=eveol",
+      "verified_title": "EVE Online: The Second Genesis",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 3.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "score_norm": 70.0,
+        "excerpt": "EVE isn't for everyone. You must have patience and be excited about non-structured gameplay in order for it to be worth the price of admission. Action hungry thrill-mongers will do themselves a favor by steering clear of this one. Those who are willing to spend quality time inter",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 3.5,
+      "score_norm": 70.0,
+      "content_source": "outlet"
+    },
+    "freedom-force": {
+      "game_slug": "freedom-force",
+      "game_title": "Freedom Force",
+      "code": "fforce",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Freedom Force is one of the most fun games I've had the pleasure of trying out in a long time. It's all in the presentation: Everything about Freedom Force is set up to draw you into the campy, exciting world of Patriot City. Though the title is strictly linear, each level feels ",
+      "url": "https://web.archive.org/web/20050826215316/http://www.avault.com/reviews/print_review.asp?game=fforce",
+      "verified_title": "Freedom Force",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": "Freedom Force is one of the most fun games I've had the pleasure of trying out in a long time. It's all in the presentation: Everything about Freedom Force is set up to draw you into the campy, exciting world of Patriot City. Though the title is strictly linear, each level feels ",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "freedom-force-vs-the-3rd-reich": {
+      "game_slug": "freedom-force-vs-the-3rd-reich",
+      "game_title": "Freedom Force vs The 3rd Reich",
+      "code": "ffv3r",
+      "score": 70.0,
+      "scale_max": 5.0,
+      "excerpt": "With its decent graphic enhancements, fun new characters, maps, and single player missions, Freedom Force vs. the 3rd Reich is a solid title, though I question the fact that it is being released and priced as a full-blown sequel. Its additions are fine and I enjoyed the game over",
+      "url": "https://web.archive.org/web/20050816091226/http://www.avault.com/reviews/print_review.asp?game=ffv3r",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 3.5/5 from print_review.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": null,
+        "scale_max": 5.0,
+        "score_norm": null,
+        "excerpt": null,
+        "pages_fetched": 0,
+        "score_page": null,
+        "error": "no Overall stars (404 after page 2)"
+      },
+      "raw_score": 3.5,
+      "score_norm": 70.0,
+      "content_source": "outlet",
+      "print_url": "https://web.archive.org/web/20070202124149/http://www.avault.com/reviews/print_review.asp?game=ffv3r"
+    },
+    "goldeneye-007": {
+      "game_slug": "goldeneye-007",
+      "game_title": "GoldenEye 007",
+      "code": "bond",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Bar none this is the greatest console game ever made. Goldeneye's influence in the market is heavier than any other title except for the id games. Its mix of thought-provoking action, wonderful ambience, and perfect execution make this a must play for any gamer. If you've ever wa",
+      "url": "https://web.archive.org/web/20050117213201/http://www.avault.com/consoles/reviews/n64/print_review.asp?game=bond",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Bar none this is the greatest console game ever made. Goldeneye's influence in the market is heavier than any other title except for the id games. Its mix of thought-provoking action, wonderful ambience, and perfect execution make this a must play for any gamer. If you've ever wa",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "gran-turismo": {
+      "game_slug": "gran-turismo",
+      "game_title": "Gran Turismo",
+      "code": "gt",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Difficulty complaints aside, Gran Turismo is truly an amazing game. There has never been a game quite like it on the Playstation, and unless Sony puts out a sequel, I don't think that anyone is going to be matching it any time soon. Whether you're a hard-core racing sim fan, or j",
+      "url": "https://web.archive.org/web/20050119063235/http://www.avault.com/consoles/reviews/psx/print_review.asp?game=gt",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Difficulty complaints aside, Gran Turismo is truly an amazing game. There has never been a game quite like it on the Playstation, and unless Sony puts out a sequel, I don't think that anyone is going to be matching it any time soon. Whether you're a hard-core racing sim fan, or j",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "gran-turismo-3-a-spec": {
+      "game_slug": "gran-turismo-3-a-spec",
+      "game_title": "Gran Turismo 3: A-Spec",
+      "code": "gt3",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Gran Turismo 3: A-Spec is one of those rare offerings that pretty much everyone who has a PS2 should own. Even if you're not a huge racing fan, you're not going to find a better showpiece for your system, and the Arcade mode is still accessible enough that anyone can find it an a",
+      "url": "https://web.archive.org/web/20050514210221/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=gt3",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Gran Turismo 3: A-Spec is one of those rare offerings that pretty much everyone who has a PS2 should own. Even if you're not a huge racing fan, you're not going to find a better showpiece for your system, and the Arcade mode is still accessible enough that anyone can find it an a",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "grand-theft-auto-iii": {
+      "game_slug": "grand-theft-auto-iii",
+      "game_title": "Grand Theft Auto III",
+      "code": "gta3",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Mixing stellar controls, a deep story and uninhibited freedom to explore your world into one brilliant orgy of criminal activity, Grand Theft Auto 3 sets a new standard for the action genre. In what could be billed as \"the complete criminal experience\" this game delivers in every",
+      "url": "https://web.archive.org/web/20050514210413/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=gta3",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Mixing stellar controls, a deep story and uninhibited freedom to explore your world into one brilliant orgy of criminal activity, Grand Theft Auto 3 sets a new standard for the action genre. In what could be billed as \"the complete criminal experience\" this game delivers in every",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "grand-theft-auto-vice-city": {
+      "game_slug": "grand-theft-auto-vice-city",
+      "game_title": "Grand Theft Auto: Vice City",
+      "code": "vice",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Vice City doesn't deviate too far from the award-winning formula set out by Grand Theft Auto 3 , but it introduces enough extra features to keep things fresh. Better yet, the seamless amalgamation of all things '80s into the mix lets the creative team go wild with the vocal work ",
+      "url": "https://web.archive.org/web/20050514172826/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=vice",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": "Vice City doesn't deviate too far from the award-winning formula set out by Grand Theft Auto 3 , but it introduces enough extra features to keep things fresh. Better yet, the seamless amalgamation of all things '80s into the mix lets the creative team go wild with the vocal work ",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "half-life": {
+      "game_slug": "half-life",
+      "game_title": "Half-Life",
+      "code": "half",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "I'm going to come right out and say it (and no, I'm not giving in to the hype or basing my opinion on just a few minutes of gameplay): as far as single-player gaming goes, Half-Life is the best first-person shooter since Doom . While I've played and loved other 3D action games be",
+      "url": "https://web.archive.org/web/20050830135802/http://www.avault.com/reviews/print_review.asp?game=half",
+      "verified_title": "Half-Life",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "I'm going to come right out and say it (and no, I'm not giving in to the hype or basing my opinion on just a few minutes of gameplay): as far as single-player gaming goes, Half-Life is the best first-person shooter since Doom . While I've played and loved other 3D action games be",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "half-life-2": {
+      "game_slug": "half-life-2",
+      "game_title": "Half-Life 2",
+      "code": "hl2",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "If you haven't already bought Half-Life 2 by now, and your computer and wallet can handle it, you definitely owe it to yourself to consider purchasing a copy. Its amazing graphics, compelling story, and interactive physics-based environment make it a worthy addition to any gamer'",
+      "url": "https://web.archive.org/web/20050513173952/http://www.avault.com/reviews/print_review.asp?game=hl2",
+      "verified_title": "Half-Life 2",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "If you haven't already bought Half-Life 2 by now, and your computer and wallet can handle it, you definitely owe it to yourself to consider purchasing a copy. Its amazing graphics, compelling story, and interactive physics-based environment make it a worthy addition to any gamer'",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "halo-2": {
+      "game_slug": "halo-2",
+      "game_title": "Halo 2",
+      "code": "halo2",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Halo 2 isnt without flaws; the disappointing finale and graphical glitches are two issues that probably should have been addressed before release (though the former seems strangely intentional). Nevertheless, I can say with complete honesty that no other first-person shooter can",
+      "url": "https://web.archive.org/web/20050212094959/http://www.avault.com/consoles/reviews/xbox/print_review.asp?game=halo2",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Halo 2 isnt without flaws; the disappointing finale and graphical glitches are two issues that probably should have been addressed before release (though the former seems strangely intentional). Nevertheless, I can say with complete honesty that no other first-person shooter can",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "halo-combat-evolved": {
+      "game_slug": "halo-combat-evolved",
+      "game_title": "Halo: Combat Evolved",
+      "code": "halo",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Halo: Combat Evolved is a solid game with a stern hold on the pleasure centers of anybody who likes first-person shooters. Even though it came at the cost of a protracted delay getting to the PC, Bungie, Gearbox and Microsoft are to be lauded for the effort that went into making ",
+      "url": "https://web.archive.org/web/20050117074921/http://www.avault.com/reviews/print_review.asp?game=halo",
+      "verified_title": "Halo: Combat Evolved",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from print_review.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": null,
+        "scale_max": 5.0,
+        "score_norm": null,
+        "excerpt": null,
+        "pages_fetched": 2,
+        "score_page": null,
+        "error": "no Overall stars (404 after page 4)"
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet",
+      "print_url": "https://web.archive.org/web/20070202221221/http://www.avault.com/reviews/print_review.asp?game=halo"
+    },
+    "homeworld": {
+      "game_slug": "homeworld",
+      "game_title": "Homeworld",
+      "code": "homew",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Every year there seems to be a game that is heads and shoulders above the rest. Titles like Half-Life , Jedi Knight and Myth put together features like original premises, innovative designs and addictive gameplays all in the same package. Please add Homeworld to this list. If you",
+      "url": "https://web.archive.org/web/20050828011541/http://www.avault.com/reviews/print_review.asp?game=homew",
+      "verified_title": "Homeworld",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Every year there seems to be a game that is heads and shoulders above the rest. Titles like Half-Life , Jedi Knight and Myth put together features like original premises, innovative designs and addictive gameplays all in the same package. Please add Homeworld to this list. If you",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "madden-nfl-2002": {
+      "game_slug": "madden-nfl-2002",
+      "game_title": "Madden NFL 2002",
+      "code": "madden2002",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "In most cases, players who love football will pick up Madden NFL 2002 regardless of this review's results, but for those who are trying to decide on a franchise to follow, rest assured that EA Sports has worked its magic yet again to offer solid gameplay and countless modes on yo",
+      "url": "https://web.archive.org/web/20050514210910/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=madden2002",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "In most cases, players who love football will pick up Madden NFL 2002 regardless of this review's results, but for those who are trying to decide on a franchise to follow, rest assured that EA Sports has worked its magic yet again to offer solid gameplay and countless modes on yo",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "madden-nfl-2004": {
+      "game_slug": "madden-nfl-2004",
+      "game_title": "Madden NFL 2004",
+      "code": "madden04",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Even though Madden 2004 doesnï¿½t take a huge leap forward visually or aurally, the improved artificial intelligence and realistic gameplay make for a football simulation like no other. In addition, the new ownerï¿½s box adds astonishing depth and replayability to a franchise mod",
+      "url": "https://web.archive.org/web/20050118084910/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=madden04",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Overall star page never archived in Wayback; score cleared (openable body kept).",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp).",
+        "Scored from print_review Overall 4.5/5."
+      ],
+      "scrape": {
+        "raw_score": null,
+        "scale_max": 5.0,
+        "score_norm": null,
+        "excerpt": null,
+        "pages_fetched": 2,
+        "score_page": null,
+        "error": "no Overall stars (404 after page 4)"
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "metal-gear-metal-gear-2-solid-snake": {
+      "game_slug": "metal-gear-metal-gear-2-solid-snake",
+      "game_title": "Metal Gear Solid 3: Snake Eater",
+      "code": "mgs3",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Even though Snake Eater didnt receive the same kind of royal media welcome that Sons of Liberty enjoyed, thanks primarily to Grand Theft Auto: San Andreas and Halo 2 , Kojima and company have delivered all the same. With the radar screen gone and the camouflage index, stamina ga",
+      "url": "https://web.archive.org/web/20060215001229/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=mgs3",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Even though Snake Eater didnt receive the same kind of royal media welcome that Sons of Liberty enjoyed, thanks primarily to Grand Theft Auto: San Andreas and Halo 2 , Kojima and company have delivered all the same. With the radar screen gone and the camouflage index, stamina ga",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "metal-gear-solid": {
+      "game_slug": "metal-gear-solid",
+      "game_title": "Metal Gear Solid",
+      "code": "metalgear",
+      "score": 70.0,
+      "scale_max": 5.0,
+      "excerpt": "During the bitter debate that ravaged AVault's mail server and prefaced this review it was determined that I take this game too seriously. If you take this game on its own merit, and pretend that it's not connected to the Metal Gear story in any way, it's a good, campy, cheesy sp",
+      "url": "https://web.archive.org/web/20060227200116/http://www.avault.com/consoles/reviews/psx/print_review.asp?game=metalgear",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 3.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "score_norm": 70.0,
+        "excerpt": "During the bitter debate that ravaged AVault's mail server and prefaced this review it was determined that I take this game too seriously. If you take this game on its own merit, and pretend that it's not connected to the Metal Gear story in any way, it's a good, campy, cheesy sp",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 3.5,
+      "score_norm": 70.0,
+      "content_source": "outlet"
+    },
+    "nhl-2002": {
+      "game_slug": "nhl-2002",
+      "game_title": "NHL 2002",
+      "code": "nhl2002",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Perhaps the perfect hockey game will never be developed, since the sports' fans are so very demanding, but NHL 2002 makes another small step towards that goal. Demonstrating an improved familiarity with the PS2 hardware, this chapter in the series' saga smoothes out some minor fr",
+      "url": "https://web.archive.org/web/20060208002138/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=nhl2002",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": "Perhaps the perfect hockey game will never be developed, since the sports' fans are so very demanding, but NHL 2002 makes another small step towards that goal. Demonstrating an improved familiarity with the PS2 hardware, this chapter in the series' saga smoothes out some minor fr",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "quake": {
+      "game_slug": "quake",
+      "game_title": "Quake",
+      "code": "q",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Quake is a large shareware game to download but it is well worth the time and buying the full game is even more so! The graphics, sound, and intelligence factors combine to make a game that will scare the hell out of you! The main problem that Quake seems to have is a lack of ide",
+      "url": "https://web.archive.org/web/20050405122529/http://www.avault.com/reviews/print_review.asp?game=q",
+      "verified_title": "Quake",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 2.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": "Quake is a large shareware game to download but it is well worth the time and buying the full game is even more so! The graphics, sound, and intelligence factors combine to make a game that will scare the hell out of you! The main problem that Quake seems to have is a lack of ide",
+        "pages_fetched": 2,
+        "score_page": 2,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "sid-meiers-civilization-ii": {
+      "game_slug": "sid-meiers-civilization-ii",
+      "game_title": "Sid Meier's Civilization II",
+      "code": "civ2",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Awesome and addicting in everyway, it's also only the second game for Windows 95 that was worth playing at all (the other being \"Ultima Online\").",
+      "url": "https://web.archive.org/web/20050405122721/http://www.avault.com/reviews/print_review.asp?game=civ2",
+      "verified_title": "Civilization 2",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 2.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": null,
+        "pages_fetched": 2,
+        "score_page": 2,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "sonic-adventure-2": {
+      "game_slug": "sonic-adventure-2",
+      "game_title": "Sonic Adventure 2",
+      "code": "sa2b",
+      "score": 70.0,
+      "scale_max": 5.0,
+      "excerpt": "Sonic has evolved into a powerhouse 3D platform player; unfortunately, his friends keep tagging along. Despite the five-star polish of his signature speed rush, the whole thing is dragged down hard by the other half-baked game varieties. Anyone who paid for a Sonic title will be ",
+      "url": "https://web.archive.org/web/20050119181833/http://www.avault.com/consoles/reviews/gc/print_review.asp?game=sa2b",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 3.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "score_norm": 70.0,
+        "excerpt": "Sonic has evolved into a powerhouse 3D platform player; unfortunately, his friends keep tagging along. Despite the five-star polish of his signature speed rush, the whole thing is dragged down hard by the other half-baked game varieties. Anyone who paid for a Sonic title will be ",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 3.5,
+      "score_norm": 70.0,
+      "content_source": "outlet"
+    },
+    "star-wars-knights-of-the-old-republic": {
+      "game_slug": "star-wars-knights-of-the-old-republic",
+      "game_title": "Star Wars: Knights of the Old Republic",
+      "code": "kotor",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "As opposed to the overly obscure Morrowind , Star Wars: Knights of the Old Republic sports open-ended gameplay that never leaves the player without a sense of direction. Admittedly, the frame rate can become slightly unstable and parts of the interface are a little unintuitive, b",
+      "url": "https://web.archive.org/web/20060215001358/http://www.avault.com/consoles/reviews/xbox/print_review.asp?game=kotor",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "As opposed to the overly obscure Morrowind , Star Wars: Knights of the Old Republic sports open-ended gameplay that never leaves the player without a sense of direction. Admittedly, the frame rate can become slightly unstable and parts of the interface are a little unintuitive, b",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "syberia": {
+      "game_slug": "syberia",
+      "game_title": "Syberia",
+      "code": "syberia",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Syberia is, without question, one of the best adventure games I've ever played. The near-perfectly crafted combination of story, gameplay, graphics and audio makes it utterly enchanting. Both the personality of the characters and the look of the physical environments draw you ine",
+      "url": "https://web.archive.org/web/20050514060347/http://www.avault.com/reviews/print_review.asp?game=syberia",
+      "verified_title": "Syberia",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": "Syberia is, without question, one of the best adventure games I've ever played. The near-perfectly crafted combination of story, gameplay, graphics and audio makes it utterly enchanting. Both the personality of the characters and the look of the physical environments draw you ine",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "system-shock-2": {
+      "game_slug": "system-shock-2",
+      "game_title": "System Shock 2",
+      "code": "sshock2",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "If playing games is more of a religion than a hobby to you, meet your new bible. And on that same point, if you weren't a religious person before you started playing, you will be once you're done. System Shock 2 will scare the hell right out of you -- and you'll like it for that ",
+      "url": "https://web.archive.org/web/20050830072258/http://www.avault.com/reviews/print_review.asp?game=sshock2",
+      "verified_title": "System Shock 2",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "If playing games is more of a religion than a hobby to you, meet your new bible. And on that same point, if you weren't a religious person before you started playing, you will be once you're done. System Shock 2 will scare the hell right out of you -- and you'll like it for that ",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "tekken-3": {
+      "game_slug": "tekken-3",
+      "game_title": "Tekken 3",
+      "code": "tekn3",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "While not perfect, this is the best fighter for any console system. What else needs to be said?",
+      "url": "https://web.archive.org/web/20050221091847/http://www.avault.com/consoles/reviews/psx/print_review.asp?game=tekn3",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": "While not perfect, this is the best fighter for any console system. What else needs to be said?",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "the-legend-of-zelda-ocarina-of-time": {
+      "game_slug": "the-legend-of-zelda-ocarina-of-time",
+      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
+      "code": "zelda",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Legend of Zelda: Ocarina of Time is the complete package appealing to one and all, and is the definitive accomplishment in game design. When the audience age of a game ranges from 1 1/2 to over 75 how can it have competition? With awesome graphics, beautiful music, great sounds, ",
+      "url": "https://web.archive.org/web/20050511211239/http://www.avault.com/consoles/reviews/n64/print_review.asp?game=zelda",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Legend of Zelda: Ocarina of Time is the complete package appealing to one and all, and is the definitive accomplishment in game design. When the audience age of a game ranges from 1 1/2 to over 75 how can it have competition? With awesome graphics, beautiful music, great sounds, ",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "the-legend-of-zelda-the-wind-waker": {
+      "game_slug": "the-legend-of-zelda-the-wind-waker",
+      "game_title": "The Legend of Zelda: The Wind Waker",
+      "code": "lzww",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "The Legend of Zelda: The Wind Waker is a exemplary release, worthy of the legendary series. It is enjoyable, flexible, and highly polished, with enough gameplay to keep you occupied for weeks, or even months for diehard fans. There is so much you can do in this game, you're bound",
+      "url": "https://web.archive.org/web/20050118083940/http://www.avault.com/consoles/reviews/gc/print_review.asp?game=lzww",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": "The Legend of Zelda: The Wind Waker is a exemplary release, worthy of the legendary series. It is enjoyable, flexible, and highly polished, with enough gameplay to keep you occupied for weeks, or even months for diehard fans. There is so much you can do in this game, you're bound",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "tom-clancys-splinter-cell-pandora-tomorrow": {
+      "game_slug": "tom-clancys-splinter-cell-pandora-tomorrow",
+      "game_title": "Tom Clancy's Splinter Cell: Pandora Tomorrow",
+      "code": "scpt",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Strictly as a single-player endeavor, Pandora Tomorrow is a strong effort with an average length campaign, improved gameplay mechanics and superior artificial intelligence. It might not be as inventive or replayable as the briskly paced Metal Gear Solid 2 , but those who like a l",
+      "url": "https://web.archive.org/web/20050117084841/http://www.avault.com/consoles/reviews/xbox/print_review.asp?game=scpt",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Overall star page never archived in Wayback; score cleared (openable body kept).",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp).",
+        "Scored from print_review Overall 4.5/5."
+      ],
+      "scrape": {
+        "raw_score": null,
+        "scale_max": 5.0,
+        "score_norm": null,
+        "excerpt": null,
+        "pages_fetched": 2,
+        "score_page": null,
+        "error": "no Overall stars (404 after page 4)"
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "tony-hawks-pro-skater-3": {
+      "game_slug": "tony-hawks-pro-skater-3",
+      "game_title": "Tony Hawk's Pro Skater 3",
+      "code": "thawk3",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Clearly the best of the extreme sports titles, Tony Hawk's Pro Skater 3 smoothes out the last of the series' rough edges, leaving a gleaming diamond behind. With the introduction of reverts, the aerial game has been completely salvaged from the second chapter, and the upgrade to ",
+      "url": "https://web.archive.org/web/20050118084500/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=thawk3",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Clearly the best of the extreme sports titles, Tony Hawk's Pro Skater 3 smoothes out the last of the series' rough edges, leaving a gleaming diamond behind. With the introduction of reverts, the aerial game has been completely salvaged from the second chapter, and the upgrade to ",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "total-war-rome": {
+      "game_slug": "total-war-rome",
+      "game_title": "Rome: Total War",
+      "code": "rome",
+      "score": 90.0,
+      "scale_max": 5.0,
+      "excerpt": "Rome: Total War is not only a superlative addition to the Total War series, but right now its the front runner for the best strategy game of this year. It seamlessly combines real-time and turn-based gameplay, gives the player ultimate control of their experience, and provides a",
+      "url": "https://web.archive.org/web/20050117210340/http://www.avault.com/reviews/print_review.asp?game=rome",
+      "verified_title": "Rome: Total War",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 4.5/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "score_norm": 90.0,
+        "excerpt": "Rome: Total War is not only a superlative addition to the Total War series, but right now its the front runner for the best strategy game of this year. It seamlessly combines real-time and turn-based gameplay, gives the player ultimate control of their experience, and provides a",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 4.5,
+      "score_norm": 90.0,
+      "content_source": "outlet"
+    },
+    "unreal-tournament-2004": {
+      "game_slug": "unreal-tournament-2004",
+      "game_title": "Unreal Tournament 2004",
+      "code": "ut2004",
+      "score": 100.0,
+      "scale_max": 5.0,
+      "excerpt": "Unreal Tournament 2004 is, without reservation, the best game thats come out this year. The gameplay is pitch-perfect, and everything has a rich and polished feeling about it. The variety of the styles of play is deep and incorporates some of the best multiplayer fragfests to da",
+      "url": "https://web.archive.org/web/20050117071622/http://www.avault.com/reviews/print_review.asp?game=ut2004",
+      "verified_title": "Unreal Tournament 2004",
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Matched Old PC Gaming PC index by game code.",
+        "Resolved via Wayback availability API.",
+        "Scraped Overall 5.0/5 from archive page 3.",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp)."
+      ],
+      "scrape": {
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "score_norm": 100.0,
+        "excerpt": "Unreal Tournament 2004 is, without reservation, the best game thats come out this year. The gameplay is pitch-perfect, and everything has a rich and polished feeling about it. The variety of the styles of play is deep and incorporates some of the best multiplayer fragfests to da",
+        "pages_fetched": 3,
+        "score_page": 3,
+        "error": null
+      },
+      "raw_score": 5.0,
+      "score_norm": 100.0,
+      "content_source": "outlet"
+    },
+    "virtua-fighter-4-evolution": {
+      "game_slug": "virtua-fighter-4-evolution",
+      "game_title": "Virtua Fighter 4: Evolution",
+      "code": "vf4e",
+      "score": 80.0,
+      "scale_max": 5.0,
+      "excerpt": "If you want an intricate fighting game, now is the time to buy one, and Virtua Fighter 4 Evolution should certainly be high on your list. At around $20, it's one of the best buys of all time if you don't have Virtua Fighter 4 . Even if you do, the price is certainly worth it to c",
+      "url": "https://web.archive.org/web/20040526024437/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=vf4e",
+      "verified_title": null,
+      "source": "wayback-availability",
+      "keep": true,
+      "notes": [
+        "Resolved via Wayback availability API.",
+        "Overall star page never archived in Wayback; score cleared (openable body kept).",
+        "Openable URL set to print_review (avoids unrendered ASP review_temp).",
+        "Scored from print_review Overall 4.0/5."
+      ],
+      "scrape": {
+        "raw_score": null,
+        "scale_max": 5.0,
+        "score_norm": null,
+        "excerpt": null,
+        "pages_fetched": 2,
+        "score_page": null,
+        "error": "no Overall stars (404 after page 4)"
+      },
+      "raw_score": 4.0,
+      "score_norm": 80.0,
+      "content_source": "outlet"
+    }
+  }
+}

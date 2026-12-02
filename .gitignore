@@ -14,3 +14,4 @@ static/covers/*-400.avif
 data/*.bak-merges
 **/__pycache__/
 *.pyc
+data/cache/

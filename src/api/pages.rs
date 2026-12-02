@@ -3368,10 +3368,12 @@ fn game_list(
             format!("{} reviews", game.review_count)
         };
         let cover = cover_img(game.cover_path.as_deref(), false, &game.title);
-        let score_value = game.agg_score.unwrap_or(0.0);
-        let mean_value = game.simple_mean.unwrap_or(0.0);
-        let score_label = fmt_score(score_value);
-        let mean_label = fmt_score(mean_value);
+        let score_value = adjusted_score(game);
+        let mean_value = game.simple_mean.filter(|value| value.is_finite());
+        let score_label = score_value.map(fmt_score).unwrap_or_else(|| "No score yet".into());
+        let mean_label = mean_value.map(fmt_score).unwrap_or_else(|| "—".into());
+        let score_sort = score_value.unwrap_or(f64::NEG_INFINITY);
+        let mean_sort = mean_value.unwrap_or(f64::NEG_INFINITY);
         // Decision: sort by score highlights the SourceCritic score and puts the
         // simple mean in the subtitle. Sort by simple mean does the opposite.
         // Red still means score > mean; purple means score < mean.
@@ -3404,22 +3406,54 @@ fn game_list(
         } else {
             format!(" · {}", esc(&bits_prefix))
         };
-        let meta_html = if sort == "mean" {
-            format!(
-                "score {}",
-                colored_figure(score_value, score_value, mean_value)
-            )
-        } else {
-            format!(
-                "simple mean {}",
-                colored_figure(mean_value, score_value, mean_value)
-            )
+        let meta_html = match (sort == "mean", score_value, mean_value) {
+            (true, Some(score), Some(mean)) => {
+                format!("score {}", colored_figure(score, score, mean))
+            }
+            (false, Some(score), Some(mean)) => {
+                format!("simple mean {}", colored_figure(mean, score, mean))
+            }
+            (true, Some(score), None) => format!("score {}", score_figure(score, "score-compact score-meta-num", "")),
+            (false, None, Some(mean)) => {
+                format!("simple mean {}", score_figure(mean, "score-compact score-meta-num", ""))
+            }
+            _ => String::new(),
         };
         let provisional = early_badge(game.review_count, is_recent(game));
         let secondary = if bits_tail.is_empty() {
             String::new()
         } else {
             format!("<span class=\"row-secondary\">{bits_tail}</span>")
+        };
+        let score_html = match score_value {
+            Some(value) => score_figure(
+                value,
+                "score score-compact",
+                if sort == "mean" {
+                    "data-score-display hidden"
+                } else {
+                    "data-score-display"
+                },
+            ),
+            None => {
+                let hidden = if sort == "mean" { " hidden" } else { "" };
+                format!("<span class=\"score score-compact\" data-score-display{hidden}>No score yet</span>")
+            }
+        };
+        let mean_html = match mean_value {
+            Some(value) => score_figure(
+                value,
+                "score score-compact",
+                if sort == "mean" {
+                    "data-mean-display"
+                } else {
+                    "data-mean-display hidden"
+                },
+            ),
+            None => {
+                let hidden = if sort == "mean" { "" } else { " hidden" };
+                format!("<span class=\"score score-compact\" data-mean-display{hidden}>—</span>")
+            }
         };
         html.push_str(&format!(
             "<a class=\"row\" href=\"/game/{slug}/\" \
@@ -3437,18 +3471,10 @@ fn game_list(
             count = esc(&count),
             meta_html = meta_html,
             provisional = provisional,
-            score_html = score_figure(
-                score_value,
-                "score score-compact",
-                if sort == "mean" { "data-score-display hidden" } else { "data-score-display" },
-            ),
-            mean_html = score_figure(
-                mean_value,
-                "score score-compact",
-                if sort == "mean" { "data-mean-display" } else { "data-mean-display hidden" },
-            ),
-            score_n = score_value,
-            mean_n = mean_value,
+            score_html = score_html,
+            mean_html = mean_html,
+            score_n = score_sort,
+            mean_n = mean_sort,
             reviews = game.review_count,
             year = esc(&year_attr),
             plats = esc(&platform_keys.join(" ")),
@@ -3685,11 +3711,24 @@ fn linked_game_title(slug: &str, title: &str, published: &BTreeMap<String, Strin
 
 fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, String>) -> String {
     let unscored_outlet = outlet.slug == "kotaku" || outlet.n == 0;
+    let visible = outlet
+        .reviews
+        .iter()
+        .filter(|review| {
+            crate::db::review_is_verifiable(
+                review.review_url.as_deref(),
+                review.archive_url.as_deref(),
+            ) || review.verifiable
+        })
+        .count();
     let count = if unscored_outlet {
-        let notes = outlet.reviews.len();
-        format!(
-            "{notes} reviews, none scored. Listed for the excerpt and the link"
-        )
+        if visible == 0 {
+            "No verifiable reviews yet".to_string()
+        } else if visible == 1 {
+            "1 review, none scored. Listed for the excerpt and the link".to_string()
+        } else {
+            format!("{visible} reviews, none scored. Listed for the excerpt and the link")
+        }
     } else if outlet.n == 1 {
         "1 review".to_string()
     } else {
@@ -3704,7 +3743,13 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
     ));
     reviews.push_str("<div id=\"outlet-reviews\">");
     for review in outlet.reviews.iter().filter(|review| {
-        !unscored_outlet && review.raw_score.is_some_and(|score| score.is_finite())
+        !unscored_outlet
+            && review.raw_score.is_some_and(|score| score.is_finite())
+            && (review.verifiable
+                || crate::db::review_is_verifiable(
+                    review.review_url.as_deref(),
+                    review.archive_url.as_deref(),
+                ))
     }) {
         let raw = presented_raw(
             &outlet.slug,
@@ -3721,7 +3766,7 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
             .filter(|text| !text.is_empty())
             .map(|text| format!("<p class=\"excerpt\">{}</p>", esc(&text)))
             .unwrap_or_default();
-        let source = original_source(review.review_url.as_deref());
+        let source = review_source(review.review_url.as_deref(), review.archive_url.as_deref());
         reviews.push_str(&format!(
             "<div class=\"review\" data-title=\"{game_attr}\" data-score=\"{score_n}\" data-z=\"{z_n}\">\
                <span><strong>{game}</strong>\
@@ -3751,7 +3796,9 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
     if unscored_outlet {
         reviews.clear();
         let mut notes = String::new();
-        for review in &outlet.reviews {
+        for review in outlet.reviews.iter().filter(|review| {
+            crate::db::review_is_verifiable(review.review_url.as_deref(), review.archive_url.as_deref())
+        }) {
             notes.push_str(&unscored_card(
                 &linked_game_title(&review.game_slug, &review.game_title, published),
                 review.excerpt.as_deref(),
@@ -3764,6 +3811,10 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
         let mut notes = String::new();
         for review in outlet.reviews.iter().filter(|review| {
             !review.raw_score.is_some_and(|score| score.is_finite())
+                && crate::db::review_is_verifiable(
+                    review.review_url.as_deref(),
+                    review.archive_url.as_deref(),
+                )
         }) {
             notes.push_str(&unscored_card(
                 &linked_game_title(&review.game_slug, &review.game_title, published),
@@ -3805,14 +3856,22 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
         Crumb::new("Outlets", "/outlets/", false),
         Crumb::new(&outlet.name, &format!("/outlet/{}/", outlet.slug), true),
     ]);
+    let country = outlet
+        .country
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(|value| format!(" · {}", esc(value)))
+        .unwrap_or_default();
     format!(
         "{crumbs}<h1 class=\"page\">{name}</h1>\
-         <p class=\"muted\">{count}.{baseline}</p>\
+         <p class=\"muted\">{count}{country}.{baseline}</p>\
          {stats}\
          {reviews}",
         crumbs = crumbs,
         name = esc(&outlet.name),
         count = count,
+        country = country,
         baseline = baseline,
         stats = stats,
         reviews = reviews,
@@ -4171,6 +4230,7 @@ fn similar_html(game: &GameView, ctx: &PageCtx<'_>) -> String {
 
 fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     let scored = game.reviews.iter().filter(|review| counts_for_score(review)).count();
+    let score = adjusted_score(game);
     let count = if scored == 1 {
         "1 review".to_string()
     } else {
@@ -4249,7 +4309,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
             .filter(|text| !text.is_empty())
             .map(|text| format!("<p class=\"excerpt\">{}</p>", esc(&text)))
             .unwrap_or_default();
-        let source = original_source(review.review_url.as_deref());
+        let source = review_source(review.review_url.as_deref(), review.archive_url.as_deref());
         let plats = keys.join(" ");
         reviews.push_str(&format!(
             "<div class=\"review\" data-title=\"{outlet_attr}\" data-score=\"{score_n}\" data-z=\"{z_n}\" \
@@ -4283,7 +4343,13 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     }
     reviews.push_str("</div></section>");
     let mut notes = String::new();
-    for (review, keys) in tagged.iter().filter(|(review, _)| !counts_for_score(review)) {
+    for (review, keys) in tagged.iter().filter(|(review, _)| {
+        !counts_for_score(review)
+            && crate::db::review_is_verifiable(
+                review.review_url.as_deref(),
+                review.archive_url.as_deref(),
+            )
+    }) {
         notes.push_str(&unscored_card(
             &format!(
                 "<a href=\"/outlet/{slug}/\">{name}</a>",
@@ -4299,10 +4365,39 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     let crumbs = game_crumbs(game, ctx);
     let more = more_from_html(game, ctx);
     let similar = similar_html(game, ctx);
+    let (score_html, hero_aria) = match score {
+        Some(value) => (
+            score_figure(
+                value,
+                "score-hero-value score-compact",
+                &format!("id=\"score-hero-value\" data-score=\"{value}\""),
+            ),
+            format!("SourceCritic score {}", fmt_score(value)),
+        ),
+        None => (
+            "<span class=\"score-hero-value score-compact\" id=\"score-hero-value\">No score yet</span>"
+                .to_string(),
+            "No score yet".to_string(),
+        ),
+    };
+    let mean = game.simple_mean.filter(|value| value.is_finite());
+    let hero_meta = match mean {
+        Some(mean) => format!(
+            "Simple mean {mean} · {count}{provisional}",
+            mean = score_figure(mean, "score-compact score-meta-num", ""),
+            count = count,
+            provisional = early_badge(scored as i64, is_recent(game)),
+        ),
+        None if scored == 0 => "No scored reviews yet".to_string(),
+        None => format!(
+            "{count}{provisional}",
+            provisional = early_badge(scored as i64, is_recent(game))
+        ),
+    };
     format!(
         "{crumbs}<div class=\"game-hero\">{cover}<div class=\"text\">\
            <h1 class=\"page\">{title}</h1>\
-           <div class=\"score-hero\" aria-label=\"SourceCritic score {score}\">\
+           <div class=\"score-hero\" aria-label=\"{hero_aria}\">\
              {score_html}\
              <span class=\"score-hero-copy\">\
                <span class=\"score-hero-label\">SourceCritic score</span>\
@@ -4320,30 +4415,14 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
          {ad}",
         crumbs = crumbs,
         title = esc(&game.title),
-        score_html = score_figure(
-            game.agg_score.unwrap_or(0.0),
-            "score-hero-value score-compact",
-            &format!(
-                "id=\"score-hero-value\" data-score=\"{}\"",
-                game.agg_score.unwrap_or(0.0)
-            ),
-        ),
-        mean_n = game.simple_mean.unwrap_or(0.0),
+        hero_aria = esc(&hero_aria),
+        score_html = score_html,
+        mean_n = mean.unwrap_or(0.0),
         scored = scored,
         provisional_flag = if scored < 5 { "1" } else { "0" },
-        hero_meta = format!(
-            "Simple mean {mean} · {count}{provisional}",
-            mean = score_figure(
-                game.simple_mean.unwrap_or(0.0),
-                "score-compact score-meta-num",
-                ""
-            ),
-            count = count,
-            provisional = early_badge(scored as i64, is_recent(game)),
-        ),
+        hero_meta = hero_meta,
         buy = buy_block(&game.title, &game.platforms),
         ad = ad_unit("ad-game rect", "280px"),
-        score = fmt_score(game.agg_score.unwrap_or(0.0)),
         synopsis = synopsis,
         meta = meta,
         cover = cover,
@@ -4513,6 +4592,8 @@ fn about_page() -> String {
     )
 }
 
+#[allow(dead_code)]
+#[allow(dead_code)]
 fn is_hub_url(url: &str) -> bool {
     let Some(after_scheme) = url.split("://").nth(1) else {
         return true;
@@ -4566,21 +4647,27 @@ fn is_hub_url(url: &str) -> bool {
 }
 
 fn verifiable_url(url: Option<&str>) -> bool {
-    url.is_some_and(|url| {
-        (url.starts_with("https://") || url.starts_with("http://"))
-            && !url.contains("savethechildren.org")
-            && !is_hub_url(url)
-    })
+    crate::db::openable_original(url)
+}
+
+fn review_source(review_url: Option<&str>, archive_url: Option<&str>) -> String {
+    if let Some(url) = review_url.filter(|url| crate::db::openable_original(Some(url))) {
+        return format!(
+            "<p class=\"source\"><a href=\"{url}\" rel=\"noopener noreferrer\" target=\"_blank\">Read original review</a></p>",
+            url = esc(url),
+        );
+    }
+    if let Some(url) = archive_url.filter(|url| crate::db::openable_archive(Some(url))) {
+        return format!(
+            "<p class=\"source\"><a href=\"{url}\" rel=\"noopener noreferrer\" target=\"_blank\">Read archived review</a></p>",
+            url = esc(url),
+        );
+    }
+    String::new()
 }
 
 fn original_source(url: Option<&str>) -> String {
-    match url.filter(|url| verifiable_url(Some(url))) {
-        Some(url) => format!(
-            "<p class=\"source\"><a href=\"{url}\" rel=\"noopener noreferrer\" target=\"_blank\">Read original review</a></p>",
-            url = esc(url),
-        ),
-        None => "<p class=\"source unavailable\">Original inaccessible</p>".to_string(),
-    }
+    review_source(url, None)
 }
 
 fn unscored_card(
@@ -4595,10 +4682,11 @@ fn unscored_card(
         .filter(|text| !text.is_empty())
         .map(|text| format!("<p class=\"excerpt\">{}</p>", esc(&text)))
         .unwrap_or_default();
+    // Unverifiable scored rows are hidden entirely; this path is Kotaku / no-number notes.
     let (status, source) = if verifiable_url(url) {
         ("No score", original_source(url))
     } else {
-        ("Original inaccessible", String::new())
+        return String::new();
     };
     format!(
         "<div class=\"unscored\" data-platforms=\"{platforms}\"><span><strong>{title_html}</strong><small>{status}</small></span>{excerpt}{source}</div>",
@@ -5218,8 +5306,8 @@ pub fn games_index_json(games: &[GameView]) -> String {
         items.push(serde_json::json!({
             "slug": public_slug(&game.slug, &game.title),
             "title": game.title,
-            "score": game.agg_score.unwrap_or(0.0),
-            "mean": game.simple_mean.unwrap_or(0.0),
+            "score": adjusted_score(game),
+            "mean": game.simple_mean.filter(|value| value.is_finite()),
             "reviews": game.review_count,
             "year": game.release_year,
             "released": game.released_on,
@@ -5252,16 +5340,21 @@ fn is_public_outlet(slug: &str) -> bool {
     !matches!(slug, "metacritic-users" | "opencritic-recommend")
 }
 
-/// A review counts when the outlet published a number. Kotaku does not.
-/// A missing link stays in the score; the page just omits the link.
+/// A review counts only with a finite score and a verifiable article or archive link.
 fn counts_for_score(review: &crate::db::ReviewView) -> bool {
     is_public_outlet(&review.outlet_slug)
         && review.outlet_slug != "kotaku"
         && review.raw_score.is_some_and(|score| score.is_finite())
-        && review
-            .review_url
-            .as_deref()
-            .is_none_or(|url| !url.contains("savethechildren.org"))
+        && (review.verifiable
+            || crate::db::review_is_verifiable(
+                review.review_url.as_deref(),
+                review.archive_url.as_deref(),
+            ))
+}
+
+/// Published adjusted score, or `None` when it was never computed / is not finite.
+fn adjusted_score(game: &GameView) -> Option<f64> {
+    game.agg_score.filter(|score| score.is_finite())
 }
 
 fn scored_norms(game: &GameView) -> Vec<f64> {
@@ -5342,7 +5435,6 @@ fn redirect_page(target: &str) -> String {
 }
 
 fn game_seo(game: &GameView, slug: &str) -> Seo {
-    let score = fmt_score(game.agg_score.unwrap_or(0.0));
     let year = game
         .release_year
         .map(|year| format!(" ({year})"))
@@ -5359,10 +5451,17 @@ fn game_seo(game: &GameView, slug: &str) -> Seo {
         format!(" Platforms: {platforms}.")
     };
     let scored = game.reviews.iter().filter(|review| counts_for_score(review)).count();
-    let description = format!(
-        "{}{year} has a SourceCritic score of {score} from {scored} critic reviews.{platform_bit}",
-        game.title
-    );
+    let description = match adjusted_score(game) {
+        Some(score) => format!(
+            "{}{year} has a SourceCritic score of {} from {scored} critic reviews.{platform_bit}",
+            game.title,
+            fmt_score(score),
+        ),
+        None => format!(
+            "{}{year} on SourceCritic.{platform_bit}",
+            game.title,
+        ),
+    };
     let image = Some(format!("{SITE_URL}/og/{slug}.jpg"));
     Seo {
         description,
@@ -5412,14 +5511,16 @@ fn game_json_ld(game: &GameView, slug: &str) -> String {
     if let Some(year) = game.release_year {
         value["datePublished"] = serde_json::Value::String(year.to_string());
     }
-    if !scored.is_empty() {
-        value["aggregateRating"] = serde_json::json!({
-            "@type": "AggregateRating",
-            "ratingValue": fmt_score(game.agg_score.unwrap_or(0.0)),
-            "bestRating": "100",
-            "worstRating": "0",
-            "ratingCount": scored.len()
-        });
+    if let Some(score) = adjusted_score(game) {
+        if !scored.is_empty() {
+            value["aggregateRating"] = serde_json::json!({
+                "@type": "AggregateRating",
+                "ratingValue": fmt_score(score),
+                "bestRating": "100",
+                "worstRating": "0",
+                "ratingCount": scored.len()
+            });
+        }
     }
     serde_json::to_string(&value).unwrap_or_else(|_| "{}".into())
 }
@@ -6167,6 +6268,70 @@ fn list_page(
     )
 }
 
+/// Print recovered / archived / excluded counts from the last recovery report
+/// and from the live DB verifiable flags.
+pub(crate) fn print_verifiability_report(db: &crate::db::Database) -> Result<(), String> {
+    let mut recovered = 0usize;
+    let mut archived = 0usize;
+    let mut excluded = 0usize;
+    if let Ok(raw) = std::fs::read_to_string("data/verifiability_report.json") {
+        if let Ok(value) = serde_json::from_str::<serde_json::Value>(&raw) {
+            recovered = value
+                .pointer("/totals/recovered")
+                .and_then(|v| v.as_u64())
+                .unwrap_or(0) as usize;
+            archived = value
+                .pointer("/totals/archived")
+                .and_then(|v| v.as_u64())
+                .unwrap_or(0) as usize;
+            excluded = value
+                .pointer("/totals/excluded")
+                .and_then(|v| v.as_u64())
+                .unwrap_or(0) as usize;
+            eprintln!(
+                "verifiability report: recovered={recovered} archived={archived} excluded={excluded}"
+            );
+            if let Some(outlets) = value.get("outlets").and_then(|v| v.as_object()) {
+                let mut rows: Vec<_> = outlets.iter().collect();
+                rows.sort_by(|a, b| {
+                    let ae = a.1.get("excluded").and_then(|v| v.as_u64()).unwrap_or(0);
+                    let be = b.1.get("excluded").and_then(|v| v.as_u64()).unwrap_or(0);
+                    be.cmp(&ae).then_with(|| a.0.cmp(b.0))
+                });
+                for (slug, row) in rows.into_iter().take(15) {
+                    eprintln!(
+                        "  {slug}: recovered={} archived={} excluded={}",
+                        row.get("recovered").and_then(|v| v.as_u64()).unwrap_or(0),
+                        row.get("archived").and_then(|v| v.as_u64()).unwrap_or(0),
+                        row.get("excluded").and_then(|v| v.as_u64()).unwrap_or(0),
+                    );
+                }
+            }
+        }
+    }
+    let mut live_ok = 0usize;
+    let mut live_bad = 0usize;
+    for game in db.list_games().map_err(|e| e.to_string())? {
+        for review in &game.reviews {
+            if !is_public_outlet(&review.outlet_slug) || review.outlet_slug == "kotaku" {
+                continue;
+            }
+            if !review.raw_score.is_some_and(|score| score.is_finite()) {
+                continue;
+            }
+            if counts_for_score(review) {
+                live_ok += 1;
+            } else {
+                live_bad += 1;
+            }
+        }
+    }
+    eprintln!(
+        "verifiability live: counted={live_ok} excluded_from_score={live_bad} (report recovered={recovered} archived={archived} excluded={excluded})"
+    );
+    Ok(())
+}
+
 pub(crate) fn audit_pages(files: &[(String, String)]) -> Result<(), String> {
     const MOJIBAKE: &[&str] = &[
         "Ã©", "Ã¡", "Ã­", "Ã³", "Ãº", "Ã±", "Ã£", "Ã§", "â€™", "â€œ", "â€“", "â€”", "ï¿½",
@@ -6197,8 +6362,26 @@ pub(crate) fn audit_pages(files: &[(String, String)]) -> Result<(), String> {
             return Err(format!("{path} shows {shown} reviews but lists {listed}"));
         }
         if listed >= 1 {
+            match hero_adjusted_score(html) {
+                None => {
+                    return Err(format!(
+                        "{path} has {listed} scored review(s) but no adjusted score"
+                    ));
+                }
+                Some(score) if !score.is_finite() || score == 0.0 => {
+                    return Err(format!(
+                        "{path} has {listed} scored review(s) but adjusted score is {score}"
+                    ));
+                }
+                Some(_) => {}
+            }
             if !has_rating_count(html, listed) {
                 return Err(format!("{path} ratingCount is not {listed}"));
+            }
+            if !counted_reviews_have_verifiable_links(html) {
+                return Err(format!(
+                    "{path} has a counted review without an article or archive URL"
+                ));
             }
         } else if html.contains("aggregateRating") {
             return Err(format!("{path} has aggregateRating with {listed} reviews"));
@@ -6361,6 +6544,37 @@ fn hero_review_count(html: &str) -> Option<usize> {
     count.parse().ok()
 }
 
+/// Reads the hero's published adjusted score. `None` when the page says
+/// "No score yet" or the attribute is missing.
+fn hero_adjusted_score(html: &str) -> Option<f64> {
+    let rest = html.split("id=\"score-hero-value\"").nth(1)?;
+    if rest.trim_start().starts_with(">No score yet") {
+        return None;
+    }
+    let tag = rest.split('>').next()?;
+    let raw = tag.split("data-score=\"").nth(1)?.split('"').next()?;
+    raw.parse().ok()
+}
+
+/// Every counted review card must expose an article or archive link.
+fn counted_reviews_have_verifiable_links(html: &str) -> bool {
+    let mut rest = html;
+    while let Some(start) = rest.find("<div class=\"review\"") {
+        rest = &rest[start..];
+        let Some(end) = rest.find("</div>") else {
+            return false;
+        };
+        let card = &rest[..end];
+        rest = &rest[end + 5..];
+        let has_original = card.contains(">Read original review<");
+        let has_archive = card.contains(">Read archived review<");
+        if !has_original && !has_archive {
+            return false;
+        }
+    }
+    true
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -6411,6 +6625,51 @@ mod tests {
         )];
         let error = audit_pages(&files).unwrap_err();
         assert!(error.contains("mojibake"), "{error}");
+    }
+
+    #[test]
+    fn hero_score_parser_reads_data_score_or_no_score_yet() {
+        let scored = r#"<span class="score-hero-value score-compact" id="score-hero-value" data-score="90.8"><span class="whole">91</span></span>
+<span id="score-hero-meta" data-mean="94" data-count="18">Simple mean 94 · 18 reviews</span>"#;
+        assert_eq!(hero_adjusted_score(scored), Some(90.8));
+        let empty = r#"<span class="score-hero-value score-compact" id="score-hero-value">No score yet</span>
+<span id="score-hero-meta" data-mean="0" data-count="0">No scored reviews yet</span>"#;
+        assert_eq!(hero_adjusted_score(empty), None);
+    }
+
+    #[test]
+    fn audit_rejects_a_zero_hero_when_reviews_are_listed() {
+        let html = r#"<div class="review"></div>
+<span class="score-hero-value score-compact" id="score-hero-value" data-score="0"><span class="whole">0</span></span>
+<span id="score-hero-meta" data-mean="80" data-count="1">Simple mean 80 · 1 review</span>
+{"@type":"AggregateRating","ratingCount":1}"#;
+        let error = audit_pages(&[("game/dud/index.html".into(), html.into())]).unwrap_err();
+        assert!(error.contains("adjusted score is 0"), "{error}");
+    }
+
+    #[test]
+    fn missing_adjusted_score_shows_no_score_yet_without_aggregate_rating() {
+        let mut game = bare_game("orphan", "Orphan", 2020, &["PC"], None);
+        game.reviews = vec![bare_review(
+            "A solid outing.",
+            "https://example.com/orphan-review",
+            &[],
+        )];
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: std::slice::from_ref(&game),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let html = game_page(&game, "name", &ctx);
+        assert!(html.contains(">No score yet<"), "{html}");
+        assert_eq!(hero_adjusted_score(&html), None);
+        let ld = game_json_ld(&game, "orphan");
+        assert!(!ld.contains("aggregateRating"), "{ld}");
     }
 
     #[test]
@@ -6622,6 +6881,12 @@ mod tests {
     }
 
     fn bare_review(excerpt: &str, url: &str, platforms: &[&str]) -> ReviewView {
+        let review_url = if url.is_empty() {
+            None
+        } else {
+            Some(url.to_string())
+        };
+        let verifiable = crate::db::review_is_verifiable(review_url.as_deref(), None);
         ReviewView {
             outlet_slug: "ign".into(),
             outlet_name: "IGN".into(),
@@ -6630,7 +6895,9 @@ mod tests {
             raw_score_norm: 90.0,
             z_score: 0.0,
             excerpt: Some(excerpt.into()),
-            review_url: Some(url.into()),
+            review_url,
+            archive_url: None,
+            verifiable,
             platforms: platforms.iter().map(|platform| (*platform).to_string()).collect(),
             outlet_n: 1,
             mu: 0.0,
@@ -6652,16 +6919,19 @@ mod tests {
         let switch_2 = bare_review("The Switch 2 edition is the one to replay.", "", &[]);
         assert_eq!(review_port_keys(&switch_2, &catalog), vec!["switch-2".to_string()]);
         let mut unverifiable = bare_review("A landmark adventure.", "", &[]);
-        assert!(counts_for_score(&unverifiable));
+        assert!(!counts_for_score(&unverifiable));
         assert!(!verifiable_url(unverifiable.review_url.as_deref()));
         unverifiable.review_url = None;
-        assert!(counts_for_score(&unverifiable));
+        unverifiable.verifiable = false;
+        assert!(!counts_for_score(&unverifiable));
         unverifiable.review_url = Some("https://easyallies.com".into());
-        assert!(counts_for_score(&unverifiable));
+        unverifiable.verifiable = false;
+        assert!(!counts_for_score(&unverifiable));
         assert!(!verifiable_url(unverifiable.review_url.as_deref()));
         unverifiable.review_url = Some("https://www.savethechildren.org/us/ways-to-help".into());
         assert!(!counts_for_score(&unverifiable));
         unverifiable.review_url = Some("https://ign.com/articles/zelda".into());
+        unverifiable.verifiable = true;
         assert!(counts_for_score(&unverifiable));
         let original = bare_review("A landmark adventure.", "https://ign.com/articles/zelda", &[]);
         assert_eq!(
@@ -6700,5 +6970,41 @@ mod tests {
             "Paint job."
         );
         assert_eq!(clean_synopsis("No tags here."), "No tags here.");
+    }
+
+    #[test]
+    fn bug_report_games_render_real_hero_scores() {
+        let Ok(db) = crate::db::Database::open("sourcecritic.db") else {
+            return;
+        };
+        let mut games = Vec::new();
+        for slug in [
+            "resident-evil-code-veronica",
+            "skies-of-arcadia",
+            "5d-chess-with-multiverse-time-travel",
+            "totally-accurate-battlegrounds",
+        ] {
+            games.push(db.get_game(slug).unwrap().expect(slug));
+        }
+        let catalog = best_catalog(&games);
+        let slugs: BTreeMap<String, String> = games
+            .iter()
+            .map(|game| (game.slug.clone(), public_slug(&game.slug, &game.title)))
+            .collect();
+        let ctx = PageCtx {
+            games: &games,
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        for game in &games {
+            let html = game_page(game, "name", &ctx);
+            let score = hero_adjusted_score(&html).unwrap_or_else(|| panic!("{} hero", game.slug));
+            assert!(score > 0.0 && score.is_finite(), "{}={score}", game.slug);
+            let ld = game_json_ld(game, &game.slug);
+            assert!(ld.contains("aggregateRating"), "{} ld", game.slug);
+            let listed = html.matches("<div class=\"review\"").count();
+            assert!(listed >= 1, "{} listed", game.slug);
+            assert_eq!(hero_review_count(&html), Some(listed));
+        }
     }
 }
