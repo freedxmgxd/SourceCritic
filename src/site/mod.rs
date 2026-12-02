@@ -1,4 +1,4 @@
-//! Static site export for GitHub Pages (sourcecritic.freedxm.com).
+//! Static site export for GitHub Pages (sourcecritic.com).
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -9,9 +9,14 @@ use serde::{Deserialize, Serialize};
 
 use crate::api::pages;
 use crate::db::Database;
+use crate::SITE_URL;
 
-const SITE_ORIGIN: &str = "https://sourcecritic.freedxm.com";
-const SITE_HOST: &str = "sourcecritic.freedxm.com";
+fn site_host() -> &'static str {
+    SITE_URL
+        .strip_prefix("https://")
+        .or_else(|| SITE_URL.strip_prefix("http://"))
+        .unwrap_or(SITE_URL)
+}
 
 #[derive(Debug)]
 pub enum ExportError {
@@ -108,13 +113,13 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
     }
 
     // GitHub Pages: custom domain + disable Jekyll (keeps folders like covers intact).
-    fs::write(out_dir.join("CNAME"), format!("{SITE_HOST}\n"))?;
+    fs::write(out_dir.join("CNAME"), format!("{}\n", site_host()))?;
     fs::write(out_dir.join(".nojekyll"), "")?;
 
     fs::write(
         out_dir.join("robots.txt"),
         format!(
-            "User-agent: *\nAllow: /\nSitemap: {SITE_ORIGIN}/sitemap.xml\nSitemap: {SITE_ORIGIN}/sitemap-images.xml\n"
+            "User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\nSitemap: {SITE_URL}/sitemap-images.xml\n"
         ),
     )?;
 
@@ -200,10 +205,10 @@ fn page_loc(path: &str) -> Option<String> {
         return None;
     }
     if path == "index.html" {
-        return Some(format!("{SITE_ORIGIN}/"));
+        return Some(format!("{SITE_URL}/"));
     }
     path.strip_suffix("/index.html")
-        .map(|dir| format!("{SITE_ORIGIN}/{dir}/"))
+        .map(|dir| format!("{SITE_URL}/{dir}/"))
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -301,20 +306,20 @@ mod tests {
     fn an_unchanged_hash_keeps_its_date() {
         let mut previous = BTreeMap::new();
         previous.insert(
-            "https://sourcecritic.freedxm.com/game/hades/".to_string(),
+            format!("{SITE_URL}/game/hades/"),
             Stamp {
                 hash: content_hash("<p>same</p>"),
                 lastmod: "2020-01-02".into(),
             },
         );
         let hash = content_hash("<p>same</p>");
-        let kept = match previous.get("https://sourcecritic.freedxm.com/game/hades/") {
+        let kept = match previous.get(&format!("{SITE_URL}/game/hades/")) {
             Some(stamp) if stamp.hash == hash => stamp.lastmod.clone(),
             _ => "2026-11-26".into(),
         };
         assert_eq!(kept, "2020-01-02");
         let changed = content_hash("<p>edited</p>");
-        let bumped = match previous.get("https://sourcecritic.freedxm.com/game/hades/") {
+        let bumped = match previous.get(&format!("{SITE_URL}/game/hades/")) {
             Some(stamp) if stamp.hash == changed => stamp.lastmod.clone(),
             _ => "2026-11-26".into(),
         };

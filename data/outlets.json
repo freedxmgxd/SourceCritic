@@ -1,5 +1,5 @@
 {
-  "user_agent": "SourceCriticBot/1.0 (+https://sourcecritic.freedxm.com/about/)",
+  "user_agent": "SourceCriticBot/1.0 (+https://sourcecritic.com/about/)",
   "min_interval_seconds": 3.0,
   "note": "Fill feed or sitemap. Placeholders stay null until a feed is known.",
   "outlets": [

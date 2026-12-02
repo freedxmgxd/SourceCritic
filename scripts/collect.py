@@ -35,7 +35,7 @@ CACHE = DATA / "http_cache"
 QUEUE_PATH = DATA / "review_queue.json"
 COLLECTED_PATH = DATA / "collected_reviews.json"
 
-USER_AGENT = "SourceCriticBot/1.0 (+https://sourcecritic.freedxm.com/about/)"
+USER_AGENT = "SourceCriticBot/1.0 (+https://sourcecritic.com/about/)"
 MIN_INTERVAL_SECONDS = 3.0
 BLOCKED_SUFFIXES = ("opencritic.com", "metacritic.com")
 

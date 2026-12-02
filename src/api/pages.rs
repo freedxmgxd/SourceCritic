@@ -9,6 +9,7 @@ use serde::Deserialize;
 
 use super::{AppState, lock};
 use crate::db::{GameView, OutletView, ReviewView};
+use crate::SITE_URL;
 
 const CSS: &str = r#"
 :root {
@@ -1314,9 +1315,6 @@ const AD_HTML: Option<&str> = Some(
      data-ad-format="vertical"
      data-full-width-responsive="false"></ins>"#,
 );
-/// Canonical public origin for absolute links in the static export.
-const SITE_ORIGIN: &str = "https://sourcecritic.freedxm.com";
-
 const SITE_JS: &str = r#"
 (function () {
   function num(el, key) {
@@ -2260,7 +2258,7 @@ fn render_games_page(
             Some(&path),
             &Seo {
                 description,
-                image: Some(format!("{SITE_ORIGIN}/og-default.png")),
+                image: Some(format!("{SITE_URL}/og-default.png")),
                 json_ld: item_list_json("SourceCritic games", slice),
                 extra_head: pager_head(page, page_count),
             },
@@ -3063,13 +3061,13 @@ fn pager_head(page: usize, page_count: usize) -> String {
     let mut html = String::new();
     if page > 1 {
         html.push_str(&format!(
-            "<link rel=\"prev\" href=\"{SITE_ORIGIN}{href}\">",
+            "<link rel=\"prev\" href=\"{SITE_URL}{href}\">",
             href = page_href(page - 1)
         ));
     }
     if page < page_count {
         html.push_str(&format!(
-            "<link rel=\"next\" href=\"{SITE_ORIGIN}{href}\">",
+            "<link rel=\"next\" href=\"{SITE_URL}{href}\">",
             href = page_href(page + 1)
         ));
     }
@@ -3315,7 +3313,7 @@ fn item_list_json(name: &str, games: &[GameView]) -> String {
         .enumerate()
         .map(|(index, game)| {
             format!(
-                "{{\"@type\":\"ListItem\",\"position\":{},\"name\":{},\"url\":\"{SITE_ORIGIN}/game/{}/\"}}",
+                "{{\"@type\":\"ListItem\",\"position\":{},\"name\":{},\"url\":\"{SITE_URL}/game/{}/\"}}",
                 index + 1,
                 serde_json::to_string(&game.title).unwrap_or_else(|_| "\"\"".into()),
                 public_slug(&game.slug, &game.title),
@@ -3924,14 +3922,14 @@ fn breadcrumb(crumbs: &[Crumb]) -> String {
 
 fn absolute_url(path: &str) -> String {
     if path == "/" {
-        return format!("{SITE_ORIGIN}/");
+        return format!("{SITE_URL}/");
     }
     let path = if path.ends_with('/') {
         path.to_string()
     } else {
         format!("{path}/")
     };
-    format!("{SITE_ORIGIN}{path}")
+    format!("{SITE_URL}{path}")
 }
 
 fn best_platform_keys() -> &'static [&'static str] {
@@ -4487,7 +4485,7 @@ fn about_page() -> String {
              </details>\
              <details>\
                <summary>Where do the reviews come from?</summary>\
-               <p>Game metadata (name, platforms, dates, covers, synopsis) comes from the official IGDB API, powered by Twitch, or from RAWG when IGDB credentials are not configured. We do not copy covers or synopsis text from Metacritic or the PlayStation Store. Reviews are collected from each outlet: RSS and sitemap URLs listed in outlets.json, plus schema.org Review markup (reviewRating, author, datePublished). The crawler identifies itself as SourceCriticBot/1.0 (+https://sourcecritic.freedxm.com/about/), respects robots.txt, waits a few seconds between requests to the same domain, and keeps a cache. Only the score, a one- or two-sentence excerpt, the date, the author, and the canonical URL are stored. A review is attached to a game by normalized title plus IGDB id; ambiguous matches wait in review_queue.json. OpenCritic and Metacritic are not requested. OpenCritic Recommend % and Metacritic Users are not shown.</p>\
+               <p>Game metadata (name, platforms, dates, covers, synopsis) comes from the official IGDB API, powered by Twitch, or from RAWG when IGDB credentials are not configured. We do not copy covers or synopsis text from Metacritic or the PlayStation Store. Reviews are collected from each outlet: RSS and sitemap URLs listed in outlets.json, plus schema.org Review markup (reviewRating, author, datePublished). The crawler identifies itself as SourceCriticBot/1.0 (+{SITE_URL}/about/), respects robots.txt, waits a few seconds between requests to the same domain, and keeps a cache. Only the score, a one- or two-sentence excerpt, the date, the author, and the canonical URL are stored. A review is attached to a game by normalized title plus IGDB id; ambiguous matches wait in review_queue.json. OpenCritic and Metacritic are not requested. OpenCritic Recommend % and Metacritic Users are not shown.</p>\
              </details>\
              <details>\
                <summary>Can I submit or correct a review?</summary>\
@@ -4831,7 +4829,7 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
     let image = seo
         .image
         .clone()
-        .unwrap_or_else(|| format!("{SITE_ORIGIN}/og-default.png"));
+        .unwrap_or_else(|| format!("{SITE_URL}/og-default.png"));
     let json_ld = if seo.json_ld.is_empty() {
         String::new()
     } else {
@@ -4961,7 +4959,7 @@ fn canonical_url(section: Section, path: Option<&str>) -> String {
     } else {
         format!("{raw}/")
     };
-    format!("{SITE_ORIGIN}{with_slash}")
+    format!("{SITE_URL}{with_slash}")
 }
 
 /// Render every public HTML page for the static export.
@@ -5030,7 +5028,7 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
                 Some(&path),
                 &Seo {
                     description,
-                    image: Some(format!("{SITE_ORIGIN}/og-default.png")),
+                    image: Some(format!("{SITE_URL}/og-default.png")),
                     json_ld: item_list_json("SourceCritic games", slice),
                     extra_head: pager_head(page, page_count),
                 },
@@ -5338,7 +5336,7 @@ fn redirect_page(target: &str) -> String {
          <meta http-equiv=\"refresh\" content=\"0; url={target}\">\
          <title>Redirect</title></head><body>\
          <p><a href=\"{target}\">Continue</a></p></body></html>",
-        origin = SITE_ORIGIN,
+        origin = SITE_URL,
         target = esc(target),
     )
 }
@@ -5365,7 +5363,7 @@ fn game_seo(game: &GameView, slug: &str) -> Seo {
         "{}{year} has a SourceCritic score of {score} from {scored} critic reviews.{platform_bit}",
         game.title
     );
-    let image = Some(format!("{SITE_ORIGIN}/og/{slug}.jpg"));
+    let image = Some(format!("{SITE_URL}/og/{slug}.jpg"));
     Seo {
         description,
         image,
@@ -5406,7 +5404,7 @@ fn game_json_ld(game: &GameView, slug: &str) -> String {
         "@context": "https://schema.org",
         "@type": "VideoGame",
         "name": game.title,
-        "url": format!("{SITE_ORIGIN}/game/{slug}/"),
+        "url": format!("{SITE_URL}/game/{slug}/"),
         "description": game.synopsis.clone().unwrap_or_default(),
         "gamePlatform": game.platforms.iter().map(|platform| platform_label(&platform_key(platform))).collect::<Vec<_>>(),
         "review": reviews,
@@ -6161,7 +6159,7 @@ fn list_page(
             &Seo {
                 description: intro.replace("&amp;", "&"),
                 json_ld: item_list_json(heading, &owned),
-                image: Some(format!("{SITE_ORIGIN}/og-default.png")),
+                image: Some(format!("{SITE_URL}/og-default.png")),
                 extra_head: String::new(),
             },
         )
@@ -6467,7 +6465,7 @@ mod tests {
         let html = redirect_page("/best/ps2/");
         assert_eq!(refresh_target(&html).as_deref(), Some("/best/ps2/"));
         assert!(html.contains("name=\"robots\" content=\"noindex\""));
-        assert!(html.contains("rel=\"canonical\" href=\"https://sourcecritic.freedxm.com/best/ps2/\""));
+        assert!(html.contains(&format!("rel=\"canonical\" href=\"{SITE_URL}/best/ps2/\"")));
         assert!(refresh_target("<p>no redirect</p>").is_none());
     }
 
@@ -6499,9 +6497,9 @@ mod tests {
         ]);
         assert!(html.contains("aria-label=\"Breadcrumb\""));
         assert!(html.contains("href=\"/best/\""));
-        assert!(html.contains("https://sourcecritic.freedxm.com/"));
-        assert!(html.contains("https://sourcecritic.freedxm.com/best/"));
-        assert!(html.contains("https://sourcecritic.freedxm.com/best/ps5/"));
+        assert!(html.contains(&format!("{SITE_URL}/")));
+        assert!(html.contains(&format!("{SITE_URL}/best/")));
+        assert!(html.contains(&format!("{SITE_URL}/best/ps5/")));
         assert!(html.contains("\"@type\":\"BreadcrumbList\""));
     }
 
