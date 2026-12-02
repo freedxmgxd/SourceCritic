@@ -1160,32 +1160,53 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 .site-footer a { color: var(--accent); }
 
 .cookie-banner {
-  position: static;
-  z-index: 1;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 14px;
+  gap: 8px 12px;
   align-items: center;
   justify-content: space-between;
-  margin: 18px 0 0;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
   background: #fff;
+  box-shadow: 0 -4px 16px rgba(26, 18, 24, 0.06);
 }
+html.sc-consent-set .cookie-banner,
 .cookie-banner[hidden] { display: none !important; }
-.cookie-banner p { margin: 0; max-width: 40rem; color: var(--text-body); font-size: 0.92rem; }
-.cookie-banner .cookie-actions { display: flex; gap: 8px; }
+.cookie-banner p {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--text-body);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.cookie-banner .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cookie-banner .cookie-actions a { color: var(--accent); font-size: 0.88rem; }
 .cookie-banner button {
   appearance: none;
   border-radius: 999px;
-  padding: 7px 12px;
+  padding: 6px 14px;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  min-width: 5.5rem;
 }
-.cookie-banner .accept { border: 0; background: var(--accent); color: white; }
+.cookie-banner .accept,
 .cookie-banner .reject { border: 1px solid var(--line); background: white; color: var(--ink); }
+@media (max-width: 640px) {
+  .cookie-banner { padding: 8px 10px; gap: 6px 10px; }
+  .cookie-banner p { font-size: 0.84rem; }
+}
 
 .site-ad-slot .adsbygoogle,
 .site-ad-slot > * {
@@ -1786,23 +1807,63 @@ const SITE_JS: &str = r#"
     });
     initConsent();
   });
-  function isEeaUk() {
-    var tz = "";
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-    if (tz.indexOf("Europe/") === 0) return true;
-    return tz === "Atlantic/Reykjavik" || tz === "Atlantic/Faroe" || tz === "Atlantic/Canary" || tz === "Atlantic/Madeira" || tz === "Atlantic/Azores";
-  }
-  function consentUpdate(granted) {
-    var value = granted ? "granted" : "denied";
+  var CONSENT_TTL_MS = 365 * 24 * 60 * 60 * 1000;
+  function consentGtag() {
     window.dataLayer = window.dataLayer || [];
     function gtag(){ window.dataLayer.push(arguments); }
     window.gtag = window.gtag || gtag;
-    gtag("consent", "update", {
+    return window.gtag;
+  }
+  function consentUpdate(granted) {
+    var value = granted ? "granted" : "denied";
+    consentGtag()("consent", "update", {
       ad_storage: value,
       ad_user_data: value,
       ad_personalization: value,
       analytics_storage: value
     });
+  }
+  function saveConsent(status) {
+    try {
+      localStorage.setItem("sc_consent", status + "|" + new Date().toISOString());
+    } catch (e) {}
+  }
+  function readConsent() {
+    try {
+      var raw = localStorage.getItem("sc_consent");
+      if (!raw) return null;
+      var status = raw;
+      var when = NaN;
+      var pipe = raw.indexOf("|");
+      if (pipe >= 0) {
+        status = raw.slice(0, pipe);
+        when = Date.parse(raw.slice(pipe + 1));
+      } else if (raw === "granted" || raw === "denied" || raw === "npa") {
+        when = Date.now();
+        status = raw === "npa" ? "denied" : raw;
+        saveConsent(status);
+      } else {
+        return null;
+      }
+      if (status !== "granted" && status !== "denied") return null;
+      if (!isFinite(when) || Date.now() - when > CONSENT_TTL_MS) return null;
+      return status;
+    } catch (e) {
+      return null;
+    }
+  }
+  function hideAds() {
+    document.querySelectorAll(".ad-unit").forEach(function (unit) { unit.hidden = true; });
+  }
+  function setBannerVisible(banner, visible) {
+    if (!banner) return;
+    if (visible) {
+      document.documentElement.classList.remove("sc-consent-set");
+      banner.hidden = false;
+    } else {
+      document.documentElement.classList.add("sc-consent-set");
+      banner.hidden = true;
+    }
   }
   function watchUnfilled(unit) {
     var ins = unit.querySelector("ins.adsbygoogle");
@@ -1815,28 +1876,15 @@ const SITE_JS: &str = r#"
     });
     obs.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
   }
-  function gtagNpa() {
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ window.dataLayer.push(arguments); }
-    window.gtag = window.gtag || gtag;
-    gtag("consent", "update", {
-      ad_storage: "granted",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "denied"
-    });
-  }
   function loadAds() {
-    var mode = localStorage.getItem("sc_consent");
-    if (mode !== "granted" && mode !== "npa") return;
-    var nonPersonalized = mode === "npa";
+    var mode = readConsent();
+    if (mode !== "granted") return;
     var units = document.querySelectorAll(".ad-unit");
     if (!units.length) return;
     var client = units[0].getAttribute("data-ad-client") || "";
     function fill() {
       try {
         window.adsbygoogle = window.adsbygoogle || [];
-        if (nonPersonalized) window.adsbygoogle.requestNonPersonalizedAds = 1;
         window.adsbygoogle.push({
           google_ad_client: client,
           enable_page_level_ads: false
@@ -1877,64 +1925,48 @@ const SITE_JS: &str = r#"
   }
   function initConsent() {
     var banner = document.getElementById("cookie-banner");
-    var saved = localStorage.getItem("sc_consent");
+    var saved = readConsent();
     if (saved === "granted") {
-      if (banner) banner.hidden = true;
-      consentUpdate(true);
+      setBannerVisible(banner, false);
       loadAds();
-      return;
-    }
-    if (saved === "npa") {
-      if (banner) banner.hidden = true;
-      gtagNpa();
-      loadAds();
+      wireConsentControls(banner);
       return;
     }
     if (saved === "denied") {
-      if (banner) banner.hidden = true;
-      document.querySelectorAll(".ad-unit").forEach(function (unit) { unit.hidden = true; });
+      setBannerVisible(banner, false);
+      hideAds();
+      wireConsentControls(banner);
       return;
     }
-    if (isEeaUk()) {
-      if (banner) banner.hidden = true;
-      window.googlefc = window.googlefc || {};
-      window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-      window.googlefc.callbackQueue.push({
-        CONSENT_DATA_READY: function () {
-          try {
-            var values = window.googlefc.getGoogleConsentModeValues ? window.googlefc.getGoogleConsentModeValues() : null;
-            var granted = values && (values.ad_storage === "granted" || values.analytics_storage === "granted");
-            if (granted) {
-              localStorage.setItem("sc_consent", "granted");
-              consentUpdate(true);
-              loadAds();
-            }
-          } catch (e) {}
-        }
+    setBannerVisible(banner, true);
+    wireConsentControls(banner);
+  }
+  function wireConsentControls(banner) {
+    if (banner && !banner.__scBound) {
+      banner.__scBound = true;
+      var accept = document.getElementById("cookie-accept");
+      var reject = document.getElementById("cookie-reject");
+      if (accept) accept.addEventListener("click", function () {
+        saveConsent("granted");
+        setBannerVisible(banner, false);
+        consentUpdate(true);
+        loadAds();
       });
-      var fc = document.createElement("script");
-      fc.async = true;
-      fc.src = "https://fundingchoicesmessages.google.com/i/pub-5490722539415533?ers=1";
-      fc.onerror = function () { if (banner) banner.hidden = false; };
-      document.head.appendChild(fc);
-      return;
+      if (reject) reject.addEventListener("click", function () {
+        saveConsent("denied");
+        setBannerVisible(banner, false);
+        consentUpdate(false);
+        hideAds();
+      });
     }
-    if (!banner) return;
-    banner.hidden = false;
-    var accept = document.getElementById("cookie-accept");
-    var reject = document.getElementById("cookie-reject");
-    if (accept) accept.addEventListener("click", function () {
-      localStorage.setItem("sc_consent", "granted");
-      banner.hidden = true;
-      consentUpdate(true);
-      loadAds();
-    });
-    if (reject) reject.addEventListener("click", function () {
-      localStorage.setItem("sc_consent", "npa");
-      banner.hidden = true;
-      gtagNpa();
-      loadAds();
-    });
+    var settings = document.getElementById("cookie-settings");
+    if (settings && !settings.__scBound) {
+      settings.__scBound = true;
+      settings.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        setBannerVisible(banner, true);
+      });
+    }
   }
 })();
 "#;
@@ -3195,6 +3227,7 @@ fn site_footer() -> String {
          <a href=\"/privacy/\">Privacy</a>\
          <a href=\"/terms/\">Terms</a>\
          <a href=\"/about/\">About</a>\
+         <a href=\"#cookie-banner\" id=\"cookie-settings\">Cookie settings</a>\
        </nav>\
        <p>Game metadata and cover art come from IGDB, powered by Twitch. Reviews remain the property of each publication: SourceCritic shows the score, a short excerpt, and a link.</p>\
      </footer>"
@@ -3203,13 +3236,12 @@ fn site_footer() -> String {
 
 fn cookie_banner() -> String {
     String::from(
-        "<div class=\"cookie-banner\" id=\"cookie-banner\">\
-           <p>Ad and analytics cookies stay off until you accept. \
-           Outside Europe, the UK, and Switzerland, rejecting still allows non-personalized ads. \
-           <a href=\"/privacy/\">Privacy</a></p>\
+        "<div class=\"cookie-banner\" id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie consent\">\
+           <p>We use cookies for anonymous analytics and ads.</p>\
            <div class=\"cookie-actions\">\
-             <button type=\"button\" class=\"reject\" id=\"cookie-reject\">Reject</button>\
              <button type=\"button\" class=\"accept\" id=\"cookie-accept\">Accept</button>\
+             <button type=\"button\" class=\"reject\" id=\"cookie-reject\">Reject</button>\
+             <a href=\"/about/\">Privacy</a>\
            </div>\
          </div>",
     )
@@ -4852,6 +4884,25 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
                ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',\
                analytics_storage:'denied',wait_for_update:500\
              }});\
+             (function(){{\
+               try {{\
+                 var raw=localStorage.getItem('sc_consent');\
+                 if(!raw)return;\
+                 var status=raw,when=NaN,pipe=raw.indexOf('|');\
+                 if(pipe>=0){{status=raw.slice(0,pipe);when=Date.parse(raw.slice(pipe+1));}}\
+                 else if(raw==='granted'||raw==='denied'||raw==='npa'){{\
+                   status=raw==='npa'?'denied':raw;when=Date.now();\
+                   localStorage.setItem('sc_consent',status+'|'+new Date().toISOString());\
+                 }} else return;\
+                 if(status!=='granted'&&status!=='denied')return;\
+                 if(!isFinite(when)||Date.now()-when>365*24*60*60*1000)return;\
+                 document.documentElement.classList.add('sc-consent-set');\
+                 if(status==='granted')gtag('consent','update',{{\
+                   ad_storage:'granted',ad_user_data:'granted',\
+                   ad_personalization:'granted',analytics_storage:'granted'\
+                 }});\
+               }} catch(e){{}}\
+             }})();\
              {gtm_boot}\
            </script>\
            {gtm_head}\
@@ -4867,12 +4918,13 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
            <div class=\"page-shell\">\
              <main>\
                {header}\
-               {cookie}\
                {body}\
                {footer}\
              </main>\
              {ad}\
            </div>\
+           {cookie}\
+           <noscript><style>.cookie-banner{{display:none!important}}</style></noscript>\
          </body>\
          </html>",
         title = esc(&full_title),
@@ -5616,9 +5668,9 @@ fn legal_page(privacy: bool) -> String {
             "<h1 class=\"page\">Privacy policy</h1>\
              <p class=\"lead\">SourceCritic is a static site. This notice covers the LGPD (Brazil) and the GDPR (EEA, UK, and Switzerland).</p>\
              <p>We collect the least we can. The pages themselves do not ask for an account. If you subscribe to the newsletter, the email address goes to the provider named in the form (Buttondown, MailerLite, or Beehiiv) and is used only to send the weekly releases and scores. If you email us, we keep that message to reply.</p>\
-             <p>Google Tag Manager loads on each page. Advertising (Google AdSense) and measurement (Google Analytics) stay off until you choose. Visitors in the EEA, the UK, and Switzerland see Google's certified Privacy &amp; messaging CMP. Everyone else sees our banner. Consent Mode v2 defaults to denied for ad_storage, ad_user_data, ad_personalization, and analytics_storage. Accepting allows personalized ads and analytics. Rejecting outside those regions still shows non-personalized ads: ad_storage is granted, ad_user_data and ad_personalization stay denied, and AdSense is asked for non-personalized ads. Analytics stays off.</p>\
+             <p>Google Tag Manager loads on each page. Advertising (Google AdSense) and measurement (Google Analytics) stay off until you choose. A cookie banner offers Accept or Reject. Consent Mode v2 defaults to denied for ad_storage, ad_user_data, ad_personalization, and analytics_storage. Accepting grants those signals for analytics and ads. Rejecting keeps every type denied. Your choice is stored in localStorage for up to 12 months and can be changed with Cookie settings in the footer.</p>\
              <p>Purpose: show critic scores, fund hosting with ads, and understand which pages are used. Legal bases: consent for cookies, and legitimate interest for the publishing of publicly available review scores.</p>\
-             <p>You can ask for access, correction, deletion, or portability of personal data we hold, and you can withdraw cookie consent by clearing site data. Contact <a href=\"mailto:joeltondbrandao@freedxm.com\">joeltondbrandao@freedxm.com</a>.</p>\
+             <p>You can ask for access, correction, deletion, or portability of personal data we hold, and you can withdraw cookie consent with Cookie settings or by clearing site data. Contact <a href=\"mailto:joeltondbrandao@freedxm.com\">joeltondbrandao@freedxm.com</a>.</p>\
              <p>Reviews belong to the outlets that wrote them. SourceCritic shows the score, a short excerpt of one or two sentences, and a link to the original. We do not republish the full text.</p>"
         )
     } else {
