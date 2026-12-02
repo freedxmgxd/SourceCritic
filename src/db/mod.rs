@@ -204,6 +204,7 @@ impl Database {
         ensure_column(&self.conn, "reviews", "review_url", "TEXT")?;
         ensure_column(&self.conn, "reviews", "archive_url", "TEXT")?;
         ensure_column(&self.conn, "reviews", "verifiable", "INTEGER NOT NULL DEFAULT 0")?;
+        ensure_column(&self.conn, "reviews", "content_ok", "INTEGER NOT NULL DEFAULT 1")?;
         ensure_column(&self.conn, "reviews", "platforms", "TEXT")?;
         ensure_column(&self.conn, "reviews", "reviewed_on", "TEXT")?;
         ensure_column(&self.conn, "reviews", "reviewer", "TEXT")?;
@@ -420,7 +421,7 @@ fn sync_verifiability(conn: &Connection) -> Result<(), DbError> {
         [],
     )?;
     let mut stmt = conn.prepare(
-        "SELECT id, review_url, archive_url FROM reviews",
+        "SELECT id, review_url, archive_url, content_ok FROM reviews",
     )?;
     let rows = stmt
         .query_map([], |row| {
@@ -428,15 +429,16 @@ fn sync_verifiability(conn: &Connection) -> Result<(), DbError> {
                 row.get::<_, i64>(0)?,
                 row.get::<_, Option<String>>(1)?,
                 row.get::<_, Option<String>>(2)?,
+                row.get::<_, i64>(3)?,
             ))
         })?
         .collect::<Result<Vec<_>, _>>()?;
     drop(stmt);
-    for (id, review_url, archive_url) in rows {
-        let flag = i64::from(review_is_verifiable(
-            review_url.as_deref(),
-            archive_url.as_deref(),
-        ));
+    for (id, review_url, archive_url, content_ok) in rows {
+        let flag = i64::from(
+            content_ok != 0
+                && review_is_verifiable(review_url.as_deref(), archive_url.as_deref()),
+        );
         conn.execute(
             "UPDATE reviews SET verifiable = ?1 WHERE id = ?2",
             params![flag, id],
@@ -468,10 +470,7 @@ fn recompute(conn: &Connection) -> Result<(), DbError> {
         })?
         .collect::<Result<Vec<_>, _>>()?
         .into_iter()
-        .filter(|(_, _, _, review_url, archive_url, verifiable)| {
-            *verifiable != 0
-                || review_is_verifiable(review_url.as_deref(), archive_url.as_deref())
-        })
+        .filter(|(_, _, _, _, _, verifiable)| *verifiable != 0)
         .map(|(outlet_key, game_key, raw_score_norm, _, _, _)| ReviewInput {
             outlet_key,
             game_key,
@@ -898,7 +897,14 @@ fn upsert_review_row(
                 coalesce_text(existing.reviewer.clone(), review.reviewer.clone()),
             )
         };
-    let verifiable = i64::from(review_is_verifiable(review_url.as_deref(), None));
+    let content_ok: i64 = conn.query_row(
+        "SELECT content_ok FROM reviews WHERE id = ?1",
+        params![existing.id],
+        |row| row.get(0),
+    )?;
+    let verifiable = i64::from(
+        content_ok != 0 && review_is_verifiable(review_url.as_deref(), None),
+    );
     conn.execute(
         "UPDATE reviews
          SET raw_score = ?1, scale_max = ?2, raw_score_norm = ?3, excerpt = ?4,
@@ -1149,10 +1155,7 @@ fn global_moments(conn: &Connection) -> Result<(f64, f64), DbError> {
         })?
         .collect::<Result<Vec<_>, _>>()?
         .into_iter()
-        .filter(|(_, review_url, archive_url, verifiable)| {
-            *verifiable != 0
-                || review_is_verifiable(review_url.as_deref(), archive_url.as_deref())
-        })
+        .filter(|(_, _, _, verifiable)| *verifiable != 0)
         .map(|(score, _, _, _)| score)
         .collect::<Vec<_>>();
     Ok(mean_and_population_std(&values))

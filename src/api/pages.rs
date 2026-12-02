@@ -3745,11 +3745,7 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
     for review in outlet.reviews.iter().filter(|review| {
         !unscored_outlet
             && review.raw_score.is_some_and(|score| score.is_finite())
-            && (review.verifiable
-                || crate::db::review_is_verifiable(
-                    review.review_url.as_deref(),
-                    review.archive_url.as_deref(),
-                ))
+            && review.verifiable
     }) {
         let raw = presented_raw(
             &outlet.slug,
@@ -3796,9 +3792,7 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
     if unscored_outlet {
         reviews.clear();
         let mut notes = String::new();
-        for review in outlet.reviews.iter().filter(|review| {
-            crate::db::review_is_verifiable(review.review_url.as_deref(), review.archive_url.as_deref())
-        }) {
+        for review in outlet.reviews.iter().filter(|review| review.verifiable) {
             notes.push_str(&unscored_card(
                 &linked_game_title(&review.game_slug, &review.game_title, published),
                 review.excerpt.as_deref(),
@@ -3810,11 +3804,7 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
     } else {
         let mut notes = String::new();
         for review in outlet.reviews.iter().filter(|review| {
-            !review.raw_score.is_some_and(|score| score.is_finite())
-                && crate::db::review_is_verifiable(
-                    review.review_url.as_deref(),
-                    review.archive_url.as_deref(),
-                )
+            !review.raw_score.is_some_and(|score| score.is_finite()) && review.verifiable
         }) {
             notes.push_str(&unscored_card(
                 &linked_game_title(&review.game_slug, &review.game_title, published),
@@ -4344,11 +4334,8 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     reviews.push_str("</div></section>");
     let mut notes = String::new();
     for (review, keys) in tagged.iter().filter(|(review, _)| {
-        !counts_for_score(review)
-            && crate::db::review_is_verifiable(
-                review.review_url.as_deref(),
-                review.archive_url.as_deref(),
-            )
+        // Content mismatches keep an openable URL but verifiable=0; hide them.
+        !counts_for_score(review) && review.verifiable
     }) {
         notes.push_str(&unscored_card(
             &format!(
@@ -5340,16 +5327,13 @@ fn is_public_outlet(slug: &str) -> bool {
     !matches!(slug, "metacritic-users" | "opencritic-recommend")
 }
 
-/// A review counts only with a finite score and a verifiable article or archive link.
+/// A review counts only with a finite score and a stamped verifiable link.
+/// `verifiable` already requires an article/archive URL and content_ok.
 fn counts_for_score(review: &crate::db::ReviewView) -> bool {
     is_public_outlet(&review.outlet_slug)
         && review.outlet_slug != "kotaku"
         && review.raw_score.is_some_and(|score| score.is_finite())
-        && (review.verifiable
-            || crate::db::review_is_verifiable(
-                review.review_url.as_deref(),
-                review.archive_url.as_deref(),
-            ))
+        && review.verifiable
 }
 
 /// Published adjusted score, or `None` when it was never computed / is not finite.
@@ -6329,6 +6313,98 @@ pub(crate) fn print_verifiability_report(db: &crate::db::Database) -> Result<(),
     eprintln!(
         "verifiability live: counted={live_ok} excluded_from_score={live_bad} (report recovered={recovered} archived={archived} excluded={excluded})"
     );
+    if let Ok(raw) = std::fs::read_to_string("data/review_content_mismatches.json") {
+        if let Ok(value) = serde_json::from_str::<serde_json::Value>(&raw) {
+            let n = value
+                .get("mismatch_count")
+                .and_then(|v| v.as_u64())
+                .unwrap_or(0);
+            eprintln!("content mismatches: {n}");
+            if let Some(totals) = value.get("totals_per_outlet").and_then(|v| v.as_object()) {
+                let mut rows: Vec<_> = totals.iter().collect();
+                rows.sort_by(|a, b| {
+                    let ae = a.1.as_u64().unwrap_or(0);
+                    let be = b.1.as_u64().unwrap_or(0);
+                    be.cmp(&ae).then_with(|| a.0.cmp(b.0))
+                });
+                for (slug, count) in rows.into_iter().take(10) {
+                    eprintln!("  {slug}: {}", count.as_u64().unwrap_or(0));
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Fail the build when a known content mismatch is still counted toward scores.
+pub(crate) fn audit_content_mismatches(db: &crate::db::Database) -> Result<(), String> {
+    let raw = match std::fs::read_to_string("data/review_content_mismatches.json") {
+        Ok(raw) => raw,
+        Err(_) => return Ok(()),
+    };
+    let value: serde_json::Value =
+        serde_json::from_str(&raw).map_err(|e| format!("content mismatches JSON: {e}"))?;
+    let Some(rows) = value.get("mismatches").and_then(|v| v.as_array()) else {
+        return Ok(());
+    };
+    let games = db.list_games().map_err(|e| e.to_string())?;
+    let mut indexed: std::collections::HashMap<(String, String, String), &crate::db::ReviewView> =
+        std::collections::HashMap::new();
+    for game in &games {
+        for review in &game.reviews {
+            let url = review
+                .review_url
+                .as_deref()
+                .or(review.archive_url.as_deref())
+                .unwrap_or("")
+                .to_string();
+            indexed.insert(
+                (game.slug.clone(), review.outlet_slug.clone(), url),
+                review,
+            );
+        }
+    }
+    for row in rows {
+        let game = row
+            .get("game_slug")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let outlet = row
+            .get("outlet_slug")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let url = row.get("url").and_then(|v| v.as_str()).unwrap_or("");
+        let reason = row
+            .get("reason")
+            .and_then(|v| v.as_str())
+            .unwrap_or("mismatch");
+        if game.is_empty() || outlet.is_empty() {
+            continue;
+        }
+        let key = (game.to_string(), outlet.to_string(), url.to_string());
+        let Some(review) = indexed.get(&key).copied().or_else(|| {
+            // URL in the report may be archive vs original; match outlet+game only
+            // when the listed URL is a prefix/suffix match on either field.
+            games.iter().find_map(|g| {
+                if g.slug != game {
+                    return None;
+                }
+                g.reviews.iter().find(|r| {
+                    r.outlet_slug == outlet
+                        && (r.review_url.as_deref() == Some(url)
+                            || r.archive_url.as_deref() == Some(url)
+                            || url.is_empty())
+                })
+            })
+        }) else {
+            continue;
+        };
+        if counts_for_score(review) {
+            return Err(format!(
+                "counted review still in content mismatch list: {game} / {outlet} ({reason}) {url}"
+            ));
+        }
+    }
     Ok(())
 }
 

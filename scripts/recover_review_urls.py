@@ -54,6 +54,10 @@ def ensure_schema(db: sqlite3.Connection) -> None:
         db.execute(
             "ALTER TABLE reviews ADD COLUMN verifiable INTEGER NOT NULL DEFAULT 0"
         )
+    if "content_ok" not in cols:
+        db.execute(
+            "ALTER TABLE reviews ADD COLUMN content_ok INTEGER NOT NULL DEFAULT 1"
+        )
     outlet_cols = {row[1] for row in db.execute("PRAGMA table_info(outlets)")}
     if "country" not in outlet_cols:
         db.execute("ALTER TABLE outlets ADD COLUMN country TEXT")
