@@ -80,7 +80,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A sourcecritic.db data/catalog_games.json data/lastmod.json static/covers || true
+          git add -A sourcecritic.db data/catalog_games.json data/lastmod.json data/review_content_mismatches.json data/review_content_mismatches.csv data/review_content_mismatch_totals.csv data/review_content_unchecked.csv data/verifiability_report.json static/covers || true
           if git diff --cached --quiet; then
             echo "No catalog changes to commit."
           else
@@ -89,9 +89,10 @@ jobs:
 
           EOF
           )"
-            # Pages deploys from other pushes can land while this job runs.
-            git pull --rebase origin HEAD
-            git push
+            # Pages deploys / parallel pushes can land while this job runs; also
+            # convert_covers may leave unstaged derivatives outside the commit.
+            git pull --rebase --autostash origin master
+            git push origin HEAD
           fi
 
       - name: Upload Pages artifact
