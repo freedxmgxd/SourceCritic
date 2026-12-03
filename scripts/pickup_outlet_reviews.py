@@ -43,6 +43,7 @@ from collect import (  # noqa: E402
 from dedupe_reviews import dedupe_database, relax_review_uniqueness, upsert_review  # noqa: E402
 from discover_recent import (  # noqa: E402
     author_name,
+    backfill_released_on_from_igdb,
     ensure_column,
     fetch_igdb_window,
     igdb_token,
@@ -188,32 +189,43 @@ def metadata_for_title(title: str) -> dict | None:
     }
 
 
-def ensure_catalog_game(slug: str, game: dict, via: str) -> None:
-    if not CATALOG_PATH.exists():
-        return
-    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-    rows = catalog.setdefault("games", {})
+def _catalog_apply_release_fields(entry: dict, game: dict) -> bool:
+    """Write igdb_id / released_on / platforms onto a catalog row. Returns True if changed."""
+    changed = False
+    if game.get("igdb_id") is not None and entry.get("igdb_id") is None:
+        entry["igdb_id"] = game["igdb_id"]
+        changed = True
+    released_on = game.get("released_on")
+    if released_on and not entry.get("released_on"):
+        entry["released_on"] = released_on
+        changed = True
+    if released_on and entry.get("release_year") is None:
+        entry["release_year"] = int(str(released_on)[:4])
+        changed = True
+    platforms = game.get("platforms") or []
+    if platforms and not entry.get("platforms"):
+        entry["platforms"] = list(platforms)
+        changed = True
+    return changed
+
+
+def _ensure_catalog_game_in(
+    rows: dict,
+    slug: str,
+    game: dict,
+    via: str,
+) -> bool:
+    """Mutate catalog rows for one game. Returns True when the catalog changed."""
     existing = rows.get(slug)
     if existing and existing.get("status") != "merged_into" and not existing.get("merged_into"):
-        if game.get("igdb_id") is not None and existing.get("igdb_id") is None:
-            existing["igdb_id"] = game["igdb_id"]
-            catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            CATALOG_PATH.write_text(
-                json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-            )
-        return
+        return _catalog_apply_release_fields(existing, game)
     # Follow merges so a stale slug does not reopen a duplicate page.
     if existing and existing.get("merged_into"):
         slug = existing["merged_into"]
         existing = rows.get(slug)
         if existing and existing.get("status") != "merged_into":
-            if game.get("igdb_id") is not None and existing.get("igdb_id") is None:
-                existing["igdb_id"] = game["igdb_id"]
-                catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                CATALOG_PATH.write_text(
-                    json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-                )
-            return
+            return _catalog_apply_release_fields(existing, game)
+        return False
     rows[slug] = {
         "slug": slug,
         "title": game["title"],
@@ -225,8 +237,23 @@ def ensure_catalog_game(slug: str, game: dict, via: str) -> None:
     }
     if game.get("igdb_id") is not None:
         rows[slug]["igdb_id"] = game["igdb_id"]
-    catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    CATALOG_PATH.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if game.get("released_on"):
+        rows[slug]["released_on"] = game["released_on"]
+    if game.get("platforms"):
+        rows[slug]["platforms"] = list(game["platforms"])
+    return True
+
+
+def ensure_catalog_game(slug: str, game: dict, via: str) -> None:
+    if not CATALOG_PATH.exists():
+        return
+    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    rows = catalog.setdefault("games", {})
+    if _ensure_catalog_game_in(rows, slug, game, via):
+        catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        CATALOG_PATH.write_text(
+            json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
 
 
 def resolve_game_slug(
@@ -275,11 +302,15 @@ def upsert_calendar_game(
         """INSERT INTO games (slug, title, release_year, platforms, synopsis, review_count, released_on, cover_path)
            VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?, ?)
            ON CONFLICT(slug) DO UPDATE SET
-             title=COALESCE(games.title, excluded.title),
-             release_year=COALESCE(games.release_year, excluded.release_year),
-             platforms=COALESCE(games.platforms, excluded.platforms),
+             title=COALESCE(excluded.title, games.title),
+             release_year=COALESCE(excluded.release_year, games.release_year),
+             platforms=CASE
+               WHEN excluded.platforms IS NOT NULL AND excluded.platforms NOT IN ('', '[]')
+                 THEN excluded.platforms
+               ELSE games.platforms
+             END,
              synopsis=COALESCE(games.synopsis, excluded.synopsis),
-             released_on=COALESCE(games.released_on, excluded.released_on),
+             released_on=COALESCE(excluded.released_on, games.released_on),
              cover_path=COALESCE(games.cover_path, excluded.cover_path)""",
         (slug, game["title"], year, platforms, synopsis, slug, game.get("released_on"), cover_path),
     )
@@ -294,43 +325,33 @@ def sync_release_window(con: sqlite3.Connection, today: date) -> tuple[int, dict
         print(f"IGDB: {igdb_error}; release-window sync skipped (no invented dates)")
         return 0, {}
     print(f"IGDB: {len(games)} games in the window")
+    catalog = None
+    catalog_rows: dict = {}
+    if CATALOG_PATH.exists():
+        catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+        catalog_rows = catalog.setdefault("games", {})
+    catalog_changed = False
     count = 0
     for raw in games:
         game = igdb_game_to_row(raw)
         game["igdb_id"] = raw.get("igdb_id")
         resolved, _ = resolve_game_slug(con, game, versions=versions)
         cover_path = None
-        cover_url = None
-        token = igdb_token()
-        client_id = os.environ.get("TWITCH_CLIENT_ID")
-        if token and client_id and raw.get("igdb_id"):
-            query = f"fields cover.url; where id = {int(raw['igdb_id'])};"
-            try:
-                request = urllib.request.Request(
-                    "https://api.igdb.com/v4/games",
-                    data=query.encode(),
-                    headers={
-                        "Client-ID": client_id,
-                        "Authorization": f"Bearer {token}",
-                        "Accept": "application/json",
-                    },
-                )
-                with urllib.request.urlopen(request, timeout=30) as response:
-                    rows = json.loads(response.read().decode("utf-8"))
-                if rows:
-                    cover = (rows[0].get("cover") or {}).get("url")
-                    if isinstance(cover, str):
-                        if cover.startswith("//"):
-                            cover = "https:" + cover
-                        cover_url = cover.replace("t_thumb", "t_cover_big")
-            except Exception:  # noqa: BLE001
-                pass
+        cover_url = raw.get("cover_url")
         if cover_url:
             cover_path = download_cover(resolved, cover_url)
         resolved = upsert_calendar_game(con, game, cover_path, versions=versions)
-        ensure_catalog_game(resolved, {**game, "igdb_id": raw.get("igdb_id")}, "igdb-window")
+        if catalog is not None and _ensure_catalog_game_in(
+            catalog_rows, resolved, {**game, "igdb_id": raw.get("igdb_id")}, "igdb-window"
+        ):
+            catalog_changed = True
         count += 1
     con.commit()
+    if catalog is not None and catalog_changed:
+        catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        CATALOG_PATH.write_text(
+            json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
     return count, versions
 
 
@@ -753,6 +774,7 @@ def run(
         calendar_count = 0
         if not skip_releases:
             calendar_count, versions = sync_release_window(con, today)
+            backfill_released_on_from_igdb(con, catalog_path=CATALOG_PATH)
         # Collapse any slug twins already in the DB (seed short slug vs title slugify).
         merge_duplicate_games(con, versions=versions or None)
         total_found = total_added = total_rejected = 0

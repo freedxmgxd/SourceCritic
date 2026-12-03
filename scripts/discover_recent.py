@@ -21,6 +21,7 @@ import os
 import re
 import sqlite3
 import sys
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -164,6 +165,17 @@ def same_game(review_title: str, game: dict, versions: dict[str, str]) -> bool:
     return False
 
 
+# IGDB allows 4 requests/sec. Leave a little headroom between POSTs.
+_IGDB_MIN_INTERVAL = 0.26
+_igdb_last_call = 0.0
+
+# game_type.type strings (and legacy numeric ids) we keep for the calendar.
+_ALLOWED_GAME_TYPE_NAMES = frozenset(
+    {"main_game", "remake", "remaster", "expanded_game", "port"}
+)
+_ALLOWED_GAME_TYPE_IDS = frozenset({0, 8, 9, 10, 11})
+
+
 def igdb_token() -> str | None:
     client_id = os.environ.get("TWITCH_CLIENT_ID")
     secret = os.environ.get("TWITCH_CLIENT_SECRET")
@@ -178,72 +190,419 @@ def igdb_token() -> str | None:
     return payload.get("access_token")
 
 
-def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str], str | None]:
-    """Return (games, version->parent title, error). error is set when IGDB was not queried."""
-    token = igdb_token()
-    client_id = os.environ.get("TWITCH_CLIENT_ID")
-    if not token or not client_id:
-        return [], {}, "IGDB credentials are not set"
-    start_unix = int(datetime(start.year, start.month, start.day, tzinfo=timezone.utc).timestamp())
-    end_unix = int(datetime(end.year, end.month, end.day, tzinfo=timezone.utc).timestamp())
-    query = (
-        "fields name,first_release_date,version_parent.name,version_parent.first_release_date,"
-        "category,platforms.name,summary,slug;"
-        f" where first_release_date >= {start_unix} & first_release_date < {end_unix}"
-        " & category = (0,8,9,10,11);"
-        " limit 500;"
-    )
+def _igdb_throttle() -> None:
+    global _igdb_last_call
+    wait = _IGDB_MIN_INTERVAL - (time.monotonic() - _igdb_last_call)
+    if wait > 0:
+        time.sleep(wait)
+    _igdb_last_call = time.monotonic()
+
+
+def igdb_post(path: str, body: str, *, token: str, client_id: str, timeout: int = 40) -> list:
+    """POST Apicalypse to IGDB. Respects 4 req/s. Raises on HTTP errors."""
+    _igdb_throttle()
+    url = path if path.startswith("http") else f"https://api.igdb.com/v4/{path.lstrip('/')}"
     request = urllib.request.Request(
-        "https://api.igdb.com/v4/games",
-        data=query.encode(),
+        url,
+        data=body.encode("utf-8"),
         headers={
             "Client-ID": client_id,
             "Authorization": f"Bearer {token}",
             "Accept": "application/json",
         },
+        method="POST",
     )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if not isinstance(payload, list):
+        return []
+    return payload
+
+
+def _unix_day(day: date) -> int:
+    return int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp())
+
+
+def _iso_from_unix(value: object) -> str | None:
+    if isinstance(value, (int, float)):
+        return datetime.fromtimestamp(int(value), timezone.utc).date().isoformat()
+    return None
+
+
+def _cover_url_from_image_id(image_id: object) -> str | None:
+    if not isinstance(image_id, str) or not image_id.strip():
+        return None
+    return f"https://images.igdb.com/igdb/image/upload/t_cover_big/{image_id.strip()}.jpg"
+
+
+def load_allowed_game_type_ids(token: str, client_id: str) -> set[int]:
+    """Map /game_types ids whose type is a main game / remake / remaster / etc."""
+    allowed = set(_ALLOWED_GAME_TYPE_IDS)
     try:
-        with urllib.request.urlopen(request, timeout=40) as response:
-            rows = json.loads(response.read().decode("utf-8"))
-    except Exception as error:  # noqa: BLE001 - the build must log the miss and continue
-        return [], {}, f"IGDB request failed ({error})"
-    games = []
-    versions: dict[str, str] = {}
-    for row in rows:
-        if not isinstance(row, dict) or not row.get("name"):
-            continue
-        parent = row.get("version_parent") if isinstance(row.get("version_parent"), dict) else None
-        if parent and parent.get("name"):
-            # IGDB says this name is the same game. Do not give the edition its own page.
-            versions[collapse_words(row["name"])] = collapse_words(parent["name"])
-            released = parent.get("first_release_date") or row.get("first_release_date")
-            title = parent["name"]
-        else:
-            released = row.get("first_release_date")
-            title = row["name"]
-        released_on = None
-        if isinstance(released, (int, float)):
-            released_on = datetime.fromtimestamp(int(released), timezone.utc).date().isoformat()
-        platforms = []
-        for item in row.get("platforms") or []:
-            if isinstance(item, dict) and item.get("name"):
-                platforms.append(str(item["name"]))
-        games.append(
-            {
-                "title": title,
-                "released_on": released_on,
-                "platforms": platforms,
-                "summary": row.get("summary"),
-                "aliases": [],
-                "igdb_id": row.get("id"),
-                "category": row.get("category"),
-            }
+        rows = igdb_post(
+            "game_types",
+            "fields id,type; limit 50;",
+            token=token,
+            client_id=client_id,
         )
+    except Exception as error:  # noqa: BLE001
+        print(f"IGDB: game_types lookup failed ({error}); using legacy type ids")
+        return allowed
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        type_name = str(row.get("type") or "").strip().lower()
+        if type_name in _ALLOWED_GAME_TYPE_NAMES and isinstance(row.get("id"), int):
+            allowed.add(int(row["id"]))
+    return allowed
+
+
+def _game_type_allowed(game: dict, allowed_ids: set[int]) -> bool:
+    raw = game.get("game_type")
+    if isinstance(raw, dict):
+        type_name = str(raw.get("type") or "").strip().lower()
+        if type_name:
+            return type_name in _ALLOWED_GAME_TYPE_NAMES
+        raw = raw.get("id")
+    if isinstance(raw, int):
+        return raw in allowed_ids
+    if raw is None:
+        # Some rows omit type; keep them if they have a real platform (checked separately).
+        return True
+    return False
+
+
+def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str], str | None]:
+    """Return (games, version->parent title, error) from /release_dates.
+
+    Dates are Unix seconds. Filters to main/remake/remaster/expanded/port titles
+    that have a real platform. Pages at 500 with 4 req/s.
+    """
+    token = igdb_token()
+    client_id = os.environ.get("TWITCH_CLIENT_ID")
+    if not token or not client_id:
+        return [], {}, "IGDB credentials are not set"
+    start_unix = _unix_day(start)
+    end_unix = _unix_day(end)
+    try:
+        allowed_types = load_allowed_game_type_ids(token, client_id)
+    except Exception as error:  # noqa: BLE001
+        return [], {}, f"IGDB request failed ({error})"
+
+    # Aggregate by igdb game id: earliest date in window, union of platforms.
+    by_id: dict[int, dict] = {}
+    versions: dict[str, str] = {}
+    offset = 0
+    page_size = 500
+    total_raw = 0
+    try:
+        while True:
+            query = (
+                "fields date, human, platform.name, game.id, game.name, game.slug,"
+                " game.cover.image_id, game.game_type, game.summary,"
+                " game.version_parent.id, game.version_parent.name;"
+                f" where date >= {start_unix} & date < {end_unix};"
+                f" sort date asc; limit {page_size}; offset {offset};"
+            )
+            try:
+                rows = igdb_post("release_dates", query, token=token, client_id=client_id)
+            except Exception as error:  # noqa: BLE001
+                print(f"IGDB release_dates request failed; body={query!r}")
+                return [], {}, f"IGDB request failed ({error})"
+            raw_count = len(rows)
+            total_raw += raw_count
+            if raw_count == 0:
+                print(f"IGDB: raw count 0 for offset {offset}; body={query!r}")
+                break
+            print(f"IGDB: release_dates page offset={offset} raw={raw_count}")
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                game = row.get("game") if isinstance(row.get("game"), dict) else None
+                if not game or not game.get("name") or not isinstance(game.get("id"), int):
+                    continue
+                platform = row.get("platform") if isinstance(row.get("platform"), dict) else None
+                platform_name = platform.get("name") if platform else None
+                if not platform_name:
+                    continue
+                if not _game_type_allowed(game, allowed_types):
+                    continue
+                gid = int(game["id"])
+                released_on = _iso_from_unix(row.get("date"))
+                if not released_on:
+                    continue
+                parent = (
+                    game.get("version_parent")
+                    if isinstance(game.get("version_parent"), dict)
+                    else None
+                )
+                title = str(game["name"])
+                canonical_id = gid
+                if parent and parent.get("name"):
+                    versions[collapse_words(title)] = collapse_words(str(parent["name"]))
+                    title = str(parent["name"])
+                    if isinstance(parent.get("id"), int):
+                        canonical_id = int(parent["id"])
+                entry = by_id.get(canonical_id)
+                if entry is None:
+                    by_id[canonical_id] = {
+                        "title": title,
+                        "released_on": released_on,
+                        "platforms": [str(platform_name)],
+                        "summary": game.get("summary"),
+                        "aliases": [],
+                        "igdb_id": canonical_id,
+                        "slug": game.get("slug"),
+                        "cover_url": _cover_url_from_image_id(
+                            (game.get("cover") or {}).get("image_id")
+                            if isinstance(game.get("cover"), dict)
+                            else None
+                        ),
+                        "game_type": game.get("game_type"),
+                    }
+                else:
+                    if released_on < (entry.get("released_on") or released_on):
+                        entry["released_on"] = released_on
+                    plats = entry.setdefault("platforms", [])
+                    if str(platform_name) not in plats:
+                        plats.append(str(platform_name))
+                    if not entry.get("summary") and game.get("summary"):
+                        entry["summary"] = game.get("summary")
+                    if not entry.get("cover_url"):
+                        entry["cover_url"] = _cover_url_from_image_id(
+                            (game.get("cover") or {}).get("image_id")
+                            if isinstance(game.get("cover"), dict)
+                            else None
+                        )
+            if raw_count < page_size:
+                break
+            offset += page_size
+    except Exception as error:  # noqa: BLE001
+        return [], {}, f"IGDB request failed ({error})"
+
+    if total_raw == 0:
+        print(
+            f"IGDB: 0 release_dates in window unix=[{start_unix},{end_unix}) "
+            f"({start.isoformat()} .. {end.isoformat()})"
+        )
+
     # One page per title. A version folded above shares the parent's row.
     deduped: dict[str, dict] = {}
-    for game in games:
-        deduped.setdefault(collapse_words(game["title"]), game)
+    for game in by_id.values():
+        key = collapse_words(game["title"])
+        existing = deduped.get(key)
+        if existing is None:
+            deduped[key] = game
+            continue
+        # Prefer the row with an earlier date; merge platforms.
+        if (game.get("released_on") or "") < (existing.get("released_on") or ""):
+            game["platforms"] = sorted(
+                set(existing.get("platforms") or []) | set(game.get("platforms") or [])
+            )
+            deduped[key] = game
+        else:
+            existing["platforms"] = sorted(
+                set(existing.get("platforms") or []) | set(game.get("platforms") or [])
+            )
+            if existing.get("igdb_id") is None and game.get("igdb_id") is not None:
+                existing["igdb_id"] = game["igdb_id"]
     return list(deduped.values()), versions, None
+
+
+def backfill_released_on_from_igdb(
+    con: sqlite3.Connection,
+    *,
+    catalog_path: Path | None = None,
+    batch_size: int = 40,
+) -> int:
+    """Fill missing released_on / platforms / igdb_id via /games first_release_date batches.
+
+    Matches catalog/DB rows by igdb_id first, then IGDB slug, then exact name.
+    Returns the number of games updated in SQLite.
+    """
+    token = igdb_token()
+    client_id = os.environ.get("TWITCH_CLIENT_ID")
+    if not token or not client_id:
+        print("IGDB: backfill skipped (credentials are not set)")
+        return 0
+
+    path = catalog_path or CATALOG_PATH
+    catalog = None
+    catalog_games: dict = {}
+    if path.exists():
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+        catalog_games = catalog.setdefault("games", {})
+
+    rows = con.execute(
+        "SELECT id, slug, title, released_on, platforms, release_year FROM games"
+    ).fetchall()
+    missing = [
+        {
+            "id": row[0],
+            "slug": row[1],
+            "title": row[2],
+            "released_on": row[3],
+            "platforms": row[4],
+            "release_year": row[5],
+            "igdb_id": (catalog_games.get(row[1]) or {}).get("igdb_id")
+            if isinstance(catalog_games.get(row[1]), dict)
+            else None,
+        }
+        for row in rows
+        if not row[3]
+    ]
+    if not missing:
+        print("IGDB backfill: nothing missing released_on")
+        return 0
+
+    # Index fetched IGDB games for assignment.
+    fetched: dict[int, dict] = {}
+    by_slug: dict[str, dict] = {}
+    by_name: dict[str, dict] = {}
+
+    def remember(row: dict) -> None:
+        if not isinstance(row, dict) or not isinstance(row.get("id"), int):
+            return
+        fetched[int(row["id"])] = row
+        slug = row.get("slug")
+        if isinstance(slug, str) and slug:
+            by_slug.setdefault(slug, row)
+        name = row.get("name")
+        if isinstance(name, str) and name:
+            by_name.setdefault(collapse_words(name), row)
+
+    # 1) Batch by known igdb_id.
+    id_batches: list[list[int]] = []
+    known_ids = sorted(
+        {
+            int(item["igdb_id"])
+            for item in missing
+            if item.get("igdb_id") is not None
+        }
+    )
+    for i in range(0, len(known_ids), batch_size):
+        id_batches.append(known_ids[i : i + batch_size])
+    for batch in id_batches:
+        id_list = ",".join(str(i) for i in batch)
+        query = (
+            "fields id,name,slug,first_release_date,platforms.name;"
+            f" where id = ({id_list}); limit {len(batch)};"
+        )
+        print(f"IGDB games backfill by id: {query}")
+        try:
+            for row in igdb_post("games", query, token=token, client_id=client_id):
+                remember(row)
+        except Exception as error:  # noqa: BLE001
+            print(f"IGDB backfill id batch failed ({error})")
+
+    # 2) Batch by slug for the rest.
+    need_slug = [
+        item
+        for item in missing
+        if item.get("igdb_id") is None or int(item["igdb_id"]) not in fetched
+    ]
+    slugs = sorted({item["slug"] for item in need_slug if item.get("slug")})
+    for i in range(0, len(slugs), batch_size):
+        batch = slugs[i : i + batch_size]
+        quoted = ",".join(f'"{slug.replace(chr(34), "")}"' for slug in batch)
+        query = (
+            "fields id,name,slug,first_release_date,platforms.name;"
+            f" where slug = ({quoted}); limit {len(batch)};"
+        )
+        print(f"IGDB games backfill by slug: count={len(batch)}")
+        try:
+            rows_out = igdb_post("games", query, token=token, client_id=client_id)
+            if len(rows_out) == 0:
+                print(f"IGDB: raw count 0 for slug batch; body={query!r}")
+            for row in rows_out:
+                remember(row)
+        except Exception as error:  # noqa: BLE001
+            print(f"IGDB backfill slug batch failed ({error})")
+
+    # 3) Exact name lookup for leftovers (still no igdb hit), small batches via where name.
+    still = [
+        item
+        for item in missing
+        if (item.get("igdb_id") is None or int(item["igdb_id"]) not in fetched)
+        and item["slug"] not in by_slug
+        and collapse_words(item["title"] or "") not in by_name
+    ]
+    for i in range(0, len(still), 10):
+        batch = still[i : i + 10]
+        clauses = []
+        for item in batch:
+            title = (item.get("title") or "").replace('"', "")
+            if title:
+                clauses.append(f'name = "{title}"')
+        if not clauses:
+            continue
+        query = (
+            "fields id,name,slug,first_release_date,platforms.name;"
+            f" where {' | '.join(clauses)}; limit {len(clauses)};"
+        )
+        print(f"IGDB games backfill by name: count={len(clauses)}")
+        try:
+            rows_out = igdb_post("games", query, token=token, client_id=client_id)
+            if len(rows_out) == 0:
+                print(f"IGDB: raw count 0 for name batch; body={query!r}")
+            for row in rows_out:
+                remember(row)
+        except Exception as error:  # noqa: BLE001
+            print(f"IGDB backfill name batch failed ({error})")
+
+    updated = 0
+    catalog_changed = False
+    for item in missing:
+        hit = None
+        if item.get("igdb_id") is not None:
+            hit = fetched.get(int(item["igdb_id"]))
+        if hit is None:
+            hit = by_slug.get(item["slug"])
+        if hit is None:
+            hit = by_name.get(collapse_words(item["title"] or ""))
+        if hit is None:
+            continue
+        released_on = _iso_from_unix(hit.get("first_release_date"))
+        if not released_on:
+            continue
+        platforms = []
+        for plat in hit.get("platforms") or []:
+            if isinstance(plat, dict) and plat.get("name"):
+                platforms.append(str(plat["name"]))
+        year = int(released_on[:4])
+        platforms_json = json.dumps(platforms) if platforms else item["platforms"]
+        con.execute(
+            """UPDATE games
+               SET released_on=COALESCE(?, released_on),
+                   release_year=COALESCE(?, release_year),
+                   platforms=CASE
+                     WHEN platforms IS NULL OR platforms IN ('', '[]') THEN ?
+                     ELSE platforms
+                   END
+               WHERE id=?""",
+            (released_on, year, platforms_json, item["id"]),
+        )
+        updated += 1
+        entry = catalog_games.get(item["slug"])
+        if isinstance(entry, dict) and not entry.get("merged_into"):
+            if entry.get("igdb_id") is None:
+                entry["igdb_id"] = hit.get("id")
+                catalog_changed = True
+            if not entry.get("released_on"):
+                entry["released_on"] = released_on
+                catalog_changed = True
+            if not entry.get("platforms") and platforms:
+                entry["platforms"] = platforms
+                catalog_changed = True
+            if entry.get("release_year") is None:
+                entry["release_year"] = year
+                catalog_changed = True
+    con.commit()
+    if catalog_changed and catalog is not None:
+        catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"IGDB backfill: updated {updated}/{len(missing)} games missing released_on")
+    return updated
 
 
 def author_name(node: dict) -> str | None:
@@ -558,11 +917,15 @@ def store_games(con: sqlite3.Connection, games: list[dict]) -> None:
             """INSERT INTO games (slug, title, release_year, platforms, synopsis, review_count, released_on)
                VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?)
                ON CONFLICT(slug) DO UPDATE SET
-                 title=COALESCE(games.title, excluded.title),
-                 release_year=COALESCE(games.release_year, excluded.release_year),
-                 platforms=COALESCE(games.platforms, excluded.platforms),
+                 title=COALESCE(excluded.title, games.title),
+                 release_year=COALESCE(excluded.release_year, games.release_year),
+                 platforms=CASE
+                   WHEN excluded.platforms IS NOT NULL AND excluded.platforms NOT IN ('', '[]')
+                     THEN excluded.platforms
+                   ELSE games.platforms
+                 END,
                  synopsis=COALESCE(games.synopsis, excluded.synopsis),
-                 released_on=COALESCE(games.released_on, excluded.released_on)""",
+                 released_on=COALESCE(excluded.released_on, games.released_on)""",
             (slug, game["title"], year, platforms, synopsis, slug, game.get("released_on")),
         )
         for review in game["reviews"]:
@@ -600,8 +963,18 @@ def remember_catalog(games: list[dict]) -> None:
         )
         slug = hit["slug"] if hit is not None else slugify(game["title"])
         if slug in rows and rows[slug].get("status") != "merged_into":
-            if game.get("igdb_id") is not None and rows[slug].get("igdb_id") is None:
-                rows[slug]["igdb_id"] = game["igdb_id"]
+            entry = rows[slug]
+            if game.get("igdb_id") is not None and entry.get("igdb_id") is None:
+                entry["igdb_id"] = game["igdb_id"]
+                changed = True
+            if game.get("released_on") and not entry.get("released_on"):
+                entry["released_on"] = game["released_on"]
+                changed = True
+            if game.get("released_on") and entry.get("release_year") is None:
+                entry["release_year"] = int(str(game["released_on"])[:4])
+                changed = True
+            if game.get("platforms") and not entry.get("platforms"):
+                entry["platforms"] = list(game["platforms"])
                 changed = True
             continue
         rows[slug] = {
@@ -615,6 +988,10 @@ def remember_catalog(games: list[dict]) -> None:
         }
         if game.get("igdb_id") is not None:
             rows[slug]["igdb_id"] = game["igdb_id"]
+        if game.get("released_on"):
+            rows[slug]["released_on"] = game["released_on"]
+        if game.get("platforms"):
+            rows[slug]["platforms"] = list(game["platforms"])
         active.append(rows[slug])
         changed = True
     if changed:
