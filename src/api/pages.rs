@@ -1449,7 +1449,7 @@ const ADSENSE_CLIENT: Option<&str> = Some("ca-pub-5490722539415533");
 const GA_MEASUREMENT_ID: Option<&str> = None;
 const PAGE_SIZE: usize = 50;
 const DEFAULT_MIN_REVIEWS: i64 = 0;
-/// The explicit 10+ filter still keeps a release from the last 30 days once it has 3 reviews.
+/// The explicit 10+ filter still keeps a release from the last 30 days once it has 1 review.
 const RECENT_LISTING_MIN: i64 = 10;
 /// Side-rail display unit only. Fills the right column; main column width is unchanged.
 /// Env `SOURCECRITIC_AD_HTML` overrides. At most once per browser hour.
@@ -1675,9 +1675,9 @@ const SITE_JS: &str = r#"
       var mean = Number(game.mean) || 0;
       var showMean = sort === "mean";
       var nReviews = Number(game.reviews) || 0;
-      var provisional = isRecent(game) && nReviews < 10
-        ? " <span class=\"early\">Early score - based on " + nReviews + " reviews</span>"
-        : (nReviews < 5 ? " <span class=\"provisional\">provisional score</span>" : "");
+      var provisional = nReviews > 0 && nReviews < 10
+        ? " <span class=\"provisional\">provisional score</span>"
+        : "";
       var bits = "";
       if (game.year) bits += game.year;
       if (game.platform_labels) bits += (bits ? " · " : "") + game.platform_labels;
@@ -3152,21 +3152,17 @@ fn is_upcoming_on(released_on: Option<&str>, today: i64) -> bool {
         .is_some_and(|released| released > today)
 }
 
-fn is_upcoming(game: &GameView) -> bool {
-    is_upcoming_on(game.released_on.as_deref(), today_ordinal())
-}
-
-/// Recent or upcoming games stay below the public review floor until 3 critic reviews.
+/// Games with no verifiable scored reviews stay below the public floor.
 pub(crate) fn under_review_floor(game: &GameView) -> bool {
-    game.review_count < 3 && (is_recent(game) || is_upcoming(game))
+    game.review_count < 1
 }
 
 fn passes_min_on(count: i64, released_on: Option<&str>, today: i64, min_reviews: i64) -> bool {
     if count >= min_reviews {
         return true;
     }
-    // Choosing 10+ still keeps a release from the last 30 days once it has 3 reviews.
-    min_reviews == RECENT_LISTING_MIN && is_recent_on(released_on, today) && count >= 3
+    // Choosing 10+ still keeps a release from the last 30 days once it has 1 review.
+    min_reviews == RECENT_LISTING_MIN && is_recent_on(released_on, today) && count >= 1
 }
 
 fn passes_listing_min(game: &GameView, min_reviews: i64) -> bool {
@@ -3178,21 +3174,16 @@ fn passes_listing_min(game: &GameView, min_reviews: i64) -> bool {
     )
 }
 
-/// Listing surfaces hide under-floor games; individual game pages are still published as drafts.
+/// Listing surfaces hide 0-review games; those pages stay published as noindex drafts.
 pub(crate) fn withhold_page(game: &GameView) -> Option<String> {
     if !under_review_floor(game) {
         return None;
     }
-    Some(format!(
-        "{} critic reviews, below the 3-review minimum",
-        game.review_count
-    ))
+    Some("0 critic reviews".to_string())
 }
 
-fn early_badge(count: i64, recent: bool) -> String {
-    if recent && count < 10 {
-        format!(" <span class=\"early\">Early score - based on {count} reviews</span>")
-    } else if count < 5 {
+fn early_badge(count: i64, _recent: bool) -> String {
+    if count > 0 && count < 10 {
         " <span class=\"provisional\">provisional score</span>".to_string()
     } else {
         String::new()
@@ -4778,28 +4769,20 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     let crumbs = game_crumbs(game, ctx);
     let more = more_from_html(game, ctx);
     let similar = similar_html(game, ctx);
-    let (score_html, hero_aria) = if under_floor {
-        (
-            "<span class=\"score-hero-value score-compact\" id=\"score-hero-value\">Reviews coming in</span>"
+    let (score_html, hero_aria) = match score {
+        Some(value) => (
+            score_figure(
+                value,
+                "score-hero-value score-compact",
+                &format!("id=\"score-hero-value\" data-score=\"{value}\""),
+            ),
+            format!("SourceCritic score {}", fmt_score(value)),
+        ),
+        None => (
+            "<span class=\"score-hero-value score-compact\" id=\"score-hero-value\">No score yet</span>"
                 .to_string(),
-            "Reviews coming in".to_string(),
-        )
-    } else {
-        match score {
-            Some(value) => (
-                score_figure(
-                    value,
-                    "score-hero-value score-compact",
-                    &format!("id=\"score-hero-value\" data-score=\"{value}\""),
-                ),
-                format!("SourceCritic score {}", fmt_score(value)),
-            ),
-            None => (
-                "<span class=\"score-hero-value score-compact\" id=\"score-hero-value\">No score yet</span>"
-                    .to_string(),
-                "No score yet".to_string(),
-            ),
-        }
+            "No score yet".to_string(),
+        ),
     };
     let mean = if under_floor {
         None
@@ -4807,11 +4790,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         game.simple_mean.filter(|value| value.is_finite())
     };
     let hero_meta = if under_floor {
-        if scored == 0 {
-            "Waiting for critic reviews".to_string()
-        } else {
-            format!("{count} scored so far", count = count)
-        }
+        "No scored reviews yet".to_string()
     } else {
         match mean {
             Some(mean) => format!(
@@ -4868,7 +4847,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         score_html = score_html,
         mean_n = mean.unwrap_or(0.0),
         scored = scored,
-        provisional_flag = if scored < 5 { "1" } else { "0" },
+        provisional_flag = if scored > 0 && scored < 10 { "1" } else { "0" },
         hero_meta = hero_meta,
         buy = buy_block(&game.title, &game.platforms),
         ad = ad_unit("ad-game rect", "280px"),
@@ -5801,8 +5780,8 @@ pub fn games_index_json(games: &[GameView]) -> String {
             "platforms": platforms,
             "platform_labels": labels,
             "cover": cover,
-            "provisional": game.review_count < 5,
-            "early": is_recent(game) && game.review_count < 10,
+            "provisional": game.review_count > 0 && game.review_count < 10,
+            "early": false,
         }));
     }
     serde_json::to_string(&items).unwrap_or_else(|_| "[]".into())
@@ -6447,8 +6426,8 @@ fn habit_row(outlet: &crate::db::OutletView) -> String {
 }
 
 fn release_score_cell(game: &GameView) -> String {
-    if withhold_page(game).is_some() || game.review_count < 3 {
-        return "<span class=\"score-pending\">Reviews coming in</span>".to_string();
+    if game.review_count < 1 {
+        return "<span class=\"score-pending\">No score yet</span>".to_string();
     }
     let recent = is_recent(game);
     if let Some(score) = adjusted_score(game) {
@@ -6458,7 +6437,7 @@ fn release_score_cell(game: &GameView) -> String {
             badge = early_badge(game.review_count, recent),
         )
     } else {
-        "<span class=\"score-pending\">Reviews coming in</span>".to_string()
+        "<span class=\"score-pending\">No score yet</span>".to_string()
     }
 }
 
@@ -6562,7 +6541,7 @@ fn release_week_sections<'a>(
 fn release_intro(out: &[&GameView], coming: &[&GameView], range: &str) -> String {
     let mut best: Option<(&GameView, f64)> = None;
     for game in out {
-        if game.review_count >= 3 {
+        if game.review_count >= 1 {
             if let Some(score) = adjusted_score(game) {
                 if best.map(|(_, value)| score > value).unwrap_or(true) {
                     best = Some((*game, score));
@@ -6576,12 +6555,12 @@ fn release_intro(out: &[&GameView], coming: &[&GameView], range: &str) -> String
     )];
     match best {
         Some((game, score)) => parts.push(format!(
-            "Among titles with at least three critic reviews, {title} leads with a SourceCritic score of {score}.",
+            "Among titles with critic reviews so far, {title} leads with a SourceCritic score of {score}.",
             title = esc(&game.title),
             score = fmt_score(score),
         )),
         None if !out.is_empty() => {
-            parts.push("No game in this window has reached three scored reviews yet.".into());
+            parts.push("No game in this window has a scored critic review yet.".into());
         }
         _ => {}
     }
@@ -7279,7 +7258,7 @@ pub(crate) fn audit_pages(files: &[(String, String)]) -> Result<(), String> {
             continue;
         }
         let draft_score_page = html.contains("name=\"robots\" content=\"noindex\"")
-            && html.contains("Reviews coming in");
+            && (html.contains("Reviews coming in") || html.contains(">No score yet</span>"));
         let listed = html.matches("<div class=\"review\"").count();
         let shown = hero_review_count(html).ok_or_else(|| format!("{path} has no review total"))?;
         if shown != listed {
@@ -7607,15 +7586,54 @@ mod tests {
     }
 
     #[test]
-    fn upcoming_game_is_withheld_below_three_reviews() {
+    fn zero_review_game_is_withheld_even_when_upcoming() {
         let today = days_from_civil(2026, 12, 3);
         let future = "2026-12-20";
         let mut game = bare_game("soon", "Soon", 2026, &["pc"], None);
         game.released_on = Some(future.into());
-        game.review_count = 2;
+        game.review_count = 0;
         assert!(is_upcoming_on(Some(future), today));
         assert!(under_review_floor(&game));
         assert!(withhold_page(&game).is_some());
+        game.review_count = 1;
+        assert!(!under_review_floor(&game));
+        assert!(withhold_page(&game).is_none());
+    }
+
+    #[test]
+    fn one_review_shows_score_with_provisional_label() {
+        let mut game = bare_game("thin", "Thin Title", 2026, &["pc"], Some(81.2));
+        game.review_count = 1;
+        game.released_on = Some("2026-11-20".into());
+        game.reviews = vec![bare_review(
+            "A solid outing.",
+            "https://example.com/thin-review",
+            &[],
+        )];
+        assert!(!under_review_floor(&game));
+        assert!(withhold_page(&game).is_none());
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: std::slice::from_ref(&game),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let html = game_page(&game, "name", &ctx);
+        assert!(hero_adjusted_score(&html).is_some(), "{html}");
+        assert!(html.contains("provisional score"), "{html}");
+        assert!(!html.contains("Reviews coming in"), "{html}");
+        let seo = game_seo(&game, "thin");
+        assert!(!seo.extra_head.contains("noindex"), "{}", seo.extra_head);
+        assert!(game_json_ld(&game, "thin").contains("aggregateRating"));
+        assert!(
+            release_score_cell(&game).contains("provisional score"),
+            "{}",
+            release_score_cell(&game)
+        );
     }
 
     #[test]
@@ -7641,10 +7659,11 @@ mod tests {
     }
 
     #[test]
-    fn recent_releases_list_from_three_reviews() {
+    fn recent_releases_list_from_one_review() {
         let today = days_from_civil(2026, 11, 26);
         assert!(passes_min_on(4, Some("2026-11-10"), today, 10));
-        assert!(!passes_min_on(2, Some("2026-11-10"), today, 10));
+        assert!(passes_min_on(1, Some("2026-11-10"), today, 10));
+        assert!(!passes_min_on(0, Some("2026-11-10"), today, 10));
         assert!(!passes_min_on(9, Some("2004-04-01"), today, 10));
         assert!(passes_min_on(10, Some("2004-04-01"), today, 10));
         assert!(passes_min_on(5, Some("2004-04-01"), today, 0));

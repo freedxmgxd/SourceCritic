@@ -769,20 +769,9 @@ def recent_enough(released_on: str | None, today: date, days: int = 30) -> bool:
 
 
 def earns_page(game: dict, today: date) -> bool:
-    reviews = game["reviews"]
-    if not reviews:
-        return False
-    released_on = game.get("released_on")
-    upcoming = False
-    if released_on:
-        try:
-            upcoming = date.fromisoformat(released_on[:10]) > today
-        except ValueError:
-            upcoming = False
-    # Last 30 days, and anything not yet released, need 3 critic reviews.
-    if (recent_enough(released_on, today) or upcoming) and len(reviews) < 3:
-        return False
-    return True
+    """Any game with at least one matched critic review earns a page."""
+    del today  # kept for call-site compatibility
+    return bool(game.get("reviews"))
 
 
 def report(grouped: dict[str, dict], igdb_error: str | None, today: date, watched_missing: list[str]) -> list[dict]:
@@ -791,12 +780,6 @@ def report(grouped: dict[str, dict], igdb_error: str | None, today: date, watche
     for game in grouped.values():
         if earns_page(game, today):
             publish.append(game)
-        elif game["title"] not in WATCH and game["reviews"] and recent_enough(game.get("released_on"), today):
-            print(
-                f"skipped: {game['title']} - matched {len(game['reviews'])} critic reviews, "
-                "below the 3-review minimum"
-            )
-    present = {game["title"] for game in grouped.values()}
     for title in WATCH:
         game = next((item for item in grouped.values() if item["title"] == title), None)
         if title in watched_missing or game is None:
@@ -811,11 +794,8 @@ def report(grouped: dict[str, dict], igdb_error: str | None, today: date, watche
             if igdb_error:
                 note += f"; IGDB window was not pulled ({igdb_error}); release date {game.get('released_on')}"
             print(f"included: {title} - {note}")
-        elif count == 0:
-            print(f"skipped: {title} - discovered but its reviews were not matched")
         else:
-            print(f"skipped: {title} - matched {count} critic reviews, below the 3-review minimum")
-    del present
+            print(f"skipped: {title} - discovered but its reviews were not matched")
     return publish
 
 
