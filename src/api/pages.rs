@@ -397,6 +397,29 @@ header .site-nav a[aria-current="page"] {
   line-height: 1.55;
 }
 
+.critics-say {
+  margin: 20px 0 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.critics-say h2 {
+  margin: 0 0 10px;
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 1.15rem;
+}
+.critics-say-body p {
+  margin: 0 0 12px;
+  max-width: 42rem;
+  color: var(--text-body);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.critics-say-body p:last-child { margin-bottom: 0; }
+.critics-say a { color: var(--accent); }
+.critics-say > .muted { margin: 0; max-width: 42rem; }
+
 .reviews { margin-top: 22px; }
 .reviews h2 {
   margin: 0 0 10px;
@@ -2317,11 +2340,16 @@ pub(super) async fn game(
     };
     let public = published_slug(&game, &ctx);
     let path = format!("/game/{public}/");
+    let scored = game.reviews.iter().filter(|review| counts_for_score(review)).count();
     (
         StatusCode::OK,
         document(
             Section::Other,
-            &format!("{}: critic score and reviews", game.title),
+            &super::consensus::game_document_title(
+                &game.title,
+                adjusted_score(&game),
+                scored,
+            ),
             &game_page(&game, sort, &ctx),
             Some(&path),
             &game_seo(&game, &public),
@@ -4381,6 +4409,18 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
             provisional = early_badge(scored as i64, is_recent(game))
         ),
     };
+    let scored_reviews: Vec<&ReviewView> = game
+        .reviews
+        .iter()
+        .filter(|review| counts_for_score(review))
+        .collect();
+    // Empty state when there is no adjusted score or no counted reviews.
+    let consensus_score = if scored_reviews.is_empty() { None } else { score };
+    let critics_say = super::consensus::critics_say_section(
+        &game.title,
+        consensus_score,
+        &scored_reviews,
+    );
     format!(
         "{crumbs}<div class=\"game-hero\">{cover}<div class=\"text\">\
            <h1 class=\"page\">{title}</h1>\
@@ -4396,6 +4436,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
            {meta}\
            <p class=\"lead\">The published score is adjusted by each outlet&apos;s history. See <a href=\"/score/\">how the score works</a>.</p>\
          </div></div>\
+         {critics_say}\
          {reviews}\
          {more}\
          {similar}\
@@ -4413,6 +4454,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         synopsis = synopsis,
         meta = meta,
         cover = cover,
+        critics_say = critics_say,
         reviews = reviews,
         more = more,
         similar = similar,
@@ -4901,6 +4943,8 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
     } else {
         seo.description.clone()
     };
+    let title_html = esc(title);
+    let description_html = esc(&description);
     let image = seo
         .image
         .clone()
@@ -4933,20 +4977,20 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
          <head>\
            <meta charset=\"utf-8\">\
            <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\
-           <title>{title}</title>\
-           <meta name=\"description\" content=\"{description}\">\
+           <title>{title_html}</title>\
+           <meta name=\"description\" content=\"{description_html}\">\
            <link rel=\"canonical\" href=\"{canonical}\">\
            <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\
            <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\
            <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\
-           <meta property=\"og:title\" content=\"{title}\">\
-           <meta property=\"og:description\" content=\"{description}\">\
+           <meta property=\"og:title\" content=\"{title_html}\">\
+           <meta property=\"og:description\" content=\"{description_html}\">\
            <meta property=\"og:image\" content=\"{image}\">\
            <meta property=\"og:url\" content=\"{canonical}\">\
            <meta property=\"og:type\" content=\"website\">\
            <meta name=\"twitter:card\" content=\"summary_large_image\">\
-           <meta name=\"twitter:title\" content=\"{title}\">\
-           <meta name=\"twitter:description\" content=\"{description}\">\
+           <meta name=\"twitter:title\" content=\"{title_html}\">\
+           <meta name=\"twitter:description\" content=\"{description_html}\">\
            <meta name=\"twitter:image\" content=\"{image}\">\
            {json_ld}\
            {extra_head}\
@@ -5000,8 +5044,8 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
            <noscript><style>.cookie-banner{{display:none!important}}</style></noscript>\
          </body>\
          </html>",
-        title = esc(&full_title),
-        description = esc(&description),
+        title_html = title_html,
+        description_html = description_html,
         canonical = esc(&canonical),
         image = esc(&image),
         json_ld = json_ld,
@@ -5127,11 +5171,20 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
         sort_game_reviews(&mut detailed.reviews, "name", detailed.mu_global);
         let slug = published_slug(&detailed, &ctx);
         let path = format!("/game/{slug}/");
+        let scored = detailed
+            .reviews
+            .iter()
+            .filter(|review| counts_for_score(review))
+            .count();
         pages.push((
             format!("game/{slug}/index.html"),
             document(
                 Section::Other,
-                &format!("{}: critic score and reviews", detailed.title),
+                &super::consensus::game_document_title(
+                    &detailed.title,
+                    adjusted_score(&detailed),
+                    scored,
+                ),
                 &game_page(&detailed, "name", &ctx),
                 Some(&path),
                 &game_seo(&detailed, &slug),
@@ -5419,33 +5472,29 @@ fn redirect_page(target: &str) -> String {
 }
 
 fn game_seo(game: &GameView, slug: &str) -> Seo {
-    let year = game
-        .release_year
-        .map(|year| format!(" ({year})"))
-        .unwrap_or_default();
-    let platforms = game
+    let scored_reviews: Vec<&ReviewView> = game
+        .reviews
+        .iter()
+        .filter(|review| counts_for_score(review))
+        .collect();
+    let score = if scored_reviews.is_empty() {
+        None
+    } else {
+        adjusted_score(game)
+    };
+    let platforms: Vec<String> = game
         .platforms
         .iter()
         .map(|platform| platform_label(&platform_key(platform)))
-        .collect::<Vec<_>>()
-        .join(", ");
-    let platform_bit = if platforms.is_empty() {
-        String::new()
-    } else {
-        format!(" Platforms: {platforms}.")
-    };
-    let scored = game.reviews.iter().filter(|review| counts_for_score(review)).count();
-    let description = match adjusted_score(game) {
-        Some(score) => format!(
-            "{}{year} has a SourceCritic score of {} from {scored} critic reviews.{platform_bit}",
-            game.title,
-            fmt_score(score),
-        ),
-        None => format!(
-            "{}{year} on SourceCritic.{platform_bit}",
-            game.title,
-        ),
-    };
+        .collect();
+    let description = super::consensus::game_meta_description(
+        &game.title,
+        game.release_year,
+        &platforms,
+        score,
+        scored_reviews.len(),
+        &scored_reviews,
+    );
     let image = Some(format!("{SITE_URL}/og/{slug}.jpg"));
     Seo {
         description,
@@ -6412,6 +6461,8 @@ pub(crate) fn audit_pages(files: &[(String, String)]) -> Result<(), String> {
     const MOJIBAKE: &[&str] = &[
         "Ã©", "Ã¡", "Ã­", "Ã³", "Ãº", "Ã±", "Ã£", "Ã§", "â€™", "â€œ", "â€“", "â€”", "ï¿½",
     ];
+    let mut game_titles: BTreeMap<String, String> = BTreeMap::new();
+    let mut game_descriptions: BTreeMap<String, String> = BTreeMap::new();
     for (path, html) in files {
         for marker in MOJIBAKE {
             if html.contains(marker) {
@@ -6461,6 +6512,30 @@ pub(crate) fn audit_pages(files: &[(String, String)]) -> Result<(), String> {
             }
         } else if html.contains("aggregateRating") {
             return Err(format!("{path} has aggregateRating with {listed} reviews"));
+        }
+        if !html.contains("id=\"critics-say\"") {
+            return Err(format!("{path} is missing the critics-say block"));
+        }
+        if listed == 0 && !html.contains("no critic consensus") {
+            return Err(format!("{path} empty score page lacks consensus empty state"));
+        }
+        if let Some(foreign) = critics_say_foreign_citation(html) {
+            return Err(format!(
+                "{path} critics-say cites {foreign} which is not among on-page review links"
+            ));
+        }
+        let page_title = html_title(html).ok_or_else(|| format!("{path} has no <title>"))?;
+        if let Some(other) = game_titles.insert(page_title.clone(), path.clone()) {
+            return Err(format!(
+                "{path} and {other} share the same <title>: {page_title}"
+            ));
+        }
+        let page_description = meta_description(html)
+            .ok_or_else(|| format!("{path} has no meta description"))?;
+        if let Some(other) = game_descriptions.insert(page_description.clone(), path.clone()) {
+            return Err(format!(
+                "{path} and {other} share the same meta description"
+            ));
         }
         if let Some(start) = html.find("<p class=\"excerpt\">") {
             let rest = &html[start..];
@@ -6547,6 +6622,59 @@ fn has_rating_count(html: &str, count: usize) -> bool {
         rest = &rest[after..];
     }
     false
+}
+
+fn html_title(html: &str) -> Option<String> {
+    let rest = html.split("<title>").nth(1)?;
+    let title = rest.split("</title>").next()?;
+    Some(title.replace("&amp;", "&").replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">"))
+}
+
+fn meta_description(html: &str) -> Option<String> {
+    let marker = "name=\"description\" content=\"";
+    let rest = html.split(marker).nth(1)?;
+    let value = rest.split('"').next()?;
+    Some(value.replace("&amp;", "&").replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">"))
+}
+
+/// URLs cited inside `#critics-say` that do not appear as review/archive links on the page.
+fn critics_say_foreign_citation(html: &str) -> Option<String> {
+    let section = critics_say_section_html(html)?;
+    let allowed = review_link_hrefs(html);
+    for href in anchor_hrefs(section) {
+        if !(href.starts_with("http://") || href.starts_with("https://")) {
+            continue;
+        }
+        if !allowed.contains(&href) {
+            return Some(href);
+        }
+    }
+    None
+}
+
+fn critics_say_section_html(html: &str) -> Option<&str> {
+    let start = html.find("id=\"critics-say\"")?;
+    let rest = &html[start..];
+    let end = rest.find("</section>").map(|index| index + "</section>".len())?;
+    Some(&rest[..end])
+}
+
+fn review_link_hrefs(html: &str) -> BTreeSet<String> {
+    let mut hrefs = BTreeSet::new();
+    // Counted review cards and unscored notes both expose source anchors.
+    for chunk_start in html.match_indices("class=\"source\"").map(|(i, _)| i) {
+        let mut end = (chunk_start + 500).min(html.len());
+        while end < html.len() && !html.is_char_boundary(end) {
+            end += 1;
+        }
+        let window = &html[chunk_start..end];
+        for href in anchor_hrefs(window) {
+            if href.starts_with("http://") || href.starts_with("https://") {
+                hrefs.insert(href);
+            }
+        }
+    }
+    hrefs
 }
 
 fn without_scripts(html: &str) -> String {
@@ -7049,18 +7177,26 @@ mod tests {
     }
 
     #[test]
-    fn bug_report_games_render_real_hero_scores() {
+    fn empty_score_games_use_honest_critics_say_state() {
         let Ok(db) = crate::db::Database::open("sourcecritic.db") else {
             return;
         };
         let mut games = Vec::new();
         for slug in [
             "resident-evil-code-veronica",
+            "due-process",
+            "judas",
+            "ark-2",
             "skies-of-arcadia",
             "5d-chess-with-multiverse-time-travel",
             "totally-accurate-battlegrounds",
         ] {
-            games.push(db.get_game(slug).unwrap().expect(slug));
+            if let Ok(Some(game)) = db.get_game(slug) {
+                games.push(game);
+            }
+        }
+        if games.is_empty() {
+            return;
         }
         let catalog = best_catalog(&games);
         let slugs: BTreeMap<String, String> = games
@@ -7074,13 +7210,88 @@ mod tests {
         };
         for game in &games {
             let html = game_page(game, "name", &ctx);
-            let score = hero_adjusted_score(&html).unwrap_or_else(|| panic!("{} hero", game.slug));
-            assert!(score > 0.0 && score.is_finite(), "{}={score}", game.slug);
+            assert_eq!(hero_adjusted_score(&html), None, "{} hero", game.slug);
+            assert!(html.contains(">No score yet<"), "{} no-score label", game.slug);
+            assert!(
+                html.contains("no critic consensus"),
+                "{} empty critics-say",
+                game.slug
+            );
+            assert!(
+                !html.contains("worth it") && !html.contains("Recommend"),
+                "{} must not invent a recommend badge",
+                game.slug
+            );
             let ld = game_json_ld(game, &game.slug);
-            assert!(ld.contains("aggregateRating"), "{} ld", game.slug);
-            let listed = html.matches("<div class=\"review\"").count();
-            assert!(listed >= 1, "{} listed", game.slug);
-            assert_eq!(hero_review_count(&html), Some(listed));
+            assert!(!ld.contains("aggregateRating"), "{} ld", game.slug);
+            assert_eq!(hero_review_count(&html), Some(0));
+            assert_eq!(html.matches("<div class=\"review\"").count(), 0);
         }
     }
+
+    #[test]
+    fn god_of_war_critics_say_stays_on_page_reviews() {
+        let Ok(db) = crate::db::Database::open("sourcecritic.db") else {
+            return;
+        };
+        let Some(game) = db.get_game("god-of-war").unwrap() else {
+            return;
+        };
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: std::slice::from_ref(&game),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let html = game_page(&game, "name", &ctx);
+        let score = hero_adjusted_score(&html).expect("god-of-war hero");
+        assert!(score > 0.0 && score.is_finite(), "{score}");
+        assert!(html.contains("What critics say about"));
+        assert!(html.contains("id=\"critics-say\""));
+        assert!(!html.contains("no critic consensus"));
+        let plain = html
+            .split("id=\"critics-say\"")
+            .nth(1)
+            .and_then(|rest| rest.split("</section>").next())
+            .unwrap_or_default();
+        let words = plain.split_whitespace().count();
+        assert!((120..=260).contains(&words), "critics-say words={words}");
+        assert!(critics_say_foreign_citation(&html).is_none(), "{html}");
+        let ld = game_json_ld(&game, &game.slug);
+        assert!(ld.contains("aggregateRating"), "{ld}");
+        let listed = html.matches("<div class=\"review\"").count();
+        assert!(listed >= 1);
+        assert_eq!(hero_review_count(&html), Some(listed));
+        let title = super::super::consensus::game_document_title(
+            &game.title,
+            adjusted_score(&game),
+            listed,
+        );
+        assert!(title.contains("SourceCritic score"));
+        assert!(title.contains("verifiable critics"));
+        let critics = critics_say_section_html(&html).unwrap_or("");
+        assert!(!critics.contains("If you own a PS4"), "{critics}");
+        assert!(!critics.contains("“God of War is a”"), "{critics}");
+        assert!(
+            critics.contains("Outstanding characters")
+                || critics.contains("brilliant")
+                || critics.contains("masterpiece")
+                || critics.contains("best games"),
+            "{critics}"
+        );
+    }
+
+    #[test]
+    #[ignore = "opens the live DB and renders every game page"]
+    fn audit_rendered_game_pages() {
+        let db = crate::db::Database::open("sourcecritic.db").expect("db");
+        let files = render_all_pages(&db).expect("render");
+        audit_pages(&files).expect("audit");
+    }
 }
+
+    

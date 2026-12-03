@@ -130,9 +130,50 @@ def norm_text(value: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+# Catalog titles use "(1998)" / "(2026)" only to disambiguate; pages almost
+# never repeat that year, so it must not be required for a game match.
+YEAR_DISAMBIG = re.compile(r"\((?:19|20)\d{2}\)")
+
+
+def title_for_match(value: str) -> str:
+    """Strip parenthetical years used as catalog separators, not title words."""
+    return YEAR_DISAMBIG.sub(" ", value or "").strip()
+
+
+ROMAN_TO_INT = {
+    "i": "1",
+    "ii": "2",
+    "iii": "3",
+    "iv": "4",
+    "v": "5",
+    "vi": "6",
+    "vii": "7",
+    "viii": "8",
+    "ix": "9",
+    "x": "10",
+    "xi": "11",
+    "xii": "12",
+    "xiii": "13",
+    "xiv": "14",
+    "xv": "15",
+}
+
+
+def fold_number_token(word: str) -> str:
+    """Map roman numerals onto arabic so 'III' matches '3'."""
+    return ROMAN_TO_INT.get(word, word)
+
+
 def tokens(value: str) -> list[str]:
     words = norm_text(value).split()
-    return [w for w in words if w not in STOP and (len(w) > 1 or w.isdigit())]
+    out = []
+    for w in words:
+        if w in STOP:
+            continue
+        if not (len(w) > 1 or w.isdigit()):
+            continue
+        out.append(fold_number_token(w))
+    return out
 
 
 def cache_path(url: str) -> Path:
@@ -303,23 +344,63 @@ def looks_like_tv(haystack: str) -> bool:
     return any(marker in padded for marker in TV_MARKERS)
 
 
-def about_game(game_title: str, signals: dict) -> bool:
-    needed = set(tokens(game_title))
+# Glue / brand prefixes often omitted on pages
+# ("Zelda…" vs "Legend of Zelda…", "Civilization 2" vs "Sid Meier's…").
+OPTIONAL_TITLE_TOKENS = {
+    "legend",
+    "sid",
+    "meiers",
+    "tom",
+    "clancys",
+    "disney",
+    "marvel",
+    "marvels",
+}
+
+
+def title_token_sets(game_title: str) -> list[set[str]]:
+    """Required token sets to try, dropping optional brand glue / subtitles."""
+    cleaned = title_for_match(game_title)
+    needed = set(tokens(cleaned))
     if not needed:
+        return []
+    variants = [needed]
+    trimmed = needed - OPTIONAL_TITLE_TOKENS
+    if trimmed and trimmed != needed and len(trimmed) >= 2:
+        variants.append(trimmed)
+    # Pages often omit the subtitle ("Halo" vs "Halo: Combat Evolved",
+    # "Gran Turismo 3" vs "Gran Turismo 3: A-Spec"). Only drop it when the
+    # head alone is still distinctive (has a number or ≥3 tokens).
+    if ":" in cleaned:
+        head = set(tokens(cleaned.split(":", 1)[0]))
+        head -= OPTIONAL_TITLE_TOKENS
+        if head and head not in variants:
+            if any(t.isdigit() for t in head) or len(head) >= 3:
+                variants.append(head)
+    return variants
+
+
+def tokens_cover(needed: set[str], haystack: set[str]) -> bool:
+    return bool(needed) and needed.issubset(haystack)
+
+
+def about_game(game_title: str, signals: dict) -> bool:
+    variants = title_token_sets(game_title)
+    if not variants:
         return True
+    match_title = title_for_match(game_title)
     parts = list(signals.get("reviewed") or []) + list(signals.get("titles") or [])
     if not parts:
         return True  # no title signal → don't exclude on game match alone
     all_blob = norm_text(" ".join(parts))
-    all_tokens = set(all_blob.split())
+    all_tokens = set(tokens(" ".join(parts)))
     # Prefer itemReviewed when present for positive game match.
     primary = signals.get("reviewed") or parts
-    primary_blob = norm_text(" ".join(primary))
-    primary_tokens = set(primary_blob.split())
+    primary_tokens = set(tokens(" ".join(primary)))
     # TV/episode pages: use every title signal so a bare itemReviewed name
     # like "Due Process" cannot hide Arrow/Punisher/Batman context.
-    if looks_like_tv(all_blob) and not looks_like_tv(norm_text(game_title)):
-        extra = all_tokens - needed - STOP
+    if looks_like_tv(all_blob) and not looks_like_tv(norm_text(match_title)):
+        extra = all_tokens - variants[0] - STOP
         franchise = {
             "arrow",
             "punisher",
@@ -335,15 +416,14 @@ def about_game(game_title: str, signals: dict) -> bool:
         }
         if extra & franchise:
             return False
-        if not needed.issubset(all_tokens):
-            return False
+        return any(tokens_cover(needed, all_tokens) for needed in variants)
     for part in primary:
         part_tokens = set(tokens(part))
-        if needed.issubset(part_tokens):
+        if any(tokens_cover(needed, part_tokens) for needed in variants):
             return True
-    if needed.issubset(primary_tokens):
+    if any(tokens_cover(needed, primary_tokens) for needed in variants):
         return True
-    return needed.issubset(all_tokens)
+    return any(tokens_cover(needed, all_tokens) for needed in variants)
 
 
 def validate_row(row: sqlite3.Row) -> dict:
@@ -462,6 +542,11 @@ def main() -> None:
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--workers", type=int, default=12)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument(
+        "--outlets",
+        default="",
+        help="Comma-separated outlet slugs (preferred subset; same HTML/score shape)",
+    )
     parser.add_argument("--slugs", default="", help="Comma-separated game slugs")
     parser.add_argument("--ids", default="", help="Comma-separated review ids")
     args = parser.parse_args()
@@ -469,8 +554,11 @@ def main() -> None:
     db = sqlite3.connect(DB, timeout=120)
     ensure_content_ok(db)
     rows = scored_candidates(db)
+    wanted_outlets = {p.strip() for p in args.outlets.split(",") if p.strip()}
     wanted_slugs = {p.strip() for p in args.slugs.split(",") if p.strip()}
     wanted_ids = {int(p) for p in args.ids.split(",") if p.strip()}
+    if wanted_outlets:
+        rows = [r for r in rows if r["outlet_slug"] in wanted_outlets]
     if wanted_slugs:
         rows = [r for r in rows if r["game_slug"] in wanted_slugs]
     if wanted_ids:
@@ -517,12 +605,17 @@ def main() -> None:
     ]
     unchecked = [r for r in results if r["reason"] == "score_unchecked"]
     ok_ids = {r["review_id"] for r in results if r["reason"] == "ok"}
+    unchecked_ids = {r["review_id"] for r in unchecked}
+    # score_unchecked still counts; only clear mismatches / score clashes.
+    counted_ids = ok_ids | unchecked_ids
     bad_ids = {r["review_id"] for r in mismatches}
+    rechecked_ids = {r["review_id"] for r in results}
 
     # Merge with prior mismatch report when running a subset, so build check
     # keeps previously found exclusions.
+    subset = bool(wanted_outlets or wanted_slugs or wanted_ids or args.limit)
     prior: list[dict] = []
-    if (wanted_slugs or wanted_ids or args.limit) and MISMATCH_JSON.exists():
+    if subset and MISMATCH_JSON.exists():
         try:
             prior = json.loads(MISMATCH_JSON.read_text(encoding="utf-8")).get(
                 "mismatches"
@@ -532,13 +625,14 @@ def main() -> None:
     by_id = {int(row["review_id"]): row for row in prior}
     for row in mismatches:
         by_id[int(row["review_id"])] = row
-    # Drop prior rows that this run re-checked as ok.
-    for rid in ok_ids:
+    # Drop prior rows this run re-checked and no longer treats as a mismatch
+    # (ok or score_unchecked both clear an old game_mismatch).
+    for rid in rechecked_ids - bad_ids:
         by_id.pop(rid, None)
     merged = sorted(by_id.values(), key=lambda r: (r.get("outlet_slug") or "", r.get("game_slug") or ""))
 
     prior_unchecked: list[dict] = []
-    if (wanted_slugs or wanted_ids or args.limit) and UNCHECKED_CSV.exists():
+    if subset and UNCHECKED_CSV.exists():
         with UNCHECKED_CSV.open(encoding="utf-8") as fh:
             prior_unchecked = list(csv.DictReader(fh))
     unchecked_by_id = {int(r["review_id"]): r for r in prior_unchecked if r.get("review_id")}
@@ -554,8 +648,8 @@ def main() -> None:
     write_reports(merged, merged_unchecked)
 
     if args.write:
-        # Reset content_ok for rows this run validated as ok; clear mismatches.
-        for rid in ok_ids:
+        # Counted rows: extracted-score ok, or no extractable score.
+        for rid in counted_ids:
             db.execute("UPDATE reviews SET content_ok = 1 WHERE id = ?", (rid,))
         for rid in bad_ids:
             db.execute("UPDATE reviews SET content_ok = 0 WHERE id = ?", (rid,))

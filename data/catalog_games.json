@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-26T16:03:56Z",
+  "updated_at": "2026-12-03T00:14:23Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -1549,7 +1549,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:44:53Z"
+      "last_scraped_at": "2026-12-03T00:14:01Z"
     },
     "007-first-light": {
       "slug": "007-first-light",
@@ -1565,7 +1565,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:43:53Z"
+      "last_scraped_at": "2026-12-03T00:13:51Z"
     },
     "denshattack": {
       "slug": "denshattack",
@@ -1824,7 +1824,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:07:59Z"
+      "last_scraped_at": "2026-12-03T00:14:06Z"
     },
     "1348-ex-voto": {
       "slug": "1348-ex-voto",
@@ -1839,7 +1839,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:06:59Z"
+      "last_scraped_at": "2026-12-03T00:13:59Z"
     },
     "tokyo-scramble": {
       "slug": "tokyo-scramble",
@@ -2094,7 +2094,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:08:54Z"
+      "last_scraped_at": "2026-12-03T00:14:10Z"
     },
     "gear-club-unlimited-3": {
       "slug": "gear-club-unlimited-3",
@@ -2426,7 +2426,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:09:25Z"
+      "last_scraped_at": "2026-12-03T00:14:17Z"
     },
     "final-fantasy-vii-remake-intergrade": {
       "slug": "final-fantasy-vii-remake-intergrade",
@@ -4021,7 +4021,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:47:45Z"
+      "last_scraped_at": "2026-12-03T00:14:15Z"
     },
     "far-cry-5": {
       "slug": "far-cry-5",
@@ -4443,7 +4443,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:44:38Z"
+      "last_scraped_at": "2026-12-03T00:14:01Z"
     },
     "outer-wilds": {
       "slug": "outer-wilds",
@@ -4730,7 +4730,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:09:10Z"
+      "last_scraped_at": "2026-12-03T00:14:14Z"
     },
     "final-fantasy-tactics-the-ivalice-chronicles": {
       "slug": "final-fantasy-tactics-the-ivalice-chronicles",
@@ -4856,7 +4856,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:07:27Z"
+      "last_scraped_at": "2026-12-03T00:14:03Z"
     },
     "one-piece-pirate-warriors-4": {
       "slug": "one-piece-pirate-warriors-4",
@@ -6591,7 +6591,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:09:40Z"
+      "last_scraped_at": "2026-12-03T00:14:21Z"
     },
     "another-crab-s-treasure": {
       "slug": "another-crab-s-treasure",
@@ -6608,7 +6608,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:09:34Z"
+      "last_scraped_at": "2026-12-03T00:14:19Z"
     },
     "armored-core-vi-fires-of-rubicon": {
       "slug": "armored-core-vi-fires-of-rubicon",
@@ -6715,7 +6715,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:07:45Z"
+      "last_scraped_at": "2026-12-03T00:14:05Z"
     },
     "wwe-2k23": {
       "slug": "wwe-2k23",
@@ -7044,7 +7044,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:08:10Z"
+      "last_scraped_at": "2026-12-03T00:14:06Z"
     },
     "mouse-p-i-for-hire": {
       "slug": "mouse-p-i-for-hire",
@@ -8109,7 +8109,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:09:41Z"
+      "last_scraped_at": "2026-12-03T00:14:21Z"
     },
     "speedrunners": {
       "slug": "speedrunners",
@@ -8216,7 +8216,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:44:46Z"
+      "last_scraped_at": "2026-12-03T00:14:01Z"
     },
     "deiland": {
       "slug": "deiland",
@@ -12606,7 +12606,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:08:21Z"
+      "last_scraped_at": "2026-12-03T00:14:08Z"
     },
     "contraband-police": {
       "slug": "contraband-police",
@@ -12677,7 +12677,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:09:09Z"
+      "last_scraped_at": "2026-12-03T00:14:12Z"
     },
     "inkbound": {
       "slug": "inkbound",
@@ -12769,7 +12769,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:07:37Z"
+      "last_scraped_at": "2026-12-03T00:14:04Z"
     },
     "conquerors-blade": {
       "slug": "conquerors-blade",
@@ -12795,7 +12795,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:06:52Z"
+      "last_scraped_at": "2026-12-03T00:13:53Z"
     },
     "5d-chess-with-multiverse-time-travel": {
       "slug": "5d-chess-with-multiverse-time-travel",
@@ -12808,7 +12808,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:07:15Z"
+      "last_scraped_at": "2026-12-03T00:14:00Z"
     },
     "aimlabs": {
       "slug": "aimlabs",
@@ -12821,7 +12821,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:08:32Z"
+      "last_scraped_at": "2026-12-03T00:14:09Z"
     },
     "albion-online": {
       "slug": "albion-online",
@@ -12835,7 +12835,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:08:47Z"
+      "last_scraped_at": "2026-12-03T00:14:10Z"
     },
     "battlestar-galactica-deadlock": {
       "slug": "battlestar-galactica-deadlock",
@@ -14766,7 +14766,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:47:34Z"
+      "last_scraped_at": "2026-12-02T23:51:10Z"
     },
     "eternal-darkness-sanitys-requiem": {
       "slug": "eternal-darkness-sanitys-requiem",
@@ -14816,7 +14816,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:45:46Z"
+      "last_scraped_at": "2026-12-02T23:50:54Z"
     },
     "celeste": {
       "slug": "celeste",
@@ -14830,7 +14830,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:48:47Z"
+      "last_scraped_at": "2026-12-02T23:51:19Z"
     },
     "forza-motorsport-2005": {
       "slug": "forza-motorsport-2005",
@@ -14871,7 +14871,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:43:31Z"
+      "last_scraped_at": "2026-12-03T00:14:03Z"
     },
     "vagrant-story": {
       "slug": "vagrant-story",
@@ -15020,7 +15020,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:46:07Z"
+      "last_scraped_at": "2026-12-02T23:50:59Z"
     },
     "super-mario-sunshine": {
       "slug": "super-mario-sunshine",
@@ -15484,7 +15484,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:47:07Z"
+      "last_scraped_at": "2026-12-02T23:51:06Z"
     },
     "klonoa-2-lunateas-veil": {
       "slug": "klonoa-2-lunateas-veil",
@@ -15614,7 +15614,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:49:26Z"
+      "last_scraped_at": "2026-12-02T23:51:25Z"
     },
     "ninja-gaiden-2004": {
       "slug": "ninja-gaiden-2004",
@@ -15844,7 +15844,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:46:25Z"
+      "last_scraped_at": "2026-12-02T23:51:02Z"
     },
     "god-of-war-collection": {
       "slug": "god-of-war-collection",
@@ -16052,7 +16052,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:45:12Z"
+      "last_scraped_at": "2026-12-02T23:50:47Z"
     },
     "animal-well": {
       "slug": "animal-well",
@@ -16093,7 +16093,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:44:32Z"
+      "last_scraped_at": "2026-12-03T00:14:18Z"
     },
     "the-sims-2": {
       "slug": "the-sims-2",
@@ -16145,7 +16145,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T20:46:45Z"
+      "last_scraped_at": "2026-12-02T23:51:05Z"
     },
     "diablo-iii-ultimate-evil-edition": {
       "slug": "diablo-iii-ultimate-evil-edition",

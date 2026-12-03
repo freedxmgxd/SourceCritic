@@ -358,12 +358,30 @@ pub(crate) fn is_hub_url(url: &str) -> bool {
     parts.iter().all(|part| SECTIONS.contains(&part.as_str()))
 }
 
+/// Hosts that still HTTP-200 but no longer serve the review article.
+const DEAD_REVIEW_HOSTS: &[&str] = &["avault.com", "gamepro.com", "mygamer.com"];
+
+fn host_is_dead(url: &str) -> bool {
+    let Some(host) = url
+        .trim()
+        .trim_start_matches("https://")
+        .trim_start_matches("http://")
+        .split(['/', '?', '#'])
+        .next()
+    else {
+        return false;
+    };
+    let host = host.trim().trim_start_matches("www.").to_ascii_lowercase();
+    DEAD_REVIEW_HOSTS.iter().any(|dead| host == *dead)
+}
+
 /// True when the page can print a working "Read original" link.
 pub(crate) fn openable_original(url: Option<&str>) -> bool {
     url.map(str::trim).filter(|url| !url.is_empty()).is_some_and(|url| {
         !is_archive_url(url)
             && (url.starts_with("https://") || url.starts_with("http://"))
             && !url.contains("savethechildren.org")
+            && !host_is_dead(url)
             && !is_hub_url(url)
     })
 }

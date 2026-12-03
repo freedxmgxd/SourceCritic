@@ -1,10 +1,9 @@
 outlet_slug,excluded
-ign,246
+ign,215
 eurogamer,211
 gaming-nexus,210
 gamersky,142
 cheat-code-central,117
-gamepro,111
 ausgamers,103
 inven,91
 pc-gamer,79
@@ -16,13 +15,12 @@ game-chronicles,55
 hardcore-gamer,54
 official-xbox-magazine,53
 gearnuke,49
-cubed3,48
 twisted-voxel,48
 gameplanet,47
+cubed3,44
 gameshub,42
 gamezilla,42
 the-digital-fix,41
-my-gamer,40
 metro-gamecentral,35
 xboxaddict,34
 ign-italia,33
@@ -49,6 +47,7 @@ technobuffalo,24
 cublikefoot,23
 levelup,23
 digitally-downloaded,22
+gamepro,22
 gamer-no,22
 saudi-gamer,22
 screenhub,22
@@ -90,7 +89,6 @@ pocket-gamer-uk,14
 shacknews,14
 brash-games,13
 computer-games-online-ro,13
-game-critics,13
 guardian,13
 pause-resume,13
 screen-rant,13
@@ -118,6 +116,7 @@ absolute-games,11
 console-gameworld,11
 dexerto,11
 elderplayers,11
+game-critics,11
 gamesurf,11
 gaming-boulevard,11
 pnn,11
@@ -150,7 +149,7 @@ cultura-geek,9
 eurogamer-portugal,9
 gfinity,9
 kakuchopurei,9
-nintendojo,9
+my-gamer,9
 ragequit-gr,9
 slant-magazine,9
 techstomper,9
@@ -166,6 +165,7 @@ inverse,8
 just-adventure,8
 meristation,8
 mgg,8
+nintendojo,8
 nme,8
 ppe-pl,8
 sick-critic,8
@@ -247,7 +247,6 @@ tryagame,5
 voxel,5
 xbox-tavern,5
 xboxic,5
-adrenaline-vault,4
 app-trigger,4
 can-buy-or-not,4
 capsule-computers,4
@@ -262,7 +261,6 @@ gameffine,4
 gamemeca,4
 gamenow,4
 gamexplain,4
-gaming-age,4
 gaming-village,4
 glitched-africa,4
 ign-deutschland,4
@@ -365,6 +363,7 @@ gamerfocus,2
 gamerheadquarters,2
 gamerweb-pl,2
 games-freezer,2
+gaming-age,2
 gaminguardian,2
 goomba-stomp,2
 guide-fall,2
@@ -418,7 +417,6 @@ xboxera,2
 360-gamer-magazine-uk,1
 8bit-digi,1
 adrenaline,1
-all-game-guide,1
 alternative-reality,1
 analog-stick-gaming,1
 apple-n-apps,1
@@ -434,7 +432,6 @@ digiato,1
 digitale-anime,1
 downtime-bros,1
 dragnix,1
-edge-magazine,1
 electronic-gaming-monthly,1
 emuglx-org,1
 explosion-network,1
@@ -517,4 +514,4 @@ wade-d-mcginnis,1
 wolf-s-gaming-blog,1
 xbox-exclusive,1
 xbox-nation-magazine,1
-TOTAL,5349
+TOTAL,5183

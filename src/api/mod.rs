@@ -11,6 +11,7 @@ use tower_http::services::{ServeDir, ServeFile};
 
 use crate::db::{Database, GameView, IncomingReview, ReviewView};
 
+pub mod consensus;
 pub mod pages;
 
 #[derive(Clone)]

@@ -47,7 +47,13 @@ def with_www(url: str, has_www: bool) -> str | None:
 
 
 # The domain was sold. A live 200 is the new site, not the review.
-DEAD_HOSTS = {"avault.com"}
+# Hosts that still answer HTTP 200 but no longer serve the review
+# (soft-404 / sold domain / hub redirect). Force Wayback snapshots.
+DEAD_HOSTS = {
+    "avault.com",
+    "gamepro.com",
+    "mygamer.com",
+}
 WAYBACK_TIMESTAMP = "20070601"
 
 
@@ -73,8 +79,43 @@ def snapshot_map() -> dict[str, str]:
     return out
 
 
+def wayback_cdx(url: str) -> str | None:
+    """CDX fallback when the availability API is rate-limited or empty."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    path = parsed.path or "/"
+    query = f"?{parsed.query}" if parsed.query else ""
+    # Prefer original host path without scheme noise.
+    target = f"{host}{path}{query}"
+    api = (
+        "https://web.archive.org/cdx/search/cdx?url="
+        + quote(target, safe="")
+        + "&output=json&limit=5&filter=statuscode:200&fl=timestamp,original"
+    )
+    request = Request(api, headers={"User-Agent": UA, "Accept": "application/json"})
+    try:
+        with urlopen(request, timeout=30) as response:
+            rows = json.loads(response.read().decode())
+    except (HTTPError, URLError, TimeoutError, OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(rows, list) or len(rows) < 2:
+        return None
+    # Skip header row; pick the first 200 snapshot.
+    for row in rows[1:]:
+        if not isinstance(row, list) or len(row) < 2:
+            continue
+        ts, original = str(row[0]), str(row[1])
+        if not ts:
+            continue
+        return (
+            f"https://web.archive.org/web/{ts}/"
+            f"{original.replace('http://www.gamepro.com:80/', 'http://www.gamepro.com/')}"
+        )
+    return None
+
+
 def wayback_snapshot(url: str) -> str | None:
-    """Snapshot of the original article, closest to when Adrenaline Vault was alive."""
+    """Snapshot of a dead-host article. AVault prefers pre-2013 copies."""
     parsed = urlparse(url)
     host = (parsed.hostname or "").lower().removeprefix("www.")
     if host not in DEAD_HOSTS:
@@ -87,6 +128,7 @@ def wayback_snapshot(url: str) -> str | None:
     if mapped:
         return mapped
     candidates = [f"http://www.{host}{bare}", f"http://{host}{bare}", url]
+    avault = host == "avault.com"
     for candidate in candidates:
         api = (
             "https://archive.org/wayback/available?timestamp="
@@ -105,10 +147,11 @@ def wayback_snapshot(url: str) -> str | None:
         timestamp = str(snap.get("timestamp") or "")
         if not snap.get("available") or str(snap.get("status")) != "200":
             continue
-        if not timestamp or int(timestamp[:4]) > 2012:
+        # AVault pages after the domain sale are junk; other dead hosts keep later snaps.
+        if avault and (not timestamp or int(timestamp[:4]) > 2012):
             continue
         return found.replace("http://web.archive.org/", "https://web.archive.org/", 1)
-    return None
+    return wayback_cdx(url)
 
 
 def fetch(url: str) -> tuple[int, str]:

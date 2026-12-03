@@ -38,6 +38,7 @@ from repair_review_urls import (  # noqa: E402
     DEAD_HOSTS,
     UA,
     snapshot_map,
+    wayback_cdx,
     wayback_snapshot,
 )
 
@@ -192,6 +193,10 @@ def openable_original(url: str | None) -> bool:
         return False
     if is_archive(trimmed) or "savethechildren.org" in trimmed:
         return False
+    host = (urlparse(trimmed).hostname or "").lower().removeprefix("www.")
+    # Soft-404 / sold domains: never treat the live URL as the article source.
+    if host in DEAD_HOSTS:
+        return False
     return not is_hub(trimmed)
 
 
@@ -263,7 +268,7 @@ def wayback_any(url: str) -> str | None:
             if not original or is_homepage(original):
                 continue
         return found.replace("http://web.archive.org/", "https://web.archive.org/", 1)
-    return None
+    return wayback_cdx(url)
 
 
 def scored_rows(db: sqlite3.Connection) -> list[sqlite3.Row]:
@@ -271,7 +276,7 @@ def scored_rows(db: sqlite3.Connection) -> list[sqlite3.Row]:
     return list(
         db.execute(
             """
-            SELECT r.id, r.review_url, r.archive_url, r.verifiable,
+            SELECT r.id, r.review_url, r.archive_url, r.verifiable, r.content_ok,
                    o.slug AS outlet_slug, g.slug AS game_slug, g.title
             FROM reviews r
             JOIN outlets o ON o.id = r.outlet_id
@@ -350,6 +355,13 @@ def match_indexed(title: str, index: dict[str, list[str]]) -> str | None:
     return ranked[0][1]
 
 
+def content_allows(row: sqlite3.Row) -> bool:
+    try:
+        return int(row["content_ok"] or 0) != 0
+    except (KeyError, IndexError, TypeError):
+        return True
+
+
 def recover_one(
     row: sqlite3.Row,
     index: dict[str, list[str]],
@@ -359,14 +371,15 @@ def recover_one(
     title = row["title"] or ""
     old_url = (row["review_url"] or "").strip() or None
     archive = (row["archive_url"] or "").strip() or None
+    ok = content_allows(row)
     found = match_indexed(title, index) if index else None
     if found and head_ok(found):
-        return found, archive, 1, rid, "recovered"
+        return found, archive, int(ok), rid, "recovered"
     # Only ask Wayback when we already have a non-hub article candidate.
     if old_url and not is_archive(old_url) and not is_hub(old_url):
         snap = wayback_any(old_url)
         if snap and openable_archive(snap):
-            return old_url, snap, 1, rid, "archived"
+            return old_url, snap, int(ok), rid, "archived"
     return old_url, archive, 0, rid, "excluded"
 
 
@@ -379,7 +392,16 @@ def main() -> None:
         help="HEAD/GET every existing article URL (slow). Default only probes recovered candidates and known-dead hosts.",
     )
     parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--slugs", default="")
+    parser.add_argument(
+        "--outlets",
+        default="",
+        help="Comma-separated outlet slugs (preferred)",
+    )
+    parser.add_argument(
+        "--slugs",
+        default="",
+        help="Alias for --outlets (outlet slugs)",
+    )
     parser.add_argument("--workers", type=int, default=16)
     args = parser.parse_args()
 
@@ -402,14 +424,17 @@ def main() -> None:
     )
     db.commit()
 
-    # Baseline stamp from URL structure so a mid-run crash still leaves usable flags.
+    # Baseline stamp: openable URL ∧ content_ok (never revive a content mismatch).
     stamped = 0
-    for rid, review_url, archive_url in db.execute(
-        "SELECT id, review_url, archive_url FROM reviews"
+    for rid, review_url, archive_url, content_ok in db.execute(
+        "SELECT id, review_url, archive_url, content_ok FROM reviews"
     ):
         flag = int(
-            openable_original(review_url)
-            or openable_archive(archive_url or review_url)
+            (content_ok != 0)
+            and (
+                openable_original(review_url)
+                or openable_archive(archive_url or review_url)
+            )
         )
         db.execute("UPDATE reviews SET verifiable = ? WHERE id = ?", (flag, rid))
         stamped += 1
@@ -419,7 +444,11 @@ def main() -> None:
     db.commit()
     print(f"structure stamp done ({stamped} rows)", flush=True)
 
-    wanted = {part.strip() for part in args.slugs.split(",") if part.strip()}
+    wanted = {
+        part.strip()
+        for part in f"{args.outlets},{args.slugs}".split(",")
+        if part.strip()
+    }
     sites = learn_sites(db)
     sitemap_cache: dict[str, list[str]] = {}
 
@@ -509,24 +538,25 @@ def main() -> None:
     def probe(row: sqlite3.Row, force_live: bool) -> tuple[str | None, str | None, int, int, str]:
         review_url = (row["review_url"] or "").strip() or None
         archive = (row["archive_url"] or "").strip() or None
+        ok = content_allows(row)
         if is_archive(review_url) and not archive:
             archive = review_url
         if openable_archive(archive) and not openable_original(review_url):
-            return review_url, archive, 1, row["id"], ""
+            return review_url, archive, int(ok), row["id"], ""
         if review_url and openable_original(review_url):
             host = (urlparse(review_url).hostname or "").lower().removeprefix("www.")
             need_live = force_live or host in DEAD_HOSTS
             if not need_live:
-                return review_url, archive, 1, row["id"], ""
+                return review_url, archive, int(ok), row["id"], ""
             alive = False if host in DEAD_HOSTS else head_ok(review_url)
             if alive:
-                return review_url, archive, 1, row["id"], ""
+                return review_url, archive, int(ok), row["id"], ""
             snap = wayback_any(review_url)
             if snap and openable_archive(snap):
-                return review_url, snap, 1, row["id"], "archived"
+                return review_url, snap, int(ok), row["id"], "archived"
             return review_url, archive, 0, row["id"], "excluded"
         if openable_archive(archive):
-            return review_url, archive, 1, row["id"], ""
+            return review_url, archive, int(ok), row["id"], ""
         return review_url, archive, 0, row["id"], "excluded"
 
     deadish = [
@@ -579,7 +609,11 @@ def main() -> None:
         if is_archive(review_url) and not archive:
             archive = review_url
         flag = int(
-            openable_original(review_url) or openable_archive(archive or review_url)
+            content_allows(row)
+            and (
+                openable_original(review_url)
+                or openable_archive(archive or review_url)
+            )
         )
         updates.append((review_url, archive, flag, row["id"]))
 

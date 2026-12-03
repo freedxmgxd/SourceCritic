@@ -1,0 +1,13 @@
+---
+description: Outlet-first scraping, validation, and library expansion
+alwaysApply: true
+---
+
+# Outlet-first pipeline
+
+Scraping, content validation, URL recovery, and catalog expansion are **outlet-first**, not game-first.
+
+- Prefer `--outlets` (or `--outlet` / outlet `--slugs`) over per-game loops.
+- One outlet shares HTML layout and score scale, so batching by outlet expands many games with fewer mismatches.
+- Default tools: `validate_review_content.py --outlets=…`, `recover_review_urls.py --outlets=…`, `backfill_outlet_urls.py --outlets=…`, `scrape_catalog.py --outlets-only --outlet …`.
+- Game filters (`--slugs` for games, `--ids`) are for debugging a single title, not the normal expansion path.

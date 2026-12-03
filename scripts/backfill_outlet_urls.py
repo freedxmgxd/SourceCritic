@@ -159,6 +159,8 @@ ROMAN = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii
 
 
 def tokens(title: str) -> list[str]:
+    # Parenthetical years disambiguate catalog titles; URLs rarely include them.
+    title = re.sub(r"\((?:19|20)\d{2}\)", " ", title or "")
     words = re.findall(r"[a-z0-9]+", fold(title))
     kept: list[str] = []
     for index, word in enumerate(words):
@@ -504,7 +506,16 @@ def main() -> None:
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--self-check", action="store_true")
     parser.add_argument("--limit-outlets", type=int, default=0)
-    parser.add_argument("--slugs", default="")
+    parser.add_argument(
+        "--outlets",
+        default="",
+        help="Comma-separated outlet slugs (preferred)",
+    )
+    parser.add_argument(
+        "--slugs",
+        default="",
+        help="Alias for --outlets (outlet slugs)",
+    )
     args = parser.parse_args()
     if args.self_check:
         self_check()
@@ -512,8 +523,12 @@ def main() -> None:
     db = sqlite3.connect(DB, timeout=60)
     sites = learn_sites(db)
     slugs = sorted(sites, key=lambda slug: len(missing_reviews(db, slug)), reverse=True)
-    if args.slugs:
-        wanted = {part.strip() for part in args.slugs.split(",") if part.strip()}
+    wanted = {
+        part.strip()
+        for part in f"{args.outlets},{args.slugs}".split(",")
+        if part.strip()
+    }
+    if wanted:
         slugs = [slug for slug in slugs if slug in wanted]
     if args.limit_outlets:
         slugs = slugs[: args.limit_outlets]

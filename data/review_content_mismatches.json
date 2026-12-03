@@ -1,15 +1,14 @@
 {
-  "generated_at": "2026-12-02T19:13:38Z",
+  "generated_at": "2026-12-02T23:50:09Z",
   "tolerance": 5.0,
-  "mismatch_count": 5349,
-  "unchecked_count": 13908,
+  "mismatch_count": 5183,
+  "unchecked_count": 13978,
   "totals_per_outlet": {
-    "ign": 246,
+    "ign": 215,
     "eurogamer": 211,
     "gaming-nexus": 210,
     "gamersky": 142,
     "cheat-code-central": 117,
-    "gamepro": 111,
     "ausgamers": 103,
     "inven": 91,
     "pc-gamer": 79,
@@ -21,13 +20,12 @@
     "hardcore-gamer": 54,
     "official-xbox-magazine": 53,
     "gearnuke": 49,
-    "cubed3": 48,
     "twisted-voxel": 48,
     "gameplanet": 47,
+    "cubed3": 44,
     "gameshub": 42,
     "gamezilla": 42,
     "the-digital-fix": 41,
-    "my-gamer": 40,
     "metro-gamecentral": 35,
     "xboxaddict": 34,
     "ign-italia": 33,
@@ -54,6 +52,7 @@
     "cublikefoot": 23,
     "levelup": 23,
     "digitally-downloaded": 22,
+    "gamepro": 22,
     "gamer-no": 22,
     "saudi-gamer": 22,
     "screenhub": 22,
@@ -95,7 +94,6 @@
     "shacknews": 14,
     "brash-games": 13,
     "computer-games-online-ro": 13,
-    "game-critics": 13,
     "guardian": 13,
     "pause-resume": 13,
     "screen-rant": 13,
@@ -123,6 +121,7 @@
     "console-gameworld": 11,
     "dexerto": 11,
     "elderplayers": 11,
+    "game-critics": 11,
     "gamesurf": 11,
     "gaming-boulevard": 11,
     "pnn": 11,
@@ -155,7 +154,7 @@
     "eurogamer-portugal": 9,
     "gfinity": 9,
     "kakuchopurei": 9,
-    "nintendojo": 9,
+    "my-gamer": 9,
     "ragequit-gr": 9,
     "slant-magazine": 9,
     "techstomper": 9,
@@ -171,6 +170,7 @@
     "just-adventure": 8,
     "meristation": 8,
     "mgg": 8,
+    "nintendojo": 8,
     "nme": 8,
     "ppe-pl": 8,
     "sick-critic": 8,
@@ -252,7 +252,6 @@
     "voxel": 5,
     "xbox-tavern": 5,
     "xboxic": 5,
-    "adrenaline-vault": 4,
     "app-trigger": 4,
     "can-buy-or-not": 4,
     "capsule-computers": 4,
@@ -267,7 +266,6 @@
     "gamemeca": 4,
     "gamenow": 4,
     "gamexplain": 4,
-    "gaming-age": 4,
     "gaming-village": 4,
     "glitched-africa": 4,
     "ign-deutschland": 4,
@@ -370,6 +368,7 @@
     "gamerheadquarters": 2,
     "gamerweb-pl": 2,
     "games-freezer": 2,
+    "gaming-age": 2,
     "gaminguardian": 2,
     "goomba-stomp": 2,
     "guide-fall": 2,
@@ -423,7 +422,6 @@
     "360-gamer-magazine-uk": 1,
     "8bit-digi": 1,
     "adrenaline": 1,
-    "all-game-guide": 1,
     "alternative-reality": 1,
     "analog-stick-gaming": 1,
     "apple-n-apps": 1,
@@ -439,7 +437,6 @@
     "digitale-anime": 1,
     "downtime-bros": 1,
     "dragnix": 1,
-    "edge-magazine": 1,
     "electronic-gaming-monthly": 1,
     "emuglx-org": 1,
     "explosion-network": 1,
@@ -1139,61 +1136,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "REVIEW | GTA VI \u00e9 incr\u00edvel e vai muito al\u00e9m de tudo aquilo que poder\u00edamos esperar - Adrenaline"
-    },
-    {
-      "review_id": 1965,
-      "game_slug": "grand-theft-auto-iii",
-      "game_title": "Grand Theft Auto III",
-      "outlet_slug": "adrenaline-vault",
-      "url": "https://web.archive.org/web/20050514210413/http://www.avault.com/consoles/reviews/ps2/print_review.asp?game=gta3",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Adrenaline Vault Review of Grand Theft Auto 3"
-    },
-    {
-      "review_id": 38650,
-      "game_slug": "sid-meiers-civilization-ii",
-      "game_title": "Sid Meier's Civilization II",
-      "outlet_slug": "adrenaline-vault",
-      "url": "https://web.archive.org/web/20050405122721/http://www.avault.com/reviews/print_review.asp?game=civ2",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Adrenaline Vault Review of Civilization 2"
-    },
-    {
-      "review_id": 201,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time",
-      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
-      "outlet_slug": "adrenaline-vault",
-      "url": "https://web.archive.org/web/20050511211239/http://www.avault.com/consoles/reviews/n64/print_review.asp?game=zelda",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Adrenaline Vault Review of Zelda: Ocarina of Time"
-    },
-    {
-      "review_id": 41615,
-      "game_slug": "tom-clancys-splinter-cell-pandora-tomorrow",
-      "game_title": "Tom Clancy's Splinter Cell: Pandora Tomorrow",
-      "outlet_slug": "adrenaline-vault",
-      "url": "https://web.archive.org/web/20050117084841/http://www.avault.com/consoles/reviews/xbox/print_review.asp?game=scpt",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Adrenaline Vault Review of Splinter Cell: Pandora Tomorrow"
-    },
-    {
-      "review_id": 204,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time",
-      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
-      "outlet_slug": "all-game-guide",
-      "url": "https://web.archive.org/web/20141114113343/http://www.allgame.com/game.php?id=11686&tab=review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Legend of Zelda: Ocarina of Time - Review - allgame"
     },
     {
       "review_id": 23933,
@@ -7631,28 +7573,6 @@
       "page_title": "Video Game and Gaming Reviews"
     },
     {
-      "review_id": 52588,
-      "game_slug": "resident-evil-4",
-      "game_title": "Resident Evil 4 (2023)",
-      "outlet_slug": "cubed3",
-      "url": "https://cubed3.com/games/reviews/nintendo-switch-2/resident-evil-4-gold-edition",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Resident Evil 4: Gold Edition Review - Nintendo Switch 2"
-    },
-    {
-      "review_id": 45187,
-      "game_slug": "resident-evil-4-2005",
-      "game_title": "Resident Evil 4 (2005)",
-      "outlet_slug": "cubed3",
-      "url": "https://cubed3.com/review/5761/1/resident-evil-4-nintendo-switch.html",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Resident Evil 4 Review - Nintendo Switch"
-    },
-    {
       "review_id": 13532,
       "game_slug": "rhythm-heaven-groove",
       "game_title": "Rhythm Heaven Groove",
@@ -7706,28 +7626,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Video Game and Gaming Reviews"
-    },
-    {
-      "review_id": 55491,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time",
-      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
-      "outlet_slug": "cubed3",
-      "url": "https://www.cubed3.com/games/reviews/nintendo-64/the-legend-of-zelda-ocarina-of-time",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Legend of Zelda: Ocarina of Time Review - Nintendo 64"
-    },
-    {
-      "review_id": 831,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time-2026",
-      "game_title": "The Legend of Zelda: Ocarina of Time (2026)",
-      "outlet_slug": "cubed3",
-      "url": "https://cubed3.com/games/reviews/nintendo-switch-2/the-legend-of-zelda-ocarina-of-time-1",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Legend of Zelda: Ocarina of Time Review - Nintendo Switch 2"
     },
     {
       "review_id": 18394,
@@ -9840,17 +9738,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "An\u00e1lise - The Forest (PlayStation 4)"
-    },
-    {
-      "review_id": 55490,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time",
-      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
-      "outlet_slug": "edge-magazine",
-      "url": "https://web.archive.org/web/20130805063746/http://www.edge-online.com/review/legend-zelda-ocarina-time-review/",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Legend Of Zelda: Ocarina Of Time review | Edge Online"
     },
     {
       "review_id": 25309,
@@ -14506,17 +14393,6 @@
       "page_title": ", Author at Gamecritics.com"
     },
     {
-      "review_id": 15419,
-      "game_slug": "remember-me-2013",
-      "game_title": "Remember Me (2013)",
-      "outlet_slug": "game-critics",
-      "url": "https://gamecritics.com/brad-gallaway/remember-me-review",
-      "our_score": 50.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Remember Me Review - Gamecritics.com"
-    },
-    {
       "review_id": 480,
       "game_slug": "super-mario-galaxy",
       "game_title": "Super Mario Galaxy",
@@ -14526,17 +14402,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": ", Author at Gamecritics.com"
-    },
-    {
-      "review_id": 198,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time",
-      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
-      "outlet_slug": "game-critics",
-      "url": "https://gamecritics.com/dale-weir/the-legend-of-zelda-ocarina-of-time-review/",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Legend of Zelda: Ocarina of Time Review - Gamecritics.com"
     },
     {
       "review_id": 4132,
@@ -17289,204 +17154,6 @@
       "page_title": "Game Reviews - gamepressure.com"
     },
     {
-      "review_id": 3495,
-      "game_slug": "baldurs-gate-ii-shadows-of-amn",
-      "game_title": "Baldur's Gate II: Shadows of Amn",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/computer/pc/games/reviews/6941.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 4884,
-      "game_slug": "batman-arkham-city",
-      "game_title": "Batman: Arkham City",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/223939/review-batman-arkham-city-360-ps3",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 2295,
-      "game_slug": "bioshock",
-      "game_title": "BioShock",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox360/games/reviews/129608.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 24384,
-      "game_slug": "bioshock-2",
-      "game_title": "BioShock 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/213905/bioshock-2",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5910,
-      "game_slug": "burnout-3-takedown",
-      "game_title": "Burnout 3: Takedown",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox/games/reviews/38211.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5332,
-      "game_slug": "call-of-duty-4-modern-warfare",
-      "game_title": "Call of Duty 4: Modern Warfare",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox360/games/reviews/145468.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 6045,
-      "game_slug": "call-of-duty-modern-warfare-2",
-      "game_title": "Call of Duty: Modern Warfare 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/212892/call-of-duty-modern-warfare-2",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5059,
-      "game_slug": "chrono-cross",
-      "game_title": "Chrono Cross",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/psx/games/reviews/6395.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 28382,
-      "game_slug": "company-of-heroes",
-      "game_title": "Company of Heroes",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/computer/pc/games/reviews/80729.shtml",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 26080,
-      "game_slug": "dark-sector",
-      "game_title": "Dark Sector",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox360/games/reviews/171828.shtml",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 26138,
-      "game_slug": "dc-universe-online",
-      "game_title": "DC Universe Online",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/218034/dc-universe-online-ps3",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 4820,
-      "game_slug": "devil-may-cry",
-      "game_title": "Devil May Cry",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/17343.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 28283,
-      "game_slug": "east-india-company-gold",
-      "game_title": "East India Company",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/211432/east-india-company",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 14738,
-      "game_slug": "fallout-3",
-      "game_title": "Fallout 3",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/207647/fallout-3-360",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 4586,
-      "game_slug": "final-fantasy-ix",
-      "game_title": "Final Fantasy IX",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/psx/games/reviews/7357.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 31448,
-      "game_slug": "freedom-force",
-      "game_title": "Freedom Force",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/computer/pc/games/reviews/22040.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5131,
-      "game_slug": "gears-of-war",
-      "game_title": "Gears of War",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox360/games/reviews/85408.shtml",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 31664,
-      "game_slug": "gears-of-war-2",
-      "game_title": "Gears of War 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/207722/gears-of-war-2",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
       "review_id": 52552,
       "game_slug": "god-of-war-2005",
       "game_title": "God of War (2005)",
@@ -17498,235 +17165,15 @@
       "page_title": "PCWorld"
     },
     {
-      "review_id": 31996,
-      "game_slug": "god-of-war-ii",
-      "game_title": "God of War II",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/98528.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 32131,
-      "game_slug": "god-of-war-iii",
-      "game_title": "God of War III",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/214302/god-of-war-iii",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 2382,
-      "game_slug": "goldeneye-007",
-      "game_title": "GoldenEye 007",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/n64/games/reviews/445.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3389,
-      "game_slug": "gran-turismo",
-      "game_title": "Gran Turismo",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/psx/games/reviews/259.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 32183,
-      "game_slug": "gran-turismo-2",
-      "game_title": "Gran Turismo 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/psx/games/reviews/3723.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3853,
-      "game_slug": "gran-turismo-3-a-spec",
-      "game_title": "Gran Turismo 3: A-Spec",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/15161.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 32189,
-      "game_slug": "grand-theft-auto-chinatown-wars",
-      "game_title": "Grand Theft Auto: Chinatown Wars",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/209261/grand-theft-auto-chinatown-wars",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3452,
-      "game_slug": "grand-theft-auto-double-pack",
-      "game_title": "Grand Theft Auto Double Pack",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox/games/reviews/31910.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 1954,
-      "game_slug": "grand-theft-auto-iii",
-      "game_title": "Grand Theft Auto III",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/17600.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 331,
-      "game_slug": "grand-theft-auto-iv",
-      "game_title": "Grand Theft Auto IV",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox360/games/reviews/180448.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3585,
-      "game_slug": "grand-theft-auto-san-andreas",
-      "game_title": "Grand Theft Auto: San Andreas",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/39128.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3600,
-      "game_slug": "grand-theft-auto-vice-city",
-      "game_title": "Grand Theft Auto: Vice City",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/26908.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3136,
-      "game_slug": "half-life",
-      "game_title": "Half-Life",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/computer/pc/games/reviews/745.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 2221,
-      "game_slug": "half-life-2",
-      "game_title": "Half-Life 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/computer/pc/games/reviews/39548.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 55415,
-      "game_slug": "half-life-2-deathmatch",
-      "game_title": "Half-Life 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/computer/pc/games/reviews/39548.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3773,
-      "game_slug": "halo-2",
-      "game_title": "Halo 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox/games/reviews/39348.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5469,
-      "game_slug": "halo-3",
-      "game_title": "Halo 3",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox360/games/reviews/135749.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
       "review_id": 2134,
       "game_slug": "halo-combat-evolved",
       "game_title": "Halo: Combat Evolved",
       "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox/games/reviews/18206.shtml",
+      "url": "https://web.archive.org/web/20070711083945/http://www.gamepro.com:80/microsoft/xbox/games/reviews/18206.shtml",
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 33095,
-      "game_slug": "homeworld",
-      "game_title": "Homeworld",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/computer/pc/games/reviews/2329.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5629,
-      "game_slug": "jet-set-radio-2000",
-      "game_title": "Jet Set Radio (2000)",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sega/dreamcast/games/reviews/7238.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 34109,
-      "game_slug": "left-4-dead-2",
-      "game_title": "Left 4 Dead 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/212980/left-4-dead-2",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
+      "page_title": "Review: Halo for Xbox on GamePro.com."
     },
     {
       "review_id": 42804,
@@ -17740,308 +17187,11 @@
       "page_title": "PCWorld"
     },
     {
-      "review_id": 3664,
-      "game_slug": "littlebigplanet",
-      "game_title": "LittleBigPlanet",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/207471/littlebigplanet",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 4854,
-      "game_slug": "madden-nfl-2002",
-      "game_title": "Madden NFL 2002",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/16245.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 4143,
-      "game_slug": "madden-nfl-2003",
-      "game_title": "Madden NFL 2003",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/25642.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5062,
-      "game_slug": "madden-nfl-2004",
-      "game_title": "Madden NFL 2004",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/30710.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 34918,
-      "game_slug": "mario-kart-super-circuit",
-      "game_title": "Mario Kart: Super Circuit",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/gameboy_advance/games/reviews/16365.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 2849,
-      "game_slug": "mass-effect-2",
-      "game_title": "Mass Effect 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/213697/mass-effect-2",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 35079,
-      "game_slug": "metal-gear-metal-gear-2-solid-snake",
-      "game_title": "Metal Gear Solid 3: Snake Eater",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/39588.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5592,
-      "game_slug": "metal-gear-solid",
-      "game_title": "Metal Gear Solid",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/psx/games/reviews/236.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3405,
-      "game_slug": "metal-gear-solid-2-sons-of-liberty",
-      "game_title": "Metal Gear Solid 2: Sons of Liberty",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/18204.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5989,
-      "game_slug": "metal-gear-solid-3-subsistence",
-      "game_title": "Metal Gear Solid 3: Subsistence",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/52651.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 6142,
-      "game_slug": "metal-gear-solid-4-guns-of-the-patriots",
-      "game_title": "Metal Gear Solid 4: Guns of the Patriots",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps3/games/reviews/191668.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 1854,
-      "game_slug": "metroid-prime",
-      "game_title": "Metroid Prime",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/gamecube/games/reviews/27117.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 35871,
-      "game_slug": "minecraft",
-      "game_title": "Minecraft",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/225117/review-minecraft-pc",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 36626,
-      "game_slug": "nba-2k1",
-      "game_title": "NBA 2K1",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sega/dreamcast/games/reviews/7202.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 2190,
-      "game_slug": "nfl-2k1",
-      "game_title": "NFL 2K1",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sega/dreamcast/games/reviews/6644.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 36684,
-      "game_slug": "nfl-2k3",
-      "game_title": "NFL 2K3",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox/games/reviews/25643.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 36710,
-      "game_slug": "nhl-2002",
-      "game_title": "NHL 2002",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/16991.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5559,
-      "game_slug": "ninja-gaiden-black",
-      "game_title": "Ninja Gaiden Black",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox/games/reviews/48545.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
       "review_id": 52139,
       "game_slug": "okami",
       "game_title": "Okami",
       "outlet_slug": "gamepro",
       "url": "https://gamepro.com/sony/ps2/games/reviews/79806.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 37382,
-      "game_slug": "paper-mario",
-      "game_title": "Paper Mario",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/n64/games/reviews/11047.shtml",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 700,
-      "game_slug": "perfect-dark-2000",
-      "game_title": "Perfect Dark (2000)",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/n64/games/reviews/5657.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 4386,
-      "game_slug": "portal-2",
-      "game_title": "Portal 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/218924/review-portal-2",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 38079,
-      "game_slug": "prince-of-persia-the-sands-of-time",
-      "game_title": "Prince of Persia: The Sands of Time",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/31633.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 38114,
-      "game_slug": "pro-evolution-soccer-2",
-      "game_title": "Pro Evolution Soccer 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/28615.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 38174,
-      "game_slug": "quake-iii-arena-1999",
-      "game_title": "Quake III Arena",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sega/dreamcast/games/reviews/7165.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 4287,
-      "game_slug": "red-dead-redemption",
-      "game_title": "Red Dead Redemption",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/215190/red-dead-redemption",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 2580,
-      "game_slug": "resident-evil-4-2005",
-      "game_title": "Resident Evil 4 (2005)",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/gamecube/games/reviews/41028.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 38192,
-      "game_slug": "rock-band-3",
-      "game_title": "Rock Band 3",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/217042/rock-band-3",
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
@@ -18059,48 +17209,15 @@
       "page_title": "PCWorld"
     },
     {
-      "review_id": 6414,
-      "game_slug": "sid-meiers-civilization-iv",
-      "game_title": "Sid Meier's Civilization IV",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/computer/pc/games/reviews/50056.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 19636,
-      "game_slug": "sonic-adventure",
-      "game_title": "Sonic Adventure",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/216655/sonic-adventure",
-      "our_score": 40.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 15231,
-      "game_slug": "sonic-adventure-2",
-      "game_title": "Sonic Adventure 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/gamecube/games/reviews/20581.shtml",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
       "review_id": 223,
       "game_slug": "soulcalibur",
       "game_title": "SoulCalibur",
       "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sega/dreamcast/games/reviews/1709.shtml",
+      "url": "https://web.archive.org/web/20070609174425/http://www.gamepro.com:80/sega/dreamcast/games/reviews/1709.shtml",
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "PCWorld"
+      "page_title": "Review: Soul Calibur for Dreamcast on Gamepro.com."
     },
     {
       "review_id": 38836,
@@ -18147,17 +17264,6 @@
       "page_title": "PCWorld"
     },
     {
-      "review_id": 6359,
-      "game_slug": "star-wars-knights-of-the-old-republic",
-      "game_title": "Star Wars: Knights of the Old Republic",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox/games/reviews/30205.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
       "review_id": 39628,
       "game_slug": "starcraft-ii-wings-of-liberty",
       "game_title": "Starcraft II: Wings of Liberty",
@@ -18180,177 +17286,12 @@
       "page_title": "PCWorld"
     },
     {
-      "review_id": 5667,
-      "game_slug": "super-mario-advance-4-super-mario-bros-3",
-      "game_title": "Super Mario Advance 4: Super Mario Bros. 3",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/gameboy_advance/games/reviews/31438.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 409,
-      "game_slug": "super-mario-galaxy",
-      "game_title": "Super Mario Galaxy",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/wii/games/reviews/144948.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 317,
-      "game_slug": "super-mario-galaxy-2",
-      "game_title": "Super Mario Galaxy 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/215237/super-mario-galaxy-2",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 6473,
-      "game_slug": "super-smash-bros-brawl",
-      "game_title": "Super Smash Bros. Brawl",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/wii/games/reviews/166469.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 15523,
-      "game_slug": "system-shock-2",
-      "game_title": "System Shock 2",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/computer/pc/games/reviews/1486.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 2752,
-      "game_slug": "tekken-3",
-      "game_title": "Tekken 3",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/psx/games/reviews/207.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 5245,
-      "game_slug": "the-elder-scrolls-iv-oblivion",
-      "game_title": "The Elder Scrolls IV: Oblivion",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox360/games/reviews/52857.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3055,
-      "game_slug": "the-elder-scrolls-v-skyrim",
-      "game_title": "The Elder Scrolls V: Skyrim",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/224812/review-the-elder-scrolls-v-skyrim-360",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3902,
-      "game_slug": "the-legend-of-zelda-a-link-to-the-past-four-swords",
-      "game_title": "The Legend of Zelda: A Link to the Past / Four Swords",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/gameboy_advance/games/reviews/27432.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3951,
-      "game_slug": "the-legend-of-zelda-majoras-mask",
-      "game_title": "The Legend of Zelda: Majora's Mask",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/n64/games/reviews/7186.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 206,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time",
-      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
-      "outlet_slug": "gamepro",
-      "url": "https://web.archive.org/web/20080705035405/http://www.gamepro.com/nintendo/n64/games/reviews/121.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Review: Legend of Zelda: Ocarina of Time for N64 on Gamepro.com."
-    },
-    {
-      "review_id": 5023,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time-3d",
-      "game_title": "The Legend of Zelda: Ocarina of Time 3D",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/220489/review-the-legend-of-zelda-ocarina-of-time-3d",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
       "review_id": 41143,
       "game_slug": "the-legend-of-zelda-skyward-sword",
       "game_title": "The Legend of Zelda: Skyward Sword",
       "outlet_slug": "gamepro",
       "url": "https://gamepro.com/article/reviews/224851/review-the-legend-of-zelda-skyward-sword-wii",
       "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 3324,
-      "game_slug": "the-legend-of-zelda-the-wind-waker",
-      "game_title": "The Legend of Zelda: The Wind Waker",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/gamecube/games/reviews/28620.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 4067,
-      "game_slug": "the-legend-of-zelda-twilight-princess",
-      "game_title": "The Legend of Zelda: Twilight Princess",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/nintendo/wii/games/reviews/87108.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 2696,
-      "game_slug": "the-orange-box",
-      "game_title": "The Orange Box",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox360/games/reviews/139449.shtml",
-      "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "PCWorld"
@@ -18367,55 +17308,11 @@
       "page_title": "PCWorld"
     },
     {
-      "review_id": 5733,
-      "game_slug": "tom-clancys-splinter-cell-chaos-theory",
-      "game_title": "Tom Clancy's Splinter Cell: Chaos Theory",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/microsoft/xbox/games/reviews/43729.shtml",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
       "review_id": 41555,
       "game_slug": "tom-clancys-splinter-cell-pandora-tomorrow",
       "game_title": "Tom Clancy's Splinter Cell: Pandora Tomorrow",
       "outlet_slug": "gamepro",
       "url": "https://gamepro.com/microsoft/xbox/games/reviews/34729.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 659,
-      "game_slug": "tony-hawks-pro-skater-3",
-      "game_title": "Tony Hawk's Pro Skater 3",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/17700.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 4722,
-      "game_slug": "tony-hawks-pro-skater-4",
-      "game_title": "Tony Hawk's Pro Skater 4",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/26829.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 2406,
-      "game_slug": "uncharted-2-among-thieves",
-      "game_title": "Uncharted 2: Among Thieves",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/article/reviews/212273/uncharted-2-among-thieves",
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
@@ -18449,17 +17346,6 @@
       "game_title": "Viewtiful Joe",
       "outlet_slug": "gamepro",
       "url": "https://gamepro.com/nintendo/gamecube/games/reviews/31290.shtml",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PCWorld"
-    },
-    {
-      "review_id": 6422,
-      "game_slug": "virtua-fighter-4",
-      "game_title": "Virtua Fighter 4",
-      "outlet_slug": "gamepro",
-      "url": "https://gamepro.com/sony/ps2/games/reviews/21740.shtml",
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
@@ -25143,17 +24029,6 @@
       "page_title": "Industria II review for PC - Gaming Age"
     },
     {
-      "review_id": 49662,
-      "game_slug": "scarf-2021",
-      "game_title": "Scarf (2021)",
-      "outlet_slug": "gaming-age",
-      "url": "https://gaming-age.com/2023/07/scarf-review-for-playstation-xbox-pc",
-      "our_score": 50.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Scarf review for PlayStation, Xbox, PC - Gaming Age"
-    },
-    {
       "review_id": 208,
       "game_slug": "the-legend-of-zelda-ocarina-of-time",
       "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
@@ -25163,17 +24038,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Gaming Age - Page Not Found"
-    },
-    {
-      "review_id": 771,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time-2026",
-      "game_title": "The Legend of Zelda: Ocarina of Time (2026)",
-      "outlet_slug": "gaming-age",
-      "url": "https://gaming-age.com/2026/11/the-legend-of-zelda-ocarina-of-time-review-for-nintendo-switch-2",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Legend of Zelda: Ocarina of Time review for Nintendo Switch 2 - Gaming Age"
     },
     {
       "review_id": 7889,
@@ -32128,17 +30992,6 @@
       "page_title": "\u300e\u7d05\u306e\u7802\u6f20\u300f\u30ec\u30d3\u30e5\u30fc \u8352\u524a\u308a\u3060\u304c\u3001200\u6642\u9593\u30d7\u30ec\u30a4\u3057\u3066\u3082\u5e95\u306e\u898b\u3048\u306a\u3044\u5727\u5012\u7684\u30dc\u30ea\u30e5\u30fc\u30e0\u306e\u5192\u967a\u3068\u30b9\u30ed\u30fc\u30e9\u30a4\u30d5\u304c\u5f85\u3064\u6b32\u5f35\u308a\u306a\u30aa\u30fc\u30d7\u30f3\u30ef\u30fc\u30eb\u30c9"
     },
     {
-      "review_id": 20786,
-      "game_slug": "crusader-kings-iii",
-      "game_title": "Crusader Kings III",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/crusader-kings-3-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Crusader Kings 3 Review - IGN"
-    },
-    {
       "review_id": 23040,
       "game_slug": "cyberpunk-2077",
       "game_title": "Cyberpunk 2077",
@@ -32181,17 +31034,6 @@
       "page_score": 9.0,
       "reason": "score_mismatch",
       "page_title": "An\u00e1lisis de Dark Souls Remastered para PS4, One y PC"
-    },
-    {
-      "review_id": 16645,
-      "game_slug": "dark-souls-iii",
-      "game_title": "Dark Souls III",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/04/04/dark-souls-3-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dark Souls 3 Review - IGN"
     },
     {
       "review_id": 26128,
@@ -32302,28 +31144,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-    },
-    {
-      "review_id": 27041,
-      "game_slug": "diablo-iv",
-      "game_title": "Diablo IV",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/diablo-4-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Diablo 4 Review - IGN"
-    },
-    {
-      "review_id": 19481,
-      "game_slug": "divinity-original-sin-ii",
-      "game_title": "Divinity: Original Sin II",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/09/21/divinity-original-sin-2-review",
-      "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Divinity: Original Sin 2 Review - IGN"
     },
     {
       "review_id": 18939,
@@ -32733,17 +31553,6 @@
       "page_title": "\u300e\u30b0\u30e9\u30f3\u30c9\u30fb\u30bb\u30d5\u30c8\u30fb\u30aa\u30fc\u30c8VI\u300f\u30ec\u30d3\u30e5\u30fc \u985e\u3092\u898b\u306a\u3044\u30ea\u30a2\u30ea\u30c6\u30a3\u306b\u5727\u5012\u3055\u308c\u308b\u3001\u73fe\u4ee3\u306e\u30a2\u30e1\u30ea\u30ab\u30f3\u30fb\u30cb\u30e5\u30fc\u30b7\u30cd\u30de"
     },
     {
-      "review_id": 84,
-      "game_slug": "grand-theft-auto-vi",
-      "game_title": "Grand Theft Auto VI",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/grand-theft-auto-vi-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "GTA 6 Review: One of the Most Impressive Video Games Ever Made, Nonstop Astonishing Across Its Unbelievably Detailed World"
-    },
-    {
       "review_id": 3623,
       "game_slug": "grand-theft-auto-vice-city",
       "game_title": "Grand Theft Auto: Vice City",
@@ -32764,17 +31573,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-    },
-    {
-      "review_id": 4164,
-      "game_slug": "hades-ii",
-      "game_title": "Hades II",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/hades-2-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Hades 2 Review - IGN"
     },
     {
       "review_id": 3145,
@@ -32896,94 +31694,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Marvel's The Punisher: \"The Judas Goat\" Review - IGN"
-    },
-    {
-      "review_id": 33777,
-      "game_slug": "kingdom-come-deliverance-ii",
-      "game_title": "Kingdom Come: Deliverance II",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/kingdom-come-deliverance-2/212573/review/analisis-de-kingdom-come-deliverance-2-un-rpg-de-los-que-no-se-olvidan",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "An\u00e1lisis de Kingdom Come Deliverance 2 - Un RPG de los que no se olvidan"
-    },
-    {
-      "review_id": 33687,
-      "game_slug": "kingdom-come-deliverance-ii",
-      "game_title": "Kingdom Come: Deliverance II",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/kingdom-come-deliverance-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Kingdom Come: Deliverance 2 Review - IGN"
-    },
-    {
-      "review_id": 33718,
-      "game_slug": "kingdom-come-deliverance-ii",
-      "game_title": "Kingdom Come: Deliverance II",
-      "outlet_slug": "ign",
-      "url": "https://fr.ign.com/kingdom-come-deliverance-2/74042/review/test-kingdom-come-deliverance-2-une-vision-unique-du-rpg",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Test Kingdom Come Deliverance 2, une vision unique du RPG"
-    },
-    {
-      "review_id": 33946,
-      "game_slug": "kingdom-hearts-hd-2-8-final-chapter-prologue",
-      "game_title": "Kingdom Hearts HD 2.8 Final Chapter Prologue",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/kingdom-hearts-hd-ii-8/113736/kingdom-hearts-hd-ii8-final-chapter-prologue-analisis-para-ps4",
-      "our_score": 78.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Kingdom Hearts HD II.8 - Final Chapter Prologue. An\u00e1lisis para PS4"
-    },
-    {
-      "review_id": 54887,
-      "game_slug": "kingdom-hearts-hd-2-8-final-chapter-prologue",
-      "game_title": "Kingdom Hearts HD 2.8 Final Chapter Prologue",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/kingdom-hearts-ii8-final-chapter-prologue/113736/review/kingdom-hearts-hd-ii8-final-chapter-prologue-analisis-para-p",
-      "our_score": 78.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Kingdom Hearts HD II.8 - Final Chapter Prologue. An\u00e1lisis para PS4"
-    },
-    {
-      "review_id": 34045,
-      "game_slug": "kingdom-hearts-iii-re-mind-dlc",
-      "game_title": "Kingdom Hearts III - Re Mind",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/kingdom-hearts-3-re-mind/160015/analisis-del-dlc-kingdom-hearts-3-re-mind-para-ps4-y-xbox-one",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "An\u00e1lisis del DLC Kingdom Hearts 3: Re Mind para PS4 y Xbox One"
-    },
-    {
-      "review_id": 34048,
-      "game_slug": "kingdom-hearts-iii-re-mind-dlc",
-      "game_title": "Kingdom Hearts III - Re Mind",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/kingdom-hearts-3-re-mind-dlc-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Kingdom Hearts 3 Re Mind DLC Review - IGN"
-    },
-    {
-      "review_id": 54893,
-      "game_slug": "kingdom-hearts-iii-re-mind-dlc",
-      "game_title": "Kingdom Hearts III - Re Mind",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/kingdom-hearts-3-re-mind-ps4/160015/review/analisis-del-dlc-kingdom-hearts-3-re-mind-para-ps4-y-xbox-one",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "An\u00e1lisis del DLC Kingdom Hearts 3: Re Mind para PS4 y Xbox One"
     },
     {
       "review_id": 34108,
@@ -33569,17 +32279,6 @@
       "page_title": "\u81a8\u5927\u306a\u4f5c\u308a\u3053\u307f\u306e\u679c\u3066\u306b\u30ed\u30c3\u30af\u30b9\u30bf\u30fc\u304c\u76ee\u6307\u3057\u305f\u3082\u306e\u306f\uff1f\u300e\u30ec\u30c3\u30c9\u30fb\u30c7\u30c3\u30c9\u30fb\u30ea\u30c7\u30f3\u30d7\u30b7\u30e7\u30f32\u300f\u30ec\u30d3\u30e5\u30fc"
     },
     {
-      "review_id": 15417,
-      "game_slug": "remember-me-2013",
-      "game_title": "Remember Me (2013)",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/06/02/remember-me-review",
-      "our_score": 59.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Remember Me Review - IGN"
-    },
-    {
       "review_id": 2532,
       "game_slug": "resident-evil-4-2005",
       "game_title": "Resident Evil 4 (2005)",
@@ -33597,8 +32296,8 @@
       "outlet_slug": "ign",
       "url": "https://es.ign.com/resident-evil-4/107703/resident-evil-4-analisis-para-ps4-y-xbox-one",
       "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
+      "page_score": 95.0,
+      "reason": "score_mismatch",
       "page_title": "Resident Evil 4 - An\u00e1lisis para PS4 y Xbox One"
     },
     {
@@ -33608,8 +32307,8 @@
       "outlet_slug": "ign",
       "url": "https://es.ign.com/resident-evil-4-xbox-one/107703/review/resident-evil-4-analisis-para-ps4-y-xbox-one",
       "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
+      "page_score": 95.0,
+      "reason": "score_mismatch",
       "page_title": "Resident Evil 4 - An\u00e1lisis para PS4 y Xbox One"
     },
     {
@@ -33668,28 +32367,6 @@
       "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
-      "review_id": 38586,
-      "game_slug": "sid-meier-s-civilization-vi",
-      "game_title": "Sid Meier's Civilization VI",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/civilization-vi/110031/civilization-vi-analisis-para-pc",
-      "our_score": 89.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Civilization VI. An\u00e1lisis para PC"
-    },
-    {
-      "review_id": 55150,
-      "game_slug": "sid-meier-s-civilization-vi",
-      "game_title": "Sid Meier's Civilization VI",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/civilization-vi-pc/110031/review/civilization-vi-analisis-para-pc",
-      "our_score": 89.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Civilization VI. An\u00e1lisis para PC"
-    },
-    {
       "review_id": 38623,
       "game_slug": "sid-meier-s-railroads",
       "game_title": "Sid Meier's Railroads!",
@@ -33701,17 +32378,6 @@
       "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
-      "review_id": 14995,
-      "game_slug": "sid-meiers-civilization-beyond-earth",
-      "game_title": "Sid Meier's Civilization: Beyond Earth",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2014/10/23/civilization-beyond-earth-review",
-      "our_score": 79.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Civilization: Beyond Earth Review - IGN"
-    },
-    {
       "review_id": 6390,
       "game_slug": "sid-meiers-civilization-iv",
       "game_title": "Sid Meier's Civilization IV",
@@ -33721,17 +32387,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-    },
-    {
-      "review_id": 21687,
-      "game_slug": "sid-meiers-civilization-vii",
-      "game_title": "Sid Meier's Civilization VII",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/civilization-7-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Civilization 7 Review - IGN"
     },
     {
       "review_id": 15241,
@@ -34042,28 +32697,6 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
-      "review_id": 40795,
-      "game_slug": "the-forest",
-      "game_title": "The Forest (2014)",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/05/10/the-forest-review-2",
-      "our_score": 84.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Forest Review - IGN"
-    },
-    {
-      "review_id": 40850,
-      "game_slug": "the-last-of-us-part-ii",
-      "game_title": "The Last of Us Part II",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-last-of-us-part-2-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Last of Us Part 2 Review - IGN"
-    },
-    {
       "review_id": 40916,
       "game_slug": "the-last-of-us-part-ii",
       "game_title": "The Last of Us Part II",
@@ -34119,39 +32752,6 @@
       "page_title": "IGN Brasil"
     },
     {
-      "review_id": 189,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time",
-      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/1998/11/26/the-legend-of-zelda-ocarina-of-time-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Legend of Zelda: Ocarina of Time Review - IGN"
-    },
-    {
-      "review_id": 757,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time-2026",
-      "game_title": "The Legend of Zelda: Ocarina of Time (2026)",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/the-legend-of-zelda-ocarina-of-time-remake/235336/analisis-del-remake-de-the-legend-of-zelda-ocarina-of-time-regresa-uno-de-los-videojuegos-mas-import",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "An\u00e1lisis del remake de The Legend of Zelda: Ocarina of Time: regresa uno de los videojuegos m\u00e1s importantes de todos los tiempos"
-    },
-    {
-      "review_id": 774,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time-2026",
-      "game_title": "The Legend of Zelda: Ocarina of Time (2026)",
-      "outlet_slug": "ign",
-      "url": "https://fr.ign.com/the-legend-of-zelda-ocarina-of-time-1/93801/vous-navez-plus-aucune-excuse-pour-ne-pas-jouer-a-ocarina-of-time-notre-test-sur-switch-2",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Vous n\u2019avez plus aucune excuse pour ne pas jouer \u00e0 Ocarina of Time - notre test sur Switch 2"
-    },
-    {
       "review_id": 775,
       "game_slug": "the-legend-of-zelda-ocarina-of-time-2026",
       "game_title": "The Legend of Zelda: Ocarina of Time (2026)",
@@ -34161,17 +32761,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "\u300e\u30bc\u30eb\u30c0\u306e\u4f1d\u8aac \u6642\u306e\u30aa\u30ab\u30ea\u30ca\u300f\u30ec\u30d3\u30e5\u30fc \u50d5\u306f\u3053\u306e\u30b2\u30fc\u30e0\u3092\u30af\u30ea\u30a2\u3057\u305f\u304f\u306a\u304b\u3063\u305f"
-    },
-    {
-      "review_id": 822,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time-2026",
-      "game_title": "The Legend of Zelda: Ocarina of Time (2026)",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-legend-of-zelda-ocarina-of-time-review-remake",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Legend of Zelda: Ocarina of Time's Remake Is Both a Beautiful Retelling of a Legend and a Rich Adventure That Stands on Its Own - Review"
     },
     {
       "review_id": 4995,
@@ -34273,28 +32862,6 @@
       "page_title": "The Witcher 3 Review - IGN"
     },
     {
-      "review_id": 17315,
-      "game_slug": "tom-clancys-ghost-recon-wildlands",
-      "game_title": "Tom Clancy's Ghost Recon: Wildlands",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/03/09/ghost-recon-wildlands-review",
-      "our_score": 79.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Ghost Recon: Wildlands Review - IGN"
-    },
-    {
-      "review_id": 22840,
-      "game_slug": "tom-clancys-rainbow-six-siege",
-      "game_title": "Tom Clancy's Rainbow Six Siege",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/11/30/rainbow-six-siege-review",
-      "our_score": 79.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Rainbow Six Siege Review - IGN"
-    },
-    {
       "review_id": 41517,
       "game_slug": "tom-clancys-splinter-cell",
       "game_title": "Tom Clancy's Splinter Cell",
@@ -34359,50 +32926,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-    },
-    {
-      "review_id": 18410,
-      "game_slug": "total-war-warhammer-ii",
-      "game_title": "Total War: WARHAMMER II",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/total-war-warhammer-2/123725/total-war-warhammer-2-analisis-para-pc",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Total War: Warhammer 2. An\u00e1lisis para PC"
-    },
-    {
-      "review_id": 53909,
-      "game_slug": "total-war-warhammer-ii",
-      "game_title": "Total War: WARHAMMER II",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/total-war-warhammer-2-pc/123725/review/total-war-warhammer-2-analisis-para-pc",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Total War: Warhammer 2. An\u00e1lisis para PC"
-    },
-    {
-      "review_id": 20683,
-      "game_slug": "total-war-warhammer-iii",
-      "game_title": "Total War: WARHAMMER III",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/total-war-warhammer-3-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Total War: Warhammer 3 Single-Player Review - IGN"
-    },
-    {
-      "review_id": 20691,
-      "game_slug": "total-war-warhammer-iii",
-      "game_title": "Total War: WARHAMMER III",
-      "outlet_slug": "ign",
-      "url": "https://es.ign.com/total-war-warhammer-3/179603/review/analisis-de-total-war-warhammer-3-estrategia-de-altura-para-un-mas-y-mejor-en-toda-regla",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "An\u00e1lisis de Total War Warhammer 3: estrategia de altura para un m\u00e1s y mejor en toda regla"
     },
     {
       "review_id": 2459,
@@ -41335,199 +39858,12 @@
       "page_title": "La recensione di Warhammer: Vermintide II"
     },
     {
-      "review_id": 2363,
-      "game_slug": "bioshock",
-      "game_title": "BioShock",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=552719",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 24457,
-      "game_slug": "bioshock-2",
-      "game_title": "BioShock 2",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=555653",
-      "our_score": 84.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 5942,
-      "game_slug": "burnout-3-takedown",
-      "game_title": "Burnout 3: Takedown",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=47",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 5398,
-      "game_slug": "call-of-duty-4-modern-warfare",
-      "game_title": "Call of Duty 4: Modern Warfare",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=554086",
-      "our_score": 84.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 6140,
-      "game_slug": "call-of-duty-modern-warfare-2",
-      "game_title": "Call of Duty: Modern Warfare 2",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=555544",
-      "our_score": 78.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 24891,
-      "game_slug": "castle-crashers",
-      "game_title": "Castle Crashers",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=554924",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 14786,
-      "game_slug": "fallout-3",
-      "game_title": "Fallout 3",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=554709",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 31464,
-      "game_slug": "freedom-force-vs-the-3rd-reich",
-      "game_title": "Freedom Force vs The 3rd Reich",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=550579&PHPSESSID=c138542c2d27d1562f561fb85420ac67",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 5148,
-      "game_slug": "gears-of-war",
-      "game_title": "Gears of War",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=551193",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
       "review_id": 52527,
       "game_slug": "god-of-war-2005",
       "game_title": "God of War (2005)",
       "outlet_slug": "my-gamer",
       "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=550390",
       "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 32061,
-      "game_slug": "god-of-war-ii",
-      "game_title": "God of War II",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=552053",
-      "our_score": 84.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 32123,
-      "game_slug": "god-of-war-iii",
-      "game_title": "God of War III",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=555739",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 3592,
-      "game_slug": "grand-theft-auto-san-andreas",
-      "game_title": "Grand Theft Auto: San Andreas",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=85&PHPSESSID=c138542c2d27d1562f561fb85420ac67",
-      "our_score": 88.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 3146,
-      "game_slug": "half-life",
-      "game_title": "Half-Life",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=550248",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 2271,
-      "game_slug": "half-life-2",
-      "game_title": "Half-Life 2",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=69",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 55465,
-      "game_slug": "half-life-2-deathmatch",
-      "game_title": "Half-Life 2",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=69",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 3837,
-      "game_slug": "halo-2",
-      "game_title": "Halo 2",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?id=80&page=gameportal&mode=reviews&PHPSESSID=02f1870c50581d8f34a238892592a06e",
-      "our_score": 88.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 34151,
-      "game_slug": "left-4-dead-2",
-      "game_title": "Left 4 Dead 2",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=555406",
-      "our_score": 84.0,
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
@@ -41544,78 +39880,12 @@
       "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
     },
     {
-      "review_id": 2844,
-      "game_slug": "mass-effect-2",
-      "game_title": "Mass Effect 2",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=555607",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 35118,
-      "game_slug": "metal-gear-metal-gear-2-solid-snake",
-      "game_title": "Metal Gear Solid 3: Snake Eater",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=240459",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 6010,
-      "game_slug": "metal-gear-solid-3-subsistence",
-      "game_title": "Metal Gear Solid 3: Subsistence",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=551139",
-      "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 5580,
-      "game_slug": "ninja-gaiden-black",
-      "game_title": "Ninja Gaiden Black",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=551404",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
       "review_id": 52153,
       "game_slug": "okami",
       "game_title": "Okami",
       "outlet_slug": "my-gamer",
       "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=551834",
       "our_score": 98.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 4367,
-      "game_slug": "red-dead-redemption",
-      "game_title": "Red Dead Redemption",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=555690",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 2550,
-      "game_slug": "resident-evil-4-2005",
-      "game_title": "Resident Evil 4 (2005)",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?id=127&page=gameportal&mode=reviews",
-      "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
@@ -41643,28 +39913,6 @@
       "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
     },
     {
-      "review_id": 6401,
-      "game_slug": "sid-meiers-civilization-iv",
-      "game_title": "Sid Meier's Civilization IV",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=551016",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 19635,
-      "game_slug": "sonic-adventure",
-      "game_title": "Sonic Adventure",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=555907",
-      "our_score": 48.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
       "review_id": 39915,
       "game_slug": "street-fighter-iv",
       "game_title": "Street Fighter IV",
@@ -41676,78 +39924,12 @@
       "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
     },
     {
-      "review_id": 473,
-      "game_slug": "super-mario-galaxy",
-      "game_title": "Super Mario Galaxy",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=552506",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 5203,
-      "game_slug": "the-elder-scrolls-iv-oblivion",
-      "game_title": "The Elder Scrolls IV: Oblivion",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=552010",
-      "our_score": 98.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 3923,
-      "game_slug": "the-legend-of-zelda-a-link-to-the-past-four-swords",
-      "game_title": "The Legend of Zelda: A Link to the Past / Four Swords",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=324&PHPSESSID=c138542c2d27d1562f561fb85420ac67",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 209,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time",
-      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
-      "outlet_slug": "my-gamer",
-      "url": "https://web.archive.org/web/20090418161643/http://www.mygamer.com/index.php?page=gameportal&mode=reviews&id=157987",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Mygamer.com :: The Legend of Zelda: Ocarina of Time on Nintendo 64"
-    },
-    {
-      "review_id": 4105,
-      "game_slug": "the-legend-of-zelda-twilight-princess",
-      "game_title": "The Legend of Zelda: Twilight Princess",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=552496",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
       "review_id": 41661,
       "game_slug": "total-war-rome",
       "game_title": "Rome: Total War",
       "outlet_slug": "my-gamer",
       "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=90&PHPSESSID=c138542c2d27d1562f561fb85420ac67",
       "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
-    },
-    {
-      "review_id": 2458,
-      "game_slug": "uncharted-2-among-thieves",
-      "game_title": "Uncharted 2: Among Thieves",
-      "outlet_slug": "my-gamer",
-      "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=555680",
-      "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "MyGamer : Video Game News, Reviews, Streams & Discussion"
@@ -42785,17 +40967,6 @@
       "page_score": 85.0,
       "reason": "score_mismatch",
       "page_title": "Review: Paladins: Champions of the Realm (Switch)"
-    },
-    {
-      "review_id": 52579,
-      "game_slug": "resident-evil-4",
-      "game_title": "Resident Evil 4 (2023)",
-      "outlet_slug": "nintendojo",
-      "url": "https://nintendojo.com/reviews/review-resident-evil-4-switch-2",
-      "our_score": 91.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Review: Resident Evil 4 (Switch 2)"
     },
     {
       "review_id": 48647,

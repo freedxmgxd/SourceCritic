@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-21T21:14:29Z",
+  "updated_at": "2026-12-03T00:13:51Z",
   "outlets": {
     "but-why-tho": {
       "slug": "but-why-tho",
@@ -993,7 +993,9 @@
       "slug": "ign",
       "name": "IGN",
       "homepage": "https://www.ign.com/",
-      "review_index_urls": [],
+      "review_index_urls": [
+        "https://www.ign.com/rss/sitemap-articles.xml"
+      ],
       "scrape_adapter": "custom:ign",
       "scale": "0-100",
       "discovered_via": [
@@ -1809,7 +1811,7 @@
     "gameblog": {
       "slug": "gameblog",
       "name": "Gameblog",
-      "homepage": null,
+      "homepage": "https://gameblog.fr/jeu-video/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -1851,7 +1853,7 @@
     "the-outerhaven-productions": {
       "slug": "the-outerhaven-productions",
       "name": "The Outerhaven Productions",
-      "homepage": null,
+      "homepage": "https://theouterhaven.net/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -1906,7 +1908,7 @@
     "oyungezer-online": {
       "slug": "oyungezer-online",
       "name": "Oyungezer Online",
-      "homepage": null,
+      "homepage": "https://oyungezer.com.tr/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -2325,9 +2327,10 @@
         "https://oldpcgaming.net/the-adrenaline-vault-archive/"
       ],
       "scrape_adapter": "custom:adrenaline-vault",
-      "scale": "0-5",
+      "scale": "0-100",
       "discovered_via": [
-        "seed"
+        "seed",
+        "outlet-adapters"
       ],
       "status": "archive",
       "last_scraped_at": null
@@ -3466,7 +3469,7 @@
     "acegamez": {
       "slug": "acegamez",
       "name": "AceGamez",
-      "homepage": null,
+      "homepage": "https://www.acegamez.co.uk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -5603,7 +5606,7 @@
     "ragequit-gr": {
       "slug": "ragequit-gr",
       "name": "RageQuit.GR",
-      "homepage": null,
+      "homepage": "https://ragequit.gr/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -6140,7 +6143,7 @@
     "generacion-xbox": {
       "slug": "generacion-xbox",
       "name": "Generación Xbox",
-      "homepage": null,
+      "homepage": "https://generacionxbox.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -7333,7 +7336,7 @@
     "frictionless-insight": {
       "slug": "frictionless-insight",
       "name": "Frictionless Insight",
-      "homepage": null,
+      "homepage": "https://frictionlessinsight.com/archives/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -7489,7 +7492,7 @@
     "computer-gaming-world": {
       "slug": "computer-gaming-world",
       "name": "Computer Gaming World",
-      "homepage": null,
+      "homepage": "https://cgw.1up.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -7897,7 +7900,7 @@
     "play": {
       "slug": "play",
       "name": "PLAY",
-      "homepage": null,
+      "homepage": "https://play-mag.co.uk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -9467,7 +9470,7 @@
     "xgn-nl": {
       "slug": "xgn-nl",
       "name": "XGN.nl",
-      "homepage": null,
+      "homepage": "https://xgn.nl/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -10159,7 +10162,7 @@
     "games-tm": {
       "slug": "games-tm",
       "name": "games™",
-      "homepage": null,
+      "homepage": "https://gamestm.co.uk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -11046,7 +11049,7 @@
     "gamer-no": {
       "slug": "gamer-no",
       "name": "Gamer.no",
-      "homepage": null,
+      "homepage": "https://www.gamer.no/artikler/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -12879,7 +12882,7 @@
     "gameover-gr": {
       "slug": "gameover-gr",
       "name": "GameOver.gr",
-      "homepage": null,
+      "homepage": "https://gameover.gr/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -12895,7 +12898,7 @@
     "rogerebert-com": {
       "slug": "rogerebert-com",
       "name": "RogerEbert.com",
-      "homepage": null,
+      "homepage": "https://rogerebert.com/video-games/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -12911,7 +12914,7 @@
     "spilstr-m": {
       "slug": "spilstr-m",
       "name": "Spilstrøm",
-      "homepage": null,
+      "homepage": "https://www.spilstrom.dk/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -12927,7 +12930,7 @@
     "uagna-it": {
       "slug": "uagna-it",
       "name": "Uagna.it",
-      "homepage": null,
+      "homepage": "https://uagna.it/videogiochi/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -12959,7 +12962,7 @@
     "games-cz": {
       "slug": "games-cz",
       "name": "Games.cz",
-      "homepage": null,
+      "homepage": "https://games.tiscali.cz/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -12975,7 +12978,7 @@
     "julien-chi-ze": {
       "slug": "julien-chi-ze",
       "name": "Julien Chièze",
-      "homepage": null,
+      "homepage": "https://julienchieze.com/posts/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -12991,7 +12994,7 @@
     "4p-de": {
       "slug": "4p-de",
       "name": "4P.de",
-      "homepage": null,
+      "homepage": "https://4players.de/4players.php/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13007,7 +13010,7 @@
     "jeuxvideo-com": {
       "slug": "jeuxvideo-com",
       "name": "Jeuxvideo.com",
-      "homepage": null,
+      "homepage": "https://www.jeuxvideo.com/test/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13023,7 +13026,7 @@
     "totalgames-net": {
       "slug": "totalgames-net",
       "name": "TotalGames.net",
-      "homepage": null,
+      "homepage": "https://totalgames.net/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13055,7 +13058,7 @@
     "gamer-nl": {
       "slug": "gamer-nl",
       "name": "Gamer.nl",
-      "homepage": null,
+      "homepage": "https://gamer.nl/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13071,7 +13074,7 @@
     "level7-nu": {
       "slug": "level7-nu",
       "name": "Level7.nu",
-      "homepage": null,
+      "homepage": "https://level7.nu/texter/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13087,7 +13090,7 @@
     "gamer-2-0": {
       "slug": "gamer-2-0",
       "name": "Gamer 2.0",
-      "homepage": null,
+      "homepage": "https://gamer20.com/gamehub/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13103,7 +13106,7 @@
     "play-tm": {
       "slug": "play-tm",
       "name": "Play.tm",
-      "homepage": null,
+      "homepage": "https://play.tm/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13119,7 +13122,7 @@
     "videogameszone-de": {
       "slug": "videogameszone-de",
       "name": "Videogameszone.de",
-      "homepage": null,
+      "homepage": "https://videogameszone.de/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13135,7 +13138,7 @@
     "insidegamer-nl": {
       "slug": "insidegamer-nl",
       "name": "InsideGamer.nl",
-      "homepage": null,
+      "homepage": "https://insidegamer.nl/recensies/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13151,7 +13154,7 @@
     "gamers-at": {
       "slug": "gamers-at",
       "name": "Gamers.at",
-      "homepage": null,
+      "homepage": "https://gamers.at/articles/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13167,7 +13170,7 @@
     "let-s-play-video-games": {
       "slug": "let-s-play-video-games",
       "name": "Let's Play Video Games",
-      "homepage": null,
+      "homepage": "https://letsplayvideogames.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13199,7 +13202,7 @@
     "what-s-it-like": {
       "slug": "what-s-it-like",
       "name": "What's It Like?",
-      "homepage": null,
+      "homepage": "https://whatsitlike.com.au/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13215,7 +13218,7 @@
     "playground-ru": {
       "slug": "playground-ru",
       "name": "PlayGround.ru",
-      "homepage": null,
+      "homepage": "https://playground.ru/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13231,7 +13234,7 @@
     "gamer-s-pulse": {
       "slug": "gamer-s-pulse",
       "name": "Gamer's Pulse",
-      "homepage": null,
+      "homepage": "https://gamerspulse.com/modules.php/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13247,7 +13250,7 @@
     "gamer-tv": {
       "slug": "gamer-tv",
       "name": "Gamer.tv",
-      "homepage": null,
+      "homepage": "https://gamer.tv/page/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13263,7 +13266,7 @@
     "gamer-s-hell": {
       "slug": "gamer-s-hell",
       "name": "Gamer's Hell",
-      "homepage": null,
+      "homepage": "https://gamershell.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13295,7 +13298,7 @@
     "gamesvillage-it": {
       "slug": "gamesvillage-it",
       "name": "GamesVillage.it",
-      "homepage": null,
+      "homepage": "https://gamesvillage.it/videogiochi/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -13361,7 +13364,7 @@
     "ign-nordic": {
       "slug": "ign-nordic",
       "name": "IGN Sweden",
-      "homepage": null,
+      "homepage": "https://se.ign.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
