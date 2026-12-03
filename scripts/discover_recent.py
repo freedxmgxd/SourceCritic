@@ -137,6 +137,8 @@ def slug_hit(url: str, game: dict) -> bool:
     """The article path contains this game's slug, not a longer edition slug."""
     path = urllib.parse.urlparse(url).path.lower()
     slugs = [slugify(game["title"])]
+    if game.get("slug"):
+        slugs.append(game["slug"])
     slugs.extend(slugify(alias) for alias in game.get("aliases") or [])
     for slug in slugs:
         if slug and re.search(rf"(^|/){re.escape(slug)}(/|$|-review)", path):
@@ -530,9 +532,23 @@ def repair_seed_text(path: Path) -> None:
 
 
 def store_games(con: sqlite3.Connection, games: list[dict]) -> None:
+    from game_identity import find_canonical_game, list_db_games, load_catalog_igdb_index
+
     relax_review_uniqueness(con)
+    catalog_igdb = load_catalog_igdb_index()
     for game in games:
-        slug = slugify(game["title"])
+        existing = list_db_games(con)
+        for row in existing:
+            for igdb_id, slug in catalog_igdb.items():
+                if slug == row["slug"]:
+                    row["igdb_id"] = igdb_id
+        hit = find_canonical_game(
+            existing,
+            title=game.get("title"),
+            igdb_id=game.get("igdb_id"),
+            catalog_igdb=catalog_igdb,
+        )
+        slug = hit["slug"] if hit is not None else slugify(game["title"])
         year = None
         if game.get("released_on"):
             year = int(game["released_on"][:4])
@@ -540,14 +556,14 @@ def store_games(con: sqlite3.Connection, games: list[dict]) -> None:
         synopsis = game.get("summary")
         con.execute(
             """INSERT INTO games (slug, title, release_year, platforms, synopsis, review_count, released_on)
-               VALUES (?, ?, ?, ?, ?, 0, ?)
+               VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?)
                ON CONFLICT(slug) DO UPDATE SET
-                 title=excluded.title,
-                 release_year=COALESCE(excluded.release_year, games.release_year),
-                 platforms=COALESCE(excluded.platforms, games.platforms),
-                 synopsis=COALESCE(excluded.synopsis, games.synopsis),
-                 released_on=COALESCE(excluded.released_on, games.released_on)""",
-            (slug, game["title"], year, platforms, synopsis, game.get("released_on")),
+                 title=COALESCE(games.title, excluded.title),
+                 release_year=COALESCE(games.release_year, excluded.release_year),
+                 platforms=COALESCE(games.platforms, excluded.platforms),
+                 synopsis=COALESCE(games.synopsis, excluded.synopsis),
+                 released_on=COALESCE(games.released_on, excluded.released_on)""",
+            (slug, game["title"], year, platforms, synopsis, slug, game.get("released_on")),
         )
         for review in game["reviews"]:
             upsert_review(con, slug, review)
@@ -555,14 +571,38 @@ def store_games(con: sqlite3.Connection, games: list[dict]) -> None:
 
 
 def remember_catalog(games: list[dict]) -> None:
+    from game_identity import find_canonical_game, load_catalog_igdb_index
+
     if not CATALOG_PATH.exists():
         return
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     rows = catalog.setdefault("games", {})
+    catalog_igdb = load_catalog_igdb_index()
+    active = [
+        {
+            "slug": entry.get("slug") or slug,
+            "title": entry.get("title") or "",
+            "aliases": entry.get("aliases") or [],
+            "igdb_id": entry.get("igdb_id"),
+        }
+        for slug, entry in rows.items()
+        if isinstance(entry, dict)
+        and entry.get("status") != "merged_into"
+        and not entry.get("merged_into")
+    ]
     changed = False
     for game in games:
-        slug = slugify(game["title"])
-        if slug in rows:
+        hit = find_canonical_game(
+            active,
+            title=game.get("title"),
+            igdb_id=game.get("igdb_id"),
+            catalog_igdb=catalog_igdb,
+        )
+        slug = hit["slug"] if hit is not None else slugify(game["title"])
+        if slug in rows and rows[slug].get("status") != "merged_into":
+            if game.get("igdb_id") is not None and rows[slug].get("igdb_id") is None:
+                rows[slug]["igdb_id"] = game["igdb_id"]
+                changed = True
             continue
         rows[slug] = {
             "slug": slug,
@@ -573,6 +613,9 @@ def remember_catalog(games: list[dict]) -> None:
             "status": "active",
             "release_year": int(game["released_on"][:4]) if game.get("released_on") else None,
         }
+        if game.get("igdb_id") is not None:
+            rows[slug]["igdb_id"] = game["igdb_id"]
+        active.append(rows[slug])
         changed = True
     if changed:
         catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

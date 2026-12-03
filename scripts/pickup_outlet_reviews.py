@@ -43,7 +43,6 @@ from collect import (  # noqa: E402
 from dedupe_reviews import dedupe_database, relax_review_uniqueness, upsert_review  # noqa: E402
 from discover_recent import (  # noqa: E402
     author_name,
-    collapse_words,
     ensure_column,
     fetch_igdb_window,
     igdb_token,
@@ -51,8 +50,15 @@ from discover_recent import (  # noqa: E402
     reviewed_title,
     same_game,
     slug_hit,
-    slugify,
     today_utc,
+)
+from game_identity import (  # noqa: E402
+    find_canonical_game,
+    list_db_games,
+    load_catalog_igdb_index,
+    merge_duplicate_games,
+    slugify,
+    title_match_keys,
 )
 
 DATA = ROOT / "data"
@@ -187,8 +193,27 @@ def ensure_catalog_game(slug: str, game: dict, via: str) -> None:
         return
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     rows = catalog.setdefault("games", {})
-    if slug in rows:
+    existing = rows.get(slug)
+    if existing and existing.get("status") != "merged_into" and not existing.get("merged_into"):
+        if game.get("igdb_id") is not None and existing.get("igdb_id") is None:
+            existing["igdb_id"] = game["igdb_id"]
+            catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            CATALOG_PATH.write_text(
+                json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
         return
+    # Follow merges so a stale slug does not reopen a duplicate page.
+    if existing and existing.get("merged_into"):
+        slug = existing["merged_into"]
+        existing = rows.get(slug)
+        if existing and existing.get("status") != "merged_into":
+            if game.get("igdb_id") is not None and existing.get("igdb_id") is None:
+                existing["igdb_id"] = game["igdb_id"]
+                catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                CATALOG_PATH.write_text(
+                    json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+                )
+            return
     rows[slug] = {
         "slug": slug,
         "title": game["title"],
@@ -204,8 +229,45 @@ def ensure_catalog_game(slug: str, game: dict, via: str) -> None:
     CATALOG_PATH.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def upsert_calendar_game(con: sqlite3.Connection, game: dict, cover_path: str | None) -> None:
-    slug = slugify(game["title"])
+def resolve_game_slug(
+    con: sqlite3.Connection,
+    game: dict,
+    *,
+    versions: dict[str, str] | None = None,
+) -> tuple[str, bool]:
+    """Return (canonical_slug, already_existed). Never invent a second page for the same game."""
+    catalog_igdb = load_catalog_igdb_index()
+    db_games = list_db_games(con)
+    for row in db_games:
+        for igdb_id, slug in catalog_igdb.items():
+            if slug == row["slug"]:
+                row["igdb_id"] = igdb_id
+    igdb_id = game.get("igdb_id")
+    try:
+        igdb_int = int(igdb_id) if igdb_id is not None else None
+    except (TypeError, ValueError):
+        igdb_int = None
+    hit = find_canonical_game(
+        db_games,
+        title=game.get("title"),
+        igdb_id=igdb_int,
+        slug_hint=game.get("slug"),
+        versions=versions,
+        catalog_igdb=catalog_igdb,
+    )
+    if hit is not None:
+        return hit["slug"], True
+    return slugify(game.get("title") or game.get("slug") or "game"), False
+
+
+def upsert_calendar_game(
+    con: sqlite3.Connection,
+    game: dict,
+    cover_path: str | None,
+    *,
+    versions: dict[str, str] | None = None,
+) -> str:
+    slug, _existed = resolve_game_slug(con, game, versions=versions)
     year = int(game["released_on"][:4]) if game.get("released_on") else None
     platforms = json.dumps(game.get("platforms") or [])
     synopsis = game.get("summary")
@@ -213,14 +275,15 @@ def upsert_calendar_game(con: sqlite3.Connection, game: dict, cover_path: str | 
         """INSERT INTO games (slug, title, release_year, platforms, synopsis, review_count, released_on, cover_path)
            VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?, ?)
            ON CONFLICT(slug) DO UPDATE SET
-             title=excluded.title,
-             release_year=COALESCE(excluded.release_year, games.release_year),
-             platforms=COALESCE(excluded.platforms, games.platforms),
-             synopsis=COALESCE(excluded.synopsis, games.synopsis),
-             released_on=COALESCE(excluded.released_on, games.released_on),
-             cover_path=COALESCE(excluded.cover_path, games.cover_path)""",
+             title=COALESCE(games.title, excluded.title),
+             release_year=COALESCE(games.release_year, excluded.release_year),
+             platforms=COALESCE(games.platforms, excluded.platforms),
+             synopsis=COALESCE(games.synopsis, excluded.synopsis),
+             released_on=COALESCE(games.released_on, excluded.released_on),
+             cover_path=COALESCE(games.cover_path, excluded.cover_path)""",
         (slug, game["title"], year, platforms, synopsis, slug, game.get("released_on"), cover_path),
     )
+    return slug
 
 
 def sync_release_window(con: sqlite3.Connection, today: date) -> tuple[int, dict[str, str]]:
@@ -234,7 +297,8 @@ def sync_release_window(con: sqlite3.Connection, today: date) -> tuple[int, dict
     count = 0
     for raw in games:
         game = igdb_game_to_row(raw)
-        slug = slugify(game["title"])
+        game["igdb_id"] = raw.get("igdb_id")
+        resolved, _ = resolve_game_slug(con, game, versions=versions)
         cover_path = None
         cover_url = None
         token = igdb_token()
@@ -262,9 +326,9 @@ def sync_release_window(con: sqlite3.Connection, today: date) -> tuple[int, dict
             except Exception:  # noqa: BLE001
                 pass
         if cover_url:
-            cover_path = download_cover(slug, cover_url)
-        upsert_calendar_game(con, game, cover_path)
-        ensure_catalog_game(slug, {**game, "igdb_id": raw.get("igdb_id")}, "igdb-window")
+            cover_path = download_cover(resolved, cover_url)
+        resolved = upsert_calendar_game(con, game, cover_path, versions=versions)
+        ensure_catalog_game(resolved, {**game, "igdb_id": raw.get("igdb_id")}, "igdb-window")
         count += 1
     con.commit()
     return count, versions
@@ -272,8 +336,19 @@ def sync_release_window(con: sqlite3.Connection, today: date) -> tuple[int, dict
 
 def load_match_games(con: sqlite3.Connection) -> list[dict]:
     games: list[dict] = []
-    for slug, title in con.execute("SELECT slug, title FROM games"):
-        games.append({"slug": slug, "title": title, "aliases": []})
+    catalog_igdb = load_catalog_igdb_index()
+    for row in list_db_games(con):
+        item = {
+            "id": row["id"],
+            "slug": row["slug"],
+            "title": row["title"],
+            "aliases": [],
+        }
+        for igdb_id, slug in catalog_igdb.items():
+            if slug == row["slug"]:
+                item["igdb_id"] = igdb_id
+                break
+        games.append(item)
     if CATALOG_PATH.exists():
         catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
         rows = catalog.get("games") or {}
@@ -281,11 +356,21 @@ def load_match_games(con: sqlite3.Connection) -> list[dict]:
             for entry in rows.values():
                 if not isinstance(entry, dict) or entry.get("merged_into"):
                     continue
+                if entry.get("status") == "merged_into":
+                    continue
                 slug = entry.get("slug") or slugify(entry.get("title") or "")
                 title = entry.get("title") or ""
                 if not title:
                     continue
-                if any(item.get("slug") == slug for item in games):
+                existing = next((item for item in games if item.get("slug") == slug), None)
+                if existing is not None:
+                    if entry.get("igdb_id") is not None and existing.get("igdb_id") is None:
+                        existing["igdb_id"] = entry.get("igdb_id")
+                    aliases = list(existing.get("aliases") or [])
+                    for alias in entry.get("aliases") or []:
+                        if alias not in aliases:
+                            aliases.append(alias)
+                    existing["aliases"] = aliases
                     continue
                 games.append(
                     {
@@ -330,13 +415,36 @@ def match_game(
     games: list[dict],
     versions: dict[str, str],
     index: dict[str, list[dict]],
+    *,
+    igdb_id: int | None = None,
 ) -> dict | None:
+    hit = find_canonical_game(
+        games,
+        title=review_title,
+        igdb_id=igdb_id,
+        versions=versions,
+        catalog_igdb=load_catalog_igdb_index(),
+    )
+    if hit is not None:
+        return hit
     for game in games:
         if same_game(review_title, game, versions) or slug_hit(url, game):
             return game
-    game, reason = attach(index, review_title, None)
+    game, reason = attach(index, review_title, igdb_id)
     if game is not None and reason in {"title", "igdb"}:
-        return {"slug": game.get("slug") or slugify(game.get("title") or ""), **game}
+        slug = game.get("slug") or slugify(game.get("title") or "")
+        # Prefer an already-loaded DB row with the same identity.
+        resolved = find_canonical_game(
+            games,
+            title=game.get("title") or review_title,
+            igdb_id=game.get("igdb_id") or igdb_id,
+            slug_hint=slug,
+            versions=versions,
+            catalog_igdb=load_catalog_igdb_index(),
+        )
+        if resolved is not None:
+            return resolved
+        return {"slug": slug, **game}
     return None
 
 
@@ -387,20 +495,33 @@ def review_from_article(url: str, feed_link: str, outlet: dict) -> dict | None:
     return None
 
 
-def create_game_from_meta(con: sqlite3.Connection, title: str, meta: dict) -> str:
+def create_game_from_meta(
+    con: sqlite3.Connection,
+    title: str,
+    meta: dict,
+    *,
+    versions: dict[str, str] | None = None,
+    outlet: str | None = None,
+    url: str | None = None,
+) -> tuple[str, bool]:
+    """Upsert a game from metadata. Returns (slug, created_new)."""
     game = {
         "title": meta.get("title") or title,
         "released_on": meta.get("released_on"),
         "platforms": meta.get("platforms") or [],
         "summary": meta.get("summary"),
         "aliases": [],
+        "igdb_id": meta.get("igdb_id"),
     }
-    slug = slugify(game["title"])
-    cover_path = download_cover(slug, meta.get("cover_url"))
-    upsert_calendar_game(con, game, cover_path)
+    slug, existed = resolve_game_slug(con, game, versions=versions)
+    cover_stem = slug
+    cover_path = download_cover(cover_stem, meta.get("cover_url"))
+    upsert_calendar_game(con, game, cover_path, versions=versions)
     ensure_catalog_game(slug, {**game, "igdb_id": meta.get("igdb_id")}, "outlet-pickup")
     con.commit()
-    return slug
+    if existed and outlet and url:
+        print(f"merged: {outlet} {url} -> {slug}")
+    return slug, not existed
 
 
 def pickup_outlet(
@@ -465,28 +586,78 @@ def pickup_outlet(
         if parsed.get("score") is None:
             reasons["no-score"] += 1
             continue
-        matched = match_game(parsed.get("title") or title, url, games, versions, index)
+        review_title = parsed.get("title") or title
+        meta_preview = None
+        matched = match_game(review_title, url, games, versions, index)
         if matched is None:
-            meta = metadata_for_title(parsed.get("title") or title)
+            meta_preview = metadata_for_title(review_title)
+            igdb_id = None
+            if meta_preview and meta_preview.get("igdb_id") is not None:
+                try:
+                    igdb_id = int(meta_preview["igdb_id"])
+                except (TypeError, ValueError):
+                    igdb_id = None
+            matched = match_game(
+                (meta_preview or {}).get("title") or review_title,
+                url,
+                games,
+                versions,
+                index,
+                igdb_id=igdb_id,
+            )
+        if matched is None:
+            meta = meta_preview or metadata_for_title(review_title)
             if meta is None:
                 reasons["unmatched-no-meta"] += 1
                 continue
-            game_slug = create_game_from_meta(con, parsed.get("title") or title, meta)
-            new_games.add(game_slug)
-            games.append(
-                {
-                    "slug": game_slug,
-                    "title": meta.get("title") or parsed.get("title") or title,
-                    "aliases": [],
-                }
+            game_slug, created = create_game_from_meta(
+                con,
+                review_title,
+                meta,
+                versions=versions,
+                outlet=slug,
+                url=url,
             )
+            if created:
+                new_games.add(game_slug)
+                games.append(
+                    {
+                        "slug": game_slug,
+                        "title": meta.get("title") or review_title,
+                        "aliases": [],
+                        "igdb_id": meta.get("igdb_id"),
+                    }
+                )
+            else:
+                # Resolved onto an existing catalog/DB game — keep match list in sync.
+                if not any(item.get("slug") == game_slug for item in games):
+                    games.append(
+                        {
+                            "slug": game_slug,
+                            "title": meta.get("title") or review_title,
+                            "aliases": [],
+                            "igdb_id": meta.get("igdb_id"),
+                        }
+                    )
         else:
             game_slug = matched.get("slug") or slugify(matched.get("title") or "")
-            if slug_hit(url, matched) or mentions(parsed.get("title") or "", matched.get("title") or "", matched.get("aliases")):
+            wanted = title_match_keys(review_title, versions=versions)
+            have = title_match_keys(matched.get("title") or "", versions=versions)
+            for alias in matched.get("aliases") or []:
+                have |= title_match_keys(alias, versions=versions)
+            if slug_hit(url, matched) or mentions(
+                review_title, matched.get("title") or "", matched.get("aliases")
+            ):
                 pass
-            elif not same_game(parsed.get("title") or "", matched, versions):
+            elif wanted & have:
+                pass
+            elif not same_game(review_title, matched, versions):
                 reasons["wrong-game"] += 1
                 continue
+            # Attached to an existing page whose slug differs from a naive title slugify.
+            naive = slugify((meta_preview or {}).get("title") or review_title)
+            if naive and naive != game_slug:
+                print(f"merged: {slug} {url} -> {game_slug}")
         upsert_review(con, game_slug, parsed)
         con.commit()
         added += 1
@@ -538,6 +709,28 @@ def self_check() -> None:
     start, end = release_window_bounds(date(2026, 12, 3))
     assert start.weekday() == 0
     assert (end - start).days >= 35
+    games = [
+        {
+            "id": 1,
+            "slug": "dawn-of-war-iv",
+            "title": "Warhammer 40,000: Dawn of War IV",
+            "aliases": [],
+        }
+    ]
+    hit = find_canonical_game(
+        games, title="Warhammer 40,000: Dawn of War IV Review"
+    )
+    assert hit and hit["slug"] == "dawn-of-war-iv"
+    hit = find_canonical_game(games, title="Dawn of War IV")
+    assert hit and hit["slug"] == "dawn-of-war-iv"
+    # Distinct games must not collapse on a weak token.
+    assert (
+        find_canonical_game(
+            [{"id": 2, "slug": "mafia", "title": "Mafia", "aliases": []}],
+            title="Omertà: Mafia Novel",
+        )
+        is None
+    )
     print("pickup self-check ok")
 
 
@@ -560,6 +753,8 @@ def run(
         calendar_count = 0
         if not skip_releases:
             calendar_count, versions = sync_release_window(con, today)
+        # Collapse any slug twins already in the DB (seed short slug vs title slugify).
+        merge_duplicate_games(con, versions=versions or None)
         total_found = total_added = total_rejected = 0
         new_games = 0
         if not skip_reviews:
@@ -570,6 +765,7 @@ def run(
             total_found, total_added, total_rejected, new_games = pickup_reviews(
                 con, outlets, days=days, today=today, versions=versions
             )
+        merge_duplicate_games(con, versions=versions or None)
         dedupe_database(con)
     finally:
         con.close()

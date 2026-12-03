@@ -16850,6 +16850,17 @@
       ],
       "status": "active",
       "release_year": 2026
+    },
+    "warhammer-40-000-dawn-of-war-iv": {
+      "slug": "warhammer-40-000-dawn-of-war-iv",
+      "title": "warhammer-40-000-dawn-of-war-iv",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "duplicate-merge"
+      ],
+      "status": "merged_into",
+      "merged_into": "dawn-of-war-iv"
     }
   }
 }

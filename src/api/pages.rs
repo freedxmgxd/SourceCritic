@@ -5632,9 +5632,21 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
         "game/baldur-s-gate-3/index.html".into(),
         redirect_page("/game/baldurs-gate-3/"),
     ));
+    for (from_slug, to_slug) in catalog_game_redirects() {
+        if from_slug == to_slug {
+            continue;
+        }
+        if all_games.iter().any(|game| game.slug == from_slug) {
+            continue;
+        }
+        pages.push((
+            format!("game/{from_slug}/index.html"),
+            redirect_page(&format!("/game/{to_slug}/")),
+        ));
+    }
 
-        eprintln!("render: outlets");
-let mut outlets = db.list_outlets().map_err(|e| e.to_string())?;
+    eprintln!("render: outlets");
+    let mut outlets = db.list_outlets().map_err(|e| e.to_string())?;
     outlets.retain(|outlet| is_public_outlet(&outlet.slug));
     sort_outlets(&mut outlets, "reviews");
     pages.push((
@@ -5891,6 +5903,31 @@ pub(crate) fn refresh_target(html: &str) -> Option<String> {
     } else {
         None
     }
+}
+
+/// Slug redirects from `data/catalog_games.json` (`status: merged_into`).
+fn catalog_game_redirects() -> Vec<(String, String)> {
+    let Ok(raw) = std::fs::read_to_string("data/catalog_games.json") else {
+        return Vec::new();
+    };
+    let Ok(value) = serde_json::from_str::<serde_json::Value>(&raw) else {
+        return Vec::new();
+    };
+    let Some(games) = value.get("games").and_then(|item| item.as_object()) else {
+        return Vec::new();
+    };
+    let mut redirects = Vec::new();
+    for (slug, entry) in games {
+        let status = entry.get("status").and_then(|item| item.as_str());
+        let target = entry
+            .get("merged_into")
+            .and_then(|item| item.as_str())
+            .unwrap_or("");
+        if status == Some("merged_into") && !target.is_empty() && target != slug {
+            redirects.push((slug.clone(), target.to_string()));
+        }
+    }
+    redirects
 }
 
 fn redirect_page(target: &str) -> String {
