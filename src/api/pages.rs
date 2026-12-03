@@ -3695,7 +3695,13 @@ fn week_carousel(all_games: &[GameView]) -> String {
                     .is_some_and(|released| released == day)
             })
             .collect();
-        day_games.sort_by(|a, b| a.title.cmp(&b.title));
+        // Home carousel: top 3 by IGDB hype (expectation), then title.
+        day_games.sort_by(|a, b| {
+            b.hypes
+                .cmp(&a.hypes)
+                .then_with(|| a.title.cmp(&b.title))
+        });
+        day_games.truncate(3);
         let hidden = if offset as usize == active {
             ""
         } else {
@@ -7572,6 +7578,33 @@ mod tests {
     use super::*;
 
     #[test]
+    fn week_carousel_keeps_top_three_by_hypes() {
+        let monday = monday_of_iso_week(iso_year_week(today_ordinal()).0, iso_year_week(today_ordinal()).1);
+        let (y, m, d) = civil_from_days(monday);
+        let day = format!("{y:04}-{m:02}-{d:02}");
+        let mut games = Vec::new();
+        for (slug, title, hypes) in [
+            ("low", "Low Hype", 1i64),
+            ("mid", "Mid Hype", 50),
+            ("top", "Top Hype", 900),
+            ("also", "Also Hyped", 200),
+            ("noise", "Noise", 0),
+        ] {
+            let mut game = bare_game(slug, title, 2026, &["pc"], None);
+            game.released_on = Some(day.clone());
+            game.hypes = hypes;
+            games.push(game);
+        }
+        let html = week_carousel(&games);
+        assert!(html.contains("Top Hype"), "{html}");
+        assert!(html.contains("Also Hyped"), "{html}");
+        assert!(html.contains("Mid Hype"), "{html}");
+        assert!(!html.contains("Low Hype"), "{html}");
+        assert!(!html.contains("<strong>Noise</strong>"), "{html}");
+        assert_eq!(html.matches("class=\"release-row\"").count(), 3, "{html}");
+    }
+
+    #[test]
     fn iso_week_monday_matches_calendar() {
         let monday = monday_of_iso_week(2026, 49);
         let (y, m, d) = civil_from_days(monday);
@@ -7821,6 +7854,7 @@ mod tests {
             agg_score: score,
             simple_mean: score,
             review_count: if score.is_some() { 5 } else { 0 },
+            hypes: 0,
             mu_global: 70.0,
             sigma_global: 10.0,
             reviews: Vec::new(),

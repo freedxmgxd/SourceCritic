@@ -38,6 +38,12 @@ jobs:
           python3 -m pip install --user 'pillow>=11' pillow-avif-plugin
           python3 scripts/convert_covers.py
 
+      - name: Backfill IGDB hypes
+        run: python3 scripts/discover_recent.py --db sourcecritic.db --backfill-hypes
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+
       - name: Export static site
         run: cargo run --release --bin export_static -- dist
         env:

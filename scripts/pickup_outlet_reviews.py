@@ -43,6 +43,7 @@ from collect import (  # noqa: E402
 from dedupe_reviews import dedupe_database, relax_review_uniqueness, upsert_review  # noqa: E402
 from discover_recent import (  # noqa: E402
     author_name,
+    backfill_igdb_hypes,
     backfill_released_on_from_igdb,
     ensure_column,
     fetch_igdb_window,
@@ -126,12 +127,18 @@ def igdb_game_to_row(row: dict) -> dict:
     title = row["title"]
     released_on = row.get("released_on")
     platforms = canon_platforms(row.get("platforms") or [])
+    hypes = row.get("hypes")
+    try:
+        hypes_n = int(hypes) if hypes is not None else 0
+    except (TypeError, ValueError):
+        hypes_n = 0
     return {
         "title": title,
         "released_on": released_on,
         "platforms": platforms,
         "summary": row.get("summary"),
         "aliases": row.get("aliases") or [],
+        "hypes": hypes_n,
     }
 
 
@@ -190,7 +197,7 @@ def metadata_for_title(title: str) -> dict | None:
 
 
 def _catalog_apply_release_fields(entry: dict, game: dict) -> bool:
-    """Write igdb_id / released_on / platforms onto a catalog row. Returns True if changed."""
+    """Write igdb_id / released_on / platforms / hypes onto a catalog row. Returns True if changed."""
     changed = False
     if game.get("igdb_id") is not None and entry.get("igdb_id") is None:
         entry["igdb_id"] = game["igdb_id"]
@@ -206,6 +213,14 @@ def _catalog_apply_release_fields(entry: dict, game: dict) -> bool:
     if platforms and not entry.get("platforms"):
         entry["platforms"] = list(platforms)
         changed = True
+    if game.get("hypes") is not None:
+        try:
+            hypes = int(game["hypes"])
+        except (TypeError, ValueError):
+            hypes = None
+        if hypes is not None and entry.get("hypes") != hypes:
+            entry["hypes"] = hypes
+            changed = True
     return changed
 
 
@@ -241,6 +256,11 @@ def _ensure_catalog_game_in(
         rows[slug]["released_on"] = game["released_on"]
     if game.get("platforms"):
         rows[slug]["platforms"] = list(game["platforms"])
+    if game.get("hypes") is not None:
+        try:
+            rows[slug]["hypes"] = int(game["hypes"])
+        except (TypeError, ValueError):
+            pass
     return True
 
 
@@ -294,13 +314,18 @@ def upsert_calendar_game(
     *,
     versions: dict[str, str] | None = None,
 ) -> str:
+    ensure_column(con, "games", "hypes", "INTEGER NOT NULL DEFAULT 0")
     slug, _existed = resolve_game_slug(con, game, versions=versions)
     year = int(game["released_on"][:4]) if game.get("released_on") else None
     platforms = json.dumps(game.get("platforms") or [])
     synopsis = game.get("summary")
+    try:
+        hypes = int(game.get("hypes") or 0)
+    except (TypeError, ValueError):
+        hypes = 0
     con.execute(
-        """INSERT INTO games (slug, title, release_year, platforms, synopsis, review_count, released_on, cover_path)
-           VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?, ?)
+        """INSERT INTO games (slug, title, release_year, platforms, synopsis, review_count, released_on, cover_path, hypes)
+           VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?, ?, ?)
            ON CONFLICT(slug) DO UPDATE SET
              title=COALESCE(excluded.title, games.title),
              release_year=COALESCE(excluded.release_year, games.release_year),
@@ -311,8 +336,9 @@ def upsert_calendar_game(
              END,
              synopsis=COALESCE(games.synopsis, excluded.synopsis),
              released_on=COALESCE(excluded.released_on, games.released_on),
-             cover_path=COALESCE(games.cover_path, excluded.cover_path)""",
-        (slug, game["title"], year, platforms, synopsis, slug, game.get("released_on"), cover_path),
+             cover_path=COALESCE(games.cover_path, excluded.cover_path),
+             hypes=CASE WHEN excluded.hypes > COALESCE(games.hypes, 0) THEN excluded.hypes ELSE games.hypes END""",
+        (slug, game["title"], year, platforms, synopsis, slug, game.get("released_on"), cover_path, hypes),
     )
     return slug
 
@@ -775,6 +801,7 @@ def run(
         if not skip_releases:
             calendar_count, versions = sync_release_window(con, today)
             backfill_released_on_from_igdb(con, catalog_path=CATALOG_PATH)
+            backfill_igdb_hypes(con, catalog_path=CATALOG_PATH)
         # Collapse any slug twins already in the DB (seed short slug vs title slugify).
         merge_duplicate_games(con, versions=versions or None)
         total_found = total_added = total_rejected = 0

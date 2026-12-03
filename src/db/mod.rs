@@ -131,6 +131,8 @@ pub struct GameView {
     pub agg_score: Option<f64>,
     pub simple_mean: Option<f64>,
     pub review_count: i64,
+    /// IGDB `hypes` (wishlist / expectation). Used to rank the home week carousel.
+    pub hypes: i64,
     pub mu_global: f64,
     pub sigma_global: f64,
     pub reviews: Vec<ReviewView>,
@@ -200,6 +202,7 @@ impl Database {
         ensure_column(&self.conn, "games", "platforms", "TEXT")?;
         ensure_column(&self.conn, "games", "synopsis", "TEXT")?;
         ensure_column(&self.conn, "games", "platform_years", "TEXT")?;
+        ensure_column(&self.conn, "games", "hypes", "INTEGER NOT NULL DEFAULT 0")?;
         ensure_column(&self.conn, "reviews", "excerpt", "TEXT")?;
         ensure_column(&self.conn, "reviews", "review_url", "TEXT")?;
         ensure_column(&self.conn, "reviews", "archive_url", "TEXT")?;
@@ -576,7 +579,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
                       o.slug, o.name, r.raw_score, r.scale_max, r.raw_score_norm, r.z_score,
                       r.excerpt, r.review_url, r.archive_url, r.verifiable, r.platforms,
                       o.review_count, o.mu, o.sigma, o.mu_prime, o.sigma_prime,
-                      g.released_on
+                      g.released_on, COALESCE(g.hypes, 0)
                FROM games g
                LEFT JOIN reviews r ON r.game_id = g.id
                LEFT JOIN outlets o ON o.id = r.outlet_id
@@ -612,6 +615,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             mu_prime: row.get(24)?,
             sigma_prime: row.get(25)?,
             released_on: row.get(26)?,
+            hypes: row.get::<_, Option<i64>>(27)?.unwrap_or(0),
         })
     })?;
 
@@ -636,6 +640,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
                 agg_score: row.agg_score,
                 simple_mean: row.simple_mean,
                 review_count: row.review_count,
+                hypes: row.hypes,
                 mu_global,
                 sigma_global,
                 reviews: Vec::new(),
@@ -1277,6 +1282,7 @@ struct FlatRow {
     mu_prime: Option<f64>,
     sigma_prime: Option<f64>,
     released_on: Option<String>,
+    hypes: i64,
 }
 
 fn parse_platform_years(raw: Option<&str>) -> Vec<(String, i32)> {

@@ -299,7 +299,7 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
         while True:
             query = (
                 "fields date, human, platform.name, game.id, game.name, game.slug,"
-                " game.cover.image_id, game.game_type, game.summary,"
+                " game.cover.image_id, game.game_type, game.summary, game.hypes,"
                 " game.version_parent.id, game.version_parent.name;"
                 f" where date >= {start_unix} & date < {end_unix};"
                 f" sort date asc; limit {page_size}; offset {offset};"
@@ -345,6 +345,7 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
                         canonical_id = int(parent["id"])
                 entry = by_id.get(canonical_id)
                 if entry is None:
+                    hypes = game.get("hypes")
                     by_id[canonical_id] = {
                         "title": title,
                         "released_on": released_on,
@@ -359,6 +360,7 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
                             else None
                         ),
                         "game_type": game.get("game_type"),
+                        "hypes": int(hypes) if isinstance(hypes, (int, float)) else 0,
                     }
                 else:
                     if released_on < (entry.get("released_on") or released_on):
@@ -374,6 +376,9 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
                             if isinstance(game.get("cover"), dict)
                             else None
                         )
+                    hypes = game.get("hypes")
+                    if isinstance(hypes, (int, float)):
+                        entry["hypes"] = max(int(entry.get("hypes") or 0), int(hypes))
             if raw_count < page_size:
                 break
             offset += page_size
@@ -602,6 +607,89 @@ def backfill_released_on_from_igdb(
         catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"IGDB backfill: updated {updated}/{len(missing)} games missing released_on")
+    return updated
+
+
+def backfill_igdb_hypes(
+    con: sqlite3.Connection,
+    *,
+    catalog_path: Path | None = None,
+    batch_size: int = 40,
+) -> int:
+    """Fill games.hypes from IGDB for catalog rows that have an igdb_id.
+
+    Used by the home week carousel (top 3 by expectation). Returns rows updated.
+    """
+    token = igdb_token()
+    client_id = os.environ.get("TWITCH_CLIENT_ID")
+    if not token or not client_id:
+        print("IGDB: hypes backfill skipped (credentials are not set)")
+        return 0
+
+    ensure_column(con, "games", "hypes", "INTEGER NOT NULL DEFAULT 0")
+    path = catalog_path or CATALOG_PATH
+    catalog = None
+    catalog_games: dict = {}
+    if path.exists():
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+        catalog_games = catalog.setdefault("games", {})
+
+    # Prefer catalog igdb_id; fall back to any already stored on the row via catalog sync.
+    targets: list[tuple[int, str, int]] = []  # (igdb_id, slug, game_row_id)
+    for row in con.execute("SELECT id, slug, COALESCE(hypes, 0) FROM games"):
+        game_id, slug, current = row[0], row[1], int(row[2] or 0)
+        entry = catalog_games.get(slug) if isinstance(catalog_games.get(slug), dict) else {}
+        igdb_id = entry.get("igdb_id") if entry else None
+        if igdb_id is None:
+            continue
+        try:
+            igdb_int = int(igdb_id)
+        except (TypeError, ValueError):
+            continue
+        targets.append((igdb_int, slug, game_id))
+
+    if not targets:
+        print("IGDB hypes: no catalog igdb_id matches to refresh")
+        return 0
+
+    by_id: dict[int, int] = {}
+    unique_ids = sorted({item[0] for item in targets})
+    for i in range(0, len(unique_ids), batch_size):
+        batch = unique_ids[i : i + batch_size]
+        id_list = ",".join(str(n) for n in batch)
+        query = f"fields id,hypes; where id = ({id_list}); limit {len(batch)};"
+        print(f"IGDB hypes backfill: count={len(batch)}")
+        try:
+            rows_out = igdb_post("games", query, token=token, client_id=client_id)
+        except Exception as error:  # noqa: BLE001
+            print(f"IGDB hypes batch failed ({error})")
+            continue
+        if len(rows_out) == 0:
+            print(f"IGDB: raw count 0 for hypes batch; body={query!r}")
+        for row in rows_out:
+            if not isinstance(row, dict) or not isinstance(row.get("id"), int):
+                continue
+            hypes = row.get("hypes")
+            by_id[int(row["id"])] = int(hypes) if isinstance(hypes, (int, float)) else 0
+
+    updated = 0
+    catalog_changed = False
+    for igdb_id, slug, game_id in targets:
+        if igdb_id not in by_id:
+            continue
+        hypes = by_id[igdb_id]
+        con.execute("UPDATE games SET hypes=? WHERE id=?", (hypes, game_id))
+        updated += 1
+        entry = catalog_games.get(slug)
+        if isinstance(entry, dict) and not entry.get("merged_into"):
+            if entry.get("hypes") != hypes:
+                entry["hypes"] = hypes
+                catalog_changed = True
+    con.commit()
+    if catalog_changed and catalog is not None:
+        catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"IGDB hypes: updated {updated}/{len(targets)} games")
     return updated
 
 
@@ -1082,9 +1170,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DB_PATH)
     parser.add_argument("--self-check", action="store_true")
+    parser.add_argument(
+        "--backfill-hypes",
+        action="store_true",
+        help="Refresh games.hypes from IGDB for the home week carousel",
+    )
     args = parser.parse_args()
     if args.self_check:
         self_check()
+        return
+    if args.backfill_hypes:
+        con = sqlite3.connect(args.db)
+        try:
+            backfill_igdb_hypes(con, catalog_path=CATALOG_PATH)
+        finally:
+            con.close()
         return
     run(args.db)
 
