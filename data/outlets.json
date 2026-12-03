@@ -3415,7 +3415,7 @@
     },
     {
       "slug": "games-tm",
-      "name": "games™",
+      "name": "games\u2122",
       "domain": "gamestm.co.uk",
       "homepage": "https://gamestm.co.uk/",
       "feed": null,
@@ -4015,7 +4015,7 @@
     },
     {
       "slug": "generacion-xbox",
-      "name": "Generación Xbox",
+      "name": "Generaci\u00f3n Xbox",
       "domain": "generacionxbox.com",
       "homepage": "https://generacionxbox.com/",
       "feed": null,
@@ -4516,7 +4516,7 @@
     },
     {
       "slug": "ign-espana",
-      "name": "IGN España",
+      "name": "IGN Espa\u00f1a",
       "domain": "ign.com",
       "homepage": "https://es.ign.com/",
       "feed": null,
@@ -4891,7 +4891,7 @@
     },
     {
       "slug": "julien-chi-ze",
-      "name": "Julien Chièze",
+      "name": "Julien Chi\u00e8ze",
       "domain": "julienchieze.com",
       "homepage": "https://julienchieze.com/posts/",
       "feed": null,
@@ -5121,7 +5121,7 @@
     },
     {
       "slug": "le-b-ta-testeur",
-      "name": "Le Bêta-Testeur",
+      "name": "Le B\u00eata-Testeur",
       "domain": "lebetatesteur.ca",
       "homepage": "https://lebetatesteur.ca/",
       "feed": null,
@@ -5373,7 +5373,7 @@
     },
     {
       "slug": "merlin-in-kazan",
-      "name": "Merlin'in Kazanı",
+      "name": "Merlin'in Kazan\u0131",
       "domain": "merlininkazani.com",
       "homepage": "https://merlininkazani.com/",
       "feed": null,
@@ -5685,7 +5685,7 @@
     },
     {
       "slug": "netto-s-game-room",
-      "name": "Netto’s Game Room",
+      "name": "Netto\u2019s Game Room",
       "domain": "nettosgameroom.com",
       "homepage": "https://nettosgameroom.com/",
       "feed": null,
@@ -6300,7 +6300,7 @@
     },
     {
       "slug": "oyun-g-nl",
-      "name": "Oyun Günlüğü",
+      "name": "Oyun G\u00fcnl\u00fc\u011f\u00fc",
       "domain": "oyungunlugu.com",
       "homepage": "https://oyungunlugu.com/",
       "feed": null,
@@ -7568,7 +7568,7 @@
     },
     {
       "slug": "rep-blica-dg",
-      "name": "República DG",
+      "name": "Rep\u00fablica DG",
       "domain": "republicadg.com.br",
       "homepage": "https://republicadg.com.br/",
       "feed": null,
@@ -8038,7 +8038,7 @@
     },
     {
       "slug": "somhr-sk",
-      "name": "SomHráč.sk",
+      "name": "SomHr\u00e1\u010d.sk",
       "domain": "somhrac.sk",
       "homepage": "https://somhrac.sk/",
       "feed": null,
@@ -8098,7 +8098,7 @@
     },
     {
       "slug": "spilstr-m",
-      "name": "Spilstrøm",
+      "name": "Spilstr\u00f8m",
       "domain": "spilstrom.dk",
       "homepage": "https://www.spilstrom.dk/",
       "feed": null,
@@ -8559,8 +8559,8 @@
     {
       "slug": "the-daily-dot",
       "name": "The Daily Dot",
-      "domain": null,
-      "homepage": null,
+      "domain": "dailydot.com",
+      "homepage": "https://dailydot.com/parsec/",
       "feed": null,
       "sitemap": null,
       "scale_max": 100.0,

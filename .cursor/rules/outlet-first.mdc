@@ -3,20 +3,23 @@ description: Outlet-first scraping, validation, and library expansion
 alwaysApply: true
 ---
 
-# Outlet-first pipeline
+# Outlet-first pipeline (mandatory)
 
 Scraping, content validation, URL recovery, and catalog expansion are **outlet-first**, not game-first.
 
-Even when the trigger is **one game / one review**, run the full outlet routine for every outlet touched. That is preventive hygiene, not optional extra work.
+**Non-negotiable:** any fix, expand, or trivial change that touches **one or more reviews** must run the **full** three-step routine for **every outlet involved** before the task is done. Fixing only the triggering game/review does **not** count. If a game gained outlets (e.g. Celeste), run the routine for each of those outlets.
 
-## Three steps (per outlet)
+This is preventive hygiene on every touch — not optional follow-up.
+
+## Three steps (per outlet) — all required
 
 1. **Update reviews we already have** for that outlet  
    `validate_review_content.py --outlets=OUTLET --write`  
-   then `recover_review_urls.py --outlets=OUTLET --write` (and backfill if hub/empty URLs).
+   then `recover_review_urls.py --outlets=OUTLET --write` (and `backfill_outlet_urls.py` if hub/empty URLs).
 
 2. **Scrape new reviews for games already in the catalog** from that outlet  
-   `scrape_catalog.py --outlets-only --outlet OUTLET --stale-days 0`  
+   `scrape_catalog.py --outlets-only --outlet OUTLET --stale-days 0` when an adapter exists.  
+   If there is no adapter, use that outlet’s feed/`collect.py` / backfill against the catalog.  
    Before importing to the DB, verify URL/title match the game (reject wrong-game attachments).
 
 3. **Only then bring new games** via discovery/feeds for that outlet ecosystem  
@@ -25,4 +28,5 @@ Even when the trigger is **one game / one review**, run the full outlet routine 
 ## Tooling defaults
 
 - Prefer `--outlets` / `--outlet` over per-game loops.
-- Game filters (`--slugs` for games, `--ids`) are for debugging a single title after the outlet pass, not a substitute for steps 1–3.
+- Game filters (`--slugs` for games, `--ids`) are for debugging a single title **after** the outlet pass, not a substitute for steps 1–3.
+- Do not mark the task complete, deploy, or move on until steps 1–3 have run for each touched outlet.

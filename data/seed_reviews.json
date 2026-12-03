@@ -277094,6 +277094,36 @@
         "source": "opencritic",
         "excerpt": "Battlefield 6 is sure to thrill new and old fans alike. Nowhere else are these huge, chaotic mass battles staged so well and so much fun to play.",
         "url": "https://digitec.ch/de/page/39877"
+      },
+      {
+        "publication": "Eurogamer",
+        "slug": "eurogamer",
+        "score": 75.0,
+        "source": "outlet",
+        "url": "https://www.eurogamer.net/battlefield-6-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Battlefield 6 delivers a thrilling multiplayer reset and decent, if derivative single-player. But shows nagging doubts about what makes Battlefield special."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 82.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/fps/battlefield-6-review/",
+        "raw_score": 82.0,
+        "scale_max": 100.0,
+        "excerpt": "The series that once languished in Call of Duty's shadow now has all the juice."
+      },
+      {
+        "publication": "IGN",
+        "slug": "ign",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/battlefield-6-review-multiplayer",
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Layered action and dynamic destruction help it hit in the places where it counts most."
       }
     ],
     "metascore": 83,
@@ -308168,6 +308198,16 @@
         "source": "metacritic",
         "excerpt": "Not surprisingly, some liberties were taken to reconcile logistics with gameplay. Call in the airborne and your paratroopers arrive immediately, with no need to plan the air drop in advance…",
         "url": "https://wham.canoe.ca/pc/2006/10/12/2008330-ap.html"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/strategy/star-wars-zero-company-review/",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Getting tactical with the boys."
       }
     ],
     "metascore": 93,
@@ -406404,6 +406444,16 @@
         "url": "https://ign.com/articles/2016/09/20/batman-the-telltale-seres-episode-2-children-of-arkham-review",
         "excerpt": "The continuation of Batman's new adventure offers interesting twists on classic characters and canon.",
         "scale_max": 10.0
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 92.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/third-person-shooter/thief-the-dark-project-remastered-review/",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "Nightdive's finest work to date."
       }
     ]
   },
@@ -407337,6 +407387,16 @@
         "raw_score": 8.7,
         "scale_max": 10.0,
         "excerpt": "The release of a new Famicom Wars game is almost universally a reason for jubilation. This is a series that has, for 20 years now, been the quiet gameplay achiever – consistently playable, artistically approachable and very, very addictive. It's a stellar achievement to create a lasting series like this – and something that Nintendo has shown it knows how to do from time to time.  It hasn't, of course, been seen outside of Japan prior to the original Advance Wars on Game Boy Advance – but since its introduction, Nintendo has been consistent in bringing the series to the we"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/strategy/star-wars-zero-company-review/",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Getting tactical with the boys."
       }
     ]
   },
@@ -407369,6 +407429,16 @@
         "raw_score": 5.0,
         "scale_max": 10.0,
         "excerpt": "Toss this version into a hay pile."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/assassins-creed/assassins-creed-shadows-review/",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "Excellent stealth and combat prevail against Shadows' dull story and forgettable cast."
       }
     ]
   },
@@ -407385,6 +407455,16 @@
         "raw_score": 5.0,
         "scale_max": 10.0,
         "excerpt": "Released to capitalise on the recent release of Banjo-Kazooie: Nuts & Bolts, the Xbox Live Arcade version of this 1998 …"
+      },
+      {
+        "publication": "IGN",
+        "slug": "ign",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/2008/11/17/banjo-kazooie-nuts-bolts-au-review",
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "When the big, triumphant, golden 'R' is wheeled onto the screen, accompanied by the chiming fanfare we know and love, engrained into our cortices by a decade-old beloved series, you'll feel a little something tickle the very thread of your being. It's that feeling of being young again, playing games and enjoying the purity of running, jumping and collecting to the tunes of midi Banjos, blooping horns and kaleidoscopic colours."
       }
     ]
   },
@@ -407427,6 +407507,16 @@
         "raw_score": 9.5,
         "scale_max": 10.0,
         "excerpt": "Somehow, while pumping out a steady stream of free content updates to Bad Company 2 proper, developing a co-operative add-on for the game, and creating the multiplayer component for Medal of Honor from scratch for EA studio mates Danger Close, DICE has found the time to deliver Battlefield: Bad Company 2 - Vietnam, and with it, what might be their best multiplayer experience this year."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 82.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/fps/battlefield-6-review/",
+        "raw_score": 82.0,
+        "scale_max": 100.0,
+        "excerpt": "The series that once languished in Call of Duty's shadow now has all the juice."
       }
     ]
   },
@@ -407434,16 +407524,6 @@
     "title": "Bayonetta",
     "cover": "/covers/bayonetta.jpg",
     "reviews": [
-      {
-        "publication": "IGN",
-        "slug": "ign",
-        "score": 95.0,
-        "source": "outlet",
-        "url": "https://www.ign.com/articles/2014/10/13/bayonetta-2-review",
-        "raw_score": 9.5,
-        "scale_max": 10.0,
-        "excerpt": "The Wii U-exclusive sequel builds on everything that made the original great."
-      },
       {
         "publication": "PC Gamer",
         "slug": "pc-gamer",
@@ -407453,6 +407533,24 @@
         "raw_score": 93.0,
         "scale_max": 100.0,
         "excerpt": "Platinum's ultra stylish hack-'n-slash is finally on PC. Was it worth the wait?"
+      },
+      {
+        "publication": "IGN",
+        "slug": "ign",
+        "score": 95.0,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/2009/12/22/bayonetta-review",
+        "raw_score": 9.5,
+        "scale_max": 10.0
+      },
+      {
+        "publication": "Nintendo Life",
+        "slug": "nintendo-life",
+        "score": 80.0,
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "url": "https://www.nintendolife.com/reviews/wiiu-eshop/bayonetta",
+        "source": "outlet"
       }
     ]
   },
@@ -407479,6 +407577,15 @@
         "raw_score": 9.0,
         "scale_max": 10.0,
         "excerpt": "Bayonetta 2's main theme is as good as it gets, and as good a place as any to start when it comes to talking about Plat…"
+      },
+      {
+        "publication": "Nintendo Life",
+        "slug": "nintendo-life",
+        "score": 90.0,
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "url": "https://www.nintendolife.com/reviews/wiiu/bayonetta_2",
+        "source": "outlet"
       }
     ]
   },
@@ -407577,6 +407684,57 @@
         "raw_score": 9.0,
         "scale_max": 10.0,
         "excerpt": "It was about two hours into Crysis when I began to realise just how good it might be. The first couple of hours had bee…"
+      },
+      {
+        "publication": "IGN",
+        "slug": "ign",
+        "score": 85.0,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/2013/02/19/crysis-3-review",
+        "raw_score": 8.5,
+        "scale_max": 10.0,
+        "excerpt": "An altered New York setting, some new combat toys and a smarter approach to storytelling. Is Crytek's new Nanosuited shooter dressed for success?"
+      }
+    ]
+  },
+  "bayonetta-3": {
+    "title": "Bayonetta 3",
+    "cover": "/covers/bayonetta-3.jpg",
+    "reviews": [
+      {
+        "publication": "IGN",
+        "slug": "ign",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/bayonetta-3-review",
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Bayonetta 3 changes up the tried and true formula to great effect, and while its story is a bit of a letdown and the performance suffers in select spots, it more than earns its place among the best action games available on the Switch."
+      },
+      {
+        "publication": "Nintendo Life",
+        "slug": "nintendo-life",
+        "score": 100.0,
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch/bayonetta-3",
+        "source": "outlet"
+      }
+    ]
+  },
+  "bayonetta-origins-cereza-and-the-lost-demon": {
+    "title": "Bayonetta Origins: Cereza and the Lost Demon",
+    "cover": "/covers/bayonetta-origins-cereza-and-the-lost-demon.jpg",
+    "reviews": [
+      {
+        "publication": "IGN",
+        "slug": "ign",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/bayonetta-origins-cereza-and-the-lost-demon-review",
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "This spin-off is a beautiful storybook turned action-adventure."
       }
     ]
   }
