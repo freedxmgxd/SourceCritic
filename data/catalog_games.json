@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-03T16:19:15Z",
+  "updated_at": "2026-12-03T18:26:23Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -16861,6 +16861,42 @@
       ],
       "status": "merged_into",
       "merged_into": "dawn-of-war-iv"
+    },
+    "virtue-and-a-sledgehammer": {
+      "slug": "virtue-and-a-sledgehammer",
+      "title": "Virtue and a Sledgehammer",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 381077
+    },
+    "cronos-lazarus": {
+      "slug": "cronos-lazarus",
+      "title": "Cronos: Lazarus",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 404917
+    },
+    "monster-hunter-wilds": {
+      "slug": "monster-hunter-wilds",
+      "title": "Monster Hunter Wilds",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": 2025,
+      "igdb_id": 279661
     }
   }
 }
