@@ -89,6 +89,8 @@ jobs:
 
           EOF
           )"
+            # Pages deploys from other pushes can land while this job runs.
+            git pull --rebase origin HEAD
             git push
           fi
 
