@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T19:10:57Z",
+  "generated_at": "2026-12-03T19:55:35Z",
   "tolerance": 5.0,
-  "mismatch_count": 5166,
-  "unchecked_count": 14029,
+  "mismatch_count": 5152,
+  "unchecked_count": 14025,
   "totals_per_outlet": {
-    "ign": 235,
+    "ign": 236,
     "gaming-nexus": 210,
-    "eurogamer": 208,
+    "eurogamer": 194,
     "gamersky": 142,
     "cheat-code-central": 117,
     "ausgamers": 103,
@@ -157,7 +157,6 @@
     "ragequit-gr": 9,
     "slant-magazine": 9,
     "techstomper": 9,
-    "vg247": 9,
     "wccftech": 9,
     "bastidores": 8,
     "critical-hits": 8,
@@ -175,6 +174,7 @@
     "nme": 8,
     "ppe-pl": 8,
     "sick-critic": 8,
+    "vg247": 8,
     "andrenoob": 7,
     "areajugones": 7,
     "chicas-gamers": 7,
@@ -11633,17 +11633,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 50324,
-      "game_slug": "ori-and-the-will-of-the-wisps",
-      "game_title": "Ori and the Will of the Wisps",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2020-03-16-ori-and-the-will-of-the-wisp-masterful-metroidvania-hampered-by-technical-problems",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Ori and the Will of the Wisps review - masterful Metroidvania hampered by technical problems"
-    },
-    {
       "review_id": 19267,
       "game_slug": "outer-wilds",
       "game_title": "Outer Wilds",
@@ -11721,17 +11710,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 45289,
-      "game_slug": "persona-5-royal",
-      "game_title": "Persona 5 Royal",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2020-03-31-persona-5-royal-review",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Persona 5 Royal review - both better and worse than the original"
-    },
-    {
       "review_id": 22089,
       "game_slug": "persona-5-strikers",
       "game_title": "Persona 5 Strikers",
@@ -11741,17 +11719,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 51587,
-      "game_slug": "persona-5-strikers",
-      "game_title": "Persona 5 Strikers",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2021-02-09-persona-5-strikers-review-an-impressive-sequel-that-inherits-some-of-the-originals-flaws",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Persona 5 Strikers review - an impressive sequel that inherits some of the original's flaws"
     },
     {
       "review_id": 979,
@@ -11831,17 +11798,6 @@
       "page_title": "Quantum Break review"
     },
     {
-      "review_id": 48437,
-      "game_slug": "rain-world",
-      "game_title": "Rain World",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2017-03-29-rain-world-review",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Rain World review"
-    },
-    {
       "review_id": 56939,
       "game_slug": "rayman-legends-retold",
       "game_title": "Rayman Legends Retold",
@@ -11862,17 +11818,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 48039,
-      "game_slug": "resident-evil-7",
-      "game_title": "Resident Evil 7: biohazard",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2017-01-23-resident-evil-7-biohazard-review_7",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Resident Evil 7: Biohazard review"
     },
     {
       "review_id": 5894,
@@ -12106,17 +12051,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 50792,
-      "game_slug": "star-wars-jedi-fallen-order",
-      "game_title": "Star Wars Jedi: Fallen Order",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2019-11-14-star-wars-jedi-fallen-order-review-solid-combat-mired-in-shallow-storytelling-and-technical-problems",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Star Wars Jedi: Fallen Order review - solid combat mired in shallow storytelling and technical problems"
-    },
-    {
       "review_id": 39405,
       "game_slug": "star-wars-outlaws",
       "game_title": "Star Wars Outlaws",
@@ -12181,17 +12115,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 51458,
-      "game_slug": "stranger-of-paradise-final-fantasy-origin",
-      "game_title": "Stranger of Paradise: Final Fantasy Origin",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2022-03-14-stranger-of-paradise-final-fantasy-origin-review-a-trashy-soulslike-that-packs-surprising-depth",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Stranger of Paradise: Final Fantasy Origin review - a trashy Soulslike that packs surprising depth"
     },
     {
       "review_id": 39791,
@@ -12359,17 +12282,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 49231,
-      "game_slug": "the-outer-worlds",
-      "game_title": "The Outer Worlds",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2019-10-22-the-outer-worlds-review-an-inward-looking-genre-piece-that-never-stretches-the-imagination",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "The Outer Worlds review - RPG comfort food that never stretches the imagination"
-    },
-    {
       "review_id": 18361,
       "game_slug": "the-red-strings-club",
       "game_title": "The Red Strings Club",
@@ -12381,28 +12293,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 41205,
-      "game_slug": "the-thaumaturge",
-      "game_title": "The Thaumaturge",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.de/the-thaumaturge-im-test-ein-polnisches-persona-mit-charme-und-herz",
-      "our_score": 60.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "The Thaumaturge im Test: Ein polnisches Persona mit Charme und Herz"
-    },
-    {
-      "review_id": 41206,
-      "game_slug": "the-thaumaturge",
-      "game_title": "The Thaumaturge",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/the-thaumaturge-review-a-refreshingly-different-polish-rpg",
-      "our_score": 60.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "The Thaumaturge review - a refreshingly different Polish RPG"
-    },
-    {
       "review_id": 47247,
       "game_slug": "the-witcher-3-wild-hunt",
       "game_title": "The Witcher 3: Wild Hunt",
@@ -12412,17 +12302,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 41288,
-      "game_slug": "thick-as-thieves",
-      "game_title": "Thick as Thieves",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.de/thick-as-thieves-test",
-      "our_score": 40.0,
-      "page_score": 25.0,
-      "reason": "score_mismatch",
-      "page_title": "Thick as Thieves im Test: Warren Spectors Stealth-Hoffnung ist eine herbe Entt\u00e4uschung"
     },
     {
       "review_id": 21497,
@@ -12568,17 +12447,6 @@
       "page_title": "Vampire: The Masquerade \u2013 Bloodlines 2 im Test: Blutsauger ohne Biss"
     },
     {
-      "review_id": 48597,
-      "game_slug": "vampyr",
-      "game_title": "Vampyr",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2018-06-04-vampyr-review",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Vampyr review - a beautiful premise wasted in this bland action RPG"
-    },
-    {
       "review_id": 56940,
       "game_slug": "virtue-and-a-sledgehammer",
       "game_title": "Virtue and a Sledgehammer",
@@ -12634,17 +12502,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 48489,
-      "game_slug": "we-happy-few",
-      "game_title": "We Happy Few",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2018-08-09-we-happy-few-review",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "We Happy Few review - a rich and dizzying social satire that is seldom great fun to play"
-    },
-    {
       "review_id": 21884,
       "game_slug": "we-were-here-forever",
       "game_title": "We Were Here Forever",
@@ -12654,17 +12511,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 42614,
-      "game_slug": "world-soccer-winning-eleven-7-international",
-      "game_title": "World Soccer Winning Eleven 7 International",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/article.php?article_id=55024",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Winning Eleven 7 International"
     },
     {
       "review_id": 15742,
@@ -31543,6 +31389,17 @@
       "page_title": "Marvel's The Punisher: \"The Judas Goat\" Review - IGN"
     },
     {
+      "review_id": 33626,
+      "game_slug": "killer-klowns-from-outer-space-the-game",
+      "game_title": "Transport Manager: The Game",
+      "outlet_slug": "ign",
+      "url": "https://ign.com/articles/killer-klowns-from-outer-space-the-game-review",
+      "our_score": 70.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Killer Klowns from Outer Space: The Game Review - IGN"
+    },
+    {
       "review_id": 34108,
       "game_slug": "left-4-dead-2",
       "game_title": "Left 4 Dead 2",
@@ -45812,12 +45669,12 @@
     {
       "review_id": 33631,
       "game_slug": "killer-klowns-from-outer-space-the-game",
-      "game_title": "Killer Klowns from Outer Space: The Game",
+      "game_title": "Transport Manager: The Game",
       "outlet_slug": "push-square",
       "url": "https://pushsquare.com/reviews/ps5/killer-klowns-from-outer-space-the-game",
       "our_score": 50.0,
-      "page_score": 44.44,
-      "reason": "score_mismatch",
+      "page_score": "",
+      "reason": "game_mismatch",
       "page_title": "Review: Killer Klowns from Outer Space: The Game (PS5) - A Lacking Attempt on a Cult Classic"
     },
     {
@@ -54014,17 +53871,6 @@
       "page_score": 50.0,
       "reason": "score_mismatch",
       "page_title": "Death Stranding review - interesting, incredibly pretty, and kind of dull"
-    },
-    {
-      "review_id": 47541,
-      "game_slug": "lies-of-p",
-      "game_title": "Lies of P",
-      "outlet_slug": "vg247",
-      "url": "https://vg247.com/lies-of-p-review",
-      "our_score": 40.0,
-      "page_score": 25.0,
-      "reason": "score_mismatch",
-      "page_title": "Lies of P review: One of 2023\u2019s most frustrating games is a hard sell, even on Game Pass"
     },
     {
       "review_id": 35227,
