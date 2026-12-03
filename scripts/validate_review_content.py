@@ -654,11 +654,31 @@ def main() -> None:
         for rid in bad_ids:
             db.execute("UPDATE reviews SET content_ok = 0 WHERE id = ?", (rid,))
         # Also apply full merged mismatch set so subset runs stay durable.
+        # Prefer id, but also match by game+outlet+url — report ids go stale
+        # after reimports and would otherwise leave counted mismatches in the DB.
         for row in merged:
-            db.execute(
-                "UPDATE reviews SET content_ok = 0 WHERE id = ?",
-                (int(row["review_id"]),),
-            )
+            rid = int(row["review_id"])
+            db.execute("UPDATE reviews SET content_ok = 0 WHERE id = ?", (rid,))
+            game = row.get("game_slug") or ""
+            outlet = row.get("outlet_slug") or ""
+            url = (row.get("url") or "").strip()
+            if game and outlet and url:
+                db.execute(
+                    """UPDATE reviews SET content_ok = 0
+                       WHERE id IN (
+                         SELECT r.id FROM reviews r
+                         JOIN games g ON g.id = r.game_id
+                         JOIN outlets o ON o.id = r.outlet_id
+                         WHERE g.slug = ? AND o.slug = ?
+                           AND (
+                             r.review_url = ?
+                             OR r.archive_url = ?
+                             OR REPLACE(COALESCE(r.review_url, ''), 'http://', 'https://')
+                                = REPLACE(?, 'http://', 'https://')
+                           )
+                       )""",
+                    (game, outlet, url, url, url),
+                )
         # Stamp verifiable from URL shape ∧ content_ok.
         for rid, url, arch, content_ok in db.execute(
             "SELECT id, review_url, archive_url, content_ok FROM reviews"

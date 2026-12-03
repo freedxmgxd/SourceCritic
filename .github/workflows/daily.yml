@@ -70,8 +70,9 @@ jobs:
         run: cargo run --release --bin export_static -- dist
         env:
           SOURCECRITIC_DB: sourcecritic.db
-          # Pickup already ran above; discovery still runs inside export_static.
+          # Pickup + discover already ran above; do not rediscover during export.
           SOURCECRITIC_PICKUP: "0"
+          SOURCECRITIC_SKIP_DISCOVERY: "1"
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
 
