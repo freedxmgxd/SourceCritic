@@ -59,8 +59,11 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
     eprintln!("rendering pages");
 
     let files = pages::render_all_pages(db).map_err(ExportError::Db)?;
+    eprintln!("auditing {} pages", files.len());
     pages::audit_pages(&files).map_err(ExportError::Db)?;
+    eprintln!("auditing content mismatches");
     pages::audit_content_mismatches(db).map_err(ExportError::Db)?;
+    eprintln!("verifiability report");
     pages::print_verifiability_report(db).map_err(ExportError::Db)?;
     eprintln!("writing {} pages", files.len());
     let mut html_pages = 0usize;
@@ -136,6 +139,9 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
     let mut next = BTreeMap::new();
     for (path, html) in &files {
         if pages::refresh_target(html).is_some() {
+            continue;
+        }
+        if html.contains("name=\"robots\" content=\"noindex\"") {
             continue;
         }
         let Some(loc) = page_loc(path) else {

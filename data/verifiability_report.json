@@ -1,25 +1,20 @@
 {
-  "generated_at": "2026-12-03T13:09:48Z",
+  "generated_at": "2026-12-03T14:53:07Z",
   "totals": {
     "recovered": 0,
     "archived": 0,
-    "excluded": 65
+    "excluded": 61
   },
   "outlets": {
+    "gamesradar": {
+      "recovered": 0,
+      "archived": 0,
+      "excluded": 34
+    },
     "pc-gamer": {
       "recovered": 0,
       "archived": 0,
       "excluded": 25
-    },
-    "eurogamer": {
-      "recovered": 0,
-      "archived": 0,
-      "excluded": 23
-    },
-    "gamespot": {
-      "recovered": 0,
-      "archived": 0,
-      "excluded": 15
     },
     "ign": {
       "recovered": 0,

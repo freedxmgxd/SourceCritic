@@ -1417,10 +1417,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Call us crazy, but when the final version of Zelda 64 arrived in the IGN64 offices, we stopped working, locked ourselves into a room with a big-screen TV and a surround system and played 17 hours straight…",
+        "source": "outlet",
         "url": "https://www.ign.com/articles/1998/11/26/the-legend-of-zelda-ocarina-of-time-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "The Legend of Zelda: Ocarina of Time, the fifth official installment in Nintendo's popular action-RPG series, is a game so enjoyable, it has the power to pull videogame players into its imaginative worlds and refuse to let go for days.  Every time you discover a new corner of the Kingdom of Hyrule, you'll be amazed at the detail, the richness of scenery, the many things to do, and the amount of thought that went into designing it all.  Zelda succeeds on every level."
       },
       {
         "publication": "Weekly Famitsu",
@@ -4874,10 +4875,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "The Legend of Zelda: Breath of the Wild is a masterclass in open-world design and a watershed game that reinvents a 30-year-old franchise. It presents a wonderful sandbox full of mystery, dangling dozens upon dozens of tantalizing things in front of you that just beg to be explored…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/03/02/the-legend-of-zelda-breath-of-the-wild-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "Breath of the Wild is an evocative and exhilarating open-world adventure game."
       },
       {
         "publication": "Metro GameCentral",
@@ -6942,8 +6944,6 @@
   "the-legend-of-zelda-ocarina-of-time-2026": {
     "title": "The Legend of Zelda: Ocarina of Time (2026)",
     "cover": "/covers/the-legend-of-zelda-ocarina-of-time-2026.jpg",
-    "metascore": 95,
-    "mc_slug": "the-legend-of-zelda-ocarina-of-time-2026",
     "reviews": [
       {
         "publication": "4P.de",
@@ -7760,10 +7760,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "It’s in our nature to pass old stories down, and I think there’s meaning in the ones we choose to revisit. The Legend of Zelda: Ocarina of Time is both an exceptional remake of an incredible game and a rich adventure that stands on its own…",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-legend-of-zelda-ocarina-of-time-review-remake",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "A beautiful retelling of a legend and a rich adventure that stands on its own."
       },
       {
         "publication": "The Games Machine",
@@ -8449,10 +8450,10 @@
         "url": "https://cerealkillerz.org/review-the-legend-of-zelda-ocarina-of-time-mehr-als-ein-facelift"
       }
     ],
+    "metascore": 95,
+    "mc_slug": "the-legend-of-zelda-ocarina-of-time-2026",
     "opencritic_id": 21344,
     "opencritic_score": 95.6,
-    "opencritic_recommend": 99.13793103448276,
-    "mc_user_score": 9.3,
     "release_year": 2026,
     "platforms": [
       "switch-2"
@@ -8617,9 +8618,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "A rich and carefully designed world hides plenty of secret bosses and powerful weapons, with combat that effortlessly strikes down most of its peers. With fights that feel great and flow smoothly, Phantom Blade Zero proves itself as one of the best action-adventures of the year.",
-        "url": "https://gamesradar.com/games/action-rpg/phantom-blade-zero-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/action-rpg/phantom-blade-zero-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Kungfupunk might be my next favorite genre"
       },
       {
         "publication": "Retcon",
@@ -8649,10 +8652,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Phantom Blade Zero is one of the best action games I’ve played in a long time, with standout combat that never came even close to feeling old across 50 hours of playing…",
+        "source": "outlet",
         "url": "https://ign.com/articles/phantom-blade-zero-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Memorable boss fights, compelling combat, and limitless swagger."
       },
       {
         "publication": "IGN Portugal",
@@ -12607,10 +12611,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "While the quality of its sports varies drastically, Nintendo Switch Sports Resort is a fun and playful collection overall that shines as the party game it’s meant to be.",
+        "source": "outlet",
         "url": "https://ign.com/articles/nintendo-switch-sports-resort-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "A collection of sports games designed to spark deceptively heated rivalries."
       },
       {
         "publication": "Metro GameCentral",
@@ -13037,6 +13042,16 @@
         "source": "opencritic",
         "excerpt": "Nintendo Switch Sports Resort offers a nice mix of familiar sports with a few minor new additions, as well as the opportunity to explore more of the island itself and compete against challenging opponents both offline and online…",
         "url": "https://cerealkillerz.org/review-nintendo-switch-sports-resort-zwischen-inselerkundung-und-dem-ultimativen-daumenkampf"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/hardware/accessories/imp-gaming-dlx2-nintendo-switch-2-charging-stand-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The iMP Gaming DLX2 Nintendo Switch 2 Charging Stand came to the rescue of my gaming clutter"
       }
     ],
     "metascore": 79,
@@ -16487,10 +16502,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Red Dead Redemption 2 is a game of rare quality; a meticulously polished open world ode to the outlaw era.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/10/24/red-dead-redemption-2-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "A meticulously polished open-world ode to the outlaw era."
       },
       {
         "publication": "IGN España",
@@ -17236,9 +17252,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 100.0,
-        "source": "opencritic",
-        "excerpt": "One of the top three open-worlds of all time, and the best game Rockstar has ever made. An all-time Old West masterpiece.",
-        "url": "https://gamesradar.com/red-dead-redemption-2-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/red-dead-redemption-2-review",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "One of the top three open-worlds of all time, and the best game Rockstar has ever made. An all-time Old West masterpiece."
       },
       {
         "publication": "VG247",
@@ -18165,11 +18183,14 @@
         "url": "https://cube.totalgames.net/reviews/reviewsfull.epml?reviews.REF=2875&import.REF=2&format.REF=5&gameType.REF=3"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "Difficult to categorise but impossible not to love. Metroid Prime is simply a fabulous gaming experience and the best on the Cube…"
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/metroid/metroid-prime-4-beyond-review/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "Metroid Prime 4 comes close to greatness, but it slips through psychic fingers."
       },
       {
         "publication": "GameSpy",
@@ -19614,10 +19635,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Mario’s games have been around for almost as long as game consoles have been a thing, but thankfully, he’s always evolving. We rarely get the same Mario twice…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/10/26/super-mario-odyssey-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "Mario’s new romp fuses old with new in a joyous adventure that should not be missed."
       },
       {
         "publication": "Guardian",
@@ -21408,11 +21430,14 @@
         "url": "https://rewiredmind.com/review.php?r=10"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "An experience not to miss...Halo evolves first person combat to new highs. But it doesn't do anything shockingly new…"
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/halo/halo-campaign-evolved-review/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "Bullet-spewing combat feels satisfyingly simple, while a handful of modernizations keep action slick"
       },
       {
         "publication": "Cloudchaser",
@@ -22045,11 +22070,14 @@
         "url": "https://atomicgamer.com/article.php?id=96"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 83.0,
-        "source": "metacritic",
-        "excerpt": "A game of a higher order of magnitude than any of the previous pretenders to the throne. The polish and the stratospheric production values mean that Half-Life 2 is a magnificent, dramatic experience that has few peers…"
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/fps/high-on-life-2-review/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "High on Life 2 is a surreal trip well worth taking, although you'll need to adjust your expectations accordingly."
       },
       {
         "publication": "PC Format",
@@ -23944,11 +23972,14 @@
     "cover": "/covers/resident-evil-4-2005.jpg",
     "reviews": [
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 97.0,
-        "source": "metacritic",
-        "excerpt": "A phenomenally high standard for survival horror, Resident Evil 4 is an intensely satisfying game of quite astounding quality. [NGC]"
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/resident-evil/resident-evil-requiem-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "After 30 years I'm shocked Capcom have managed to truly bring it all together"
       },
       {
         "publication": "GMR Magazine",
@@ -29561,10 +29592,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "The Legend of Zelda: Tears of the Kingdom is an unfathomable follow-up, expanding a world that already felt full beyond expectation and raising the bar ever higher into the clouds.",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-legend-of-zelda-tears-of-the-kingdom-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "A remarkable sequel that somehow makes Breath of the Wild feel like a first draft."
       },
       {
         "publication": "Gameblog.fr",
@@ -34955,11 +34987,14 @@
         "excerpt": "It's short single player campaign and under developed story will no doubt disappoint fans yet the games excellent multiplayer support and replay value more then make up for it ensuring the game will sit near the top of classic first person shooters."
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 82.5,
-        "source": "metacritic",
-        "excerpt": "A gripping and epic single-player game that'll take you by surprise - and perhaps the finest multiplayer game ever devised. Evolutionary rather then revolutionary, perhaps, but any way you cut it this is a first-person tour-de-force."
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/halo/halo-campaign-evolved-review/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "Bullet-spewing combat feels satisfyingly simple, while a handful of modernizations keep action slick"
       },
       {
         "publication": "Game Over Online",
@@ -36273,10 +36308,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Its unrivaled presentation in particular sets the bar even higher than the Uncharted trilogy already did, and its writing, voice acting and layered gameplay combine to create what is very easily the game to beat for Game of the Year 2013.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2013/06/05/the-last-of-us-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "The Last of Us isn't only PlayStation 3's best exclusive. It's an outright masterpiece."
       },
       {
         "publication": "Edge Magazine",
@@ -38484,10 +38520,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Persona 5 was already a strong front-runner for being the best JRPG ever made, and Royal really gets me wondering what else could even compete…",
+        "source": "outlet",
         "url": "https://ign.com/articles/persona-5-royal-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "The past and future king of JRPGs steals our hearts again."
       },
       {
         "publication": "GameGrin",
@@ -47093,11 +47130,14 @@
         "url": "https://playstation2.hotgames.com/games/devilm/review.htm"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 85.0,
-        "excerpt": "Every bit of Devil May Cry's been carefully orchestrated, and the effort pays off - there's rarely a dull moment.",
-        "url": "https://gamesradar.com/entertainment/animation-shows/devil-may-cry-season-2-netflix-review"
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://gamesradar.com/entertainment/animation-shows/devil-may-cry-season-2-netflix-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "A spoiler-free review of Devil May Cry season 2 on Netflix"
       },
       {
         "publication": "Core Magazine",
@@ -50787,10 +50827,11 @@
         "publication": "IGN Middle East",
         "slug": "ign-middle-east",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "Unless your expecting a remake or modern-day graphics, Quake Remastered is a great chance to get into the classical action once again or for the first time for a great price",
+        "source": "outlet",
         "url": "https://me.ign.com/ar/mrj-quake-remastered/152203/review/mrj-quake-remastered",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "تجربة Quake الكاملة في مكان واحد!"
       },
       {
         "publication": "Destructoid",
@@ -54601,6 +54642,16 @@
         "source": "metacritic",
         "excerpt": "On the technical side of things, Ninja Gaiden Black has a problem that wasn't present in the original release. The game is prone to bouts of slowdown at impromptu moments and these aren't particularly hectic instances either.",
         "url": "https://ntsc-uk.com/review.php?platform=xbo&game=NinjaGaidenBlack"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 100.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/action/ninja-gaiden-4-review/",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "Ninja Gaiden 4 takes the torch from the second game, runs with it, and impales the nearest hulking demon."
       }
     ],
     "metascore": 94,
@@ -57109,10 +57160,12 @@
       {
         "publication": "IGN",
         "slug": "ign",
-        "score": 92.0,
-        "source": "metacritic",
-        "excerpt": "The fact is, the more I got pulled in to the game's amazing theatrics, the less I cared. The things that have always sucked about Resident Evil still bite the big one in Code Veronica…",
-        "scale_max": 10.0
+        "score": 50.0,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/2011/09/28/resident-evil-code-veronica-x-hd-review",
+        "raw_score": 5.0,
+        "scale_max": 10.0,
+        "excerpt": "Ten years is a long time. While Resident Evil: Code Veronica was excellent a decade ago, time hasn't been kind to this survival horror game."
       },
       {
         "publication": "Game Revolution",
@@ -59585,8 +59638,6 @@
   "god-of-war-2005": {
     "title": "God of War (2005)",
     "cover": "/covers/god-of-war-2005.jpg",
-    "metascore": 94,
-    "mc_slug": "god-of-war-2005",
     "reviews": [
       {
         "publication": "Game Informer",
@@ -60095,6 +60146,8 @@
         "excerpt": "Heart-in-mouth joy from this frantic and bloody hack-fest. [Jan 2007, p.106]"
       }
     ],
+    "metascore": 94,
+    "mc_slug": "god-of-war-2005",
     "release_year": 2005,
     "platforms": [
       "playstation-2",
@@ -62517,10 +62570,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Trails in the Sky 2nd Chapter captures everything that made the original so endearing while giving it an impressive makeover that enhances its elegant storytelling and charismatic cast.",
+        "source": "outlet",
         "url": "https://ign.com/articles/trails-in-the-sky-2nd-chapter-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "An impressive remake which captures everything that made the original so endearing."
       },
       {
         "publication": "Push Square",
@@ -66496,10 +66550,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Valheim is the oath of the ultimate survival crafting adventure fulfilled, with a gorgeous art style, deadly dungeons, charming homesteading mechanics, and a breathtaking scope.",
+        "source": "outlet",
         "url": "https://ign.com/articles/valheim-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "This is the oath of the ultimate survival crafting adventure fulfilled and carved into the very bones of the Earth."
       },
       {
         "publication": "TheGamer",
@@ -67266,10 +67321,11 @@
         "publication": "IGN France",
         "slug": "ign-france",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Behind its guise as a peaceful rural life simulation, Village in the Shade unfolds an adventure in which every new day demands choices, and every prohibition sparks fresh questions…",
+        "source": "outlet",
         "url": "https://fr.ign.com/village-in-the-shade/93857/test-village-in-the-shade-la-simulation-agricole-captivante-aux-secrets-inquietants",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Entre simulation agricole exigeante et horreur folklorique japonaise, Village in the Shade nous entraîne dans un quotidien aussi captivant qu'inquiétant, où chaque nouvelle journée promet son lot de découvertes et de mystères."
       },
       {
         "publication": "Nintendo News PL",
@@ -68078,10 +68134,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Like the result of an experiment conducted in an underground Umbrella Corporation lab, Resident Evil Requiem successfully splices two separate strains of survival horror together into the one highly infectious new mutation…",
+        "source": "outlet",
         "url": "https://ign.com/articles/resident-evil-requiem-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Like the result of an experiment conducted in an underground Umbrella Corporation lab, Resident Evil Requiem successfully splices two separate strains of survival horror together into the one highly infectious new mutation."
       },
       {
         "publication": "GamingBolt",
@@ -68609,9 +68666,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "If spraying zombie brains over apocalyptic ruins isn't a great way to heal and move on, I don't know what is.",
-        "url": "https://gamesradar.com/games/resident-evil/resident-evil-requiem-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/resident-evil/resident-evil-requiem-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "After 30 years I'm shocked Capcom have managed to truly bring it all together"
       },
       {
         "publication": "Tom's Guide",
@@ -77078,10 +77137,11 @@
         "publication": "IGN Italia",
         "slug": "ign-italia",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "Polished, fun, and artistically immaculate: Well Dweller is an excellent Metroidvania, held back by its lackluster longevity and a low level of challenge.",
+        "source": "outlet",
         "url": "https://it.ign.com/well-dweller/228258/well-dweller-la-recensione",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Lonely birds."
       },
       {
         "publication": "IGN España",
@@ -77889,10 +77949,11 @@
         "publication": "IGN France",
         "slug": "ign-france",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "The storytelling is the standout feature of this melancholic adventure game, which is sure to utterly destroy you emotionally.",
+        "source": "outlet",
         "url": "https://fr.ign.com/opus-prism-peak/87592/test-opus-prism-peak-la-devastation-emotionnelle",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "La dévastation émotionnelle."
       },
       {
         "publication": "Final Weapon",
@@ -78814,10 +78875,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "Star Wars: Galactic Racer is a fabulous looking and frantically fast anti-grav racer that gets a little repetitive thanks to its heavy reliance on repeatedly revisiting the same slim selection of planets, but has successfully lit the afterburners on a long-dormant slice of the Star Wars universe.",
+        "source": "outlet",
         "url": "https://ign.com/articles/star-wars-galactic-racer-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Star Wars: Galactic Racer is a fabulous looking and frantically fast anti-grav racer that gets a little repetitive thanks to its heavy reliance on repeatedly revisiting the same slim selection of planets, but has successfully lit the afterburners on a long-dormant slice of the Star Wars universe."
       },
       {
         "publication": "PC Gamer",
@@ -80273,9 +80335,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "A lean fusion of sci-fi action and eldritch horror that alternates between introspective narrative and madcap combat, Saros is Housemarque's largely successful attempt to broaden the appeal of previous roguelike Returnal without sacrificing anything along the way…",
-        "url": "https://gamesradar.com/games/roguelike/saros-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/roguelike/saros-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Saros is one of PlayStation's most confident exclusives yet"
       },
       {
         "publication": "Retcon",
@@ -80482,10 +80546,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Saros tries at an interesting and ambitious story it isn't always able to effectively tell, but Housemarque has once again proved that its bullet-hell sensibilities mesh incredibly well with fluid and challenging action.",
+        "source": "outlet",
         "url": "https://ign.com/articles/saros-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Saros' ambitions aren't always fulfilled, but Housemarque's fluid action still bangs."
       },
       {
         "publication": "ComicBook",
@@ -82988,9 +83053,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Pragmata is nostalgia wrapped in a shiny new spacesuit with plenty of cool tricks up its pressurized sleeve…",
-        "url": "https://gamesradar.com/games/action/pragmata-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/action/pragmata-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Pragmata is nostalgia wrapped in a shiny new spacesuit with plenty of cool tricks up its pressurized sleeve"
       },
       {
         "publication": "JeuxActu",
@@ -83061,10 +83128,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "I know it’s a bit cliche to say at this point, but it certainly applies here: Pragmata is a video game-ass video game…",
+        "source": "outlet",
         "url": "https://ign.com/articles/pragmata-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Capcom's sci-fi hack-and-shoot debut is just good, chunky fun, weaving in a fresh gameplay system to make it stand out."
       },
       {
         "publication": "Game Informer",
@@ -84838,6 +84906,16 @@
         "source": "opencritic",
         "excerpt": "Servant of the Lake in another brilliant title from the Rusty Lake series. It offers a glimpse of the story about the first generation of Vanderboom—Alduos, Willian and Alexandra—and reveals the kind of people they are…",
         "url": "https://ladiesgamers.com/servant-of-the-lake-review"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 40.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/entertainment/horror-shows/crystal-lake-review/",
+        "raw_score": 2.0,
+        "scale_max": 5.0,
+        "excerpt": "Here's our spoiler-free review of Friday the 13th prequel series, Crystal Lake"
       }
     ],
     "metascore": 79,
@@ -86521,9 +86599,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "A triumphant evolution of the series for existing fans, and the best possible jumping-on point (though far from an easy one) for new ones. Nioh 3 demands care, planning, and patience – and gives immense satisfaction in the form of a brutal but engrossing adventure in return.",
-        "url": "https://gamesradar.com/games/action-rpg/nioh-3-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/action-rpg/nioh-3-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Nioh 3 demands care, planning, and patience – and gives immense satisfaction in the form of a brutal but engrossing adventure in return"
       },
       {
         "publication": "Loot Level Chill",
@@ -87166,10 +87246,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "Nioh 3 delivers best-in-class combat that revitalizes the established formula with a fantastic split between Samurai and Ninja styles, as well as a triumphant move to an open-world structure.",
+        "source": "outlet",
         "url": "https://ign.com/articles/nioh-3-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Best-in-class combat and a triumphant move to an open-world structure."
       },
       {
         "publication": "PC Gamer",
@@ -88052,10 +88133,11 @@
         "publication": "IGN Benelux",
         "slug": "ign-benelux",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Titanium Court is one of the most unique indie games we've played in recent memory. At first glance the game may seem fairly shallow, but looks can be deceiving.",
+        "source": "outlet",
         "url": "https://nl.ign.com/titanium-court/164443/titanium-court-review-een-van-de-meest-unieke-indies",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Surrealistisch puzzelen."
       },
       {
         "publication": "covergeek",
@@ -90160,10 +90242,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 40.0,
-        "source": "metacritic",
-        "excerpt": "Samson has all the components of a game I should love…",
+        "source": "outlet",
         "url": "https://ign.com/articles/samson-review",
-        "scale_max": 10.0
+        "raw_score": 4.0,
+        "scale_max": 10.0,
+        "excerpt": "Samson may come stocked with an impressively detailed sandbox, but it’s totally impossible to recommend in its current state."
       },
       {
         "publication": "Riot Pixels",
@@ -90632,10 +90715,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 40.0,
-        "source": "opencritic",
-        "excerpt": "The true dark fantasy of The Relic: First Guardian is all of the potential it squanders; an energetic action game marred by its own shambolic state and broken in too many inexcusable ways.",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-relic-first-guardian-review",
-        "scale_max": 10.0
+        "raw_score": 4.0,
+        "scale_max": 10.0,
+        "excerpt": "The true dark fantasy of The Relic: First Guardian is all of the potential it squanders; an energetic action game marred by its own shambolic state and broken in too many inexcusable ways."
       },
       {
         "publication": "DualShockers",
@@ -93241,10 +93325,11 @@
         "publication": "IGN Benelux",
         "slug": "ign-benelux",
         "score": 40.0,
-        "source": "metacritic",
-        "excerpt": "Outbound had the potential to be one of the biggest hits of the year, but a gameplay loop that hinders more than it invites, a purposeless open world, and endlessly repetitive objectives make this so-called cozy camping sim anything but relaxing.",
+        "source": "outlet",
         "url": "https://nl.ign.com/outbound/164373/outbound-review-hoofdpijn-op-wielen",
-        "scale_max": 10.0
+        "raw_score": 4.0,
+        "scale_max": 10.0,
+        "excerpt": "Niet zo cozy."
       },
       {
         "publication": "TheGamer",
@@ -97116,10 +97201,11 @@
         "publication": "IGN Turkey",
         "slug": "ign-turkey",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Will: Follow the Light is far more than just an ordinary walking simulator; it’s an adventure that draws you in with its mysterious, heartfelt, and immersive story…",
+        "source": "outlet",
         "url": "https://tr.ign.com/will-follow-the-light-1/133854/will-follow-the-light-inceleme",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Sislerin içinde."
       },
       {
         "publication": "GamingBolt",
@@ -100294,10 +100380,11 @@
         "publication": "IGN Adria",
         "slug": "ign-adria",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "River City Saga: Journey to the West is an accessible roguelite that charms more through its humor and personality than its depth - essentially another likeable Kunio-kun-style adventure but with a twist, though not one of its best entries.",
+        "source": "outlet",
         "url": "https://adria.ign.com/river-city-saga-journey-to-the-west/52735/river-city-saga-journey-to-the-west-recenzija",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Kunio i Sun Wukong crossover koji nismo znali da nam treba"
       },
       {
         "publication": "Starbit",
@@ -101340,6 +101427,16 @@
         "source": "opencritic",
         "excerpt": "Revolgear Zero is the quintessential example of game feel being the most important aspect of an interactive piece of software: it doesn’t innovate in terms of visuals, sound, or controls, but knows how to appease players with how powerful your weapons are, and with the sheer insane amount of…",
         "url": "https://waytoomany.games/2026/02/23/review-revolgear-zero"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/hardware/desktop-pc/maingear-zero-mk-2-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Maingear Zero Mk.2 review: \"An absolute showstopper of a PC\""
       }
     ],
     "metascore": 80,
@@ -101535,10 +101632,11 @@
         "publication": "IGN Deutschland",
         "slug": "ign-deutschland",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Transport Fever 3 is the most visually stunning and engaging instalment in the series’ history. However, there is still room for improvement when it comes to immersion and variety.",
+        "source": "outlet",
         "url": "https://de.ign.com/transport-fever-3/155976/transport-fever-3-im-test-stinkender-fisch-oder-stinkreicher-tycoon",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Der Tycoon hält Einzug in Transport Fever. Der dritte Serienteil erweitert die Logistik-Simulation um Subventionen mit knallharten Deadlines, ein Ruf-System und komplexe Warenketten. Stört der neue Stress in der bisher so üblichen Eisenbahn-Idylle?"
       },
       {
         "publication": "Cultura Geek",
@@ -103648,6 +103746,16 @@
         "source": "opencritic",
         "excerpt": "I enjoyed Perfect Tides: Station to Station far more than I expected I would. It’s gritty, entertaining, and painfully relatable…",
         "url": "https://punishedbacklog.com/perfect-tides-station-to-station-review"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/adventure/tides-of-tomorrow-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Tides of Tomorrow is a narrative adventure set in a gorgeous but deadly ocean"
       }
     ],
     "metascore": 86,
@@ -103950,10 +104058,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 50.0,
-        "source": "metacritic",
-        "excerpt": "Teenage Mutant Ninja Turtles: Empire City is a buggy, repetitive, and incredibly barebones adventure that mostly fails to capitalize on its extremely awesome premise…",
+        "source": "outlet",
         "url": "https://ign.com/articles/teenage-mutant-ninja-turtles-empire-city-review",
-        "scale_max": 10.0
+        "raw_score": 5.0,
+        "scale_max": 10.0,
+        "excerpt": "This empty shell of an adventure falls short of realizing the awesome potential of being the turtle bros in VR."
       },
       {
         "publication": "GamingTrend",
@@ -104811,6 +104920,16 @@
         "source": "opencritic",
         "excerpt": "NITRO GEN OMEGA has established itself as a tactical RPG with a very distinct identity, skillfully blending its original combat system with surprisingly deep crew management…",
         "url": "https://portal.33bits.net/analisis-nitro-gen-omega"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/hardware/chairs/gt-omega-pro-series-gen-2-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "They told me a pink couch would look silly, so I tried a pink gaming chair instead"
       }
     ],
     "metascore": 74,
@@ -105387,10 +105506,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 50.0,
-        "source": "opencritic",
-        "excerpt": "Wild Blue Skies is a decent rail shooter when it finds the courage to be itself, but too often it’s simply Star Fox 64 But Worse – worse flying, worse story, worse difficulty tuning.",
+        "source": "outlet",
         "url": "https://ign.com/articles/wild-blue-skies-review",
-        "scale_max": 10.0
+        "raw_score": 5.0,
+        "scale_max": 10.0,
+        "excerpt": "A decent rail shooter that only sometimes finds the courage to be itself."
       },
       {
         "publication": "Nintendo Life",
@@ -106190,10 +106310,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "The Mound: Omen of Cthulhu is an entertaining co-op horror excursion that can sometimes feel a bit too oppressive.",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-mound-omen-of-cthulhu-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "An entertaining co-op horror excursion that can sometimes feel a bit too oppressive."
       },
       {
         "publication": "Voxel",
@@ -111794,6 +111915,16 @@
         "source": "opencritic",
         "excerpt": "Its combination of deep stat customisation, high-stakes combat, and rewarding exploration makes it one of the most charmingly punishing indie titles you can pick up on PC. This game clicked with me in every way, and I could not put it down.",
         "url": "https://gertlushgaming.co.uk/queens-domain-steam-review"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 60.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/board-games/queen-by-midnight-review/",
+        "raw_score": 3.0,
+        "scale_max": 5.0,
+        "excerpt": "We break down exactly what the Darrington Press game Queen by Midnight gets right and wrong."
       }
     ],
     "metascore": 87,
@@ -115360,10 +115491,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "For as long as I can remember, I have wanted to be perfect for 10 seconds. Onimusha: Way of the Sword understands that desire…",
+        "source": "outlet",
         "url": "https://ign.com/articles/onimusha-way-of-the-sword-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "An incredible action game with an excellent story to match."
       },
       {
         "publication": "Radio Times",
@@ -116117,9 +116249,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Onimusha: Way of the Sword reaches in a few too many directions in terms of storytelling and gameplay, and the edges of its identity blur as a result. Nonetheless, a responsive and rewarding combat system and an occasional sense of humor will carry you happily to the end.",
-        "url": "https://gamesradar.com/games/action/onimusha-way-of-the-sword-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/action/onimusha-way-of-the-sword-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "Responsive samurai combat shines throughout Onimusha's revival"
       },
       {
         "publication": "Game Rant",
@@ -117413,10 +117547,11 @@
         "publication": "IGN Deutschland",
         "slug": "ign-deutschland",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "The expansion Cost of Hope offers the perfect opportunity to dive into the world of Stalker 2. For just under 30 euros – or for owners of the Ultimate Edition – you get a very intense and extensive campaign that tells a gripping story…",
+        "source": "outlet",
         "url": "https://de.ign.com/stalker-2-cost-of-hope/154843/stalker-2-cost-of-hope-zeigt-sich-die-zone-endlich-von-ihrer-schonsten-seite",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Strahlende Aussichten für Fans atmosphärischer Shooter oder Super-Gau? Die Wahrheit des neuen Add-Ons zu S.T.A.L.K.E.R. 2: Heart of Chornobyl liegt irgendwo dazwischen."
       },
       {
         "publication": "Try Hard Guides",
@@ -119307,9 +119442,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Compelling, atmospheric, and brilliant, Silver Pines is a dive into mystery that's hard to put down and even harder to let go. It makes you feel like a detective, an action hero, and a man on the brink of uncovering horrifying darkness all at once.",
-        "url": "https://gamesradar.com/games/survival-horror/silver-pines-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/survival-horror/silver-pines-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Compelling, atmospheric, and brilliant"
       },
       {
         "publication": "SteamDeckHQ",
@@ -120186,10 +120323,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "The Blood of Dawnwalker is an impressive, bloody cocktail of interesting ideas and well-written characters, making it one of this year’s best open-world RPGs.",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-blood-of-dawnwalker-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "This impressive, bloody cocktail is one of the year’s best open-world RPGs."
       },
       {
         "publication": "GamingBolt",
@@ -124356,10 +124494,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Splatoon Raiders is an amazing action RPG with an expertly executed loop. It has fantastic new powers with crazy upgrades that are worth chasing, tough battles that force you to put care into your build in order to overcome them, and a huge variety of fun level types to jump between…",
+        "source": "outlet",
         "url": "https://ign.com/articles/splatoon-raiders-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "An incredibly well-designed action RPG with deep customization and challenging battles."
       },
       {
         "publication": "Nintendo Life",
@@ -126639,10 +126778,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Rhythm Heaven Groove is a superb sequel that expertly capitalizes on the captivating energy of its excellent music across a series of joyfully animated minigames. The solo campaign is well-balanced and stuffed with genre-shifting earworms you won’t forget fast…",
+        "source": "outlet",
         "url": "https://ign.com/articles/rhythm-heaven-groove-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "A superb sequel that expertly capitalizes on the captivating energy of its excellent music."
       },
       {
         "publication": "Atomix",
@@ -126922,9 +127062,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Infectiously charming, Rhythm Heaven Groove's simple musical mini-games are buoyed by smart game design that becomes more than the sum of its parts, inviting you onto the stage to master its odd-ball antics…",
-        "url": "https://gamesradar.com/games/action/rhythm-heaven-groove-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/action/rhythm-heaven-groove-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Rhythm Heaven Groove's simple musical mini-games are buoyed by smart game design that becomes more than the sum of its parts"
       },
       {
         "publication": "Console Creatures",
@@ -128316,10 +128458,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Despite knowing nearly all Star Fox 64’s shortcuts and secrets for close to 30 years now, this remake’s impressive coat of paint and compelling new cutscenes made me smile like I just did my very first barrel roll…",
+        "source": "outlet",
         "url": "https://ign.com/articles/star-fox-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "This remake of Star Fox 64 proves the Arwing isn’t out of style quite yet."
       },
       {
         "publication": "Dexerto",
@@ -129949,10 +130092,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Orbitials has the uncanny ability to pull out long dormant memories of my childhood watching anime – memories I wouldn't come to fully appreciate until adulthood – giving that nostalgia a playable form for me and a friend…",
+        "source": "outlet",
         "url": "https://ign.com/articles/orbitals-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "A co-op adventure that nails the feeling of a playable ‘90s anime."
       },
       {
         "publication": "GameSpew",
@@ -131037,10 +131181,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 60.0,
-        "source": "metacritic",
-        "excerpt": "Resonance: A Plague Tale Legacy is a prequel spinoff that takes a lot of interesting chances with the series, following a new protagonist, refocusing its encounters around melee combat, and even introducing a whole new way to haunt your dreams…",
+        "source": "outlet",
         "url": "https://ign.com/articles/resonance-a-plague-tale-legacy-review",
-        "scale_max": 10.0
+        "raw_score": 6.0,
+        "scale_max": 10.0,
+        "excerpt": "This prequel spinoff takes some interesting chances, only some of which pay off."
       },
       {
         "publication": "Guardian",
@@ -131086,9 +131231,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "Even the bulkiest foe stacked with pips can be stunned and then punted with Sophia's kick.",
-        "url": "https://gamesradar.com/games/action/resonance-a-plague-tale-legacy-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/action/resonance-a-plague-tale-legacy-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "More than a detour, Resonance shows just how much more life is left in Plague Tale"
       },
       {
         "publication": "Hardcore Gamer",
@@ -135335,10 +135482,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "Even if the plot isn’t terribly interesting, the many characters who play a part in it are, and along with the excellent combat and RPG gameplay, they elevate The Witcher 3 to a plane few other RPGs inhabit.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2015/05/12/the-witcher-3-the-wild-hunt-review",
-        "scale_max": 10.0
+        "raw_score": 9.3,
+        "scale_max": 10.0,
+        "excerpt": "The White Wolf goes out with a bang."
       },
       {
         "publication": "Merlin'in Kazanı",
@@ -136414,10 +136562,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Super Mario Bros. Wonder looks and plays like the true next step for 2D Mario platformers…",
+        "source": "outlet",
         "url": "https://ign.com/articles/super-mario-bros-wonder-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Super Mario Bros. Wonder looks and plays like the true next step for 2D Mario platformers. Wonder effects change each stage in both surprising and delightful ways, the Flower Kingdom makes for a vibrant and refreshing change of pace, and Elephant Mario steals the show."
       },
       {
         "publication": "Nintendo Insider",
@@ -137565,10 +137714,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 85.0,
-        "source": "metacritic",
-        "excerpt": "Xenoblade Chronicles 2 is a standout RPG that manages to keep its story, combat, and exploration interesting over the course of at least 70 hours of adventure through an impressively varied and rich world…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/11/30/xenoblade-chronicles-2-review",
-        "scale_max": 10.0
+        "raw_score": 8.5,
+        "scale_max": 10.0,
+        "excerpt": "A satisfying RPG in which story, combat, and exploration all deliver."
       },
       {
         "publication": "MMORPG.com",
@@ -141648,10 +141798,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "Stellar Blade is great in all of the most important ways for an action game, but dull characters, a lackluster story, and several frustrating elements of its RPG mechanics prevent it from soaring along with the best of the genre.",
+        "source": "outlet",
         "url": "https://ign.com/articles/stellar-blade-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Great in all of the most important ways for an action game, but lackluster elsewhere."
       },
       {
         "publication": "TheGamer",
@@ -142992,6 +143143,16 @@
         "source": "opencritic",
         "excerpt": "Sonic Frontiers is more than I expected, yet still less than SEGA's longtime mascot deserves. That is not to say the game is bad…",
         "url": "https://nintendoboy.com.br/2026/07/review-sonic-frontiers-definitive-edition"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/racing/sonic-racing-crossworlds-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Sonic Racing Crossworlds is a slick, ambitious racer with loads of tracks, primed and ready for future, licensed crossovers. At first too slow and then suddenly extremely fast, the racing lacks finesse, but it gets better as you play."
       }
     ],
     "metascore": 56,
@@ -143176,10 +143337,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "Now THIS is how you remake a classic. Resident Evil 2 expertly reanimates the horrifying atmosphere and moments of extreme tension that made the original so revered.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/01/22/resident-evil-2-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Capcom proves itself to be The Master of Remaking."
       },
       {
         "publication": "PC Gamer",
@@ -143201,9 +143363,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "A beautifully made and reverent take on the original game that works both as a remake and a completely new game.",
-        "url": "https://gamesradar.com/resident-evil-2-remake-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/resident-evil-2-remake-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Oh the things I yelled out when the Resident Evil 2 Remake dropped a zombie on me from the ceiling. Who puts zombies in the ceiling?"
       },
       {
         "publication": "Game Informer",
@@ -144851,10 +145015,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 77.0,
-        "source": "opencritic",
-        "excerpt": "Resident Evil 7 grounds itself in elements that made the original great while still indulging in a risky new shift in style that both helps and hurts the beloved formula in equal measure…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/01/23/resident-evil-7-biohazard-review",
-        "scale_max": 10.0
+        "raw_score": 7.7,
+        "scale_max": 10.0,
+        "excerpt": "A fun but flawed take on the Resident Evil series that fondly recalls the classics even as it ventures in a bold new direction."
       },
       {
         "publication": "PC Gamer",
@@ -144876,9 +145041,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "A brilliant reinvention for the series and great horror game in its own right.",
-        "url": "https://gamesradar.com/resident-evil-7-biohazard-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/resident-evil-7-biohazard-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+"
       },
       {
         "publication": "Game Informer",
@@ -146498,7 +146665,6 @@
     ],
     "metascore": 89,
     "mc_slug": "resident-evil-4-gold-edition",
-    "mc_user_score": 9.1,
     "release_year": 2023,
     "platforms": [
       "ps5",
@@ -147330,9 +147496,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Pokemon Pokopia is like a brilliantly bizarre blend of Pokemon, Animal Crossing, Dragon Quest Builders, and Viva Piñata, and despite its many influences, manages to be a unique spin-off for the Pokemon series that's also an accomplished life sim.",
-        "url": "https://gamesradar.com/games/pokemon/pokemon-pokopia-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/pokemon/pokemon-pokopia-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Pokemon Pokopia is like a brilliantly bizarre blend of Pokemon, Animal Crossing, Dragon Quest Builders, and Viva Piñata."
       },
       {
         "publication": "IGN Benelux",
@@ -147403,10 +147571,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Pokémon Pokopia is a real treat: an enjoyable building and town simulator that capitalizes on the charming personalities of its monsters in a way that appeals to both the creative and collector alike…",
+        "source": "outlet",
         "url": "https://ign.com/articles/pokemon-pokopia-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "An enjoyable, personality-packed builder set in a surprisingly deep world."
       },
       {
         "publication": "Pocket Tactics",
@@ -150970,9 +151139,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Civilization: Beyond Earth may seem a bit too familiar for a game supposedly set on a distant planet, but the roving packs of aliens and the new quest system make it an expedition worth embarking on.",
-        "url": "https://gamesradar.com/sid-meiers-civilization-beyond-earth-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/sid-meiers-civilization-beyond-earth-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "I've always wondered what happened to the intrepid citizens who left for Alpha Centauri at the end of a gripping game of Civilization. What was in store"
       },
       {
         "publication": "Joystiq",
@@ -151166,10 +151337,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 79.0,
-        "source": "metacritic",
-        "excerpt": "Beyond Earth is nowhere near the strongest game in the more than 20-year-old Civilization series, but this big collection of interesting experimental ideas definitely still kept me playing long after I should’ve gone to bed.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2014/10/23/civilization-beyond-earth-review",
-        "scale_max": 10.0
+        "raw_score": 7.9,
+        "scale_max": 10.0,
+        "excerpt": "It's not the strongest Civilization game, but Beyond Earth's interesting new ideas and change of scenery are still addictive."
       },
       {
         "publication": "COGconnected",
@@ -151991,10 +152163,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 82.0,
-        "source": "metacritic",
-        "excerpt": "You're still likely to want a bit more depth and surprise in the tactical game, but the campaign is full of tense moments that are sure to keep you coming back for more.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2012/10/08/xcom-enemy-unknown-review",
-        "scale_max": 10.0
+        "raw_score": 8.2,
+        "scale_max": 10.0,
+        "excerpt": "A thrilling strategy experience that captures the tone and tension of the original but is likely to leave hardcore strategy fans wanting just a bit more."
       },
       {
         "publication": "Impulsegamer",
@@ -152616,10 +152789,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 85.0,
-        "source": "metacritic",
-        "excerpt": "Sanctum 2 improves on the first Sanctum in almost every way, including its robust leveling system and perks, its improved turret management, its visual style, and its customization.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2013/05/15/sanctum-2-review",
-        "scale_max": 10.0
+        "raw_score": 8.5,
+        "scale_max": 10.0,
+        "excerpt": "An intoxicating blend of co-op FPS action and strategic tower defense."
       },
       {
         "publication": "Game Informer",
@@ -154636,11 +154810,12 @@
       {
         "publication": "IGN",
         "slug": "ign",
-        "score": 59.0,
-        "source": "metacritic",
-        "excerpt": "A likeable, even admirable game that tells a deeply personal story in a thoughtfully-fashioned world populated by richly detailed character models…",
+        "score": 59.00000000000001,
+        "source": "outlet",
         "url": "https://ign.com/articles/2013/06/02/remember-me-review",
-        "scale_max": 10.0
+        "raw_score": 5.9,
+        "scale_max": 10.0,
+        "excerpt": "Bigs ideas abound in Capcom's dystopian vision of Paris. But can the game match its ambition?"
       },
       {
         "publication": "Metro GameCentral",
@@ -156652,10 +156827,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "For competitive players who want a mix of survival and crafting, Rust is the best there is; for everyone else, there are plenty of other games.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/02/24/rust-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "A survival game that combines many elements in interesting ways without ever mastering any of them."
       },
       {
         "publication": "GameStar",
@@ -158402,10 +158578,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "It comes together brilliantly. Thanks to a new spin on the same great tactical combat, plus unpredictable maps and randomized objectives and loot, XCOM 2 is an amazing game I’ll easily put hundreds of hours into.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/02/01/xcom-2-review",
-        "scale_max": 10.0
+        "raw_score": 9.3,
+        "scale_max": 10.0,
+        "excerpt": "More powerful soldiers and more unpredictable battlefields are this sequel's answers to our complaints about last tactical combat game."
       },
       {
         "publication": "GameTrailers",
@@ -160340,10 +160517,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 63.0,
-        "source": "metacritic",
-        "excerpt": "Stellaris’ great ideas for space strategy are mostly undone by a static, dull mid-game.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/05/09/stellaris-review",
-        "scale_max": 10.0
+        "raw_score": 6.3,
+        "scale_max": 10.0,
+        "excerpt": "A game of interstellar empire-building from the creators of Crusader Kings 2."
       },
       {
         "publication": "Metro GameCentral",
@@ -160747,10 +160925,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 81.0,
-        "source": "metacritic",
-        "excerpt": "SOMA is smart and scary science fiction. Not all of its ideas work, but it's worth playing for the story alone.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2015/09/21/soma-review",
-        "scale_max": 10.0
+        "raw_score": 8.1,
+        "scale_max": 10.0,
+        "excerpt": "SOMA tackles some big questions but does so with plenty of intelligence and some effective scares."
       },
       {
         "publication": "Vandal",
@@ -161016,9 +161195,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "A disturbingly different take on interesting sci-fi concepts let down by a slow start and disappointing monsters, but worth it overall.",
-        "url": "https://gamesradar.com/soma-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/soma-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "SOMA is free on PlayStation Plus for December 2018, so here's our review."
       },
       {
         "publication": "Kotaku",
@@ -162631,10 +162812,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 63.0,
-        "source": "metacritic",
-        "excerpt": "Rain World is a maddening thing, because of quite how special it could have been. Beautiful environments, incredible animations and enticingly hazy mechanics are fantastic, but the sheer cruelty of how it’s pieced out to the player transcends challenge and becomes an unwanted trial.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/03/27/rain-world-review",
-        "scale_max": 10.0
+        "raw_score": 6.3,
+        "scale_max": 10.0,
+        "excerpt": "Beautiful but absurdly cruel, this platformer gives and takes away in not-quite-equal measures."
       },
       {
         "publication": "Push Square",
@@ -163225,10 +163407,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 73.0,
-        "source": "metacritic",
-        "excerpt": "Although survival and crafting are fairly manageable, running through randomly generated towns, streets, or abandoned fields unfortunately shows that We Happy Few can’t hide from the ghost of its own past, no matter how much Joy you take.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/08/10/we-happy-few-review",
-        "scale_max": 10.0
+        "raw_score": 7.3,
+        "scale_max": 10.0,
+        "excerpt": "Step out of line in Wellington Wells, and you'll see the violence inherent in the system."
       },
       {
         "publication": "Gamersky",
@@ -165432,10 +165615,10 @@
       }
     ],
     "mc_slug": "spyparty",
+    "release_year": 2018,
     "platforms": [
       "pc"
-    ],
-    "release_year": 2018
+    ]
   },
   "one-piece-pirate-warriors-3": {
     "title": "One Piece: Pirate Warriors 3",
@@ -165654,10 +165837,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 69.0,
-        "source": "metacritic",
-        "excerpt": "One Piece’s unique style of fighting also translates quite well to musou combat, but fitting in the story bogs down that combat somewhat. Instead of enjoying both fighting and dialogue, it became a weird kind of chore to play through battles just to progress the story.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2015/09/11/one-piece-pirate-warriors-3-review",
-        "scale_max": 10.0
+        "raw_score": 6.9,
+        "scale_max": 10.0,
+        "excerpt": "Musou combat and One Piece’s fantastic spirit are a good combination, but this action game is bogged down by cutscenes."
       },
       {
         "publication": "PlayStation LifeStyle",
@@ -165850,6 +166034,16 @@
         "source": "opencritic",
         "excerpt": "A One Piece Dynasty Warriors mashup. It’s more for the fans of the One Piece manga or anime, but it’s quite fun if you are interested in the story.",
         "url": "https://kinglink-reviews.com/2018/11/13/one-piece-pirates-warriors-3-review"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/entertainment/superhero-shows/one-piece-season-2-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Our spoiler-free review of the live-action anime adaptation One Piece: Into the Grand Line on Netflix"
       }
     ],
     "metascore": 74,
@@ -166840,10 +167034,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 86.0,
-        "source": "metacritic",
-        "excerpt": "Total War: Warhammer brims with exciting ideas, awesome characters, and delightful units and faction mechanics.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/05/19/total-war-warhammer-review",
-        "scale_max": 10.0
+        "raw_score": 8.6,
+        "scale_max": 10.0,
+        "excerpt": "Creative Assembly's strategy series finds fertile new ground in Games Workshop's bloody fantasy universe."
       },
       {
         "publication": "Impulsegamer",
@@ -171731,6 +171926,16 @@
         "source": "metacritic",
         "excerpt": "A hardcore team game that's fun when you work together, despite some unfriendly systems.",
         "url": "https://pcgamer.com/squad-review"
+      },
+      {
+        "publication": "IGN",
+        "slug": "ign",
+        "score": 50.0,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/squad-36-review-netflix",
+        "raw_score": 5.0,
+        "scale_max": 10.0,
+        "excerpt": "In the overly-familiar French cop corruption drama Squad 36, it’s in with the old, and out with new."
       }
     ],
     "mc_slug": "squad",
@@ -174544,10 +174749,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 65.0,
-        "source": "metacritic",
-        "excerpt": "It’s great to have something made just for fans, though even Luffy's biggest supporters will be let down by the brief, limited campaign. At its best, this wild and crazy fighter makes for a fun distraction for folks who've been dying for more One Piece games to get localized.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/05/31/one-piece-burning-blood-review",
-        "scale_max": 10.0
+        "raw_score": 6.5,
+        "scale_max": 10.0,
+        "excerpt": "One Piece: Burning Blood aims for style over substance."
       },
       {
         "publication": "CGMagazine",
@@ -174834,6 +175040,16 @@
         "source": "opencritic",
         "excerpt": "One Piece: Burning Blood feels like a game where the developers settled for \"good enough\"",
         "url": "https://rocketchainsaw.com.au/ps4/one-piece-burning-blood-review-12938"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/entertainment/superhero-shows/one-piece-season-2-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Our spoiler-free review of the live-action anime adaptation One Piece: Into the Grand Line on Netflix"
       }
     ],
     "metascore": 66,
@@ -175184,10 +175400,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Vampyr is a slow burn of an RPG, taking its time to ramp up its intriguing blend of science and the supernatural in an elaborately gloomy version of London. When it gets going you can see the potential of the way it offers you more power if you consume its interesting citizens…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/06/04/vampyr-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Developer Dontnod's tale of a vampire doctor is elevated by a lot of great story, characters, and world-building, but its systems and technical hiccups weigh it down."
       },
       {
         "publication": "Vandal",
@@ -177211,10 +177428,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 85.0,
-        "source": "metacritic",
-        "excerpt": "Watch Dogs 2’s distinctive hacking and puzzle mechanics do a great job of reminding you that you’re not playing just another Grand Theft Auto clone as you tear through it’s beautiful Bay Area map…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/11/23/watch-dogs-2-review",
-        "scale_max": 10.0
+        "raw_score": 8.5,
+        "scale_max": 10.0,
+        "excerpt": "Now with multiplayer impressions and a final score."
       },
       {
         "publication": "Stevivor",
@@ -179423,10 +179641,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 79.0,
-        "source": "metacritic",
-        "excerpt": "This huge, wide-open shooter constantly shows its flaws in its mission variety and vehicle physics, but its strong, sandbox-style gameplay and seamless co-op kept me coming back for more madness…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/03/09/ghost-recon-wildlands-review",
-        "scale_max": 10.0
+        "raw_score": 7.9,
+        "scale_max": 10.0,
+        "excerpt": "There are issues with repetition, but its co-op antics make it an entertaining and wide-open military shooter."
       },
       {
         "publication": "Power Unlimited",
@@ -181174,10 +181393,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Quantum Break is an artistically distinct shooter, with a compelling and malleable plot and excellent performances from its main players in both their digital and live-action forms…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/04/01/quantum-break-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Time is on your side in this stylish, story-driven shooter from the House of Payne."
       },
       {
         "publication": "Pure Xbox",
@@ -181468,9 +181688,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "The elements of a fantastic and creative action game are all present and correct, and at times Quantum Break is indeed both of those things…",
-        "url": "https://gamesradar.com/quantum-break-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/quantum-break-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "You probably know the story of Icarus. That Greek guy who made a set of wings, stuck them together with wax, but then flew too close to the sun, melted"
       },
       {
         "publication": "NZGamer",
@@ -182183,10 +182405,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Where many modern games invite you to sit back and enjoy the ride, System Shock wants you to sit up and experience the SHODAN…",
+        "source": "outlet",
         "url": "https://ign.com/articles/system-shock-remake-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "This remake deftly returns a classic immersive shooter to its place on top of the heap."
       },
       {
         "publication": "IGN Italia",
@@ -184013,10 +184236,11 @@
         "publication": "IGN España",
         "slug": "ign-espana",
         "score": 77.0,
-        "source": "metacritic",
-        "excerpt": "An awesome way to enjoy the training infrastructure building, to learn how to expand an authentic industrial \"empire\" and also a good way to learn how the transporting world works. Long, deep and interesting for fans of management.",
+        "source": "outlet",
         "url": "https://es.ign.com/railway-empire-pc/128554/review/railway-empire-analisis-para-pc",
-        "scale_max": 10.0
+        "raw_score": 7.7,
+        "scale_max": 10.0,
+        "excerpt": "Billetes, por favor."
       },
       {
         "publication": "Game Over Online",
@@ -185154,9 +185378,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "While it's certainly not perfect, Nier: Automata is nonetheless a breath of fresh air that will challenge your thumbs as well as your thinking - a game with hydrocarbon heart and silicon soul that will stay with you long after you've set the controller down.",
-        "url": "https://gamesradar.com/nier-automata-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/nier-automata-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+"
       },
       {
         "publication": "God is a Geek",
@@ -185399,10 +185625,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 89.0,
-        "source": "metacritic",
-        "excerpt": "Nier: Automata is a crazy, beautiful, and highly entertaining journey full of nutty ideas and awesome gameplay. It may not include the most sensical story or compelling characters, but its frenzied combat -- coupled with beautiful visuals and a stunning soundtrack – make it too much fun to pass up.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/03/06/nier-automata-review",
-        "scale_max": 10.0
+        "raw_score": 8.9,
+        "scale_max": 10.0,
+        "excerpt": "Platinum Games' action RPG is a beautiful, well-oiled machine."
       },
       {
         "publication": "Video Chums",
@@ -186631,10 +186858,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "If I may really channel my inner Toreador, I have a complicated, love-hate relationship with Vampire: The Masquerade – Bloodlines 2 that feels almost impossible to boil down into a simple thesis statement or, certainly, a single-digit number…",
+        "source": "outlet",
         "url": "https://ign.com/articles/vampire-the-masquerade-bloodlines-2-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "This sequel is another flawed but unique and remarkable bite at the apple."
       },
       {
         "publication": "TheSixthAxis",
@@ -191955,10 +192183,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 85.0,
-        "source": "opencritic",
-        "excerpt": "With The Outer Worlds, Obsidian has found its own path in the space between Bethesda and BioWare's RPGs, and it's a great one.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/10/22/the-outer-worlds-review",
-        "scale_max": 10.0
+        "raw_score": 8.5,
+        "scale_max": 10.0,
+        "excerpt": "Worlds collide in this familiar but new roleplaying game."
       },
       {
         "publication": "Fextralife",
@@ -195401,10 +195630,11 @@
         "publication": "IGN Japan",
         "slug": "ign-japan",
         "score": 95.0,
-        "source": "metacritic",
-        "excerpt": "The Red Strings Club is a game with refined dialogue and sublimely implemented choices. It sets a new standard for story-driven adventure games that can be seen as literature.",
+        "source": "outlet",
         "url": "https://jp.ign.com/the-red-string-club/21512/review/the-red-strings-club",
-        "scale_max": 10.0
+        "raw_score": 9.5,
+        "scale_max": 10.0,
+        "excerpt": "カクテルを飲んだ客の気分が良くなることは、バーテンダーによるハッキングか？"
       },
       {
         "publication": "COGconnected",
@@ -196037,11 +196267,12 @@
       {
         "publication": "IGN",
         "slug": "ign",
-        "score": 91.0,
-        "source": "metacritic",
-        "excerpt": "The story and objective-driven campaign is a league above anything we’ve seen in the entire Total War series before in both design and presentation.",
+        "score": 90.99999999999999,
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/09/25/total-war-warhammer-2-review",
-        "scale_max": 10.0
+        "raw_score": 9.1,
+        "scale_max": 10.0,
+        "excerpt": "Creative Assembly discovers a new world of story-driven campaign and fun factions."
       },
       {
         "publication": "Eurogamer Italy",
@@ -196735,9 +196966,9 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Old World is a smaller-scale 4X game than its Civilization forbearers but its new ideas add both interesting depth and intimidating complexity.",
+        "source": "outlet",
         "url": "https://ign.com/articles/old-world-review",
+        "raw_score": 8.0,
         "scale_max": 10.0
       },
       {
@@ -196827,6 +197058,16 @@
         "source": "opencritic",
         "excerpt": "Playing Old World feels like you have an entire nation interacting deeply with other real civilizations covering a much smaller slice of history. It adds complexity and dimension to the 4X genre by taking the Civilization templet and adding to it to involve you in an epic story…",
         "url": "https://ladiesgamers.com/old-world-review"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/tabletop-gaming/warhammer-the-old-world-core-set-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Warhammer: The Old World Core Set review"
       }
     ],
     "metascore": 80,
@@ -198477,10 +198718,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "Risk of Rain 2's early access hooked me with its fluid 3D action and distinct classes, and held my attention long after I'd seen everything it had to offer with its berserk roguelike progression, and the ability to squad up with friends.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/04/26/risk-of-rain-2-early-access-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Risk of Rain 2 is immensely fun and replayable thanks to smooth co-op gameplay and berserk roguelike progression."
       },
       {
         "publication": "Polygon",
@@ -200201,10 +200443,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 85.0,
-        "source": "metacritic",
-        "excerpt": "While its melee combat may lag slightly behind modern genre standards, Yakuza 0 still hits far more than it misses and is a big, bold and bruising tour through the Japanese underworld.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/01/19/yakuza-0-review",
-        "scale_max": 10.0
+        "raw_score": 8.5,
+        "scale_max": 10.0,
+        "excerpt": "The prequel to Sega’s Japanese crime saga is a violent and compelling drama with a liberal splash of silliness."
       },
       {
         "publication": "God is a Geek",
@@ -201321,10 +201564,11 @@
         "publication": "IGN Italia",
         "slug": "ign-italia",
         "score": 73.0,
-        "source": "metacritic",
-        "excerpt": "A narrative adventure that succeeds in a truly remarkable feat: inserting good and not repetitive environmental puzzles into the adventure while keeping the experience simple and approachable…",
+        "source": "outlet",
         "url": "https://it.ign.com/scarf/189078/review/scarf-la-recensione",
-        "scale_max": 10.0
+        "raw_score": 7.3,
+        "scale_max": 10.0,
+        "excerpt": "Ricucire mondi può fare così tanto male?"
       },
       {
         "publication": "SpazioGames",
@@ -201667,10 +201911,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Slay the Spire takes some of the best parts of deckbuilding games, roguelikes, and dungeon crawlers, and mixes them into a wholly new and extremely satisfying package.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/01/25/slay-the-spire-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Slay the Spire takes some of the best parts of deckbuilding games, roguelikes, and dungeon crawlers, and mixes them into a wholly new and extremely satisfying package."
       },
       {
         "publication": "Game Revolution",
@@ -206777,10 +207022,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Choices with major consequences, satisfying combat, and a boldly distinctive and humorous post-apocalyptic world make Wasteland 3 a memorable RPG.",
+        "source": "outlet",
         "url": "https://ign.com/articles/wasteland-3-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Choices with major consequences, satisfying combat, and a boldly distinctive and humorous post-apocalyptic world make Wasteland 3 a memorable RPG."
       },
       {
         "publication": "We Got This Covered",
@@ -207259,6 +207505,16 @@
         "source": "outlet",
         "url": "https://pcgamer.com/games/rpg/monster-hunter-stories-3-twisted-reflection-review",
         "excerpt": "War is hell, theoretically."
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 60.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/dragon-quest/dragon-quest-monsters-the-withered-world-review/",
+        "raw_score": 3.0,
+        "scale_max": 5.0,
+        "excerpt": "Gotta befriend 'em all"
       }
     ],
     "metascore": 73,
@@ -208847,11 +209103,12 @@
       {
         "publication": "IGN",
         "slug": "ign",
-        "score": 84.0,
-        "source": "metacritic",
-        "excerpt": "Exploring the uncharted worlds of Outer Wilds feels like a true adventure in ways most games never achieve.",
+        "score": 84.00000000000001,
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/05/30/outer-wilds-review",
-        "scale_max": 10.0
+        "raw_score": 8.4,
+        "scale_max": 10.0,
+        "excerpt": "Solving the mysteries of the universe, one data point at a time."
       },
       {
         "publication": "GameStar",
@@ -209203,6 +209460,16 @@
         "source": "opencritic",
         "excerpt": "Outer Wilds is a big, beautiful game spanning an entire solar system that celebrates discovery while, at the same time, slaps you in the mouth for getting too curious.",
         "url": "https://geeksundergrace.com/gaming/review-outer-wilds"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/rpg/the-outer-worlds-2-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The Outer Worlds 2 is bigger and better than the first game in every respect, with deep, rich role-playing and plenty of freedom to tailor your experience."
       }
     ],
     "metascore": 85,
@@ -209540,10 +209807,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 48.0,
-        "source": "metacritic",
-        "excerpt": "It looks great and the story is decent, but One Piece World Seeker's 20 hours of one-note combat and repetitive, misleading quests aren't worth suffering through.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/03/13/one-piece-world-seeker-review",
-        "scale_max": 10.0
+        "raw_score": 4.8,
+        "scale_max": 10.0,
+        "excerpt": "I love One Piece. I love its world, its characters, and its sense of…"
       },
       {
         "publication": "XGN",
@@ -209928,6 +210196,16 @@
         "source": "opencritic",
         "excerpt": "One Piece World Seeker is a must for every fan of the series. With an exciting story, a visually beautiful environment and a lot of love for the characters, Bandai Namco Entertainment finally shows the lifeblood that was painfully missed in many other manga implementations.",
         "url": "https://cerealkillerz.org/review-one-piece-world-seeker-der-beginn-einer-neuen-zeitrechnung"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/entertainment/superhero-shows/one-piece-season-2-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Our spoiler-free review of the live-action anime adaptation One Piece: Into the Grand Line on Netflix"
       }
     ],
     "metascore": 58,
@@ -210154,9 +210432,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Sable is downright beautiful in its execution and storytelling, and captures an innate desire for exploration like few other open-world games.",
-        "url": "https://gamesradar.com/sable-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/sable-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Sable is downright beautiful in its execution and storytelling, and captures an innate desire for exploration like few other open-world games."
       },
       {
         "publication": "Multiplayer.it",
@@ -210289,10 +210569,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Sable is a beautiful, minimalist voyage that’s hindered by bugs and bland puzzles.",
+        "source": "outlet",
         "url": "https://ign.com/articles/sable-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Sable is a beautiful, minimalist voyage that’s hindered by bugs and bland puzzles."
       },
       {
         "publication": "Jeuxvideo.com",
@@ -210484,10 +210765,11 @@
         "publication": "IGN España",
         "slug": "ign-espana",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "After a long time waiting for its release, Smalland: Survive the Wilds proves to be much more than that Grounded with fairies that many of us thought it would be in its beginnings. A survival adventure that guarantees fun for groups of friends and lone wolves alike.",
+        "source": "outlet",
         "url": "https://es.ign.com/smalland-survive-the-wilds/200167/review/analisis-de-smalland-survive-the-wilds-bienvenido-al-mundo-de-las-hadas",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Mucho más que un Grounded con hadas"
       },
       {
         "publication": "PlayStation Universe",
@@ -210653,10 +210935,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "Total War: Three Kingdoms uses excellent pacing and strong character mechanics to create a consistently exciting and challenging historical strategy campaign.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/05/16/total-war-three-kingdoms-review",
-        "scale_max": 10.0
+        "raw_score": 9.3,
+        "scale_max": 10.0,
+        "excerpt": "A turn-based grand strategy game on the scale of Total War: Three…"
       },
       {
         "publication": "Vandal",
@@ -211405,10 +211688,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Othercide is a tactical roguelike with a flair for the dramatic, full of satisfying combat, careful planning, and sometimes heart-rending decisions.",
+        "source": "outlet",
         "url": "https://ign.com/articles/othercide-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Othercide is a stylish, Gothic tactical roguelike for the ages."
       },
       {
         "publication": "GamingTrend",
@@ -211992,10 +212276,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 95.0,
-        "source": "metacritic",
-        "excerpt": "Sekiro evolves From Software’s formula into a stylish stealth-action adventure that, naturally, emphasizes precision and skill in its combat. It walks the line between deliberate and patient stealth and breakneck melee combat against threats both earthly and otherworldly…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/03/21/sekiro-shadows-die-twice-review",
-        "scale_max": 10.0
+        "raw_score": 9.5,
+        "scale_max": 10.0,
+        "excerpt": "Sekiro: Shadows Die Twice is a stylish, focused stealth-action take on the FromSoftware formula that's something amazing all its own."
       },
       {
         "publication": "PlayStation LifeStyle",
@@ -212513,9 +212798,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Sekiro has the best swordfights in any video game. It leans too heavily on its mediocre stealth, but its satisfying combat will keep you going through hundreds of brutal deaths.",
-        "url": "https://gamesradar.com/sekiro-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/sekiro-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Sekiro has the best swordfights in any video game. It leans too heavily on its mediocre stealth, but its satisfying combat will keep you going through hundreds of brutal deaths."
       },
       {
         "publication": "Push Square",
@@ -213555,18 +213842,6 @@
   "system-shock-2-25th-anniversary-remaster": {
     "title": "System Shock 2: 25th Anniversary Remaster",
     "cover": "/covers/system-shock-2-25th-anniversary-remaster.jpg",
-    "metascore": 84,
-    "mc_slug": "system-shock-2-25th-anniversary-remaster",
-    "release_year": 2025,
-    "platforms": [
-      "pc",
-      "ps5",
-      "xbox-series",
-      "ps4",
-      "xbox-one",
-      "switch",
-      "switch-2"
-    ],
     "reviews": [
       {
         "publication": "RPG Fan",
@@ -213644,10 +213919,11 @@
         "publication": "IGN Italia",
         "slug": "ign-italia",
         "score": 85.0,
-        "source": "metacritic",
-        "excerpt": "A timeless classic, restored with care and respect: System Shock 2 remains a deep and unforgettable experience.",
+        "source": "outlet",
         "url": "https://it.ign.com/system-shock-2-enhanced-edition/219404/review/system-shock-2-25th-anniversary-remaster-la-recensione",
-        "scale_max": 10.0
+        "raw_score": 8.5,
+        "scale_max": 10.0,
+        "excerpt": "Un quarto di secolo e non sentirlo?"
       },
       {
         "publication": "GRYOnline.pl",
@@ -213713,6 +213989,18 @@
         "excerpt": "If you’re hoping for a breezy summer gaming experience, look elsewhere. This is a dense, challenging, and often unforgiving title that demands focus and patience…",
         "url": "https://softpedia.com/reviews/games/pc/system-shock-2-25th-anniversary-remaster-review-537824.shtml"
       }
+    ],
+    "metascore": 84,
+    "mc_slug": "system-shock-2-25th-anniversary-remaster",
+    "release_year": 2025,
+    "platforms": [
+      "pc",
+      "ps5",
+      "xbox-series",
+      "ps4",
+      "xbox-one",
+      "switch",
+      "switch-2"
     ]
   },
   "control-ultimate-edition": {
@@ -214832,10 +215120,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Taking clear inspiration from its contemporaries, Rogue Company is a solid team-based shooter with a great foundation and fair free-to-play model.",
+        "source": "outlet",
         "url": "https://ign.com/articles/rogue-company-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "A colorful cast of characters helps elevate an otherwise derivative arena team shooter."
       },
       {
         "publication": "Nintendo Life",
@@ -217805,10 +218094,11 @@
         "publication": "IGN Italia",
         "slug": "ign-italia",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Shadows of Doubt is not an investigative experience I would recommend to everyone. Still, if you love gritty, procedural, and remarkably free games in their approach, you can't miss it.",
+        "source": "outlet",
         "url": "https://it.ign.com/shadows-of-doubt/213920/review/shadows-of-doubt-la-recensione",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Il duro lavoro del detective secondo ColePowered Games."
       },
       {
         "publication": "Adventure Gamers",
@@ -217877,9 +218167,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "What emerges is a genuinely impressive engine for generating narratives somewhere between Raymond Chandler and Philip K. Dick, but riddled with errors and overlooked features.",
-        "url": "https://gamesradar.com/games/simulation/shadows-of-doubt-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/simulation/shadows-of-doubt-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "When it hits its stride, Shadows of Doubt feels like it might be one of the greatest detective games of the 21st century, but it's hampered by outrageous bugginess and vestigial mechanics. The core is rock solid, but it still feels several major updates away from reaching its final form."
       },
       {
         "publication": "Metro GameCentral",
@@ -218019,10 +218311,10 @@
       }
     ],
     "mc_slug": "trans-siberian-railway-simulator",
+    "release_year": 2024,
     "platforms": [
       "pc"
-    ],
-    "release_year": 2024
+    ]
   },
   "final-fantasy-tactics-the-ivalice-chronicles": {
     "title": "FINAL FANTASY TACTICS - The Ivalice Chronicles",
@@ -221159,10 +221451,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Tactical Breach Wizards doesn’t demand knowledge from lost magical tomes to conquer its character-focused missions, each of which is filled with lots of doodads to fiddle with and not a lot of space to do it in…",
+        "source": "outlet",
         "url": "https://ign.com/articles/tactical-breach-wizards-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Magical charm and inventive skills more than make up for a lack of challenge."
       },
       {
         "publication": "GLHF on Sports Illustrated",
@@ -222040,10 +222333,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "Ori and the Will of the Wisps is an excellent return to this bright and beautiful open-world platformer, with an affecting story to bolster the white-knuckle challenge.",
+        "source": "outlet",
         "url": "https://ign.com/articles/ori-and-the-will-of-the-wisps-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Ori and the Will of the Wisps is an excellent return to this bright and beautiful open-world platformer, with an affecting story to bolster the white-knuckle challenge."
       },
       {
         "publication": "PC Gamer",
@@ -222065,9 +222359,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "A gorgeous, tear-jerking platformer which improves on absolutely everything in the first game and ranks among the finest Metroidvanias available today.",
-        "url": "https://gamesradar.com/ori-and-the-will-of-the-wisps-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/ori-and-the-will-of-the-wisps-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "A gorgeous, tear-jerking platformer"
       },
       {
         "publication": "Hardcore Gamer",
@@ -222945,10 +223241,11 @@
         "publication": "IGN Portugal",
         "slug": "ign-portugal",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Timberborn is a fantastic city builder that hides surprising complexity behind its adorable beaver aesthetic…",
+        "source": "outlet",
         "url": "https://pt.ign.com/timberborn/155953/review/timberborn-review-pc-portugal",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Estes castores são castiços."
       },
       {
         "publication": "Console Creatures",
@@ -223551,10 +223848,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Pirate Warriors 4 is a great One Piece-flavored spin on the musou genre with a deep roster and simple but fun combat.",
+        "source": "outlet",
         "url": "https://ign.com/articles/one-piece-pirate-warriors-4-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Despite some familiar issues, One Piece: Pirate Warriors 4's improvements to combat and its large and diverse roster of 40+ playable characters go a long way in alleviating the typical tedium that plagues the musou genre."
       },
       {
         "publication": "TheGamer",
@@ -224284,6 +224582,16 @@
         "source": "opencritic",
         "excerpt": "This is the best game of the Pirate Warriors series even though I had my issues with some new aspects.",
         "url": "https://gamingboulevard.com/2020/03/review-one-piece-pirate-warriors-4"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/entertainment/superhero-shows/one-piece-season-2-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Our spoiler-free review of the live-action anime adaptation One Piece: Into the Grand Line on Netflix"
       }
     ],
     "metascore": 75,
@@ -224401,10 +224709,11 @@
         "publication": "IGN Italia",
         "slug": "ign-italia",
         "score": 82.0,
-        "source": "metacritic",
-        "excerpt": "Solasta is a very good tactical RPG that offers a faithful adaptation of Dungeons & Dragons' fifth edition and a robust and satisfying combat system. It doesn't break new grounds, nor does it really try to, but Solasta succeeds at almost everything it sets up to do…",
+        "source": "outlet",
         "url": "https://it.ign.com/solasta/182536/review/solasta-crown-of-the-magister-la-recensione",
-        "scale_max": 10.0
+        "raw_score": 8.2,
+        "scale_max": 10.0,
+        "excerpt": "Avventure tattiche e atmosfere da classica sessione di Dungeons & Dragons."
       },
       {
         "publication": "MGG",
@@ -225681,10 +225990,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "While the game doesn't do much of note besides bringing the 2008 title to the HD era, it doesn't need to. The story hooks you, dungeon crawling makes for a great time, and exploring your relationships while building a better army is the kind of tinkering you can get lose hours to.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2012/11/21/persona-4-golden-review",
-        "scale_max": 10.0
+        "raw_score": 9.3,
+        "scale_max": 10.0,
+        "excerpt": "One of the best PS2 JRPGs just arrived on the Vita. Does Persona 4 hold up four years later?"
       },
       {
         "publication": "InsideGamer.nl",
@@ -225736,9 +226046,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Persona 4 Golden sports a phenomenal amount of content packed into a single card…",
-        "url": "https://gamesradar.com/persona-4-golden-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/persona-4-golden-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The definitive Persona 4 experience"
       },
       {
         "publication": "Game Revolution",
@@ -227623,9 +227935,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Sherlock Holmes Chapter One is a flawed but nevertheless fascinating look at the angsty years of the great detective.",
-        "url": "https://gamesradar.com/sherlock-holmes-chapter-one-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/sherlock-holmes-chapter-one-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "Sherlock Holmes Chapter One is a flawed but nevertheless fascinating look at the angsty years of the great detective."
       },
       {
         "publication": "PlayStation Universe",
@@ -227749,9 +228063,9 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 60.0,
-        "source": "opencritic",
-        "excerpt": "Sherlock Holmes Chapter One is a decent detective game set in an open-world that's a bit too elementary.",
+        "source": "outlet",
         "url": "https://ign.com/articles/sherlock-holmes-chapter-one-review",
+        "raw_score": 6.0,
         "scale_max": 10.0
       },
       {
@@ -228355,10 +228669,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Total War: Warhammer 3’s single-player mode presents us with a tense, challenging, multilayered campaign driven along by a compelling story and a memorable cast of rivals…",
+        "source": "outlet",
         "url": "https://ign.com/articles/total-war-warhammer-3-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "A fitting capstone to the trilogy, the story-heavy campaign and an armload of exciting new factions lead Total War: Warhammer 3 to victory."
       },
       {
         "publication": "Windows Central",
@@ -230838,10 +231153,11 @@
         "publication": "IGN España",
         "slug": "ign-espana",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "‎An exemplary remaster that includes two great graphic novels that make up an entire story arc. The best judgments of the video game scene return and they do it with two unpublished titles in our territory…",
+        "source": "outlet",
         "url": "https://es.ign.com/the-great-ace-attorney-chronicles/174981/review/analisis-de-the-great-ace-attorney-chronicles-un-anime-de-aventuras-judiciales-en-la-inglaterra-vict",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Objection"
       },
       {
         "publication": "Metro GameCentral",
@@ -231536,10 +231852,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Star Wars Jedi: Fallen Order makes up for a lot of lost time with a fantastic single-player action-adventure that marks the return of the playable Jedi.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/11/15/star-wars-jedi-fallen-order-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Jedi: Fallen Order pushes all the right buttons for a Star Wars action-adventure. It’s a genre remix that samples the combat and exploration of a lightened-up Dark Souls and the action and energy of Uncharted, and that works out to be a great fit for the return of the playable Jedi."
       },
       {
         "publication": "Easy Allies",
@@ -235094,11 +235411,11 @@
       }
     ],
     "mc_slug": "worldbox-god-simulator",
+    "release_year": 2021,
     "platforms": [
       "ios-iphone-ipad",
       "pc"
-    ],
-    "release_year": 2021
+    ]
   },
   "gunfire-reborn": {
     "title": "Gunfire Reborn",
@@ -236711,10 +237028,10 @@
       }
     ],
     "mc_slug": "ultrakill",
+    "release_year": 2020,
     "platforms": [
       "pc"
-    ],
-    "release_year": 2020
+    ]
   },
   "titanfall-2": {
     "title": "Titanfall 2",
@@ -236844,10 +237161,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "It’s rare that a sequel evolves on every part of the original concept so consistently for the better, but Titanfall 2 is that exception. Its feelgood movement is the foundation for both the engaging action and platforming gameplay of its strong campaign and its over-the-top competitive multiplayer…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/10/28/titanfall-2-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Respawn Entertainment's fluid first-person shooter aims to make good with an engaging single-player campaign and expanded online multiplayer."
       },
       {
         "publication": "Hardcore Gamer",
@@ -238078,9 +238396,9 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Rogue Legacy 2 honors its own legacy as the premiere roguelite thanks to its outstanding assortment of classes, diverse areas, and rewarding combat, putting it shoulder to shoulder among the very best of the genre.",
+        "source": "outlet",
         "url": "https://ign.com/articles/rogue-legacy-2-review",
+        "raw_score": 9.0,
         "scale_max": 10.0
       },
       {
@@ -238627,6 +238945,16 @@
         "source": "opencritic",
         "excerpt": "Rogue Legacy 2 takes an already great formula and packs it full of new content to explore. Sometimes there can be too much of a good thing and Cellar Door certainly flirts with that line, but House Rules keep it from fully crossing it.",
         "url": "https://gamepur.com/reviews/rogue-legacy-2-review"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/roguelike/hades-2-review-2025/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Hades 2's impeccable combat and flawless characterization make for a follow-up that surpasses even its excellent predecessor."
       }
     ],
     "metascore": 88,
@@ -239535,10 +239863,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 60.0,
-        "source": "opencritic",
-        "excerpt": "Steelrising is a decent soulslike with a great setting, but it does little else to rise above so many others like it.",
+        "source": "outlet",
         "url": "https://ign.com/articles/steelrising-review",
-        "scale_max": 10.0
+        "raw_score": 6.0,
+        "scale_max": 10.0,
+        "excerpt": "A decent soulslike with a great setting but little else to set it apart from the pack."
       },
       {
         "publication": "GameSpot",
@@ -240946,10 +241275,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Tiny Tina’s Wonderlands is a fantasy-themed Borderlands spin-off that’s hilarious, action-packed, and ridiculous, even if it plays it a bit safe.",
+        "source": "outlet",
         "url": "https://ign.com/articles/tiny-tinas-wonderlands-review-pc-xbox-playstation",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Tiny Tina’s Wonderlands is a fantasy-themed Borderlands spin-off that’s hilarious, action-packed, and ridiculous, even if it plays it a bit safe."
       },
       {
         "publication": "GamesRadar+",
@@ -242751,9 +243081,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Civilization 7 is a revolutionary strategy game for newcomers and long-time fans alike. Though some tweaks around diplomacy and Ages fall short, a host of small reinventions – along with Firaxis' biggest gamble in tackling the tedium of long-running campaigns – pays off superbly.",
-        "url": "https://gamesradar.com/games/strategy/civilization-7-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/strategy/civilization-7-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Civilization 7 is a revolutionary strategy game for newcomers and long-time fans alike, though some tweaks around diplomacy and Ages fall short"
       },
       {
         "publication": "IGN España",
@@ -243008,10 +243340,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "With Civilization 7, the desire to streamline and simplify this legendary 4X series feels like it has gone a bit too far, particularly when it comes to the interface. It’s frustratingly inadequate at providing me with the information I need to play well, or even understand what's going on sometimes…",
+        "source": "outlet",
         "url": "https://ign.com/articles/civilization-7-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Improved warfare and diplomacy are nice, but the desire to streamline and simplify has gone a bit too far."
       },
       {
         "publication": "Try Hard Guides",
@@ -244856,10 +245189,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Stray is a delightful adventure in a dark but endearingly hopeful cyberpunk world, and that’s thanks in no small part to the fact that you are playing as an adorable cat the whole time…",
+        "source": "outlet",
         "url": "https://ign.com/articles/stray-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "A delightful cat-based platforming adventure in a cyberpunk world worth exploring."
       },
       {
         "publication": "AusGamers",
@@ -246297,9 +246631,9 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "If you've got a like minded friend who loves puzzles and escape rooms as much as you do, We Were Here Forever is a very special game with a 12 hour co-op campaign full of some of the most clever puzzles around.",
+        "source": "outlet",
         "url": "https://ign.com/articles/we-were-here-forever-review",
+        "raw_score": 8.0,
         "scale_max": 10.0
       },
       {
@@ -247029,9 +247363,9 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Stranger of Paradise: Final Fantasy Origin's story doesn't come together until the final hours, but when it does it pairs nicely with a solid and engaging action combat system and a strong dose of FF nostalgia.",
+        "source": "outlet",
         "url": "https://ign.com/articles/stranger-of-paradise-final-fantasy-origin-review",
+        "raw_score": 8.0,
         "scale_max": 10.0
       },
       {
@@ -249461,10 +249795,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Persona 5 Strikers’ simple real-time combat is consistently engaging, and its summer vacation story (while slimmed down) is a sequel nearly worthy of the ‘2' it lacks at the end of its title.",
+        "source": "outlet",
         "url": "https://ign.com/articles/persona-5-strikers-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "This spin-off sequel to Persona 5 is nearly worthy of the ‘2' missing from the end of its title."
       },
       {
         "publication": "GameSpot",
@@ -250330,10 +250665,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 85.0,
-        "source": "metacritic",
-        "excerpt": "Co-op easily outclasses PvP, but Red Dead Online is a promising foundation for a long-lasting multiplayer experience.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/06/07/red-dead-online-review",
-        "scale_max": 10.0
+        "raw_score": 8.5,
+        "scale_max": 10.0,
+        "excerpt": "Red Dead Online is now a promising foundation for a long-lasting multiplayer experience."
       },
       {
         "publication": "AusGamers",
@@ -253964,10 +254300,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "The Mageseeker: A League of Legends Story is fairly straightforward, but it nails the feeling of playing as Sylas. The story goes to some interesting places and is accompanied by some great bosses and a momentous finale.",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-mageseeker-a-league-of-legends-story-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "The Mageseeker is another solid example of Riot partnering with other developers to expand upon the world of League of Legends,"
       },
       {
         "publication": "GameSpot",
@@ -255426,10 +255763,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "The Pathless combines a simple but fun movement system and a world brimming with secrets to uncover.",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-pathless-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "The Pathless combines a simple but fun movement system and a world brimming with secrets to uncover."
       },
       {
         "publication": "VG247",
@@ -257653,9 +257991,9 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "The King of Fighters XV still feels left in the past when it comes to its single player offerings, but what it lacks in ambition, it makes up in solid fundamentals and great netcode that make the online experience the best the series has ever seen.",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-king-of-fighters-xv-review",
+        "raw_score": 8.0,
         "scale_max": 10.0
       },
       {
@@ -258561,10 +258899,11 @@
         "publication": "IGN Portugal",
         "slug": "ign-portugal",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Wartales offers a fantastic sandbox to explore. The nature of this system implies a rather insipid storyline and uneven pace, but in the end, the real treasure is the mercenaries you meet along the way…",
+        "source": "outlet",
         "url": "https://pt.ign.com/wartales/125147/review/wartales-analise",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Os amigos que fazemos no caminho."
       },
       {
         "publication": "Gameblog.fr",
@@ -259377,10 +259716,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Shadow Gambit: The Cursed Crew is a peak example of the stealth tactics genre from a studio that is clearly mastering its craft…",
+        "source": "outlet",
         "url": "https://ign.com/articles/shadow-gambit-the-cursed-crew-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Shadow Gambit: The Cursed Crew is dead-on stealth tactics-filled with character and vigor – a peak for the genre."
       },
       {
         "publication": "Multiplayer.it",
@@ -259634,9 +259974,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Shadow Gambit is a fiendishly fun stealth strategy game that does precisely what it says on the tin…",
-        "url": "https://gamesradar.com/shadow-gambit-the-cursed-crew-review&utm_source=facebook&utm_campaign=oxm/&utm_campaign=socialflow-oxm"
+        "source": "outlet",
+        "url": "https://gamesradar.com/shadow-gambit-the-cursed-crew-review&utm_source=facebook&utm_campaign=oxm/&utm_campaign=socialflow-oxm",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "Shadow Gambit is a fiendishly fun stealth strategy game that does precisely what it says on the tin. You'll be so bewitched by the world and its charming cast of characters that the muddy plot can almost be forgiven."
       },
       {
         "publication": "WellPlayed",
@@ -263342,15 +263684,6 @@
   "sonic-adventure": {
     "title": "Sonic Adventure",
     "cover": "/covers/sonic-adventure-dx-directors-cut.jpg",
-    "metascore": 48,
-    "mc_slug": "sonic-adventure-dx-directors-cut",
-    "release_year": 1998,
-    "platforms": [
-      "xbox-360",
-      "playstation-3",
-      "pc",
-      "gamecube"
-    ],
     "reviews": [
       {
         "publication": "GameZone",
@@ -263571,6 +263904,15 @@
         "excerpt": "In short, I would not recommend Sonic Adventure to any of my friends, acquaintances, co-workers, enemies or anyone else.",
         "url": "https://gaming-age.com/review/xbox360_xbla/sonic_adventure"
       }
+    ],
+    "metascore": 48,
+    "mc_slug": "sonic-adventure-dx-directors-cut",
+    "release_year": 1998,
+    "platforms": [
+      "xbox-360",
+      "playstation-3",
+      "pc",
+      "gamecube"
     ]
   },
   "kingdom-come-deliverance": {
@@ -265318,10 +265660,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 78.0,
-        "source": "metacritic",
-        "excerpt": "Its strong character progression and combat systems better suit the offline Elder Scrolls games than in most MMOs, but it’s very much a game about adventuring with other players.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2014/03/31/the-elder-scrolls-online-review",
-        "scale_max": 10.0
+        "raw_score": 7.8,
+        "scale_max": 10.0,
+        "excerpt": "Regardless of whether you assume the guise of an orc or an elf, Elder…"
       },
       {
         "publication": "ActionTrip",
@@ -266074,10 +266417,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 60.0,
-        "source": "opencritic",
-        "excerpt": "New World is a very pretty survival-MMORPG hybrid that saves its best moments for the endgame – but you have to be willing to grind like hell to get to them.",
+        "source": "outlet",
         "url": "https://ign.com/articles/new-world-review",
-        "scale_max": 10.0
+        "raw_score": 6.0,
+        "scale_max": 10.0,
+        "excerpt": "New World is a very pretty survival-MMORPG hybrid that saves its best moments for the endgame – but you have to be willing to grind like hell to get to them."
       },
       {
         "publication": "PC Gamer",
@@ -266561,10 +266905,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 79.0,
-        "source": "metacritic",
-        "excerpt": "Refreshingly different.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2015/11/30/rainbow-six-siege-review",
-        "scale_max": 10.0
+        "raw_score": 7.9,
+        "scale_max": 10.0,
+        "excerpt": "After seven years, Rainbow Six returns as a multiplayer-centric shooter. Was it worth the long wait?"
       },
       {
         "publication": "Vandal",
@@ -277124,6 +277469,16 @@
         "raw_score": 8.0,
         "scale_max": 10.0,
         "excerpt": "Layered action and dynamic destruction help it hit in the places where it counts most."
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/battlefield/battlefield-6-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Battlefield 6 offers a carefully-crafted and layered multiplayer that strives to be its least threatening self, with innovation and creativity played down in favor of refining all the proven successes from the military genre."
       }
     ],
     "metascore": 83,
@@ -320841,10 +321196,10 @@
       }
     ],
     "mc_slug": "goat-of-duty",
+    "release_year": 2019,
     "platforms": [
       "pc"
-    ],
-    "release_year": 2019
+    ]
   },
   "god-of-war-ii": {
     "title": "God of War II",
@@ -356862,9 +357217,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "There’s no denying that Neverwinter is derivative. It’s a game of borrowed parts and tweaked ideas that sometimes seems a little behind the times…",
-        "url": "https://gamesradar.com/neverwinter-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/neverwinter-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "A lovable grind"
       },
       {
         "publication": "Eurogamer Italy",
@@ -356998,10 +357355,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 68.0,
-        "source": "metacritic",
-        "excerpt": "Neverwinter isn't a hardcore MMORPG, nor is it likely to compel you to cast aside your current favorite MMO to devote your full attention to it. But taken in small doses, it's a generally fun and free romp through one of fantasy's most beloved universes.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2013/06/26/neverwinter-review",
-        "scale_max": 10.0
+        "raw_score": 6.8,
+        "scale_max": 10.0,
+        "excerpt": "The developers created the tools for this free-to-play RPG, but the community created the content that makes it worth playing."
       },
       {
         "publication": "CD-Action",
@@ -357670,18 +358028,21 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Nine Sols is an enthralling combat gauntlet with death-defying moves and sleek systems for a rapturous experience, let down only slightly by its somewhat lacklustre pacing and focus, and tired fat-shaming quips.",
-        "url": "https://gamesradar.com/games/action/nine-sols-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/action/nine-sols-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+"
       },
       {
         "publication": "IGN España",
         "slug": "ign-espana",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Nine Sols offers a polished action experience at its best, but at times clouded by overly long and tedious fights. Combat that feels like an endurance test, but with mechanics so precise that it's a joy to get smacked by the bosses over and over again.",
+        "source": "outlet",
         "url": "https://es.ign.com/nine-sols/204651/news/analisis-de-nine-sols-el-injustamente-desapercibido-de-2024",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Nueve retos, nueve razones para volver a intentarlo"
       },
       {
         "publication": "Edge Magazine",
@@ -358407,9 +358768,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "No Man's Sky is impressive, unusual and staggeringly vast. Despite some moments of tedium, its gravitational pull will keep many players perpetually engaged.",
-        "url": "https://gamesradar.com/no-mans-sky-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/no-mans-sky-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+"
       },
       {
         "publication": "Gameblog.fr",
@@ -358605,10 +358968,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 60.0,
-        "source": "metacritic",
-        "excerpt": "No Man's Sky reaches for the stars but falls short by light years. It's amazingly big, but too often poorly designed.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/08/16/no-mans-sky-review",
-        "scale_max": 10.0
+        "raw_score": 6.0,
+        "scale_max": 10.0,
+        "excerpt": "We've played for a week. Here's what we think of this enormous and ambitious universe."
       },
       {
         "publication": "Polygon",
@@ -358815,10 +359179,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "No Rest for the Wicked is a compelling and unique action-RPG with a lot going for it, and lots of room still to grow.",
+        "source": "outlet",
         "url": "https://ign.com/articles/no-rest-for-the-wicked-review-early-access",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "No Rest for the Wicked is a compelling and unique action-RPG with a lot going for it, and lots of room still to grow."
       },
       {
         "publication": "MMORPG.com",
@@ -359380,10 +359745,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 85.0,
-        "source": "metacritic",
-        "excerpt": "It's often frustrating and sometimes confusing, but its spectacular platforming, memorable world, and engrossing story wash those concerns away.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2015/03/10/ori-and-the-blind-forest-review",
-        "scale_max": 10.0
+        "raw_score": 8.5,
+        "scale_max": 10.0,
+        "excerpt": "Natural wonder, nonlinear exploration, and brutal difficulty come together beautifully."
       },
       {
         "publication": "XGN",
@@ -359413,9 +359779,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "If you can steel yourself for a challenge and come to grips with an unwieldy checkpoint system, Ori and the Blind Forest will mesmerize you with its lush world and incredible artistry.",
-        "url": "https://gamesradar.com/ori-and-blind-forest-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/ori-and-blind-forest-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "If you can steel yourself for a challenge and come to grips with an unwieldy checkpoint system, Ori and the Blind Forest will mesmerize you with its lush"
       },
       {
         "publication": "Game Revolution",
@@ -360067,10 +360435,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 50.0,
-        "source": "metacritic",
-        "excerpt": "Outward is an open-world survival RPG that starved me of fun and left me thirsty for bug fixes and a better combat system.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/04/11/outward-review",
-        "scale_max": 10.0
+        "raw_score": 5.0,
+        "scale_max": 10.0,
+        "excerpt": "Weak combat and rampant bugs snuff out the rewarding magic of this co-op RPG."
       },
       {
         "publication": "The Overpowered Noobs",
@@ -360501,10 +360870,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Overwatch 2’s switch to a 5v5 format breathes new life into what was once the sharpest shooter around. It just hasn’t quite recaptured all of that glory – yet.",
+        "source": "outlet",
         "url": "https://ign.com/articles/overwatch-2-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Overwatch 2’s switch to a 5v5 format breathes new life into what was once the sharpest shooter around. It just hasn’t quite recaptured all of that glory – yet."
       },
       {
         "publication": "Checkpoint Gaming",
@@ -360796,9 +361166,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "There's certainly room for improvement, but Overwatch is already a superb team-based shooter full of memorable multiplayer moments.",
-        "url": "https://gamesradar.com/overwatch-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/overwatch-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+"
       },
       {
         "publication": "Polygon",
@@ -362086,11 +362458,12 @@
       {
         "publication": "IGN",
         "slug": "ign",
-        "score": 84.0,
-        "source": "opencritic",
-        "excerpt": "Player choice is at the heart of what makes Paladins tick as a hero shooter.",
+        "score": 84.00000000000001,
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/05/15/paladins-champions-of-the-realm-review",
-        "scale_max": 10.0
+        "raw_score": 8.4,
+        "scale_max": 10.0,
+        "excerpt": "Player choice is at the heart of what makes this hero shooter tick."
       },
       {
         "publication": "IGN España",
@@ -362186,10 +362559,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Palia is a fantastic multiplayer cozy life sim with strong characters to bond with, engaging activities to grind, and a nearly endless chase for more resources to build your perfect home in the world’s kindest village…",
+        "source": "outlet",
         "url": "https://ign.com/articles/palia-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "This cozy MMO life sim is endlessly relaxing and incredibly hard to put down."
       },
       {
         "publication": "GameSpace",
@@ -362382,10 +362756,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Palworld cleverly blends an amusing creature collecting adventure with a traditional survival game to create something that’s bizarre, disturbing, and incredibly bingeable…",
+        "source": "outlet",
         "url": "https://ign.com/articles/palworld-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "A clever blend of Pokemon-style creature collecting and a traditional co-op survival game."
       },
       {
         "publication": "Games.cz",
@@ -362973,11 +363348,12 @@
       {
         "publication": "IGN",
         "slug": "ign",
-        "score": 88.0,
-        "source": "metacritic",
-        "excerpt": "Path of Exile successfully captures the spirit of older action RPGs and updates it for an experience that's as visually appealing as it's fun.",
+        "score": 88.00000000000001,
+        "source": "outlet",
         "url": "https://ign.com/articles/2013/11/09/path-of-exile-review",
-        "scale_max": 10.0
+        "raw_score": 8.8,
+        "scale_max": 10.0,
+        "excerpt": "Dank, dirty, grindy good times."
       },
       {
         "publication": "RPG Fan",
@@ -363124,10 +363500,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "Path of Exile 2’s redefined action and surprisingly fleshed-out endgame have gotten this sequel off to an exciting start, even in its predictably rocky early access state.",
+        "source": "outlet",
         "url": "https://ign.com/articles/path-of-exile-2-review-early-access",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Redefined action and a fleshed-out endgame have gotten this sequel off to an exciting start."
       },
       {
         "publication": "Game Rant",
@@ -363244,10 +363621,11 @@
         "publication": "IGN Benelux",
         "slug": "ign-benelux",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "PEAK starts off simple but evolves into a hilarious and strategic co-op game packed with clever mechanics, dynamic biomes, and surprisingly deep gameplay. A charming, fresh must-play at a ridiculously low price.",
+        "source": "outlet",
         "url": "https://nl.ign.com/peak/158646/review/peak-review-het-is-peak",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Peak is PEAK…"
       },
       {
         "publication": "PC Gamer",
@@ -363371,9 +363749,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "The voice acting is outstanding, the music is genius, the art style is so slick it'll raise your personal coolness level just from being in close proximity to it…",
-        "url": "https://gamesradar.com/persona-5-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/persona-5-review",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+"
       },
       {
         "publication": "Game Revolution",
@@ -363517,10 +363897,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 97.0,
-        "source": "metacritic",
-        "excerpt": "Persona 5 is a massive, gorgeous JRPG with well over 100 hours of gameplay for completionists. With more to do than ever and the series’ strongest story to date, it stands out as an extraordinary, memorable experience and easily one of the deepest JRPGs of the last decade…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2017/03/29/persona-5-review",
-        "scale_max": 10.0
+        "raw_score": 9.7,
+        "scale_max": 10.0,
+        "excerpt": "A gorgeous, vibrant world and captivating story make for a new gold standard in Japanese RPGs."
       },
       {
         "publication": "Multiplayer.it",
@@ -364727,6 +365108,16 @@
         "source": "metacritic",
         "excerpt": "The visual presentation is minimalist…",
         "url": "https://multiplayer.it/recensioni/sonic-pico-park-recensione.html"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/hardware/vr/pico-4-ultra-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The Pico 4 Ultra is an excellent standalone VR headset. It has a lightweight feel on your face and some excellent gaming specs that even surpass the Quest 3."
       }
     ],
     "metascore": 78,
@@ -364982,10 +365373,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "The scale of PlanetSide 2's battles is often breathtaking, as lines of tanks fire at bases while aircraft light up the sky and hundreds of players fill the scene with healing beams and lethal weapons fire.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2012/12/01/planetside-2-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Is Sony Online Entertainment's massive free-to-play shooter a success or a mangled mess? Here's our take."
       },
       {
         "publication": "PC PowerPlay",
@@ -364997,10 +365389,12 @@
       {
         "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "PlanetSide 2 will make your heart pound. It will make you feel childlike, game-induced euphoria…",
-        "url": "https://gamesradar.com/planetside-2-review"
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://gamesradar.com/planetside-2-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "Epic multiplayer warfare at the starting price of absolutely nothing. Though battles often feel a little too big, there’s nothing quite like it on PS4."
       },
       {
         "publication": "Eurogamer Italy",
@@ -365562,10 +365956,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 82.0,
-        "source": "metacritic",
-        "excerpt": "Under its attractively bright and cartoony art style, Plants vs. Zombies: Garden Warfare 2 has a great amount of modes and customization options to enjoy, whether alone against the AI or with online allies and enemies.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/02/24/plants-vs-zombies-garden-warfare-2-review",
-        "scale_max": 10.0
+        "raw_score": 8.2,
+        "scale_max": 10.0,
+        "excerpt": "PopCap's colorful shooter boasts an impressive amount of things to do, both online and off."
       },
       {
         "publication": "Eurogamer Italy",
@@ -366274,6 +366669,16 @@
         "source": "metacritic",
         "excerpt": "If the other town included in the expansion pass is half as expansive and fun, it’ll be well worth the price of admission. As it stands, it’s £30 for a great first act, some more furniture and cosmetics, and a promise of more on the way…",
         "url": "https://impulsegamer.com/pokemon-pokopia-bubbly-basin-review"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/pokemon/pokemon-pokopia-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Pokemon Pokopia is like a brilliantly bizarre blend of Pokemon, Animal Crossing, Dragon Quest Builders, and Viva Piñata."
       }
     ],
     "metascore": 88,
@@ -367011,9 +367416,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "I'd still recommend Prince of Persia: The Lost Crown to the Metroidvania heads among us, as well as longstanding Prince of Persia fans whose experience with the series stretches back to the late '80s/early '90s…",
-        "url": "https://gamesradar.com/prince-of-persia-the-lost-crown-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/prince-of-persia-the-lost-crown-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+"
       },
       {
         "publication": "TechRadar Gaming",
@@ -367204,10 +367611,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "Returning to a 2D perspective lets Prince of Persia: The Lost Crown perfect its controls and combat while capturing everything that was great about the heyday of the series.",
+        "source": "outlet",
         "url": "https://ign.com/articles/prince-of-persia-the-lost-crown-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "The 2D Metroidvania is a perfect fit for the return of Prince of Persia."
       },
       {
         "publication": "Nintendo Life",
@@ -368677,6 +369085,16 @@
         "score": 80.0,
         "source": "metacritic",
         "excerpt": "Sands of Time is very much a 21st century product - sumptuous visuals, intuitive control and many unique ideas. Buy it, play it, love it…"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/roguelike/the-rogue-prince-of-persia-review-2025/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest from the Prince can be a bit too conventional for its own good, lacking any real unique qualities to stand out from the crowd."
       }
     ],
     "metascore": 92,
@@ -369853,10 +370271,11 @@
         "publication": "IGN Italia",
         "slug": "ign-italia",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "Rogue Spirit is what can be defined as a good action game without infamy and without praise, with some good ideas in terms of gameplay but limited by a combat system that fails to be memorable.",
+        "source": "outlet",
         "url": "https://it.ign.com/rogue-spirit/201168/review/rogue-spirit-la-recensione",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Spettro spettro delle mie brame, chi ha il miglior corpo (da combattimento) del reame?"
       },
       {
         "publication": "Spaziogames",
@@ -370041,10 +370460,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Despite its name, Satisfactory is much more than merely adequate – its finely tuned loop of automation and escalating expansion is downright excellent.",
+        "source": "outlet",
         "url": "https://ign.com/articles/satisfactory-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Despite its name, Satisfactory is much more than merely adequate – its finely tuned loop of automation and escalating expansion is downright excellent."
       },
       {
         "publication": "GameSpace",
@@ -370448,10 +370868,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "As it stands at launch, it’s genuinely good fun with friends, but progressing to Pirate Legend is a long grind. Sea of Thieves needs a lot more briny depth before it’s the amazing voyage we’d hoped for, but so far the great cooperative moments are a good start.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/03/28/sea-of-thieves-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Rare's shared-world pirate fantasy is a good foundation that's fun with friends but bogged down by repetitive grind."
       },
       {
         "publication": "Attack of the Fanboy",
@@ -370473,9 +370894,11 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Sea of Thieves is bursting with potential for storytelling in a watery paradise, but doesn’t have enough to keep players coming back.",
-        "url": "https://gamesradar.com/sea-of-thieves-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/sea-of-thieves-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "Sea of Thieves is bursting with potential for storytelling in a watery paradise, but doesn’t have enough to keep players coming back."
       },
       {
         "publication": "Twinfinite",
@@ -372145,10 +372568,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 94.0,
-        "source": "metacritic",
-        "excerpt": "Civilization VI will go down in history as the most fully-featured launch version in the series. Many of those are smartly revamped versions of Civ classics, buy it finds its own identity with great new ideas like spread-out cities, customizeable governments, research boosts, and leader agendas…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/10/26/sid-meiers-civilization-vi-review",
-        "scale_max": 10.0
+        "raw_score": 9.4,
+        "scale_max": 10.0,
+        "excerpt": "This game will go down in history as the most fully-featured launch version in the 25-year series."
       },
       {
         "publication": "Cheat Code Central",
@@ -372672,6 +373096,16 @@
         "source": "metacritic",
         "excerpt": "It’s not my place to second guess game design. As you know, you go to Civilization with the game you have, not the game you might want or wish to have at a later time…",
         "url": "https://quartertothree.com/fp/2016/11/02/civilization-vi-tries-make-best-civilization-v"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/strategy/civilization-7-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Civilization 7 is a revolutionary strategy game for newcomers and long-time fans alike, though some tweaks around diplomacy and Ages fall short"
       }
     ],
     "metascore": 88,
@@ -373229,9 +373663,9 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Sonic X Shadow Generations takes an already excellent game and spring jumps it to new heights at a blistering pace by doubling up the campaign length with creative level design, fantastic bosses, plenty of collectibles, and an appreciable graphical upgrade…",
+        "source": "outlet",
         "url": "https://ign.com/articles/sonic-x-shadow-generations-review",
+        "raw_score": 9.0,
         "scale_max": 10.0
       },
       {
@@ -374610,11 +375044,14 @@
         "url": "https://totalgames.net/(kbapxen3gbrscvbtfud0lo55)/pma/17962"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 92.0,
-        "source": "metacritic",
-        "excerpt": "It's one of the best looking games you'll ever have seen, it's fast, punchy, boasts simple, accessible controls - the Gamecube pad's never seemed quite so complementary to a beat-'em-up - and offers rich depths for those who go looking. [NGC]"
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/hardware/tvs-monitors/sony-inzone-m10s-ii-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Sony Inzone M10S II review"
       },
       {
         "publication": "Game Chronicles",
@@ -374864,10 +375301,11 @@
         "publication": "IGN España",
         "slug": "ign-espana",
         "score": 75.0,
-        "source": "metacritic",
-        "excerpt": "A very funny party game, full of speed and adrenaline, but created only to be a multiplayer experience.",
+        "source": "outlet",
         "url": "https://es.ign.com/speedrunners-pc/103573/review/speedrunners-analisis-para-pc",
-        "scale_max": 10.0
+        "raw_score": 7.5,
+        "scale_max": 10.0,
+        "excerpt": "Party game a toda velocidad."
       },
       {
         "publication": "Nintendo Life",
@@ -375066,10 +375504,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Spellbreak is a refreshing burst of magical fresh air for the battle royale genre thanks to its captivating combat and flashy style, but its map has room to improve.",
+        "source": "outlet",
         "url": "https://ign.com/articles/spellbreak-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Mixing up the battle royale formula by trading firearms for fireballs."
       },
       {
         "publication": "Malditos Nerds",
@@ -375927,10 +376366,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "An expertly crafted and absorbing co-op adventure that pinballs from one genre extreme to another, Split Fiction is a rollercoaster of gameplay ideas and styles that are usually discarded as quickly as they’re introduced. This keeps it fabulously fresh for its full, 14-hour duration…",
+        "source": "outlet",
         "url": "https://ign.com/articles/split-fiction-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "An expertly crafted co-op adventure that pinballs from one genre extreme to another, Split Fiction is a rollercoaster of constantly refreshed gameplay ideas and styles – and one that’s very hard to walk away from."
       },
       {
         "publication": "Jeuxvideo.com",
@@ -377334,10 +377774,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 71.0,
-        "source": "metacritic",
-        "excerpt": "Splitgate’s portal gun makes it one of the smartest multiplayer shooters around, but a small player base leads to long, frustrating waits between unbalanced matches.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2019/06/07/splitgate-arena-warfare-review",
-        "scale_max": 10.0
+        "raw_score": 7.1,
+        "scale_max": 10.0,
+        "excerpt": "A clever twist makes an otherwise-generic shooter stand out."
       },
       {
         "publication": "Game Revolution",
@@ -377366,14 +377807,14 @@
     ],
     "metascore": 71,
     "mc_slug": "splitgate",
+    "release_year": 2019,
     "platforms": [
       "pc",
       "ps5",
       "ps4",
       "xbox-series",
       "xbox-one"
-    ],
-    "release_year": 2019
+    ]
   },
   "ssx-2000": {
     "title": "SSX (2000)",
@@ -378774,10 +379215,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Star Wars Outlaws is a fun intergalactic heist adventure with great exploration, but it’s hindered by simple stealth, repetitive combat, and a few too many bugs at launch.",
+        "source": "outlet",
         "url": "https://ign.com/articles/star-wars-outlaws-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Star Wars Outlaws is a fun intergalactic heist adventure with great exploration, but it’s hindered by simple stealth, repetitive combat, and a few too many bugs at launch."
       },
       {
         "publication": "TheGamer",
@@ -380950,11 +381392,12 @@
       {
         "publication": "IGN",
         "slug": "ign",
-        "score": 88.0,
-        "source": "metacritic",
-        "excerpt": "With so many interconnected systems, from the farm simulation to simple combat and cooking to crafting, and each driving the others forward in some way, it’s a deeper and more complex game than you’d expect after the first day on the farm…",
+        "score": 88.00000000000001,
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/03/25/stardew-valley-review",
-        "scale_max": 10.0
+        "raw_score": 8.8,
+        "scale_max": 10.0,
+        "excerpt": "Stardew Valley beautifully combines farm simulation with RPG elements to create an intriguing, absorbing rural world."
       },
       {
         "publication": "Vandal",
@@ -381491,10 +381934,11 @@
         "publication": "IGN Italia",
         "slug": "ign-italia",
         "score": 78.0,
-        "source": "metacritic",
-        "excerpt": "Storyteller takes the concept of \"topos\" and extends it greatly, basing the entire gameplay on it, and does so competently by teaching the player about the traits of characters and locations, and giving them the freedom to experiment…",
+        "source": "outlet",
         "url": "https://it.ign.com/storyteller-151945/201263/review/storyteller-la-recensione",
-        "scale_max": 10.0
+        "raw_score": 7.8,
+        "scale_max": 10.0,
+        "excerpt": "Ah, ma è un generatore di fan fiction!"
       },
       {
         "publication": "NPR",
@@ -381981,10 +382425,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Stray Gods’ musical murder mystery is definitely worth a playthrough or two…",
+        "source": "outlet",
         "url": "https://ign.com/articles/stray-gods-the-roleplaying-musical-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Date any god you want, but be warned: they’re really emo."
       },
       {
         "publication": "DarkZero",
@@ -383308,10 +383753,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 96.0,
-        "source": "metacritic",
-        "excerpt": "It fulfills the promise of a multiplayer Mario much better than anything that the Japanese game maker has done before…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2013/11/19/super-mario-3d-world-review",
-        "scale_max": 10.0
+        "raw_score": 9.6,
+        "scale_max": 10.0,
+        "excerpt": "Mario's latest adventure is adorable, fun, and the best multiplayer platformer for Wii U."
       },
       {
         "publication": "Multiplayer.it",
@@ -384318,10 +384764,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 94.0,
-        "source": "metacritic",
-        "excerpt": "Super Smash Bros. Ultimate lives up to its name, offering the most comprehensive game in the series to date…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/12/06/super-smash-bros-ultimate-review",
-        "scale_max": 10.0
+        "raw_score": 9.4,
+        "scale_max": 10.0,
+        "excerpt": "Super Smash Bros. Ultimate is Smash Bros. done right, and done bigger than ever before."
       },
       {
         "publication": "Wccftech",
@@ -385445,10 +385892,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 78.0,
-        "source": "metacritic",
-        "excerpt": "If you can stick it out through an unforgiving and poorly explained learning phase, there’s a lot of excitement, challenge, and customization to enjoy beneath and beyond the grand, glass habitation domes of Surviving Mars…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/03/15/surviving-mars-review",
-        "scale_max": 10.0
+        "raw_score": 7.8,
+        "scale_max": 10.0,
+        "excerpt": "Trying not to get everyone killed is hard in an extraterrestrial sim city."
       },
       {
         "publication": "Power Unlimited",
@@ -386523,6 +386971,16 @@
         "source": "opencritic",
         "excerpt": "Symphonia is a pretty straightforward precision platformer. Its short length is really the only big drawback here as the rest of the game is an absolute delight to play through…",
         "url": "https://thereviewgeek.com/symphonia-gamereview"
+      },
+      {
+        "publication": "IGN",
+        "slug": "ign",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/2014/02/20/tales-of-symphonia-chronicles-review",
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "It's only halfway HD, but this re-release is great way to play a classic JRPG... with a just-okay one thrown in."
       }
     ],
     "metascore": 85,
@@ -386756,10 +387214,11 @@
         "publication": "IGN España",
         "slug": "ign-espana",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "TMNT: Splintered Fate is a great action roguelike with cooperative elements, especially remarkable in terms of gameplay, although its technical aspect is not at the same level.",
+        "source": "outlet",
         "url": "https://es.ign.com/tmnt-splintered-fate/205710/review/analisis-de-tmnt-el-destino-de-splinter-un-alumno-aventajado-de-hades",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Un estupendo roguelike de acción con elementos multijugador"
       },
       {
         "publication": "PC Games",
@@ -387497,10 +387956,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Tell Me Why’s well-written dialogue, mundane yet charming exploration, and whimsical fairy tale angle makes digging into the town of Delos Crossing a good story with decent puzzles…",
+        "source": "outlet",
         "url": "https://ign.com/articles/tell-me-why-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Here's our complete review of all three episodes of Tell Me Why."
       },
       {
         "publication": "Metro GameCentral",
@@ -388322,10 +388782,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "Strong characters and environmental storytelling make The Awesome Adventures of Captain Spirit enjoyable overall…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/06/26/the-awesome-adventures-of-captain-spirit-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "The Awesome Adventures of Captain Spirit may not be particularly adventurous, per se, but it has heart on its side. This free Life is Strange prequel episode centers on the relationship between a wonderfully imaginative boy and his emotionally withdrawn father, but for all the depth and humanity of its storytelling it lacks enough tough challenges or meaningful decisions to make participating feel exciting."
       },
       {
         "publication": "Game Informer",
@@ -389143,10 +389604,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "The First Beserker: Khazan is a brutal but impressive soulslike that makes pushing through its devastating bosses worth the effort.",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-first-berserker-khazan-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "A brutal but impressive soulslike that makes pushing through its devastating bosses worth the effort."
       },
       {
         "publication": "Game Rant",
@@ -389749,11 +390211,12 @@
       {
         "publication": "IGN",
         "slug": "ign",
-        "score": 84.0,
-        "source": "metacritic",
-        "excerpt": "It’s a harrowing survival ordeal that knows how to play with tension and create the sense of a real world with complex inner workings and mysteries I was eager to discover.",
+        "score": 84.00000000000001,
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/05/10/the-forest-review-2",
-        "scale_max": 10.0
+        "raw_score": 8.4,
+        "scale_max": 10.0,
+        "excerpt": "Exploration, discovery, and cannibalism in a story-rich survival horror sandbox."
       },
       {
         "publication": "Gameblog.fr",
@@ -390212,10 +390675,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "The Last of Us Part 2 is a masterpiece that evolves the gameplay, cinematic storytelling, and rich world design of the original in nearly every way.",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-last-of-us-part-2-review",
-        "scale_max": 10.0
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "excerpt": "A masterpiece that evolves the gameplay, cinematic storytelling, and rich world design of the original in nearly every way."
       },
       {
         "publication": "VG247",
@@ -392690,10 +393154,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "The Thaumaturge is a slow, text heavy caper that is often curious and sometimes captivating, weaving revolutionary labor politics and mysticism together to create a unique and charming piece of historical science fiction…",
+        "source": "outlet",
         "url": "https://ign.com/articles/the-thaumaturge-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "A smart ghost hunting RPG in the shadow of a falling empire."
       },
       {
         "publication": "Checkpoint Gaming",
@@ -393446,10 +393911,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "I wish Thick as Thieves had more to do overall, but it’s hard to find much fault with what’s here. Its thieves come with cool toys, its two levels are gorgeous and expansive, and there’s a particular joy in playing co-operatively…",
+        "source": "outlet",
         "url": "https://ign.com/articles/thick-as-thieves-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "There's not a lot to it, but it’s hard to find much fault with these stealthy co-op heists."
       },
       {
         "publication": "Loot Level Chill",
@@ -393979,9 +394445,9 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "A clever core mechanic elevates Tides Of Tomorrow above its environmentalist earnestness and into a colorful curiosity that's worth checking out.",
+        "source": "outlet",
         "url": "https://ign.com/articles/tides-of-tomorrow-review",
+        "raw_score": 7.0,
         "scale_max": 10.0
       },
       {
@@ -396878,10 +397344,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "When you're playing with your whole clan, Tribes of Midgard is an exciting, hectic, co-op rush to hold off enemies and the elements – It's just a bit too unforgiving if you want to go it alone…",
+        "source": "outlet",
         "url": "https://ign.com/articles/tribes-of-midgard-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Tribes of Midgard is a hectic, exciting, Norse-flavored action RPG that is best faced with a shield wall full of friends."
       },
       {
         "publication": "The Indie Game Website",
@@ -398442,10 +398909,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "A remarkable achievement in blockbuster storytelling and graphical beauty…",
+        "source": "outlet",
         "url": "https://ign.com/articles/2016/05/11/uncharted-4-a-thiefs-end-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Our final verdict on Nathan Drake's final chapter."
       },
       {
         "publication": "Polygon",
@@ -399197,10 +399665,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "V Rising has been nicely polished up during its dark slumber in Early Access, allowing it to fully rise to the occasion with its excellent boss design and challenging ARPG combat…",
+        "source": "outlet",
         "url": "https://ign.com/articles/v-rising-review",
-        "scale_max": 10.0
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "A challenging ARPG that has been nicely polished up during its dark slumber in Early Access."
       },
       {
         "publication": "CGMagazine",
@@ -399806,10 +400275,11 @@
         "publication": "IGN France",
         "slug": "ign-france",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Vampire The Masquerade Blood Hunt doesn't revolutionize the battle royal style, but brings some fresh new features thanks to a solid level design and nice gameplay options. A good BR game, a bit different from what we are now used to play.",
+        "source": "outlet",
         "url": "https://fr.ign.com/vampire-the-masquerade-blood-hunt/59828/review/test-vampire-the-masquerade-blood-hunt",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Une nuit sanglante à Prague dans une lutte vampirique sans merci."
       },
       {
         "publication": "GamersRD",
@@ -401201,10 +401671,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Warhammer 40,000: Rogue Trader is an ultra crunchy, 130-hour space epic with excellent writing and combat, but unfortunately, also a lot of bugs.",
+        "source": "outlet",
         "url": "https://ign.com/articles/warhammer-40000-rogue-trader-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "A 130-hour space epic with excellent writing and combat, but also a lot of bugs."
       },
       {
         "publication": "Windows Central",
@@ -402547,10 +403018,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "A beautifully dark game, and I’m in love with its hard-hitting, meaty melee weapons. It’s a gorgeous game with tons of fun play styles and customization options to uncover, even if most of the loot you earn for your efforts is a letdown.",
+        "source": "outlet",
         "url": "https://ign.com/articles/2018/03/16/warhammer-vermintide-2-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Warhammer Vermintide 2's varied, hard-hitting weapons and gorgeous levels are a ton of fun, even if its loot is boring."
       },
       {
         "publication": "Destructoid",
@@ -403017,17 +403489,18 @@
         "publication": "IGN Deutschland",
         "slug": "ign-deutschland",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Wild West Pioneers combines the setting of Red Dead Redemption with the building mechanics of Anno. Visually, the game looks impressive and enriches classic city-builder elements with more story, quests and exploration…",
+        "source": "outlet",
         "url": "https://de.ign.com/wild-west-pioneers/155899/wild-west-pioneers-im-early-access-test-das-kind-von-anno-und-red-dead-redemption-hat-noch-eine-iden",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Schon im Early-Access eine Freude"
       }
     ],
     "mc_slug": "wild-west-pioneers",
+    "release_year": 2026,
     "platforms": [
       "pc"
-    ],
-    "release_year": 2026
+    ]
   },
   "wildgate": {
     "title": "Wildgate",
@@ -403069,10 +403542,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Wildgate’s 4-player mayhem makes for a wild ride, but it currently feels like a proof of concept for something really great.",
+        "source": "outlet",
         "url": "https://ign.com/articles/wildgate-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "This cooperative shooter makes for a wild ride, but currently feels like a proof of concept for something really great."
       },
       {
         "publication": "MMORPG.com",
@@ -404087,10 +404561,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Wuthering Waves combo-heavy action, mobility, and monster taming enhance combat and exploration enough to respectably distinguish it from competitors. Its combat is polished and sophisticated, rewarding reactivity and pushing me to carefully consider my builds and teams…",
+        "source": "outlet",
         "url": "https://ign.com/articles/wuthering-waves-review",
-        "scale_max": 10.0
+        "raw_score": 7.0,
+        "scale_max": 10.0,
+        "excerpt": "Flashy combat and enticing exploration carry the weight of a lackluster story."
       },
       {
         "publication": "Siliconera",
@@ -404498,10 +404973,11 @@
         "publication": "IGN",
         "slug": "ign",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Though the Showcase mode isn’t as super as its subject, John Cena, the sharp focus on refinement instead of reinvention helps keep WWE 2K23 as the gold standard of wrestling sims.",
+        "source": "outlet",
         "url": "https://ign.com/articles/wwe-2k23-review",
-        "scale_max": 10.0
+        "raw_score": 8.0,
+        "scale_max": 10.0,
+        "excerpt": "Though the Showcase mode isn’t as super as its subject, John Cena, the sharp focus on refinement instead of reinvention helps keep WWE 2K23 as the gold standard of wrestling sims."
       },
       {
         "publication": "Checkpoint Gaming",
@@ -407389,14 +407865,14 @@
         "excerpt": "The release of a new Famicom Wars game is almost universally a reason for jubilation. This is a series that has, for 20 years now, been the quiet gameplay achiever – consistently playable, artistically approachable and very, very addictive. It's a stellar achievement to create a lasting series like this – and something that Nintendo has shown it knows how to do from time to time.  It hasn't, of course, been seen outside of Japan prior to the original Advance Wars on Game Boy Advance – but since its introduction, Nintendo has been consistent in bringing the series to the we"
       },
       {
-        "publication": "PC Gamer",
-        "slug": "pc-gamer",
-        "score": 90.0,
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
         "source": "outlet",
-        "url": "https://www.pcgamer.com/games/strategy/star-wars-zero-company-review/",
-        "raw_score": 90.0,
-        "scale_max": 100.0,
-        "excerpt": "Getting tactical with the boys."
+        "url": "https://www.gamesradar.com/games/strategy/star-wars-zero-company-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Star Wars: Zero Company does exactly what it promises: XCOM, but in a galaxy far, far away"
       }
     ]
   },
@@ -407431,14 +407907,14 @@
         "excerpt": "Toss this version into a hay pile."
       },
       {
-        "publication": "PC Gamer",
-        "slug": "pc-gamer",
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
         "score": 80.0,
         "source": "outlet",
-        "url": "https://www.pcgamer.com/games/assassins-creed/assassins-creed-shadows-review/",
-        "raw_score": 80.0,
-        "scale_max": 100.0,
-        "excerpt": "Excellent stealth and combat prevail against Shadows' dull story and forgettable cast."
+        "url": "https://www.gamesradar.com/games/assassin-s-creed/assassins-creed-shadows-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Assassin's Creed Shadows is a bold exploration of Japan, though its dual protagonists are let down by a vague story"
       }
     ]
   },
@@ -407473,6 +407949,16 @@
     "cover": "/covers/batman-arkham-asylum.jpg",
     "reviews": [
       {
+        "publication": "Eurogamer",
+        "slug": "eurogamer",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.eurogamer.net/batman-arkham-asylum-review",
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "excerpt": "Character goes a long way. Developers know this, which is why most games based on existing characters are, at best, ade…"
+      },
+      {
         "publication": "IGN",
         "slug": "ign",
         "score": 82.0,
@@ -407483,14 +407969,14 @@
         "excerpt": "The newest chapter of DC's Arkham Knight prequel explores the origin of the new Batmobile."
       },
       {
-        "publication": "Eurogamer",
-        "slug": "eurogamer",
-        "score": 90.0,
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
         "source": "outlet",
-        "url": "https://www.eurogamer.net/batman-arkham-asylum-review",
-        "raw_score": 9.0,
-        "scale_max": 10.0,
-        "excerpt": "Character goes a long way. Developers know this, which is why most games based on existing characters are, at best, ade…"
+        "url": "https://www.gamesradar.com/toys-collectibles/lego-dc-arkham-asylum-76300-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Lego DC Arkham Asylum (#76300) review"
       }
     ]
   },
@@ -407498,6 +407984,57 @@
     "title": "Battlefield 2",
     "cover": "/covers/battlefield-2.jpg",
     "reviews": [
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/battlefield-2-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Savagely cool visuals, rampaging teamwork; the best in the series"
+      },
+      {
+        "publication": "GameSpot",
+        "slug": "gamespot",
+        "score": 93.0,
+        "raw_score": 9.3,
+        "scale_max": 10.0,
+        "source": "outlet",
+        "url": "https://www.gamespot.com/reviews/battlefield-2-review/1900-6127831/",
+        "excerpt": "Despite the fact that it's a sequel, Battlefield 2 is a thrilling action game that immerses you in the chaos of combat like never before."
+      },
+      {
+        "publication": "Worth Playing",
+        "slug": "worth-playing",
+        "score": 92.0,
+        "raw_score": 9.2,
+        "scale_max": 10.0,
+        "source": "outlet",
+        "url": "https://www.worthplaying.com/article/2005/8/23/reviews/26771-pc-review-battlefield-2/",
+        "excerpt": "Battlefield 2 has certainly raised the bar for multiplayer gaming. It has definitely seized the top spot in its genre."
+      },
+      {
+        "publication": "GameSpy",
+        "slug": "gamespy",
+        "score": 100.0,
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "source": "outlet",
+        "url": "https://web.archive.org/web/20170825163058/http://pc.gamespy.com/pc/battlefield-2/626911p1.html",
+        "archive_url": "https://web.archive.org/web/20170825163058/http://pc.gamespy.com/pc/battlefield-2/626911p1.html",
+        "excerpt": "EA and DICE deliver the shock and awe of a mighty sequel, reaffirming Battlefield's status as the king of combined-arms teamplay."
+      },
+      {
+        "publication": "Gaming Nexus",
+        "slug": "gaming-nexus",
+        "score": 87.0,
+        "raw_score": 8.7,
+        "scale_max": 10.0,
+        "source": "outlet",
+        "url": "https://www.gamingnexus.com/Article/730/Battlefield-2",
+        "excerpt": "I'm happy to say that the play is exactly what I was looking for but, once again, the game is riddled with a host of bugs and small design issues."
+      },
       {
         "publication": "IGN",
         "slug": "ign",
@@ -407507,17 +408044,11 @@
         "raw_score": 9.5,
         "scale_max": 10.0,
         "excerpt": "Somehow, while pumping out a steady stream of free content updates to Bad Company 2 proper, developing a co-operative add-on for the game, and creating the multiplayer component for Medal of Honor from scratch for EA studio mates Danger Close, DICE has found the time to deliver Battlefield: Bad Company 2 - Vietnam, and with it, what might be their best multiplayer experience this year."
-      },
-      {
-        "publication": "PC Gamer",
-        "slug": "pc-gamer",
-        "score": 82.0,
-        "source": "outlet",
-        "url": "https://www.pcgamer.com/games/fps/battlefield-6-review/",
-        "raw_score": 82.0,
-        "scale_max": 100.0,
-        "excerpt": "The series that once languished in Call of Duty's shadow now has all the juice."
       }
+    ],
+    "release_year": 2005,
+    "platforms": [
+      "PC"
     ]
   },
   "bayonetta": {
@@ -407719,7 +408250,71 @@
         "scale_max": 10.0,
         "url": "https://www.nintendolife.com/reviews/nintendo-switch/bayonetta-3",
         "source": "outlet"
+      },
+      {
+        "publication": "Eurogamer",
+        "slug": "eurogamer",
+        "score": 75.0,
+        "source": "outlet",
+        "url": "https://www.eurogamer.net/bayonetta-3-review-a-messy-melange-that-just-about-retains-platinumgames-magic",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Since its inception as part of Osaka studio Platinum's first wave of games, Bayonetta has been many things - sexy, styl…"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/bayonetta-3-review/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+"
+      },
+      {
+        "publication": "GameSpot",
+        "slug": "gamespot",
+        "score": 90.0,
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "source": "outlet",
+        "url": "https://www.gamespot.com/reviews/bayonetta-3-review-real-hot-girls-hit/1900-6417989/",
+        "excerpt": "Bayonetta 3 is a show-stopping spectacle that feels familiar in all the right ways while also adding mechanics that are sure to delight old and new fans alike."
+      },
+      {
+        "publication": "Destructoid",
+        "slug": "destructoid",
+        "score": 100.0,
+        "raw_score": 10.0,
+        "scale_max": 10.0,
+        "source": "outlet",
+        "url": "https://www.destructoid.com/reviews/review-bayonetta-3-switch/",
+        "excerpt": "In an early tone-setter for the game, you'll water ski as a giant demon dragon, and it only gets wackier from there. It's pretty much everything an action fan could want."
+      },
+      {
+        "publication": "God is a Geek",
+        "slug": "god-is-a-geek",
+        "score": 90.0,
+        "raw_score": 9.0,
+        "scale_max": 10.0,
+        "source": "outlet",
+        "url": "https://godisageek.com/reviews/bayonetta-3-review/",
+        "excerpt": "As action games go, let's pull no punches: Bayonetta 3 is an exceptional time, and up there with the very best there is."
+      },
+      {
+        "publication": "VG247",
+        "slug": "vg247",
+        "score": 100.0,
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "source": "outlet",
+        "url": "https://www.vg247.com/bayonetta-3-review",
+        "excerpt": "Bayonetta 3 feels like a proper old-fashioned Nintendo game; the sort you'd excitedly tear open at Christmas, slot into your console, and never take out."
       }
+    ],
+    "release_year": 2022,
+    "platforms": [
+      "Switch"
     ]
   },
   "bayonetta-origins-cereza-and-the-lost-demon": {

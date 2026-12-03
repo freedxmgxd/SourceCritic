@@ -84,6 +84,23 @@
       }
     ]
   },
+  "rayman-legends-retold": {
+    "title": "Rayman Legends Retold",
+    "reviews": [
+      {
+        "outlet_slug": "ign",
+        "outlet_name": "IGN",
+        "title": "Rayman Legends Retold",
+        "score": 90.0,
+        "scale_max": 10.0,
+        "excerpt": "A stunning remake that embellishes an already brilliant game.",
+        "author": "Sarah Thwaites",
+        "date": "2026-12-02T12:05:00.000Z",
+        "url": "https://www.ign.com/articles/rayman-legends-retold-review",
+        "raw_score": 9.0
+      }
+    ]
+  },
   "forza-horizon-6": {
     "title": "Forza Horizon 6",
     "reviews": [

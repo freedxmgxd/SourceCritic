@@ -1,5 +1,5 @@
 outlet_slug,excluded
-ign,233
+ign,236
 gaming-nexus,210
 eurogamer,206
 gamersky,142
@@ -10,7 +10,6 @@ gamescreed,64
 ztgd,64
 games-tm,60
 pc-gamer,58
-gamesradar,56
 game-chronicles,55
 hardcore-gamer,54
 official-xbox-magazine,53
@@ -18,6 +17,7 @@ gearnuke,49
 twisted-voxel,48
 gameplanet,47
 cubed3,44
+gamesradar,43
 gameshub,42
 gamezilla,42
 the-digital-fix,41
@@ -75,9 +75,7 @@ da-gameboyz,16
 eurogamer-poland,16
 game-informer,16
 gameskinny,16
-god-is-a-geek,16
 pcgamesn,16
-worth-playing,16
 console-monster,15
 geek-culture-podcast,15
 saving-content,15
@@ -137,7 +135,6 @@ strategy-gamer,10
 techradar-gaming,10
 techraptor,10
 uagna,10
-vg247,10
 videogameslife,10
 3davenue,9
 atomix,9
@@ -153,12 +150,14 @@ my-gamer,9
 ragequit-gr,9
 slant-magazine,9
 techstomper,9
+vg247,9
 wccftech,9
 bastidores,8
 critical-hits,8
 games-domain,8
 gamingbible,8
 generacion-xbox,8
+god-is-a-geek,8
 hardzone,8
 ign-nordic,8
 inverse,8
@@ -222,6 +221,7 @@ truegaming,6
 uagna-it,6
 vooks,6
 windows-central,6
+worth-playing,6
 xengamers,6
 absolutexbox,5
 bazinameh,5
@@ -514,4 +514,4 @@ wade-d-mcginnis,1
 wolf-s-gaming-blog,1
 xbox-exclusive,1
 xbox-nation-magazine,1
-TOTAL,5172
+TOTAL,5143

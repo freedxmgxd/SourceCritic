@@ -13,18 +13,39 @@ fn main() -> ExitCode {
         .unwrap_or_else(|| PathBuf::from("dist"));
     let db_path = env::var("SOURCECRITIC_DB").unwrap_or_else(|_| "sourcecritic.db".to_string());
 
-    let discovery = std::process::Command::new("python3")
-        .args(["scripts/discover_recent.py", "--db", &db_path])
-        .status();
-    match discovery {
-        Ok(status) if status.success() => {}
-        Ok(status) => {
-            eprintln!("discovery failed ({status})");
-            return ExitCode::FAILURE;
+    // Daily CI sets SOURCECRITIC_PICKUP=1 so outlet feeds and the IGDB window refresh
+    // before export. Ordinary builds keep the committed DB and only run discovery.
+    if env::var("SOURCECRITIC_PICKUP").ok().as_deref() == Some("1") {
+        let pickup = std::process::Command::new("python3")
+            .args(["scripts/pickup_outlet_reviews.py", "--db", &db_path])
+            .status();
+        match pickup {
+            Ok(status) if status.success() => {}
+            Ok(status) => {
+                eprintln!("pickup failed ({status})");
+                return ExitCode::FAILURE;
+            }
+            Err(error) => {
+                eprintln!("pickup failed: {error}");
+                return ExitCode::FAILURE;
+            }
         }
-        Err(error) => {
-            eprintln!("discovery failed: {error}");
-            return ExitCode::FAILURE;
+    }
+
+    if env::var("SOURCECRITIC_SKIP_DISCOVERY").ok().as_deref() != Some("1") {
+        let discovery = std::process::Command::new("python3")
+            .args(["scripts/discover_recent.py", "--db", &db_path])
+            .status();
+        match discovery {
+            Ok(status) if status.success() => {}
+            Ok(status) => {
+                eprintln!("discovery failed ({status})");
+                return ExitCode::FAILURE;
+            }
+            Err(error) => {
+                eprintln!("discovery failed: {error}");
+                return ExitCode::FAILURE;
+            }
         }
     }
 

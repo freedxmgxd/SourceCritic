@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T13:09:36Z",
+  "generated_at": "2026-12-03T14:52:49Z",
   "tolerance": 5.0,
-  "mismatch_count": 5172,
-  "unchecked_count": 13990,
+  "mismatch_count": 5143,
+  "unchecked_count": 14013,
   "totals_per_outlet": {
-    "ign": 233,
+    "ign": 236,
     "gaming-nexus": 210,
     "eurogamer": 206,
     "gamersky": 142,
@@ -15,7 +15,6 @@
     "ztgd": 64,
     "games-tm": 60,
     "pc-gamer": 58,
-    "gamesradar": 56,
     "game-chronicles": 55,
     "hardcore-gamer": 54,
     "official-xbox-magazine": 53,
@@ -23,6 +22,7 @@
     "twisted-voxel": 48,
     "gameplanet": 47,
     "cubed3": 44,
+    "gamesradar": 43,
     "gameshub": 42,
     "gamezilla": 42,
     "the-digital-fix": 41,
@@ -80,9 +80,7 @@
     "eurogamer-poland": 16,
     "game-informer": 16,
     "gameskinny": 16,
-    "god-is-a-geek": 16,
     "pcgamesn": 16,
-    "worth-playing": 16,
     "console-monster": 15,
     "geek-culture-podcast": 15,
     "saving-content": 15,
@@ -142,7 +140,6 @@
     "techradar-gaming": 10,
     "techraptor": 10,
     "uagna": 10,
-    "vg247": 10,
     "videogameslife": 10,
     "3davenue": 9,
     "atomix": 9,
@@ -158,12 +155,14 @@
     "ragequit-gr": 9,
     "slant-magazine": 9,
     "techstomper": 9,
+    "vg247": 9,
     "wccftech": 9,
     "bastidores": 8,
     "critical-hits": 8,
     "games-domain": 8,
     "gamingbible": 8,
     "generacion-xbox": 8,
+    "god-is-a-geek": 8,
     "hardzone": 8,
     "ign-nordic": 8,
     "inverse": 8,
@@ -227,6 +226,7 @@
     "uagna-it": 6,
     "vooks": 6,
     "windows-central": 6,
+    "worth-playing": 6,
     "xengamers": 6,
     "absolutexbox": 5,
     "bazinameh": 5,
@@ -22599,17 +22599,6 @@
       "page_title": "Among Us season 1 review: \"Flashes of creative brilliance, but not as addictive as the game it's based on\""
     },
     {
-      "review_id": 23854,
-      "game_slug": "armored-core-vi-fires-of-rubicon",
-      "game_title": "Armored Core VI: Fires of Rubicon",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/armored-core-6-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Armored Core 6 review: \"Left me wanting more even after beating it twice\""
-    },
-    {
       "review_id": 53677,
       "game_slug": "black-mesa",
       "game_title": "Black Mesa",
@@ -22676,39 +22665,6 @@
       "page_title": "Ace Combat 8: Wings of Theve review: \"Soars thanks to thrilling dogfights and a genuinely gripping Metal Gear-like story\""
     },
     {
-      "review_id": 54381,
-      "game_slug": "dark-souls-ii",
-      "game_title": "Dark Souls II",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/dark-souls-2-scholar-first-sin-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dark Souls 2: Scholar of the First Sin review"
-    },
-    {
-      "review_id": 55383,
-      "game_slug": "dark-souls-ii-scholar-of-the-first-sin",
-      "game_title": "Dark Souls II: Scholar of the First Sin",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/dark-souls-2-scholar-first-sin-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dark Souls 2: Scholar of the First Sin review"
-    },
-    {
-      "review_id": 29892,
-      "game_slug": "dark-souls-iii",
-      "game_title": "Dark Souls III",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/dark-souls-3-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dark Souls 3 review"
-    },
-    {
       "review_id": 53134,
       "game_slug": "desktop-explorer",
       "game_title": "Desktop Explorer",
@@ -22753,17 +22709,6 @@
       "page_title": "Devil May Cry season 2 review: \"This is a new and improved version of what's come before\""
     },
     {
-      "review_id": 27043,
-      "game_slug": "diablo-iv",
-      "game_title": "Diablo IV",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/diablo-4-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Diablo 4 review: \"A magnificent and absurd loot theme park\""
-    },
-    {
       "review_id": 54111,
       "game_slug": "digimon-story-cyber-sleuth-complete-edition",
       "game_title": "Digimon Story Cyber Sleuth: Complete Edition",
@@ -22806,17 +22751,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Lego Dragon Ball: Shenron & Goku is the perfect start to a new range, living in the Goldilocks zone of \"just right\""
-    },
-    {
-      "review_id": 44386,
-      "game_slug": "dragon-quest-xi-s-echoes-of-an-elusive-age",
-      "game_title": "Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/dragon-quest-11-s-definitive-edition-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dragon Quest 11 S \u2013 Definitive Edition review: \"Hard not to recommend over any other version\""
     },
     {
       "review_id": 53461,
@@ -22940,17 +22874,6 @@
       "page_title": "GTA 6 review: A spoiler-free verdict on Rockstar's new game, an \"essential purchase\" for all PS5 and Xbox owners"
     },
     {
-      "review_id": 45283,
-      "game_slug": "hades-ii",
-      "game_title": "Hades II",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/games/roguelike/hades-2-review-2025",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "After 65 hours playing Hades 2, I'm finally convinced it's superior to its roguelike predecessor thanks to the sheer scope of its Sisyphean challenge and impeccable worldbuilding"
-    },
-    {
       "review_id": 52474,
       "game_slug": "half-life-2",
       "game_title": "Half-Life 2",
@@ -22960,17 +22883,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "High on Life 2 review: \"I smiled, I laughed, I sorely wished the combat was a lot better\""
-    },
-    {
-      "review_id": 55483,
-      "game_slug": "he-man-and-the-masters-of-the-universe-dragon-pearl-of-destruction",
-      "game_title": "He-Man and the Masters of the Universe: Dragon Pearl of Destruction",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/entertainment/sci-fi-movies/masters-of-the-universe-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Masters of the Universe review: \"An enjoyable and self-consciously silly take on outdated source material\""
     },
     {
       "review_id": 54858,
@@ -23004,17 +22916,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "If you think you're good at Warhammer, Kill Team Terror on Devlan will truly test your mettle"
-    },
-    {
-      "review_id": 33732,
-      "game_slug": "kingdom-come-deliverance-ii",
-      "game_title": "Kingdom Come: Deliverance II",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/games/rpg/kingdom-come-deliverance-2-review-even-if-some-friction-can-lead-to-frustration-its-realization-of-medieval-life-remains-utterly-absorbing",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Kingdom Come: Deliverance 2 review: \"Even if some friction can lead to frustration, its realization of medieval life remains utterly absorbing\""
     },
     {
       "review_id": 33985,
@@ -23127,17 +23028,6 @@
       "page_title": "Planetside 2 (PS4) review"
     },
     {
-      "review_id": 21655,
-      "game_slug": "sid-meiers-civilization-vii",
-      "game_title": "Sid Meier's Civilization VII",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/games/strategy/civilization-7-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Civilization 7 review: \"A revolutionary strategy game that cements the series' legendary status\""
-    },
-    {
       "review_id": 40516,
       "game_slug": "tell-me-why",
       "game_title": "Tell Me Why",
@@ -23158,39 +23048,6 @@
       "page_score": 90.0,
       "reason": "score_mismatch",
       "page_title": "Skyrim Special Edition review: \"Retains the magic that made players fall in love five years ago\""
-    },
-    {
-      "review_id": 40948,
-      "game_slug": "the-last-of-us-part-ii",
-      "game_title": "The Last of Us Part II",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/last-of-us-part-2-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Last of Us Part 2 review: \"An astonishing, absurdly ambitious epic\""
-    },
-    {
-      "review_id": 860,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time-2026",
-      "game_title": "The Legend of Zelda: Ocarina of Time (2026)",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/games/the-legend-of-zelda/the-legend-of-zelda-ocarina-of-time-remake-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Legend of Zelda: Ocarina of Time review: \"Pure magic \u2013 the biggest, boldest remake I've ever played\""
-    },
-    {
-      "review_id": 41453,
-      "game_slug": "tom-clancy-s-the-division-2",
-      "game_title": "Tom Clancy's The Division 2",
-      "outlet_slug": "gamesradar",
-      "url": "https://gamesradar.com/the-division-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Division 2 review: \"A perfect example of how to absolutely nail a sequel\""
     },
     {
       "review_id": 48315,
@@ -28561,50 +28418,6 @@
       "page_title": "Arigami Review | GodisaGeek.com"
     },
     {
-      "review_id": 23794,
-      "game_slug": "armored-core-vi-fires-of-rubicon",
-      "game_title": "Armored Core VI: Fires of Rubicon",
-      "outlet_slug": "god-is-a-geek",
-      "url": "https://godisageek.com/reviews/armored-core-6-fires-of-rubicon-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Armored Core 6: Fires of Rubicon review | GodisaGeek.com"
-    },
-    {
-      "review_id": 16666,
-      "game_slug": "dark-souls-iii",
-      "game_title": "Dark Souls III",
-      "outlet_slug": "god-is-a-geek",
-      "url": "https://godisageek.com/reviews/dark-souls-3-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dark Souls 3 Review | GodisaGeek.com"
-    },
-    {
-      "review_id": 27047,
-      "game_slug": "diablo-iv",
-      "game_title": "Diablo IV",
-      "outlet_slug": "god-is-a-geek",
-      "url": "https://godisageek.com/reviews/diablo-4-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Diablo 4 review | GodisaGeek.com"
-    },
-    {
-      "review_id": 19514,
-      "game_slug": "divinity-original-sin-ii",
-      "game_title": "Divinity: Original Sin II",
-      "outlet_slug": "god-is-a-geek",
-      "url": "https://godisageek.com/reviews/divinity-original-sin-2-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Divinity: Original Sin 2 Review | GodisaGeek.com"
-    },
-    {
       "review_id": 28787,
       "game_slug": "f1-manager-2022",
       "game_title": "F1 Manager 2022",
@@ -28638,17 +28451,6 @@
       "page_title": "Final Fantasy 16 review | GodisaGeek.com"
     },
     {
-      "review_id": 16564,
-      "game_slug": "marvels-midnight-suns",
-      "game_title": "Marvel's Midnight Suns",
-      "outlet_slug": "god-is-a-geek",
-      "url": "https://godisageek.com/reviews/marvels-midnight-suns-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Marvel\u2019s Midnight Suns review | GodisaGeek.com"
-    },
-    {
       "review_id": 52357,
       "game_slug": "new-world-aeternum",
       "game_title": "New World: Aeternum",
@@ -28658,39 +28460,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "New World review | GodisaGeek.com"
-    },
-    {
-      "review_id": 45162,
-      "game_slug": "resident-evil-4-2005",
-      "game_title": "Resident Evil 4 (2005)",
-      "outlet_slug": "god-is-a-geek",
-      "url": "https://godisageek.com/reviews/resident-evil-4-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Resident Evil 4 HD Review | GodisaGeek.com"
-    },
-    {
-      "review_id": 18811,
-      "game_slug": "scarf-2021",
-      "game_title": "Scarf (2021)",
-      "outlet_slug": "god-is-a-geek",
-      "url": "https://godisageek.com/reviews/scarf-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Scarf review | GodisaGeek.com"
-    },
-    {
-      "review_id": 38568,
-      "game_slug": "sid-meier-s-civilization-vi",
-      "game_title": "Sid Meier's Civilization VI",
-      "outlet_slug": "god-is-a-geek",
-      "url": "https://godisageek.com/reviews/civilization-6-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Civilization 6 Review | GodisaGeek.com"
     },
     {
       "review_id": 42279,
@@ -31575,6 +31344,17 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
+      "review_id": 56924,
+      "game_slug": "grand-theft-auto-iv",
+      "game_title": "Grand Theft Auto IV",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/869/869381p1.html",
+      "our_score": 100.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
       "review_id": 3545,
       "game_slug": "grand-theft-auto-san-andreas",
       "game_title": "Grand Theft Auto: San Andreas",
@@ -32697,6 +32477,17 @@
       "page_title": "IGN Brasil"
     },
     {
+      "review_id": 56925,
+      "game_slug": "super-mario-galaxy",
+      "game_title": "Super Mario Galaxy",
+      "outlet_slug": "ign",
+      "url": "https://wii.ign.com/articles/833/833298p1.html",
+      "our_score": 97.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "IGN Brasil"
+    },
+    {
       "review_id": 237,
       "game_slug": "super-mario-galaxy-2",
       "game_title": "Super Mario Galaxy 2",
@@ -32724,6 +32515,17 @@
       "game_title": "Super Mario Galaxy 2",
       "outlet_slug": "ign",
       "url": "https://wii.ign.com/articles/109/1096123p1.html",
+      "our_score": 100.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "IGN Brasil"
+    },
+    {
+      "review_id": 56923,
+      "game_slug": "super-mario-galaxy-2",
+      "game_title": "Super Mario Galaxy 2",
+      "outlet_slug": "ign",
+      "url": "https://wii.ign.com/articles/109/1091239p1.html",
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
@@ -53960,17 +53762,6 @@
       "page_title": "Death Stranding review - interesting, incredibly pretty, and kind of dull"
     },
     {
-      "review_id": 21556,
-      "game_slug": "dragon-quest-xi-s-echoes-of-an-elusive-age",
-      "game_title": "Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition",
-      "outlet_slug": "vg247",
-      "url": "https://vg247.com/2019/10/02/dragon-quest-11-s-echoes-elusive-age-review-tradition-polished-near-perfection",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dragon Quest 11 S: Echoes of an Elusive Age review - tradition polished to near perfection"
-    },
-    {
       "review_id": 47541,
       "game_slug": "lies-of-p",
       "game_title": "Lies of P",
@@ -55588,39 +55379,6 @@
       "page_title": "Is Australia's Fixed Wireless NBN the Future of Reliable Network Solutions? | Wonderwall Web"
     },
     {
-      "review_id": 2679,
-      "game_slug": "baldurs-gate-3",
-      "game_title": "Baldur's Gate 3",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article/2023/8/7/reviews/138517-pc-review-baldurs-gate-iii",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PC Review - 'Baldur's Gate III'"
-    },
-    {
-      "review_id": 25268,
-      "game_slug": "chivalry-2",
-      "game_title": "Chivalry 2",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article/2021/7/15/reviews/127284-pc-review-chivalry-ii",
-      "our_score": 83.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PC Review - 'Chivalry II'"
-    },
-    {
-      "review_id": 44412,
-      "game_slug": "dragon-quest-xi-s-echoes-of-an-elusive-age",
-      "game_title": "Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article/2026/9/24/reviews/151066-nintendo-switch-2-review-dragon-quest-xi-echoes-of-an-elusive-definitive-edition",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Nintendo Switch 2 Review - 'Dragon Quest XI: Echoes of an Elusive - Definitive Edition'"
-    },
-    {
       "review_id": 31463,
       "game_slug": "freedom-force-vs-the-3rd-reich",
       "game_title": "Freedom Force vs The 3rd Reich",
@@ -55632,17 +55390,6 @@
       "page_title": "PC Review - 'Freedom Force vs. the Third Reich'"
     },
     {
-      "review_id": 52529,
-      "game_slug": "god-of-war-2005",
-      "game_title": "God of War (2005)",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article.php?sid=24339&mode=thread&order=0",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PS2 Review - 'God of War'"
-    },
-    {
       "review_id": 35046,
       "game_slug": "mega-man-battle-network-legacy-collection-vol-1",
       "game_title": "Mega Man Battle Network Legacy Collection Vol. 1",
@@ -55652,39 +55399,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "PC Review - 'Mega Man Battle Network Legacy Collection'"
-    },
-    {
-      "review_id": 15410,
-      "game_slug": "remember-me-2013",
-      "game_title": "Remember Me (2013)",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article/2013/6/5/reviews/89452",
-      "our_score": 65.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Xbox 360 Review - 'Remember Me'"
-    },
-    {
-      "review_id": 52591,
-      "game_slug": "resident-evil-4",
-      "game_title": "Resident Evil 4 (2023)",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article/2026/11/6/reviews/151377-nintendo-switch-2-review-resident-evil-4-gold-edition",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Nintendo Switch 2 Review - 'Resident Evil 4 Gold Edition'"
-    },
-    {
-      "review_id": 2537,
-      "game_slug": "resident-evil-4-2005",
-      "game_title": "Resident Evil 4 (2005)",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article.php?sid=22969&mode=thread&order=0",
-      "our_score": 98.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "GameCube Review - 'Resident Evil 4'"
     },
     {
       "review_id": 14387,
@@ -55718,39 +55432,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "X360 Review - 'The Elder Scrolls: Oblivion'"
-    },
-    {
-      "review_id": 17288,
-      "game_slug": "tom-clancys-ghost-recon-wildlands",
-      "game_title": "Tom Clancy's Ghost Recon: Wildlands",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article/2017/3/6/reviews/102693",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "PS4 Review - 'Ghost Recon: Wildlands'"
-    },
-    {
-      "review_id": 5699,
-      "game_slug": "tom-clancys-splinter-cell-chaos-theory",
-      "game_title": "Tom Clancy's Splinter Cell: Chaos Theory",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article.php?sid=24315&mode=thread&order=0",
-      "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Xbox/PC Review - 'Splinter Cell Chaos Theory'"
-    },
-    {
-      "review_id": 41608,
-      "game_slug": "tom-clancys-splinter-cell-pandora-tomorrow",
-      "game_title": "Tom Clancy's Splinter Cell: Pandora Tomorrow",
-      "outlet_slug": "worth-playing",
-      "url": "https://worthplaying.com/article.php?sid=18929&mode=thread&order=0",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Xbox Review - 'Splinter Cell: Pandora Tomorrow'"
     },
     {
       "review_id": 42604,

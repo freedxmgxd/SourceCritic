@@ -569,6 +569,7 @@ fn load_game(conn: &Connection, slug: &str) -> Result<Option<GameView>, DbError>
 
 fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, DbError> {
     let (mu_global, sigma_global) = global_moments(conn)?;
+    // LEFT JOIN so calendar games with no reviews yet still load for /releases/.
     let sql = "SELECT g.slug, g.title, g.cover_path, g.release_year, g.platforms,
                       g.synopsis, g.platform_years,
                       g.agg_score, g.simple_mean, g.review_count,
@@ -577,8 +578,8 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
                       o.review_count, o.mu, o.sigma, o.mu_prime, o.sigma_prime,
                       g.released_on
                FROM games g
-               JOIN reviews r ON r.game_id = g.id
-               JOIN outlets o ON o.id = r.outlet_id
+               LEFT JOIN reviews r ON r.game_id = g.id
+               LEFT JOIN outlets o ON o.id = r.outlet_id
                WHERE (?1 IS NULL OR g.slug = ?1)
                ORDER BY g.agg_score DESC, g.slug ASC, o.slug ASC";
     let mut stmt = conn.prepare(sql)?;
@@ -603,7 +604,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             excerpt: row.get(16)?,
             review_url: row.get(17)?,
             archive_url: row.get(18)?,
-            verifiable: row.get::<_, i64>(19)? != 0,
+            verifiable: row.get::<_, Option<i64>>(19)?.unwrap_or(0) != 0,
             review_platforms: row.get(20)?,
             outlet_n: row.get(21)?,
             mu: row.get(22)?,
@@ -641,23 +642,26 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             });
             position
         };
+        let Some(outlet_slug) = row.outlet_slug else {
+            continue;
+        };
         games[position].reviews.push(ReviewView {
-            outlet_slug: row.outlet_slug,
-            outlet_name: decode_entities(&row.outlet_name),
+            outlet_slug,
+            outlet_name: decode_entities(row.outlet_name.as_deref().unwrap_or("")),
             raw_score: row.raw_score,
             scale_max: row.scale_max,
-            raw_score_norm: row.raw_score_norm,
-            z_score: row.z_score,
+            raw_score_norm: row.raw_score_norm.unwrap_or(0.0),
+            z_score: row.z_score.unwrap_or(0.0),
             excerpt: row.excerpt.as_deref().map(decode_entities),
             review_url: row.review_url,
             archive_url: row.archive_url,
             verifiable: row.verifiable,
             platforms: parse_platforms(row.review_platforms.as_deref()),
-            outlet_n: row.outlet_n,
-            mu: row.mu,
-            sigma: row.sigma,
-            mu_prime: row.mu_prime,
-            sigma_prime: row.sigma_prime,
+            outlet_n: row.outlet_n.unwrap_or(0),
+            mu: row.mu.unwrap_or(0.0),
+            sigma: row.sigma.unwrap_or(0.0),
+            mu_prime: row.mu_prime.unwrap_or(0.0),
+            sigma_prime: row.sigma_prime.unwrap_or(0.0),
         });
     }
     Ok(games)
@@ -1256,22 +1260,22 @@ struct FlatRow {
     agg_score: Option<f64>,
     simple_mean: Option<f64>,
     review_count: i64,
-    outlet_slug: String,
-    outlet_name: String,
+    outlet_slug: Option<String>,
+    outlet_name: Option<String>,
     raw_score: Option<f64>,
     scale_max: Option<f64>,
-    raw_score_norm: f64,
-    z_score: f64,
+    raw_score_norm: Option<f64>,
+    z_score: Option<f64>,
     excerpt: Option<String>,
     review_url: Option<String>,
     archive_url: Option<String>,
     verifiable: bool,
     review_platforms: Option<String>,
-    outlet_n: i64,
-    mu: f64,
-    sigma: f64,
-    mu_prime: f64,
-    sigma_prime: f64,
+    outlet_n: Option<i64>,
+    mu: Option<f64>,
+    sigma: Option<f64>,
+    mu_prime: Option<f64>,
+    sigma_prime: Option<f64>,
     released_on: Option<String>,
 }
 

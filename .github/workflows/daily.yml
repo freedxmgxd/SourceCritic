@@ -1,0 +1,101 @@
+name: Daily release pickup
+
+on:
+  schedule:
+    # Refresh scores through the week as outlets publish.
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-releases
+  cancel-in-progress: false
+
+jobs:
+  pickup-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Require database
+        run: |
+          if [ ! -f sourcecritic.db ]; then
+            echo "sourcecritic.db is missing."
+            exit 1
+          fi
+
+      - name: Outlet review pickup
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          RAWG_API_KEY: ${{ secrets.RAWG_API_KEY }}
+        run: python3 scripts/pickup_outlet_reviews.py --db sourcecritic.db
+
+      - name: Discover recent window
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: python3 scripts/discover_recent.py --db sourcecritic.db
+
+      - name: Validate and recover (feed outlets)
+        run: |
+          outlets='ign,pc-gamer,eurogamer,gamespot,gamesradar,rock-paper-shotgun,polygon,destructoid,vg247,push-square,nintendo-life'
+          python3 scripts/validate_review_content.py --outlets="$outlets" --write
+          python3 scripts/recover_review_urls.py --outlets="$outlets" --write
+
+      - name: Recompute scores
+        run: cargo run --release --bin recompute
+        env:
+          SOURCECRITIC_DB: sourcecritic.db
+
+      - name: Convert covers
+        run: |
+          python3 -m pip install --user 'pillow>=11' pillow-avif-plugin
+          python3 scripts/convert_covers.py
+
+      - name: Export static site
+        run: cargo run --release --bin export_static -- dist
+        env:
+          SOURCECRITIC_DB: sourcecritic.db
+          # Pickup already ran above; discovery still runs inside export_static.
+          SOURCECRITIC_PICKUP: "0"
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+
+      - name: Commit catalog updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A sourcecritic.db data/catalog_games.json data/lastmod.json static/covers || true
+          if git diff --cached --quiet; then
+            echo "No catalog changes to commit."
+          else
+            git commit -m "$(cat <<'EOF'
+          Refresh release calendar and outlet reviews.
+
+          EOF
+          )"
+            git push
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

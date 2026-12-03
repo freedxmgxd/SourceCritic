@@ -3589,7 +3589,7 @@
       "domain": "gamesradar.com",
       "homepage": "https://www.gamesradar.com/",
       "feed": "https://www.gamesradar.com/rss/",
-      "sitemap": null,
+      "sitemap": "https://www.gamesradar.com/sitemap.xml",
       "scale_max": 5.0,
       "language": "en"
     },

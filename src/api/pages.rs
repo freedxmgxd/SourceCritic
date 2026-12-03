@@ -316,6 +316,130 @@ header .site-nav a[aria-current="page"] {
 }
 .row small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.release-week-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 24px 0 8px;
+  font-size: 0.95rem;
+}
+
+.release-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+
+.release-row:first-of-type { border-top: 1px solid var(--line); }
+
+.release-row:hover { background: linear-gradient(90deg, transparent, var(--surface-hover) 40%, transparent); }
+
+.release-row .meta { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+
+.release-row strong { display: block; font-size: 1.05rem; }
+
+.release-row small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.9rem; }
+
+.release-row .score-pending { color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
+
+.release-coming { margin-top: 28px; }
+
+.release-coming .release-row { gap: 12px; }
+
+.week-carousel {
+  margin: 0 0 28px;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--panel) 0%, var(--surface-muted) 100%);
+}
+.week-carousel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.week-carousel-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.week-carousel-head a {
+  color: var(--accent);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.week-carousel-head a:hover { text-decoration: underline; }
+.week-carousel-controls {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.week-carousel-controls button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  font: 600 1rem/1 "IBM Plex Sans", sans-serif;
+  cursor: pointer;
+}
+.week-carousel-controls button:hover { background: var(--surface-hover); }
+.week-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.week-days button {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 8px 4px;
+  font: 500 0.78rem/1.2 "IBM Plex Sans", sans-serif;
+  cursor: pointer;
+  text-align: center;
+}
+.week-days button small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.95rem;
+  color: inherit;
+  font-weight: 600;
+}
+.week-days button[aria-selected="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-mid);
+  color: var(--ink);
+}
+.week-days button:hover { background: var(--surface-hover); color: var(--ink); }
+.week-slide[hidden] { display: none !important; }
+.week-slide-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 8px 0 4px;
+}
+.week-slide .release-row { padding: 10px 0; }
+.week-slide .release-row:first-of-type { border-top: none; }
+
+@media (max-width: 600px) {
+  .week-carousel { padding: 12px 10px 8px; }
+  .week-days { gap: 2px; }
+  .week-days button { padding: 6px 2px; font-size: 0.7rem; }
+  .week-days button small { font-size: 0.85rem; }
+}
+
 .cover {
   width: 56px;
   height: 78px;
@@ -1989,6 +2113,44 @@ const SITE_JS: &str = r#"
       });
     }
   }
+  function initWeekCarousel() {
+    var root = document.getElementById("week-carousel");
+    if (!root || root.__scWeekBound) return;
+    root.__scWeekBound = true;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-week-day]"));
+    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-week-slide]"));
+    if (!tabs.length || !slides.length) return;
+    function show(index) {
+      index = ((index % 7) + 7) % 7;
+      root.setAttribute("data-active-day", String(index));
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+      });
+      slides.forEach(function (slide, i) {
+        slide.hidden = i !== index;
+      });
+    }
+    var start = Number(root.getAttribute("data-active-day") || "0");
+    show(start);
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { show(i); });
+    });
+    var prev = root.querySelector("[data-week-prev]");
+    var next = root.querySelector("[data-week-next]");
+    if (prev) prev.addEventListener("click", function () {
+      show(Number(root.getAttribute("data-active-day") || "0") - 1);
+    });
+    if (next) next.addEventListener("click", function () {
+      show(Number(root.getAttribute("data-active-day") || "0") + 1);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initWeekCarousel);
+  } else {
+    initWeekCarousel();
+  }
 })();
 "#;
 
@@ -2129,6 +2291,63 @@ pub(super) async fn best_of(
     discovery_response(state, &format!("best/{platform}/{year}/index.html")).await
 }
 
+pub(super) async fn releases(State(state): State<AppState>) -> impl IntoResponse {
+    release_response(state, "releases/index.html").await
+}
+
+pub(super) async fn releases_week(
+    State(state): State<AppState>,
+    Path(stamp): Path<String>,
+) -> impl IntoResponse {
+    release_response(state, &format!("releases/{stamp}/index.html")).await
+}
+
+async fn release_response(state: AppState, file: &str) -> axum::response::Response {
+    let games = {
+        let db = match lock(&state) {
+            Ok(db) => db,
+            Err(_) => return internal("lock poisoned".to_string()).into_response(),
+        };
+        match db.list_games() {
+            Ok(games) => games,
+            Err(error) => return internal(error.to_string()).into_response(),
+        }
+    };
+    publish_best_nav(
+        &games
+            .iter()
+            .filter(|game| withhold_page(game).is_none())
+            .cloned()
+            .collect::<Vec<_>>(),
+    );
+    match release_pages(&games)
+        .into_iter()
+        .find(|(path, _)| path == file)
+    {
+        Some((_, html)) => {
+            if let Some(target) = refresh_target(&html) {
+                return (
+                    StatusCode::MOVED_PERMANENTLY,
+                    [(axum::http::header::LOCATION, target)],
+                )
+                    .into_response();
+            }
+            (StatusCode::OK, Html(html)).into_response()
+        }
+        None => (
+            StatusCode::NOT_FOUND,
+            document(
+                Section::Other,
+                "Not found",
+                "<h1 class=\"page\">Page not found.</h1>",
+                None,
+                &Seo::default(),
+            ),
+        )
+            .into_response(),
+    }
+}
+
 async fn discovery_response(state: AppState, file: &str) -> axum::response::Response {
     let (games, outlets) = {
         let db = match lock(&state) {
@@ -2136,8 +2355,9 @@ async fn discovery_response(state: AppState, file: &str) -> axum::response::Resp
             Err(_) => return internal("lock poisoned".to_string()).into_response(),
         };
         match (db.list_games(), db.list_outlets()) {
-            (Ok(games), Ok(mut outlets)) => {
+            (Ok(mut games), Ok(mut outlets)) => {
                 outlets.retain(|outlet| is_public_outlet(&outlet.slug));
+                games.retain(|game| withhold_page(game).is_none());
                 (games, outlets)
             }
             (Err(error), _) | (_, Err(error)) => return internal(error.to_string()).into_response(),
@@ -2221,6 +2441,8 @@ fn render_games_page(
     page: usize,
     path_override: Option<&str>,
 ) -> (StatusCode, Html<String>) {
+    let week_source = games.clone();
+    games.retain(|game| withhold_page(game).is_none());
     publish_best_nav(&games);
     let platforms = collect_platforms(&games);
     let years = collect_years(&games);
@@ -2277,6 +2499,7 @@ fn render_games_page(
                 filtered_total,
                 page,
                 page_count,
+                Some(&week_source),
             ),
             Some(&path),
             &Seo {
@@ -2316,7 +2539,12 @@ pub(super) async fn game(
         (found, games)
     };
     let (found, games) = loaded;
-    publish_best_nav(&games);
+    let listed: Vec<GameView> = games
+        .iter()
+        .filter(|game| withhold_page(game).is_none())
+        .cloned()
+        .collect();
+    publish_best_nav(&listed);
     let Some(mut game) = found else {
         return (
             StatusCode::NOT_FOUND,
@@ -2331,25 +2559,26 @@ pub(super) async fn game(
     };
     let sort = normalize_review_sort(query.sort.as_deref());
     sort_game_reviews(&mut game.reviews, sort, game.mu_global);
-    let catalog = best_catalog(&games);
+    let catalog = best_catalog(&listed);
     let slugs = published_slugs(&games);
     let ctx = PageCtx {
-        games: &games,
+        games: &listed,
         catalog: &catalog,
         slugs: &slugs,
     };
     let public = published_slug(&game, &ctx);
     let path = format!("/game/{public}/");
     let scored = game.reviews.iter().filter(|review| counts_for_score(review)).count();
+    let title_score = if under_review_floor(&game) {
+        None
+    } else {
+        adjusted_score(&game)
+    };
     (
         StatusCode::OK,
         document(
             Section::Other,
-            &super::consensus::game_document_title(
-                &game.title,
-                adjusted_score(&game),
-                scored,
-            ),
+            &super::consensus::game_document_title(&game.title, title_score, scored),
             &game_page(&game, sort, &ctx),
             Some(&path),
             &game_seo(&game, &public),
@@ -2804,7 +3033,6 @@ fn port_chip(key: &str, label: &str, score: &str, pressed: bool) -> String {
     )
 }
 
-#[allow(dead_code)]
 fn days_from_civil(year: i64, month: u32, day: u32) -> i64 {
     let year = if month <= 2 { year - 1 } else { year };
     let era = year.div_euclid(400);
@@ -2834,6 +3062,77 @@ fn today_ordinal() -> i64 {
     secs.div_euclid(86_400)
 }
 
+fn civil_from_days(z: i64) -> (i64, u32, u32) {
+    let z = z + 719468;
+    let era = (if z >= 0 { z } else { z - 146096 }) / 146097;
+    let doe = (z - era * 146097) as u64;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    let mut y = yoe as i64 + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    if m <= 2 {
+        y += 1;
+    }
+    (y, m as u32, d as u32)
+}
+
+const MONTH_SHORT: [&str; 12] = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/// Monday = 0 … Sunday = 6. Unix epoch day 0 was a Thursday.
+fn weekday_monday0(ordinal: i64) -> i64 {
+    (ordinal + 3).rem_euclid(7)
+}
+
+fn monday_on_or_before(ordinal: i64) -> i64 {
+    ordinal - weekday_monday0(ordinal)
+}
+
+fn monday_of_iso_week(year: i32, week: u32) -> i64 {
+    let jan4 = days_from_civil(year as i64, 1, 4);
+    let week1_monday = jan4 - weekday_monday0(jan4);
+    week1_monday + (week as i64 - 1) * 7
+}
+
+fn iso_year_week(ordinal: i64) -> (i32, u32) {
+    let thursday = ordinal + (3 - weekday_monday0(ordinal));
+    let (ty, _, _) = civil_from_days(thursday);
+    let year = ty as i32;
+    let week1_monday = monday_of_iso_week(year, 1);
+    let week = ((thursday - week1_monday) / 7 + 1) as u32;
+    (year, week)
+}
+
+fn iso_week_stamp(year: i32, week: u32) -> String {
+    format!("{year}-w{week:02}")
+}
+
+fn format_week_range(monday: i64, sunday: i64) -> String {
+    let (y0, m0, d0) = civil_from_days(monday);
+    let (y1, m1, d1) = civil_from_days(sunday);
+    let ms = MONTH_SHORT[(m0 as usize).saturating_sub(1)];
+    let me = MONTH_SHORT[(m1 as usize).saturating_sub(1)];
+    if y0 == y1 && m0 == m1 {
+        format!("{ms} {d0}–{d1}, {y0}")
+    } else if y0 == y1 {
+        format!("{ms} {d0}–{me} {d1}, {y0}")
+    } else {
+        format!("{ms} {d0}, {y0}–{me} {d1}, {y1}")
+    }
+}
+
+fn format_release_day(value: &str) -> String {
+    let Some(ordinal) = ordinal_date(value) else {
+        return value.to_string();
+    };
+    let (y, m, d) = civil_from_days(ordinal);
+    let month = MONTH_SHORT[(m as usize).saturating_sub(1)];
+    format!("{month} {d}, {y}")
+}
+
 /// Released in the last 30 days. Games with no day-level date keep the 10-review rule.
 fn is_recent_on(released_on: Option<&str>, today: i64) -> bool {
     let Some(released) = released_on.and_then(ordinal_date) else {
@@ -2845,6 +3144,21 @@ fn is_recent_on(released_on: Option<&str>, today: i64) -> bool {
 
 fn is_recent(game: &GameView) -> bool {
     is_recent_on(game.released_on.as_deref(), today_ordinal())
+}
+
+fn is_upcoming_on(released_on: Option<&str>, today: i64) -> bool {
+    released_on
+        .and_then(ordinal_date)
+        .is_some_and(|released| released > today)
+}
+
+fn is_upcoming(game: &GameView) -> bool {
+    is_upcoming_on(game.released_on.as_deref(), today_ordinal())
+}
+
+/// Recent or upcoming games stay below the public review floor until 3 critic reviews.
+pub(crate) fn under_review_floor(game: &GameView) -> bool {
+    game.review_count < 3 && (is_recent(game) || is_upcoming(game))
 }
 
 fn passes_min_on(count: i64, released_on: Option<&str>, today: i64, min_reviews: i64) -> bool {
@@ -2864,15 +3178,15 @@ fn passes_listing_min(game: &GameView, min_reviews: i64) -> bool {
     )
 }
 
-/// Recent releases stay off the site until 3 critic reviews. Older games are unchanged.
+/// Listing surfaces hide under-floor games; individual game pages are still published as drafts.
 pub(crate) fn withhold_page(game: &GameView) -> Option<String> {
-    if is_recent(game) && game.review_count < 3 {
-        return Some(format!(
-            "{} critic reviews, below the 3-review minimum",
-            game.review_count
-        ));
+    if !under_review_floor(game) {
+        return None;
     }
-    None
+    Some(format!(
+        "{} critic reviews, below the 3-review minimum",
+        game.review_count
+    ))
 }
 
 fn early_badge(count: i64, recent: bool) -> String {
@@ -3225,6 +3539,7 @@ fn site_header(section: Section, path: Option<&str>) -> String {
            <nav class=\"site-nav\" aria-label=\"Site\">\
              <div class=\"nav-group\">\
                <a href=\"/\"{games}>Games</a>\
+               <a href=\"/releases/\"{releases}>Releases</a>\
                <a href=\"/outlets/\"{outlets}>Outlets</a>\
                <a href=\"/score/\"{score}>The score</a>\
                <a href=\"/about/\"{about}>About</a>\
@@ -3238,6 +3553,7 @@ fn site_header(section: Section, path: Option<&str>) -> String {
            </nav>\
          </header>",
         games = aria_current(matches!(section, Section::Games)),
+        releases = aria_current(path.starts_with("/releases")),
         outlets = aria_current(matches!(section, Section::Outlets) && !on_ranking),
         score = aria_current(matches!(section, Section::Score)),
         about = aria_current(matches!(section, Section::About)),
@@ -3355,6 +3671,78 @@ fn item_list_json(name: &str, games: &[GameView]) -> String {
     )
 }
 
+const WEEKDAY_SHORT: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+fn week_carousel(all_games: &[GameView]) -> String {
+    let today = today_ordinal();
+    let (year, week) = iso_year_week(today);
+    let monday = monday_of_iso_week(year, week);
+    let range = format_week_range(monday, monday + 6);
+    let active = weekday_monday0(today) as usize;
+    let mut tabs = String::new();
+    let mut slides = String::new();
+    for offset in 0..7i64 {
+        let day = monday + offset;
+        let (_, _, dom) = civil_from_days(day);
+        let label = WEEKDAY_SHORT[offset as usize];
+        let selected = if offset as usize == active {
+            "true"
+        } else {
+            "false"
+        };
+        tabs.push_str(&format!(
+            "<button type=\"button\" role=\"tab\" id=\"week-tab-{offset}\" aria-controls=\"week-slide-{offset}\" \
+               data-week-day=\"{offset}\" aria-selected=\"{selected}\" tabindex=\"{tab}\">{label}<small>{dom}</small></button>",
+            tab = if offset as usize == active { "0" } else { "-1" },
+        ));
+        let mut day_games: Vec<&GameView> = all_games
+            .iter()
+            .filter(|game| {
+                game.released_on
+                    .as_deref()
+                    .and_then(ordinal_date)
+                    .is_some_and(|released| released == day)
+            })
+            .collect();
+        day_games.sort_by(|a, b| a.title.cmp(&b.title));
+        let hidden = if offset as usize == active {
+            ""
+        } else {
+            " hidden"
+        };
+        slides.push_str(&format!(
+            "<div class=\"week-slide\" id=\"week-slide-{offset}\" role=\"tabpanel\" aria-labelledby=\"week-tab-{offset}\" \
+               data-week-slide=\"{offset}\"{hidden}>"
+        ));
+        if day_games.is_empty() {
+            slides.push_str("<p class=\"week-slide-empty\">No releases dated this day.</p>");
+        } else {
+            for game in day_games {
+                slides.push_str(&release_out_row(game));
+            }
+        }
+        slides.push_str("</div>");
+    }
+    format!(
+        "<section class=\"week-carousel\" id=\"week-carousel\" aria-label=\"This week&apos;s releases\" data-active-day=\"{active}\">\
+           <div class=\"week-carousel-head\">\
+             <h2>This week</h2>\
+             <a href=\"/releases/\">{range}</a>\
+             <div class=\"week-carousel-controls\">\
+               <button type=\"button\" data-week-prev aria-label=\"Previous day\">←</button>\
+               <button type=\"button\" data-week-next aria-label=\"Next day\">→</button>\
+             </div>\
+           </div>\
+           <div class=\"week-days\" role=\"tablist\" aria-label=\"Days of the week\">{tabs}</div>\
+           {slides}\
+         </section>",
+        active = active,
+        range = esc(&range),
+        tabs = tabs,
+        slides = slides,
+    )
+}
+
 fn game_list(
     games: &[GameView],
     sort: &str,
@@ -3365,11 +3753,17 @@ fn game_list(
     filtered_total: usize,
     page: usize,
     page_count: usize,
+    week_games: Option<&[GameView]>,
 ) -> String {
     let mut html = String::from(
         "<h1 class=\"page\">Games</h1>\
          <p class=\"lead\">Outlet scores, adjusted so generous critics do not inflate a game and harsh critics do not drag it down.</p>",
     );
+    if page <= 1 {
+        if let Some(week) = week_games {
+            html.push_str(&week_carousel(week));
+        }
+    }
     html.push_str(&browse_controls(filters, platforms, years, sort));
     let start = if filtered_total == 0 {
         0
@@ -3911,17 +4305,20 @@ fn cover_img(path: Option<&str>, large: bool, title: &str) -> String {
     let height = if large { 560 } else { 157 };
     let webp = format!("/covers/{stem}-{width}.webp");
     let avif = format!("/covers/{stem}-{width}.avif");
+    // img falls back to the stored original (usually .jpg) when sized webp/avif
+    // derivatives are missing; supporting browsers still prefer the <source>s.
     let alt = format!("Cover of {title}");
     let loading = if large { "eager" } else { "lazy" };
     format!(
         "<picture>\
            <source type=\"image/avif\" srcset=\"{avif}\">\
            <source type=\"image/webp\" srcset=\"{webp}\">\
-           <img class=\"{class}\" src=\"{webp}\" alt=\"{alt}\" width=\"{width}\" height=\"{height}\" loading=\"{loading}\">\
+           <img class=\"{class}\" src=\"{img}\" alt=\"{alt}\" width=\"{width}\" height=\"{height}\" loading=\"{loading}\">\
          </picture>",
         class = if large { "cover-lg" } else { "cover" },
         avif = esc(&avif),
         webp = esc(&webp),
+        img = esc(path),
         alt = esc(&alt),
     )
 }
@@ -4248,7 +4645,8 @@ fn similar_html(game: &GameView, ctx: &PageCtx<'_>) -> String {
 
 fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     let scored = game.reviews.iter().filter(|review| counts_for_score(review)).count();
-    let score = adjusted_score(game);
+    let under_floor = under_review_floor(game);
+    let score = if under_floor { None } else { adjusted_score(game) };
     let count = if scored == 1 {
         "1 review".to_string()
     } else {
@@ -4380,42 +4778,65 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     let crumbs = game_crumbs(game, ctx);
     let more = more_from_html(game, ctx);
     let similar = similar_html(game, ctx);
-    let (score_html, hero_aria) = match score {
-        Some(value) => (
-            score_figure(
-                value,
-                "score-hero-value score-compact",
-                &format!("id=\"score-hero-value\" data-score=\"{value}\""),
-            ),
-            format!("SourceCritic score {}", fmt_score(value)),
-        ),
-        None => (
-            "<span class=\"score-hero-value score-compact\" id=\"score-hero-value\">No score yet</span>"
+    let (score_html, hero_aria) = if under_floor {
+        (
+            "<span class=\"score-hero-value score-compact\" id=\"score-hero-value\">Reviews coming in</span>"
                 .to_string(),
-            "No score yet".to_string(),
-        ),
+            "Reviews coming in".to_string(),
+        )
+    } else {
+        match score {
+            Some(value) => (
+                score_figure(
+                    value,
+                    "score-hero-value score-compact",
+                    &format!("id=\"score-hero-value\" data-score=\"{value}\""),
+                ),
+                format!("SourceCritic score {}", fmt_score(value)),
+            ),
+            None => (
+                "<span class=\"score-hero-value score-compact\" id=\"score-hero-value\">No score yet</span>"
+                    .to_string(),
+                "No score yet".to_string(),
+            ),
+        }
     };
-    let mean = game.simple_mean.filter(|value| value.is_finite());
-    let hero_meta = match mean {
-        Some(mean) => format!(
-            "Simple mean {mean} · {count}{provisional}",
-            mean = score_figure(mean, "score-compact score-meta-num", ""),
-            count = count,
-            provisional = early_badge(scored as i64, is_recent(game)),
-        ),
-        None if scored == 0 => "No scored reviews yet".to_string(),
-        None => format!(
-            "{count}{provisional}",
-            provisional = early_badge(scored as i64, is_recent(game))
-        ),
+    let mean = if under_floor {
+        None
+    } else {
+        game.simple_mean.filter(|value| value.is_finite())
+    };
+    let hero_meta = if under_floor {
+        if scored == 0 {
+            "Waiting for critic reviews".to_string()
+        } else {
+            format!("{count} scored so far", count = count)
+        }
+    } else {
+        match mean {
+            Some(mean) => format!(
+                "Simple mean {mean} · {count}{provisional}",
+                mean = score_figure(mean, "score-compact score-meta-num", ""),
+                count = count,
+                provisional = early_badge(scored as i64, is_recent(game)),
+            ),
+            None if scored == 0 => "No scored reviews yet".to_string(),
+            None => format!(
+                "{count}{provisional}",
+                provisional = early_badge(scored as i64, is_recent(game))
+            ),
+        }
     };
     let scored_reviews: Vec<&ReviewView> = game
         .reviews
         .iter()
         .filter(|review| counts_for_score(review))
         .collect();
-    // Empty state when there is no adjusted score or no counted reviews.
-    let consensus_score = if scored_reviews.is_empty() { None } else { score };
+    let consensus_score = if under_floor || scored_reviews.is_empty() {
+        None
+    } else {
+        score
+    };
     let critics_say = super::consensus::critics_say_section(
         &game.title,
         consensus_score,
@@ -5086,14 +5507,17 @@ fn canonical_url(section: Section, path: Option<&str>) -> String {
 pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)>, String> {
     let mut pages = Vec::new();
 
-    let mut games = db.list_games().map_err(|e| e.to_string())?;
-    games.retain(|game| match withhold_page(game) {
-        Some(reason) => {
-            eprintln!("skipped: {} - {reason}", game.title);
-            false
+    eprintln!("render: list_games");
+    let all_games = db.list_games().map_err(|e| e.to_string())?;
+    eprintln!("render: listed {} games", all_games.len());
+    let mut games: Vec<GameView> = Vec::new();
+    for game in &all_games {
+        if let Some(reason) = withhold_page(game) {
+            eprintln!("draft: {} - {reason}", game.title);
+        } else {
+            games.push(game.clone());
         }
-        None => true,
-    });
+    }
     publish_best_nav(&games);
     let platforms = collect_platforms(&games);
     let years = collect_years(&games);
@@ -5111,6 +5535,7 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
         .collect();
     let filtered_total = filtered.len();
     let page_count = filtered_total.div_ceil(PAGE_SIZE).max(1);
+    eprintln!("render: catalog pages {page_count}");
     for page in 1..=page_count {
         let start = (page - 1) * PAGE_SIZE;
         let end = (start + PAGE_SIZE).min(filtered_total);
@@ -5143,6 +5568,7 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
                     filtered_total,
                     page,
                     page_count,
+                    Some(&all_games),
                 ),
                 Some(&path),
                 &Seo {
@@ -5156,14 +5582,17 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
         ));
     }
 
+    eprintln!("render: best_catalog");
     let catalog = best_catalog(&games);
-    let slugs = published_slugs(&games);
+    eprintln!("render: published_slugs");
+    let slugs = published_slugs(&all_games);
     let ctx = PageCtx {
         games: &games,
         catalog: &catalog,
         slugs: &slugs,
     };
-    for game in &games {
+    eprintln!("render: {} game pages", all_games.len());
+    for game in &all_games {
         let mut detailed = db
             .get_game(&game.slug)
             .map_err(|e| e.to_string())?
@@ -5176,15 +5605,16 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
             .iter()
             .filter(|review| counts_for_score(review))
             .count();
+        let title_score = if under_review_floor(&detailed) {
+            None
+        } else {
+            adjusted_score(&detailed)
+        };
         pages.push((
             format!("game/{slug}/index.html"),
             document(
                 Section::Other,
-                &super::consensus::game_document_title(
-                    &detailed.title,
-                    adjusted_score(&detailed),
-                    scored,
-                ),
+                &super::consensus::game_document_title(&detailed.title, title_score, scored),
                 &game_page(&detailed, "name", &ctx),
                 Some(&path),
                 &game_seo(&detailed, &slug),
@@ -5203,7 +5633,8 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
         redirect_page("/game/baldurs-gate-3/"),
     ));
 
-    let mut outlets = db.list_outlets().map_err(|e| e.to_string())?;
+        eprintln!("render: outlets");
+let mut outlets = db.list_outlets().map_err(|e| e.to_string())?;
     outlets.retain(|outlet| is_public_outlet(&outlet.slug));
     sort_outlets(&mut outlets, "reviews");
     pages.push((
@@ -5309,7 +5740,10 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
         )
         .0,
     ));
-    pages.extend(discovery_pages(&games, &outlets));
+        eprintln!("render: discovery");
+pages.extend(discovery_pages(&games, &outlets));
+        eprintln!("render: releases");
+pages.extend(release_pages(&all_games));
     pages.push((
         "404.html".into(),
         document(
@@ -5322,6 +5756,7 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
         .0,
     ));
 
+    eprintln!("render: done {} pages", pages.len());
     Ok(pages)
 }
 
@@ -5496,11 +5931,15 @@ fn game_seo(game: &GameView, slug: &str) -> Seo {
         &scored_reviews,
     );
     let image = Some(format!("{SITE_URL}/og/{slug}.jpg"));
+    let mut extra_head = String::new();
+    if under_review_floor(game) {
+        extra_head = "<meta name=\"robots\" content=\"noindex\">".to_string();
+    }
     Seo {
         description,
         image,
         json_ld: game_json_ld(game, slug),
-        extra_head: String::new(),
+        extra_head,
     }
 }
 
@@ -5544,15 +5983,17 @@ fn game_json_ld(game: &GameView, slug: &str) -> String {
     if let Some(year) = game.release_year {
         value["datePublished"] = serde_json::Value::String(year.to_string());
     }
-    if let Some(score) = adjusted_score(game) {
-        if !scored.is_empty() {
-            value["aggregateRating"] = serde_json::json!({
-                "@type": "AggregateRating",
-                "ratingValue": fmt_score(score),
-                "bestRating": "100",
-                "worstRating": "0",
-                "ratingCount": scored.len()
-            });
+    if !under_review_floor(game) {
+        if let Some(score) = adjusted_score(game) {
+            if !scored.is_empty() {
+                value["aggregateRating"] = serde_json::json!({
+                    "@type": "AggregateRating",
+                    "ratingValue": fmt_score(score),
+                    "bestRating": "100",
+                    "worstRating": "0",
+                    "ratingCount": scored.len()
+                });
+            }
         }
     }
     serde_json::to_string(&value).unwrap_or_else(|_| "{}".into())
@@ -5966,6 +6407,323 @@ fn habit_row(outlet: &crate::db::OutletView) -> String {
         reviews = reviews,
         mu = fmt_num(outlet.mu_prime),
     )
+}
+
+fn release_score_cell(game: &GameView) -> String {
+    if withhold_page(game).is_some() || game.review_count < 3 {
+        return "<span class=\"score-pending\">Reviews coming in</span>".to_string();
+    }
+    let recent = is_recent(game);
+    if let Some(score) = adjusted_score(game) {
+        format!(
+            "{score}{badge}",
+            score = score_figure(score, "score score-compact", ""),
+            badge = early_badge(game.review_count, recent),
+        )
+    } else {
+        "<span class=\"score-pending\">Reviews coming in</span>".to_string()
+    }
+}
+
+fn release_out_row(game: &GameView) -> String {
+    let slug = public_slug(&game.slug, &game.title);
+    let platforms = game
+        .platforms
+        .iter()
+        .map(|platform| platform_label(&platform_key(platform)))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let date = game
+        .released_on
+        .as_deref()
+        .map(format_release_day)
+        .unwrap_or_default();
+    let cover = cover_img(game.cover_path.as_deref(), false, &game.title);
+    let date_line = if platforms.is_empty() {
+        date
+    } else {
+        format!("{date} · {platforms}")
+    };
+    format!(
+        "<a class=\"release-row\" href=\"/game/{slug}/\">\
+           <span class=\"meta\">{cover}<span><strong>{title}</strong><small>{date_line}</small></span></span>\
+           {score}\
+         </a>",
+        slug = esc(&slug),
+        title = esc(&game.title),
+        date_line = esc(&date_line),
+        cover = cover,
+        score = release_score_cell(game),
+    )
+}
+
+fn release_coming_row(game: &GameView) -> String {
+    let slug = public_slug(&game.slug, &game.title);
+    let platforms = game
+        .platforms
+        .iter()
+        .map(|platform| platform_label(&platform_key(platform)))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let date = game
+        .released_on
+        .as_deref()
+        .map(format_release_day)
+        .unwrap_or_default();
+    let detail = if platforms.is_empty() {
+        date
+    } else {
+        format!("{date} · {platforms}")
+    };
+    format!(
+        "<a class=\"release-row\" href=\"/game/{slug}/\">\
+           <span class=\"meta\"><span><strong>{title}</strong><small>{detail}</small></span></span>\
+         </a>",
+        slug = esc(&slug),
+        title = esc(&game.title),
+        detail = esc(&detail),
+    )
+}
+
+fn release_week_sections<'a>(
+    all_games: &'a [GameView],
+    monday: i64,
+    sunday: i64,
+) -> (Vec<&'a GameView>, Vec<&'a GameView>) {
+    let soon_end = monday + 28;
+    let mut out: Vec<&GameView> = all_games
+        .iter()
+        .filter(|game| {
+            game.released_on
+                .as_deref()
+                .and_then(ordinal_date)
+                .is_some_and(|day| (monday..=sunday).contains(&day))
+        })
+        .collect();
+    out.sort_by(|a, b| {
+        let da = a.released_on.as_deref().and_then(ordinal_date).unwrap_or(0);
+        let db = b.released_on.as_deref().and_then(ordinal_date).unwrap_or(0);
+        da.cmp(&db).then_with(|| a.title.cmp(&b.title))
+    });
+    let mut coming: Vec<&GameView> = all_games
+        .iter()
+        .filter(|game| {
+            game.released_on
+                .as_deref()
+                .and_then(ordinal_date)
+                .is_some_and(|day| day > sunday && day <= soon_end)
+        })
+        .collect();
+    coming.sort_by(|a, b| {
+        let da = a.released_on.as_deref().and_then(ordinal_date).unwrap_or(0);
+        let db = b.released_on.as_deref().and_then(ordinal_date).unwrap_or(0);
+        da.cmp(&db).then_with(|| a.title.cmp(&b.title))
+    });
+    (out, coming)
+}
+
+fn release_intro(out: &[&GameView], coming: &[&GameView], range: &str) -> String {
+    let mut best: Option<(&GameView, f64)> = None;
+    for game in out {
+        if game.review_count >= 3 {
+            if let Some(score) = adjusted_score(game) {
+                if best.map(|(_, value)| score > value).unwrap_or(true) {
+                    best = Some((*game, score));
+                }
+            }
+        }
+    }
+    let mut parts = vec![format!(
+        "The week of {range} lists {} games with a storefront release date in that window.",
+        out.len(),
+    )];
+    match best {
+        Some((game, score)) => parts.push(format!(
+            "Among titles with at least three critic reviews, {title} leads with a SourceCritic score of {score}.",
+            title = esc(&game.title),
+            score = fmt_score(score),
+        )),
+        None if !out.is_empty() => {
+            parts.push("No game in this window has reached three scored reviews yet.".into());
+        }
+        _ => {}
+    }
+    parts.push(format!(
+        "{} additional games have release dates in the following four weeks and are listed under coming soon.",
+        coming.len(),
+    ));
+    parts.push(
+        "Scores update as outlets publish reviews; the list only reflects games already in the SourceCritic catalog."
+            .into(),
+    );
+    parts.join(" ")
+}
+
+fn release_week_href(year: i32, week: u32, current: (i32, u32)) -> String {
+    if (year, week) == current {
+        "/releases/".to_string()
+    } else {
+        format!("/releases/{}/", iso_week_stamp(year, week))
+    }
+}
+
+fn release_week_nav(
+    prev: Option<(i32, u32)>,
+    next: Option<(i32, u32)>,
+    current: (i32, u32),
+) -> String {
+    let prev_link = prev.map_or(String::new(), |(year, week)| {
+        format!(
+            "<a href=\"{}\">← Previous week</a>",
+            esc(&release_week_href(year, week, current)),
+        )
+    });
+    let next_link = next.map_or(String::new(), |(year, week)| {
+        format!(
+            "<a href=\"{}\">Next week →</a>",
+            esc(&release_week_href(year, week, current)),
+        )
+    });
+    if prev_link.is_empty() && next_link.is_empty() {
+        String::new()
+    } else {
+        format!("<nav class=\"release-week-nav\">{prev_link}{next_link}</nav>")
+    }
+}
+
+fn release_item_list_json(range: &str, games: &[&GameView]) -> String {
+    item_list_json(&format!("New releases ({range})"), &games.iter().copied().cloned().collect::<Vec<_>>())
+}
+
+fn collect_release_weeks(all_games: &[GameView]) -> BTreeSet<(i32, u32)> {
+    let today = today_ordinal();
+    let current = iso_year_week(today);
+    let mut weeks = BTreeSet::new();
+    weeks.insert(current);
+    for game in all_games {
+        let Some(released) = game.released_on.as_deref().and_then(ordinal_date) else {
+            continue;
+        };
+        weeks.insert(iso_year_week(released));
+        for ahead in [7i64, 14, 21, 28] {
+            let mon = monday_on_or_before(released - ahead);
+            weeks.insert(iso_year_week(mon));
+        }
+    }
+    weeks
+}
+
+fn release_pages(all_games: &[GameView]) -> Vec<(String, String)> {
+    let today = today_ordinal();
+    let (current_year, current_week) = iso_year_week(today);
+    let candidates = collect_release_weeks(all_games);
+    let mut generated: Vec<(i32, u32)> = Vec::new();
+    for (year, week) in &candidates {
+        let monday = monday_of_iso_week(*year, *week);
+        let sunday = monday + 6;
+        let (out, coming) = release_week_sections(all_games, monday, sunday);
+        if (*year, *week) == (current_year, current_week) || !out.is_empty() || !coming.is_empty() {
+            generated.push((*year, *week));
+        }
+    }
+    generated.sort();
+    let mut pages = Vec::new();
+    for (index, (year, week)) in generated.iter().enumerate() {
+        let monday = monday_of_iso_week(*year, *week);
+        let sunday = monday + 6;
+        let range = format_week_range(monday, sunday);
+        let (out, coming) = release_week_sections(all_games, monday, sunday);
+        let stamp = iso_week_stamp(*year, *week);
+        let is_current = (*year, *week) == (current_year, current_week);
+        if is_current {
+            pages.push((
+                format!("releases/{stamp}/index.html"),
+                redirect_page("/releases/"),
+            ));
+        }
+        let path_owned = if is_current {
+            "/releases/".to_string()
+        } else {
+            format!("/releases/{stamp}/")
+        };
+        let path = path_owned.as_str();
+        let page_title = if is_current {
+            format!("New game releases this week ({range}) with critic scores | SourceCritic")
+        } else {
+            format!("New game releases ({range}) with critic scores | SourceCritic")
+        };
+        let intro = release_intro(&out, &coming, &range);
+        let prev = if index == 0 {
+            None
+        } else {
+            Some(generated[index - 1])
+        };
+        let next = generated.get(index + 1).copied();
+        let crumbs = if is_current {
+            breadcrumb(&[
+                Crumb::new("Home", "/", false),
+                Crumb::new("Releases", "/releases/", true),
+            ])
+        } else {
+            breadcrumb(&[
+                Crumb::new("Home", "/", false),
+                Crumb::new("Releases", "/releases/", false),
+                Crumb::new(&range, path, true),
+            ])
+        };
+        let mut body = format!(
+            "{crumbs}<h1 class=\"page\">{heading}</h1><p class=\"lead\">{intro}</p>{nav}",
+            heading = if is_current {
+                "Releases this week"
+            } else {
+                "Release archive"
+            },
+            nav = release_week_nav(prev, next, (current_year, current_week)),
+        );
+        body.push_str("<h2>Out this week</h2>");
+        if out.is_empty() {
+            body.push_str("<p class=\"muted\">No catalog games are dated in this window.</p>");
+        } else {
+            for game in &out {
+                body.push_str(&release_out_row(game));
+            }
+        }
+        body.push_str("<section class=\"release-coming\"><h2>Coming soon</h2>");
+        if coming.is_empty() {
+            body.push_str("<p class=\"muted\">No further dated releases in the next four weeks.</p>");
+        } else {
+            for game in &coming {
+                body.push_str(&release_coming_row(game));
+            }
+        }
+        body.push_str("</section>");
+        let description = format!(
+            "{count} games out {range} plus {soon} dated in the following four weeks on SourceCritic.",
+            count = out.len(),
+            soon = coming.len(),
+        );
+        let file = if is_current {
+            "releases/index.html".to_string()
+        } else {
+            format!("releases/{stamp}/index.html")
+        };
+        pages.push((
+            file,
+            document(
+                Section::Other,
+                &page_title,
+                &body,
+                Some(path),
+                &Seo {
+                    description,
+                    json_ld: release_item_list_json(&range, &out),
+                    ..Seo::default()
+                },
+            )
+            .0,
+        ));
+    }
+    pages
 }
 
 fn discovery_pages(games: &[GameView], outlets: &[crate::db::OutletView]) -> Vec<(String, String)> {
@@ -6483,12 +7241,23 @@ pub(crate) fn audit_pages(files: &[(String, String)]) -> Result<(), String> {
         if !path.starts_with("game/") || refresh_target(html).is_some() {
             continue;
         }
+        let draft_score_page = html.contains("name=\"robots\" content=\"noindex\"")
+            && html.contains("Reviews coming in");
         let listed = html.matches("<div class=\"review\"").count();
         let shown = hero_review_count(html).ok_or_else(|| format!("{path} has no review total"))?;
         if shown != listed {
             return Err(format!("{path} shows {shown} reviews but lists {listed}"));
         }
-        if listed >= 1 {
+        if draft_score_page {
+            if html.contains("aggregateRating") {
+                return Err(format!("{path} draft page must not publish aggregateRating"));
+            }
+            if listed >= 1 && !counted_reviews_have_verifiable_links(html) {
+                return Err(format!(
+                    "{path} has a counted review without an article or archive URL"
+                ));
+            }
+        } else if listed >= 1 {
             match hero_adjusted_score(html) {
                 None => {
                     return Err(format!(
@@ -6594,6 +7363,7 @@ pub(crate) fn audit_pages(files: &[(String, String)]) -> Result<(), String> {
 fn needs_breadcrumb(path: &str) -> bool {
     path.starts_with("game/")
         || path.starts_with("outlet/")
+        || path.starts_with("releases/")
         || path == "outlets/index.html"
         || path == "outlets/ranking/index.html"
         || path.starts_with("best/")
@@ -6752,7 +7522,9 @@ fn hero_review_count(html: &str) -> Option<usize> {
 /// "No score yet" or the attribute is missing.
 fn hero_adjusted_score(html: &str) -> Option<f64> {
     let rest = html.split("id=\"score-hero-value\"").nth(1)?;
-    if rest.trim_start().starts_with(">No score yet") {
+    if rest.trim_start().starts_with(">No score yet")
+        || rest.trim_start().starts_with(">Reviews coming in")
+    {
         return None;
     }
     let tag = rest.split('>').next()?;
@@ -6782,6 +7554,54 @@ fn counted_reviews_have_verifiable_links(html: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn iso_week_monday_matches_calendar() {
+        let monday = monday_of_iso_week(2026, 49);
+        let (y, m, d) = civil_from_days(monday);
+        assert_eq!((y, m, d), (2026, 11, 30));
+        assert_eq!(weekday_monday0(monday), 0);
+        let sunday = monday + 6;
+        assert_eq!(iso_year_week(sunday), (2026, 49));
+        assert_eq!(iso_year_week(monday), (2026, 49));
+        let range = format_week_range(monday, sunday);
+        assert!(range.contains("Nov") || range.contains("Dec"));
+        assert!(range.contains("2026"));
+    }
+
+    #[test]
+    fn upcoming_game_is_withheld_below_three_reviews() {
+        let today = days_from_civil(2026, 12, 3);
+        let future = "2026-12-20";
+        let mut game = bare_game("soon", "Soon", 2026, &["pc"], None);
+        game.released_on = Some(future.into());
+        game.review_count = 2;
+        assert!(is_upcoming_on(Some(future), today));
+        assert!(under_review_floor(&game));
+        assert!(withhold_page(&game).is_some());
+    }
+
+    #[test]
+    fn release_page_title_includes_week_range() {
+        let games = Vec::new();
+        let pages = release_pages(&games);
+        let current = pages
+            .into_iter()
+            .find(|(path, _)| path == "releases/index.html")
+            .expect("current releases page");
+        assert!(
+            current.1.contains("New game releases this week"),
+            "{}",
+            current.1
+        );
+        let monday = monday_of_iso_week(iso_year_week(today_ordinal()).0, iso_year_week(today_ordinal()).1);
+        let sunday = monday + 6;
+        let range = format_week_range(monday, sunday);
+        assert!(
+            current.1.contains(&range),
+            "expected range {range} in html"
+        );
+    }
 
     #[test]
     fn recent_releases_list_from_three_reviews() {
@@ -6817,7 +7637,7 @@ mod tests {
             year: "all".into(),
             min_reviews: 0,
         };
-        let html = game_list(&[game], "score", &filters, &[], &[], 1, 1, 1, 1);
+        let html = game_list(&[game], "score", &filters, &[], &[], 1, 1, 1, 1, None);
         assert_eq!(html.matches("provisional score").count(), 1, "{html}");
     }
 

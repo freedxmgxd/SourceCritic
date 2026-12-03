@@ -286,6 +286,13 @@ def main() -> None:
     log(f"===== pipeline start {started} =====", args.log)
     try:
         if args.scrape or args.all:
+            log("--- outlet review pickup (14d) + release window ---", args.log)
+            code = run(
+                [sys.executable, str(SCRIPTS / "pickup_outlet_reviews.py")],
+                log_path=args.log,
+            )
+            if code != 0:
+                raise SystemExit(code)
             log("--- discover recent releases ---", args.log)
             code = run([sys.executable, str(SCRIPTS / "discover_recent.py")], log_path=args.log)
             if code != 0:
