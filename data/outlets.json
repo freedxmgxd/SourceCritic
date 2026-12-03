@@ -3415,7 +3415,7 @@
     },
     {
       "slug": "games-tm",
-      "name": "games\u2122",
+      "name": "games™",
       "domain": "gamestm.co.uk",
       "homepage": "https://gamestm.co.uk/",
       "feed": null,
@@ -4015,7 +4015,7 @@
     },
     {
       "slug": "generacion-xbox",
-      "name": "Generaci\u00f3n Xbox",
+      "name": "Generación Xbox",
       "domain": "generacionxbox.com",
       "homepage": "https://generacionxbox.com/",
       "feed": null,
@@ -4449,7 +4449,7 @@
       "name": "IGN",
       "domain": "ign.com",
       "homepage": "https://www.ign.com/",
-      "feed": "https://feeds.feedburner.com/ign/games-reviews",
+      "feed": "https://feeds.ign.com/ign/games-all",
       "sitemap": "https://www.ign.com/rss/sitemap-articles.xml",
       "scale_max": 10.0,
       "language": "en"
@@ -4516,9 +4516,9 @@
     },
     {
       "slug": "ign-espana",
-      "name": "IGN",
-      "domain": null,
-      "homepage": null,
+      "name": "IGN España",
+      "domain": "ign.com",
+      "homepage": "https://es.ign.com/",
       "feed": null,
       "sitemap": null,
       "scale_max": 10.0,
@@ -4527,7 +4527,7 @@
     },
     {
       "slug": "ign-france",
-      "name": "IGN",
+      "name": "IGN France",
       "domain": "ign.com",
       "homepage": "https://fr.ign.com/",
       "feed": null,
@@ -4568,7 +4568,7 @@
     },
     {
       "slug": "ign-japan",
-      "name": "IGN",
+      "name": "IGN Japan",
       "domain": "ign.com",
       "homepage": "https://jp.ign.com/",
       "feed": null,
@@ -4599,7 +4599,7 @@
     },
     {
       "slug": "ign-nordic",
-      "name": "IGN Sweden",
+      "name": "IGN Nordic",
       "domain": "ign.com",
       "homepage": "https://se.ign.com/",
       "feed": null,
@@ -4629,7 +4629,7 @@
     },
     {
       "slug": "ign-uk",
-      "name": "IGN",
+      "name": "IGN UK",
       "domain": "ign.com",
       "homepage": "https://www.ign.com/articles/",
       "feed": null,
@@ -4891,7 +4891,7 @@
     },
     {
       "slug": "julien-chi-ze",
-      "name": "Julien Chi\u00e8ze",
+      "name": "Julien Chièze",
       "domain": "julienchieze.com",
       "homepage": "https://julienchieze.com/posts/",
       "feed": null,
@@ -5121,7 +5121,7 @@
     },
     {
       "slug": "le-b-ta-testeur",
-      "name": "Le B\u00eata-Testeur",
+      "name": "Le Bêta-Testeur",
       "domain": "lebetatesteur.ca",
       "homepage": "https://lebetatesteur.ca/",
       "feed": null,
@@ -5373,7 +5373,7 @@
     },
     {
       "slug": "merlin-in-kazan",
-      "name": "Merlin'in Kazan\u0131",
+      "name": "Merlin'in Kazanı",
       "domain": "merlininkazani.com",
       "homepage": "https://merlininkazani.com/",
       "feed": null,
@@ -5685,7 +5685,7 @@
     },
     {
       "slug": "netto-s-game-room",
-      "name": "Netto\u2019s Game Room",
+      "name": "Netto’s Game Room",
       "domain": "nettosgameroom.com",
       "homepage": "https://nettosgameroom.com/",
       "feed": null,
@@ -6300,7 +6300,7 @@
     },
     {
       "slug": "oyun-g-nl",
-      "name": "Oyun G\u00fcnl\u00fc\u011f\u00fc",
+      "name": "Oyun Günlüğü",
       "domain": "oyungunlugu.com",
       "homepage": "https://oyungunlugu.com/",
       "feed": null,
@@ -6394,7 +6394,7 @@
       "domain": "pcgamer.com",
       "homepage": "https://www.pcgamer.com/",
       "feed": "https://www.pcgamer.com/rss/",
-      "sitemap": null,
+      "sitemap": "https://www.pcgamer.com/sitemap.xml",
       "scale_max": 100.0,
       "language": "en"
     },
@@ -7568,7 +7568,7 @@
     },
     {
       "slug": "rep-blica-dg",
-      "name": "Rep\u00fablica DG",
+      "name": "República DG",
       "domain": "republicadg.com.br",
       "homepage": "https://republicadg.com.br/",
       "feed": null,
@@ -8038,7 +8038,7 @@
     },
     {
       "slug": "somhr-sk",
-      "name": "SomHr\u00e1\u010d.sk",
+      "name": "SomHráč.sk",
       "domain": "somhrac.sk",
       "homepage": "https://somhrac.sk/",
       "feed": null,
@@ -8098,7 +8098,7 @@
     },
     {
       "slug": "spilstr-m",
-      "name": "Spilstr\u00f8m",
+      "name": "Spilstrøm",
       "domain": "spilstrom.dk",
       "homepage": "https://www.spilstrom.dk/",
       "feed": null,

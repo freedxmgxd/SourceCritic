@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-02T23:50:09Z",
+  "generated_at": "2026-12-03T12:54:46Z",
   "tolerance": 5.0,
-  "mismatch_count": 5183,
-  "unchecked_count": 13978,
+  "mismatch_count": 5172,
+  "unchecked_count": 13990,
   "totals_per_outlet": {
-    "ign": 215,
-    "eurogamer": 211,
+    "ign": 233,
     "gaming-nexus": 210,
+    "eurogamer": 206,
     "gamersky": 142,
     "cheat-code-central": 117,
     "ausgamers": 103,
     "inven": 91,
-    "pc-gamer": 79,
     "gamescreed": 64,
     "ztgd": 64,
     "games-tm": 60,
+    "pc-gamer": 58,
     "gamesradar": 56,
     "game-chronicles": 55,
     "hardcore-gamer": 54,
@@ -58,7 +58,6 @@
     "screenhub": 22,
     "cd-action": 20,
     "gamer-limit": 20,
-    "ign-au": 20,
     "pc-invasion": 20,
     "wham-gaming": 20,
     "checkpoint-gaming": 19,
@@ -74,6 +73,7 @@
     "ms-xbox-world": 18,
     "yahoo": 18,
     "hobby-consolas": 17,
+    "ign-au": 17,
     "psx-brasil": 17,
     "3djuegos": 16,
     "da-gameboyz": 16,
@@ -10862,17 +10862,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 31217,
-      "game_slug": "divinity-original-sin-ii",
-      "game_title": "Divinity: Original Sin II",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/divinity-original-sin-2-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Divinity: Original Sin 2 review"
-    },
-    {
       "review_id": 15322,
       "game_slug": "dmc-devil-may-cry",
       "game_title": "DmC: Devil May Cry",
@@ -11124,17 +11113,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 52562,
-      "game_slug": "god-of-war-2005",
-      "game_title": "God of War (2005)",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/article.php?article_id=59867",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "God Of War review"
     },
     {
       "review_id": 32127,
@@ -11874,28 +11852,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 15400,
-      "game_slug": "remember-me-2013",
-      "game_title": "Remember Me (2013)",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2013-06-03-remember-me-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Remember Me review"
-    },
-    {
-      "review_id": 2573,
-      "game_slug": "resident-evil-4-2005",
-      "game_title": "Resident Evil 4 (2005)",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/article.php?article_id=57683",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Resident Evil 4"
-    },
-    {
       "review_id": 48039,
       "game_slug": "resident-evil-7",
       "game_title": "Resident Evil 7: biohazard",
@@ -12367,17 +12323,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 727,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time-2026",
-      "game_title": "The Legend of Zelda: Ocarina of Time (2026)",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.de/zelda-ocarina-of-time-remake-switch-2-test",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Ist das Zelda: Ocarina of Time Remake f\u00fcr Switch 2 perfekt? Ein Test komplett ohne Nostalgie-Brille"
     },
     {
       "review_id": 4968,
@@ -30750,6 +30695,17 @@
       "page_title": "Batman: The Telltale Series Episode 2: Children of Arkham Review - IGN"
     },
     {
+      "review_id": 56113,
+      "game_slug": "assassins-creed-ii",
+      "game_title": "Assassin's Creed II",
+      "outlet_slug": "ign",
+      "url": "https://www.ign.com/articles/2019/05/24/assassins-creed-iii-remastered-for-switch-review",
+      "our_score": 50.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Assassin's Creed III Remastered for Switch Review - IGN"
+    },
+    {
       "review_id": 4564,
       "game_slug": "astro-bot",
       "game_title": "Astro Bot",
@@ -30794,6 +30750,17 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
+      "review_id": 2349,
+      "game_slug": "bioshock",
+      "game_title": "BioShock",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/813/813749p1.html",
+      "our_score": 95.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
       "review_id": 24403,
       "game_slug": "bioshock-2",
       "game_title": "BioShock 2",
@@ -30806,6 +30773,17 @@
     },
     {
       "review_id": 24408,
+      "game_slug": "bioshock-2",
+      "game_title": "BioShock 2",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/106/1066941p1.html",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
+      "review_id": 56488,
       "game_slug": "bioshock-2",
       "game_title": "BioShock 2",
       "outlet_slug": "ign",
@@ -30860,6 +30838,17 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
+      "review_id": 5369,
+      "game_slug": "call-of-duty-4-modern-warfare",
+      "game_title": "Call of Duty 4: Modern Warfare",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/833/833308p1.html",
+      "our_score": 94.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
       "review_id": 6071,
       "game_slug": "call-of-duty-modern-warfare-2",
       "game_title": "Call of Duty: Modern Warfare 2",
@@ -30872,6 +30861,17 @@
     },
     {
       "review_id": 6091,
+      "game_slug": "call-of-duty-modern-warfare-2",
+      "game_title": "Call of Duty: Modern Warfare 2",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/104/1043265p1.html",
+      "our_score": 94.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
+      "review_id": 55716,
       "game_slug": "call-of-duty-modern-warfare-2",
       "game_title": "Call of Duty: Modern Warfare 2",
       "outlet_slug": "ign",
@@ -31091,17 +31091,6 @@
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
     },
     {
-      "review_id": 26600,
-      "game_slug": "death-stranding-2-on-the-beach",
-      "game_title": "Death Stranding 2: On The Beach",
-      "outlet_slug": "ign",
-      "url": "https://fr.ign.com/death-stranding-2/78060/review/test-death-stranding-2-la-traversee-du-vide",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Test Death Stranding 2 : la travers\u00e9e du vide"
-    },
-    {
       "review_id": 26849,
       "game_slug": "destiny-2",
       "game_title": "Destiny 2",
@@ -31224,6 +31213,17 @@
     },
     {
       "review_id": 14807,
+      "game_slug": "fallout-3",
+      "game_title": "Fallout 3",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/924/924158p1.html",
+      "our_score": 88.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
+      "review_id": 55925,
       "game_slug": "fallout-3",
       "game_title": "Fallout 3",
       "outlet_slug": "ign",
@@ -31366,6 +31366,17 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
+      "review_id": 56624,
+      "game_slug": "gears-of-war-2",
+      "game_title": "Gears of War 2",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/926/926329p1.html",
+      "our_score": 92.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
       "review_id": 52515,
       "game_slug": "god-of-war-2005",
       "game_title": "God of War (2005)",
@@ -31405,6 +31416,17 @@
       "outlet_slug": "ign",
       "url": "https://ps3.ign.com/articles/107/1075014p1.html",
       "our_score": 93.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
+      "review_id": 56636,
+      "game_slug": "god-of-war-iii",
+      "game_title": "God of War III",
+      "outlet_slug": "ign",
+      "url": "https://ps3.ign.com/articles/107/1075153p1.html",
+      "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -31487,6 +31509,17 @@
       "page_title": "IGN Brasil"
     },
     {
+      "review_id": 56640,
+      "game_slug": "grand-theft-auto-chinatown-wars",
+      "game_title": "Grand Theft Auto: Chinatown Wars",
+      "outlet_slug": "ign",
+      "url": "https://ds.ign.com/articles/962/962794p1.html",
+      "our_score": 92.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "IGN Brasil"
+    },
+    {
       "review_id": 3466,
       "game_slug": "grand-theft-auto-double-pack",
       "game_title": "Grand Theft Auto Double Pack",
@@ -31521,6 +31554,17 @@
     },
     {
       "review_id": 324,
+      "game_slug": "grand-theft-auto-iv",
+      "game_title": "Grand Theft Auto IV",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/869/869485p1.html",
+      "our_score": 100.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
+      "review_id": 55503,
       "game_slug": "grand-theft-auto-iv",
       "game_title": "Grand Theft Auto IV",
       "outlet_slug": "ign",
@@ -31631,6 +31675,17 @@
     },
     {
       "review_id": 5514,
+      "game_slug": "halo-3",
+      "game_title": "Halo 3",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/822/822427p1.html",
+      "our_score": 95.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
+      "review_id": 55700,
       "game_slug": "halo-3",
       "game_title": "Halo 3",
       "outlet_slug": "ign",
@@ -31784,6 +31839,17 @@
       "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
+      "review_id": 55625,
+      "game_slug": "littlebigplanet",
+      "game_title": "LittleBigPlanet",
+      "outlet_slug": "ign",
+      "url": "https://ps3.ign.com/articles/919/919593p1.html",
+      "our_score": 97.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
       "review_id": 4862,
       "game_slug": "madden-nfl-2002",
       "game_title": "Madden NFL 2002",
@@ -31872,6 +31938,17 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
+      "review_id": 55598,
+      "game_slug": "mass-effect-2",
+      "game_title": "Mass Effect 2",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/106/1063192p1.html",
+      "our_score": 92.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
       "review_id": 34966,
       "game_slug": "mass-effect-3",
       "game_title": "Mass Effect 3",
@@ -31939,6 +32016,17 @@
     },
     {
       "review_id": 6172,
+      "game_slug": "metal-gear-solid-4-guns-of-the-patriots",
+      "game_title": "Metal Gear Solid 4: Guns of the Patriots",
+      "outlet_slug": "ign",
+      "url": "https://ps3.ign.com/articles/877/877611p1.html",
+      "our_score": 99.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
+      "review_id": 55720,
       "game_slug": "metal-gear-solid-4-guns-of-the-patriots",
       "game_title": "Metal Gear Solid 4: Guns of the Patriots",
       "outlet_slug": "ign",
@@ -32268,6 +32356,17 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
+      "review_id": 55647,
+      "game_slug": "red-dead-redemption",
+      "game_title": "Red Dead Redemption",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/109/1090145p1.html",
+      "our_score": 98.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
       "review_id": 1772,
       "game_slug": "red-dead-redemption-2",
       "game_title": "Red Dead Redemption 2",
@@ -32532,6 +32631,17 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
+      "review_id": 56847,
+      "game_slug": "street-fighter-iv",
+      "game_title": "Street Fighter IV",
+      "outlet_slug": "ign",
+      "url": "https://xbox360.ign.com/articles/953/953770p1.html",
+      "our_score": 95.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
       "review_id": 6459,
       "game_slug": "super-mario-64",
       "game_title": "Super Mario 64",
@@ -32576,6 +32686,17 @@
       "page_title": "IGN Brasil"
     },
     {
+      "review_id": 455,
+      "game_slug": "super-mario-galaxy",
+      "game_title": "Super Mario Galaxy",
+      "outlet_slug": "ign",
+      "url": "https://wii.ign.com/articles/837/837867p1.html",
+      "our_score": 97.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "IGN Brasil"
+    },
+    {
       "review_id": 237,
       "game_slug": "super-mario-galaxy-2",
       "game_title": "Super Mario Galaxy 2",
@@ -32588,6 +32709,17 @@
     },
     {
       "review_id": 266,
+      "game_slug": "super-mario-galaxy-2",
+      "game_title": "Super Mario Galaxy 2",
+      "outlet_slug": "ign",
+      "url": "https://wii.ign.com/articles/109/1096123p1.html",
+      "our_score": 100.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "IGN Brasil"
+    },
+    {
+      "review_id": 55499,
       "game_slug": "super-mario-galaxy-2",
       "game_title": "Super Mario Galaxy 2",
       "outlet_slug": "ign",
@@ -32625,6 +32757,17 @@
       "game_title": "Super Smash Bros. Brawl",
       "outlet_slug": "ign",
       "url": "https://wii.ign.com/articles/856/856580p1.html",
+      "our_score": 95.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "IGN Brasil"
+    },
+    {
+      "review_id": 55726,
+      "game_slug": "super-smash-bros-brawl",
+      "game_title": "Super Smash Bros. Brawl",
+      "outlet_slug": "ign",
+      "url": "https://wii.ign.com/articles/884/884590p1.html",
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
@@ -32851,17 +32994,6 @@
       "page_title": "An\u00e1lisis de The Outer Worlds para PS4, Xbox One y PC"
     },
     {
-      "review_id": 47243,
-      "game_slug": "the-witcher-3-wild-hunt",
-      "game_title": "The Witcher 3: Wild Hunt",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/05/12/the-witcher-3-the-wild-hunt-review",
-      "our_score": 93.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "The Witcher 3 Review - IGN"
-    },
-    {
       "review_id": 41517,
       "game_slug": "tom-clancys-splinter-cell",
       "game_title": "Tom Clancy's Splinter Cell",
@@ -32950,6 +33082,17 @@
       "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
+      "review_id": 55585,
+      "game_slug": "uncharted-2-among-thieves",
+      "game_title": "Uncharted 2: Among Thieves",
+      "outlet_slug": "ign",
+      "url": "https://ps3.ign.com/articles/103/1034492p1.html",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+    },
+    {
       "review_id": 41758,
       "game_slug": "uncharted-3-drakes-deception",
       "game_title": "Uncharted 3: Drake's Deception",
@@ -32967,8 +33110,8 @@
       "outlet_slug": "ign",
       "url": "https://es.ign.com/uncharted-ps4/102900/uncharted-4-el-desenlace-del-ladron-analisis-para-ps4",
       "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
+      "page_score": 90.0,
+      "reason": "score_mismatch",
       "page_title": "Uncharted 4: El Desenlace del Ladr\u00f3n. An\u00e1lisis para PS4"
     },
     {
@@ -32978,8 +33121,8 @@
       "outlet_slug": "ign",
       "url": "https://es.ign.com/uncharted-4-ps4/102900/review/uncharted-4-el-desenlace-del-ladron-analisis-para",
       "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
+      "page_score": 90.0,
+      "reason": "score_mismatch",
       "page_title": "Uncharted 4: El Desenlace del Ladr\u00f3n. An\u00e1lisis para PS4"
     },
     {
@@ -33115,34 +33258,12 @@
       "page_title": "The Legend of Zelda: Ocarina of Time recenzija"
     },
     {
-      "review_id": 2349,
-      "game_slug": "bioshock",
-      "game_title": "BioShock",
-      "outlet_slug": "ign-au",
-      "url": "https://xbox360.ign.com/articles/813/813749p1.html",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-    },
-    {
       "review_id": 24404,
       "game_slug": "bioshock-2",
       "game_title": "BioShock 2",
       "outlet_slug": "ign-au",
       "url": "https://xbox360.ign.com/articles/106/1066873p1.html",
       "our_score": 91.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-    },
-    {
-      "review_id": 5369,
-      "game_slug": "call-of-duty-4-modern-warfare",
-      "game_title": "Call of Duty 4: Modern Warfare",
-      "outlet_slug": "ign-au",
-      "url": "https://xbox360.ign.com/articles/833/833308p1.html",
-      "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -33289,17 +33410,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-    },
-    {
-      "review_id": 455,
-      "game_slug": "super-mario-galaxy",
-      "game_title": "Super Mario Galaxy",
-      "outlet_slug": "ign-au",
-      "url": "https://wii.ign.com/articles/837/837867p1.html",
-      "our_score": 97.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
     },
     {
       "review_id": 293,
@@ -42509,17 +42619,6 @@
       "page_title": "Hell is Us review"
     },
     {
-      "review_id": 23852,
-      "game_slug": "armored-core-vi-fires-of-rubicon",
-      "game_title": "Armored Core VI: Fires of Rubicon",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/armored-core-6-fires-of-rubicon-review",
-      "our_score": 87.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Armored Core 6: Fires of Rubicon review"
-    },
-    {
       "review_id": 54513,
       "game_slug": "biology-battle",
       "game_title": "Biology Battle",
@@ -42597,17 +42696,6 @@
       "page_title": "Crimson Desert review: The most fascinating, frustratingly obtuse game ever"
     },
     {
-      "review_id": 20800,
-      "game_slug": "crusader-kings-iii",
-      "game_title": "Crusader Kings III",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/crusader-kings-3-review",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Crusader Kings 3 review"
-    },
-    {
       "review_id": 54594,
       "game_slug": "dandy-ace",
       "game_title": "Dandy Ace",
@@ -42663,28 +42751,6 @@
       "page_title": "Marvel Tokon: Fighting Souls review"
     },
     {
-      "review_id": 31130,
-      "game_slug": "dark-souls-ii",
-      "game_title": "Dark Souls II",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/dark-souls-2-review",
-      "our_score": 91.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dark Souls 2 review"
-    },
-    {
-      "review_id": 29891,
-      "game_slug": "dark-souls-iii",
-      "game_title": "Dark Souls III",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/dark-souls-3-review",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dark Souls 3 review"
-    },
-    {
       "review_id": 53204,
       "game_slug": "demon-tides",
       "game_title": "Demon Tides",
@@ -42707,17 +42773,6 @@
       "page_title": "Billed as a gaming PC, this tiny system is actually an AI processing monster"
     },
     {
-      "review_id": 27008,
-      "game_slug": "diablo-iv",
-      "game_title": "Diablo IV",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/diablo-4-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Diablo 4 review"
-    },
-    {
       "review_id": 27467,
       "game_slug": "dispatch",
       "game_title": "Dispatch",
@@ -42727,17 +42782,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Dispatch's first season is a triumphant piece of interactive TV and I couldn't get enough"
-    },
-    {
-      "review_id": 31201,
-      "game_slug": "divinity-original-sin-ii",
-      "game_title": "Divinity: Original Sin II",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/divinity-original-sin-2-review",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Divinity: Original Sin 2 review"
     },
     {
       "review_id": 52491,
@@ -42806,17 +42850,6 @@
       "page_title": "Not only can I finally play Final Fantasy Tactics on my PC, but the remake truly does justice to a timeless classic"
     },
     {
-      "review_id": 43200,
-      "game_slug": "final-fantasy-vii-remake-intergrade",
-      "game_title": "Final Fantasy VII Remake Intergrade",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/final-fantasy-7-remake-pc-review",
-      "our_score": 88.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Final Fantasy 7 Remake PC review"
-    },
-    {
       "review_id": 28861,
       "game_slug": "final-fantasy-xiv-online",
       "game_title": "Final Fantasy XIV Online",
@@ -42826,28 +42859,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Final Fantasy XIV review"
-    },
-    {
-      "review_id": 18634,
-      "game_slug": "final-fantasy-xv-royal-edition",
-      "game_title": "Final Fantasy XV: Royal Edition",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/final-fantasy-15-pc-review",
-      "our_score": 78.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Final Fantasy 15 review"
-    },
-    {
-      "review_id": 28972,
-      "game_slug": "final-fantasy-xv-windows-edition",
-      "game_title": "Final Fantasy XV",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/final-fantasy-15-pc-review",
-      "our_score": 78.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Final Fantasy 15 review"
     },
     {
       "review_id": 29126,
@@ -42971,17 +42982,6 @@
       "page_title": "Reigns: The Witcher review"
     },
     {
-      "review_id": 45282,
-      "game_slug": "hades-ii",
-      "game_title": "Hades II",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/games/action/hades-2-review",
-      "our_score": 88.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Hades 2 review"
-    },
-    {
       "review_id": 3140,
       "game_slug": "half-life",
       "game_title": "Half-Life",
@@ -43035,17 +43035,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Shadow Labyrinth review"
-    },
-    {
-      "review_id": 33691,
-      "game_slug": "kingdom-come-deliverance-ii",
-      "game_title": "Kingdom Come: Deliverance II",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/games/rpg/kingdom-come-deliverance-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Kingdom Come: Deliverance 2 review"
     },
     {
       "review_id": 55485,
@@ -43169,28 +43158,6 @@
       "page_title": "Metal Gear Solid Delta: Snake Eater may lack Kojima, but it's a gorgeous remake of a true classic"
     },
     {
-      "review_id": 52494,
-      "game_slug": "metal-gear-solid-master-collection-vol-2",
-      "game_title": "Metal Gear Solid: Master Collection Vol. 2",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/games/action/metal-gear-solid-delta-snake-eater-review",
-      "our_score": 87.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Metal Gear Solid Delta: Snake Eater may lack Kojima, but it's a gorgeous remake of a true classic"
-    },
-    {
-      "review_id": 54452,
-      "game_slug": "metal-gear-solid-v-the-phantom-pain",
-      "game_title": "Metal Gear Solid V: The Phantom Pain",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/games/action/metal-gear-solid-delta-snake-eater-review",
-      "our_score": 87.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Metal Gear Solid Delta: Snake Eater may lack Kojima, but it's a gorgeous remake of a true classic"
-    },
-    {
       "review_id": 52763,
       "game_slug": "metroid-prime",
       "game_title": "Metroid Prime",
@@ -43224,17 +43191,6 @@
       "page_title": "Monster Hunter Stories 3: Twisted Reflection review"
     },
     {
-      "review_id": 15629,
-      "game_slug": "mount-and-blade-ii-bannerlord",
-      "game_title": "Mount & Blade II: Bannerlord",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/mount-and-blade-2-bannerlord-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Mount & Blade 2: Bannerlord review"
-    },
-    {
       "review_id": 52354,
       "game_slug": "new-world-aeternum",
       "game_title": "New World: Aeternum",
@@ -43255,83 +43211,6 @@
       "page_score": 90.0,
       "reason": "score_mismatch",
       "page_title": "Path of Exile review"
-    },
-    {
-      "review_id": 18821,
-      "game_slug": "scarf-2021",
-      "game_title": "Scarf (2021)",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/scarf-review",
-      "our_score": 48.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Scarf review"
-    },
-    {
-      "review_id": 38549,
-      "game_slug": "sid-meier-s-civilization-vi",
-      "game_title": "Sid Meier's Civilization VI",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/civilization-6-review",
-      "our_score": 93.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Civilization 6 review"
-    },
-    {
-      "review_id": 14953,
-      "game_slug": "sid-meiers-civilization-beyond-earth",
-      "game_title": "Sid Meier's Civilization: Beyond Earth",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/civilization-beyond-earth-review",
-      "our_score": 87.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Civilization: Beyond Earth review"
-    },
-    {
-      "review_id": 21677,
-      "game_slug": "sid-meiers-civilization-vii",
-      "game_title": "Sid Meier's Civilization VII",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/games/strategy/civilization-7-review",
-      "our_score": 76.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Civilization 7 review"
-    },
-    {
-      "review_id": 39604,
-      "game_slug": "starcraft-ii-wings-of-liberty",
-      "game_title": "Starcraft II: Wings of Liberty",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/2010/08/11/starcraft-2-review",
-      "our_score": 93.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "StarCraft 2 review"
-    },
-    {
-      "review_id": 18401,
-      "game_slug": "total-war-warhammer-ii",
-      "game_title": "Total War: WARHAMMER II",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/total-war-warhammer-2-review",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Total War: Warhammer 2 review"
-    },
-    {
-      "review_id": 20685,
-      "game_slug": "total-war-warhammer-iii",
-      "game_title": "Total War: WARHAMMER III",
-      "outlet_slug": "pc-gamer",
-      "url": "https://pcgamer.com/total-war-warhammer-3-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Total War: Warhammer 3 review"
     },
     {
       "review_id": 18141,

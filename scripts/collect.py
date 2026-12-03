@@ -41,7 +41,7 @@ BLOCKED_SUFFIXES = ("opencritic.com", "metacritic.com")
 
 # Feeds we know. The rest of outlets.json is the catalog, with feed left null.
 KNOWN_FEEDS: dict[str, dict[str, str]] = {
-    "ign": {"domain": "ign.com", "homepage": "https://www.ign.com/", "feed": "https://feeds.feedburner.com/ign/games-reviews", "scale_max": "10", "language": "en"},
+    "ign": {"domain": "ign.com", "homepage": "https://www.ign.com/", "feed": "https://feeds.ign.com/ign/games-all", "scale_max": "10", "language": "en"},
     "pc-gamer": {"domain": "pcgamer.com", "homepage": "https://www.pcgamer.com/", "feed": "https://www.pcgamer.com/rss/", "scale_max": "100", "language": "en"},
     "eurogamer": {"domain": "eurogamer.net", "homepage": "https://www.eurogamer.net/", "feed": "https://www.eurogamer.net/feed", "scale_max": "5", "language": "en"},
     "gamespot": {"domain": "gamespot.com", "homepage": "https://www.gamespot.com/", "feed": "https://www.gamespot.com/feeds/reviews/", "scale_max": "10", "language": "en"},

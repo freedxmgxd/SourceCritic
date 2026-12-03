@@ -127,9 +127,14 @@ def outlet_for_url(url: str) -> tuple[str, str] | None:
         return ("adrenaline-vault", "Adrenaline Vault")
     if host in OUTLET_BY_HOST:
         return OUTLET_BY_HOST[host]
-    # regional IGN (br.ign.com, etc.)
-    if host.endswith(".ign.com") or host == "ign.com":
-        return ("ign", "IGN")
+    # Regional IGN locales are separate outlets; platform mirrors stay on ign.
+    try:
+        from adapters import ign_outlet_for_host
+    except ImportError:
+        from scripts.adapters import ign_outlet_for_host  # type: ignore
+    ign = ign_outlet_for_host(host)
+    if ign:
+        return ign
     if host.endswith(".eurogamer.net") or "eurogamer." in host:
         return ("eurogamer", "Eurogamer")
     return None

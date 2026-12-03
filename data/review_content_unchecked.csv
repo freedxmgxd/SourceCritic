@@ -6356,9 +6356,11 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 19241,a-plague-tale-innocence,A Plague Tale: Innocence,ign,https://ign.com/articles/2019/05/13/a-plague-tale-innocence-review?sf102673646=1,70.0,,score_unchecked,A Plague Tale: Innocence Review - IGN
 23185,absolver,Absolver,ign,https://ign.com/articles/2017/08/29/absolver-review,76.0,,score_unchecked,Absolver Review - IGN
 7901,ace-combat-8-wings-of-theve,Ace Combat 8: Wings of Theve,ign,https://ign.com/articles/ace-combat-8-wings-of-theve-review,90.0,,score_unchecked,"Ace Combat 8: Wings of Theve Review – A Remarkable Achievement, With a Memorable Story and the Best Aerial Combat the Series Has Ever Had"
+56121,advance-wars,Advance Wars,ign,https://www.ign.com/articles/2008/02/21/advance-wars-dark-conflict-au-review,87.0,,score_unchecked,Advance Wars: Dark Conflict AU Review - IGN
 23397,ai-limit,AI LIMIT,ign,https://ign.com/articles/ai-limit-review,50.0,,score_unchecked,AI Limit Review - IGN
 10692,aliens-fireteam-elite-2,Aliens: Fireteam Elite 2,ign,https://ign.com/articles/aliens-fireteam-elite-2-review,70.0,,score_unchecked,Aliens: Fireteam Elite 2 Review - IGN
 17907,ancestors-the-humankind-odyssey,Ancestors: The Humankind Odyssey,ign,https://ign.com/articles/2019/08/26/ancestors-the-humankind-odyssey-review,70.0,,score_unchecked,Ancestors: The Humankind Odyssey Review - IGN
+56122,animal-crossing-new-horizons,Animal Crossing: New Horizons,ign,https://www.ign.com/articles/animal-crossing-new-horizons-review-for-switch,90.0,,score_unchecked,Animal Crossing: New Horizons Review - IGN
 23505,apex-legends,Apex Legends,ign,https://ign.com/articles/2019/02/12/apex-legends-review,90.0,,score_unchecked,Apex Legends Review - IGN
 23594,arc-raiders,ARC Raiders,ign,https://ign.com/articles/arc-raiders-review,90.0,,score_unchecked,ARC Raiders Review - IGN
 23719,ark-survival-evolved,ARK: Survival Evolved,ign,https://ign.com/articles/2017/09/01/ark-survival-evolved-review,77.0,,score_unchecked,ARK: Survival Evolved Review - IGN
@@ -6369,12 +6371,17 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 24049,balatro,Balatro,ign,https://ign.com/articles/balatro-review,90.0,,score_unchecked,Balatro Review - IGN
 2615,baldurs-gate-3,Baldur's Gate 3,ign,https://ign.com/articles/baldurs-gate-3-review,100.0,,score_unchecked,Baldur's Gate 3 Review - IGN
 30974,banishers-ghosts-of-new-eden,Banishers: Ghosts of New Eden,ign,https://ign.com/articles/banishers-ghosts-of-new-eden-review,70.0,,score_unchecked,Banishers: Ghosts of New Eden Review - IGN
+56114,batman-arkham-asylum,Batman: Arkham Asylum,ign,https://www.ign.com/articles/2015/05/14/batman-arkham-asylum-4-review,82.0,,score_unchecked,Batman: Arkham Asylum #4 Review - IGN
+56115,battlefield-2,Battlefield 2,ign,https://www.ign.com/articles/2010/12/16/battlefield-bad-company-2-vietnam-review,95.0,,score_unchecked,Battlefield: Bad Company 2 - Vietnam Review - IGN
 24308,battlestar-galactica-deadlock,Battlestar Galactica Deadlock,ign,https://ign.com/articles/2017/12/13/battlestar-galactica-deadlock-review-2,78.0,,score_unchecked,Battlestar Galactica: Deadlock Review - IGN
+56116,bayonetta,Bayonetta,ign,https://www.ign.com/articles/2014/10/13/bayonetta-2-review,95.0,,score_unchecked,Bayonetta 2 Review - IGN
+56117,bayonetta-2,Bayonetta 2,ign,https://www.ign.com/articles/2014/10/13/bayonetta-2-review,95.0,,score_unchecked,Bayonetta 2 Review - IGN
 17645,berserk-and-the-band-of-the-hawk,Berserk and the Band of the Hawk,ign,https://ign.com/articles/2017/02/21/berserk-and-the-band-of-the-hawk-review,63.0,,score_unchecked,Berserk and the Band of the Hawk Review - IGN
 7525,big-walk,Big Walk,ign,https://ign.com/articles/big-walk-review,90.0,,score_unchecked,"Big Walk Is Unlike Any Other Co-op Game Around, Pushing You to Solve Clever Puzzles With Your Friends by Truly Working Together"
 5427,bioshock-infinite,BioShock Infinite,ign,https://ign.com/articles/2013/03/22/bioshock-infinite-pc-review,95.0,,score_unchecked,BioShock Infinite PC Review - IGN
 16414,black-mesa,Black Mesa,ign,https://ign.com/articles/black-mesa-review,80.0,,score_unchecked,Black Mesa Review - IGN
 24527,black-myth-wukong,Black Myth: Wukong,ign,https://ign.com/articles/black-myth-wukong-review-pc,80.0,,score_unchecked,Black Myth: Wukong Review - IGN
+56118,bloodborne,Bloodborne,ign,https://www.ign.com/articles/2015/11/23/bloodborne-the-old-hunters-review,80.0,,score_unchecked,Bloodborne: The Old Hunters Review - IGN
 19058,bloodstained-ritual-of-the-night,Bloodstained: Ritual of the Night,ign,https://ign.com/articles/2019/06/25/bloodstained-ritual-of-the-night-review,88.0,,score_unchecked,Bloodstained: Ritual of the Night Review - IGN
 24689,blue-prince,Blue Prince,ign,https://ign.com/articles/blue-prince-review,90.0,,score_unchecked,Blue Prince Review - IGN
 14893,borderlands-2,Borderlands 2,ign,https://ign.com/articles/2012/09/14/borderlands-2-review,90.0,,score_unchecked,Borderlands 2 Review - IGN
@@ -6384,6 +6391,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 24940,castlevania-anniversary-collection,Castlevania Anniversary Collection,ign,https://ign.com/articles/2019/05/24/castlevania-anniversary-collection-review,80.0,,score_unchecked,Castlevania Anniversary Collection Review - IGN
 15565,castlevania-lords-of-shadow-2,Castlevania: Lords of Shadow 2,ign,https://ign.com/articles/2014/02/25/castlevania-lords-of-shadow-2-review,65.0,,score_unchecked,Castlevania: Lords of Shadow 2 Review - IGN
 16025,castlevania-lords-of-shadow-mirror-of-fate,Castlevania: Lords of Shadow - Mirror of Fate,ign,https://ign.com/articles/2013/03/05/castlevania-lords-of-shadow-mirror-of-fate-review,47.0,,score_unchecked,Castlevania: Lords of Shadow – Mirror of Fate Review - IGN
+56119,celeste,Celeste,ign,https://www.ign.com/articles/2018/01/25/celeste-review,100.0,,score_unchecked,Celeste Review - IGN
 19965,century-age-of-ashes,Century: Age of Ashes,ign,https://ign.com/articles/century-age-of-ashes-review,70.0,,score_unchecked,Century: Age of Ashes Review - IGN
 25256,chivalry-2,Chivalry 2,ign,https://ign.com/articles/chivalry-2-review,90.0,,score_unchecked,Chivalry 2 Review - IGN
 25372,chivalry-medieval-warfare,Chivalry: Medieval Warfare,ign,https://ign.com/articles/2012/10/29/chivalry-medieval-warfare-review,79.0,,score_unchecked,Chivalry: Medieval Warfare Review - IGN
@@ -6393,6 +6401,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 13027,control-resonant,CONTROL Resonant,ign,https://ign.com/articles/control-resonant-review,80.0,,score_unchecked,"Control Resonant Has Remedy's Signature Touch, Uplifting Its Sharp Combat That Eventually Dulls"
 13997,crimson-desert,Crimson Desert,ign,https://ign.com/articles/crimson-desert-review,60.0,,score_unchecked,Crimson Desert Review
 20786,crusader-kings-iii,Crusader Kings III,ign,https://ign.com/articles/crusader-kings-3-review,100.0,,score_unchecked,Crusader Kings 3 Review - IGN
+56120,crysis,Crysis,ign,https://www.ign.com/articles/2013/02/19/crysis-3-review,85.0,,score_unchecked,Crysis 3 Review - IGN
 53275,cthulhu-the-cosmic-abyss,Cthulhu: The Cosmic Abyss,ign,https://tr.ign.com/cthulhu-the-cosmic-abyss/133688/cthulhu-the-cosmic-abyss-inceleme,75.0,,score_unchecked,Cthulhu: The Cosmic Abyss İnceleme
 25839,cuphead,Cuphead,ign,https://ign.com/articles/2017/10/02/cuphead-review,88.0,,score_unchecked,Cuphead Review - IGN
 23070,cyberpunk-2077,Cyberpunk 2077,ign,https://ign.com/articles/cyberpunk-2077-review,90.0,,score_unchecked,Cyberpunk 2077 PC Review - IGN
@@ -6403,6 +6412,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 11083,dead-or-alive-6-last-round,Dead or Alive 6: Last Round,ign,https://ign.com/articles/dead-or-alive-6-last-round-review,60.0,,score_unchecked,"Dead or Alive 6 Last Round Is a Great Game Wrapped in a Bad Package, With Awesome Action but Very Little Added to Justify This Re-release"
 55397,deadlock,Deadlock,ign,https://ign.com/articles/2017/12/13/battlestar-galactica-deadlock-review-2,78.0,,score_unchecked,Battlestar Galactica: Deadlock Review - IGN
 26322,death-stranding,Death Stranding,ign,https://ign.com/articles/2019/11/01/death-stranding-review,68.0,,score_unchecked,Death Stranding Review - IGN
+26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,,score_unchecked,Death Stranding Review - IGN
 26529,death-stranding-2-on-the-beach,Death Stranding 2: On The Beach,ign,https://ign.com/articles/death-stranding-2-on-the-beach-review,90.0,,score_unchecked,Death Stranding 2: On the Beach Review - IGN
 8281,denshattack,Denshattack!,ign,https://ign.com/articles/denshattack-review,90.0,,score_unchecked,"Denshattack! Is Part Tony Hawk's Pro Skater, Part Anime As You Do Kickflips In a Ramen Delivering Train, and That All Works Way Better Than You'd Expect"
 26799,destiny-2,Destiny 2,ign,https://ign.com/articles/2017/09/15/destiny-2-review,85.0,,score_unchecked,Destiny 2 Review - IGN
@@ -6546,6 +6556,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 37922,prince-of-persia-the-lost-crown,Prince of Persia: The Lost Crown,ign,https://ign.com/articles/prince-of-persia-the-lost-crown-review,80.0,,score_unchecked,Prince of Persia: The Lost Crown Review - IGN
 17449,quantum-break,Quantum Break,ign,https://ign.com/articles/2016/04/01/quantum-break-review,80.0,,score_unchecked,Quantum Break Review - IGN
 16125,rain-world,Rain World,ign,https://ign.com/articles/2017/03/27/rain-world-review,63.0,,score_unchecked,Rain World Review - IGN
+56139,rayman-legends-retold,Rayman Legends Retold,ign,https://www.ign.com/articles/rayman-legends-retold-review,90.0,,score_unchecked,Rayman Legends Retold Is a Stunning Remake That Embellishes an Already Brilliant Game With Challenging New Levels and Striking Visuals - Review
 22124,red-dead-online,Red Dead Online,ign,https://ign.com/articles/2019/06/07/red-dead-online-review,85.0,,score_unchecked,Red Dead Online Review - IGN
 1699,red-dead-redemption-2,Red Dead Redemption 2,ign,https://ign.com/articles/2018/10/24/red-dead-redemption-2-review,100.0,,score_unchecked,Red Dead Redemption 2 Review - IGN
 15417,remember-me-2013,Remember Me (2013),ign,https://ign.com/articles/2013/06/02/remember-me-review,59.0,,score_unchecked,Remember Me Review - IGN
@@ -6602,6 +6613,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 49229,the-outer-worlds,The Outer Worlds,ign,https://ign.com/articles/2019/10/22/the-outer-worlds-review,85.0,,score_unchecked,The Outer Worlds Review - IGN
 22403,the-pathless,The Pathless,ign,https://ign.com/articles/the-pathless-review,80.0,,score_unchecked,The Pathless Review - IGN
 41170,the-thaumaturge,The Thaumaturge,ign,https://ign.com/articles/the-thaumaturge-review,80.0,,score_unchecked,The Thaumaturge Review - IGN
+47243,the-witcher-3-wild-hunt,The Witcher 3: Wild Hunt,ign,https://ign.com/articles/2015/05/12/the-witcher-3-the-wild-hunt-review,93.0,,score_unchecked,The Witcher 3 Review - IGN
 41268,thick-as-thieves,Thick as Thieves,ign,https://ign.com/articles/thick-as-thieves-review,70.0,,score_unchecked,Thick as Thieves Review - IGN
 41334,tides-of-tomorrow,Tides of Tomorrow,ign,https://ign.com/articles/tides-of-tomorrow-review,70.0,,score_unchecked,Tides Of Tomorrow Review - IGN
 21504,tiny-tinas-wonderlands,Tiny Tina's Wonderlands,ign,https://ign.com/articles/tiny-tinas-wonderlands-review-pc-xbox-playstation,80.0,,score_unchecked,Tiny Tina's Wonderlands Review - IGN

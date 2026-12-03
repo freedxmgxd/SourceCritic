@@ -405,7 +405,7 @@ OUTLET_ALIASES: dict[str, str] = {
     "merlinin-kazan-turkey": "merlin-in-kazan",
     "pc-games-russia": "pc-games",
     "pc-games": "pc-games",
-    # IGN regional sites — one vote per locale brand.
+    # IGN regional sites — one vote per locale brand (never fold into plain ign).
     "ign-italia": "ign-italia",
     "ign-italy": "ign-italia",
     "ign-espana": "ign-espana",
@@ -415,6 +415,21 @@ OUTLET_ALIASES: dict[str, str] = {
     "ign-germany": "ign-deutschland",
     "ign-nordic": "ign-nordic",
     "ign-sweden": "ign-nordic",
+    "ign-france": "ign-france",
+    "ign-japan": "ign-japan",
+    "ign-brasil": "ign-brasil",
+    "ign-brazil": "ign-brasil",
+    "ign-portugal": "ign-portugal",
+    "ign-benelux": "ign-benelux",
+    "ign-adria": "ign-adria",
+    "ign-middle-east": "ign-middle-east",
+    "ign-turkey": "ign-turkey",
+    "ign-korea": "ign-korea",
+    "ign-denmark": "ign-denmark",
+    "ign-hungary": "ign-hungary",
+    "ign-india": "ign-india",
+    "ign-au": "ign-au",
+    "ign-uk": "ign-uk",
     "ign-ads": "ign",
     # Direct adapters: keep stable ids even when aggregator uses display names.
     "ign": "ign",
@@ -600,6 +615,77 @@ _OUTLET_STRIP_COUNTRY_BASES = frozenset(
 )
 
 
+# Locale subdomain → regional IGN outlet. Platform/legacy hosts stay on plain ign.
+IGN_LOCALE_HOSTS: dict[str, tuple[str, str]] = {
+    "es.ign.com": ("ign-espana", "IGN España"),
+    "fr.ign.com": ("ign-france", "IGN France"),
+    "it.ign.com": ("ign-italia", "IGN Italia"),
+    "icms.it.ign.com": ("ign-italia", "IGN Italia"),
+    "it.icms.ign.com": ("ign-italia", "IGN Italia"),
+    "jp.ign.com": ("ign-japan", "IGN Japan"),
+    "de.ign.com": ("ign-deutschland", "IGN Deutschland"),
+    "nl.ign.com": ("ign-benelux", "IGN Benelux"),
+    "adria.ign.com": ("ign-adria", "IGN Adria"),
+    "br.ign.com": ("ign-brasil", "IGN Brasil"),
+    "br.icms.ign.com": ("ign-brasil", "IGN Brasil"),
+    "pt.ign.com": ("ign-portugal", "IGN Portugal"),
+    "me.ign.com": ("ign-middle-east", "IGN Middle East"),
+    "tr.ign.com": ("ign-turkey", "IGN Turkey"),
+    "kr.ign.com": ("ign-korea", "IGN Korea"),
+    "dk.ign.com": ("ign-denmark", "IGN Denmark"),
+    "se.ign.com": ("ign-nordic", "IGN Nordic"),
+    "in.ign.com": ("ign-india", "IGN India"),
+    "hu.ign.com": ("ign-hungary", "IGN Hungary"),
+    "au.ign.com": ("ign-au", "IGN AU"),
+    "uk.ign.com": ("ign-uk", "IGN UK"),
+}
+IGN_CANONICAL_SCALE = 10.0
+
+
+def ign_outlet_for_host(host: str | None) -> tuple[str, str] | None:
+    """Map an IGN host to (slug, display name). Platform mirrors → plain ign."""
+    if not host:
+        return None
+    h = host.lower().removeprefix("www.")
+    if h in IGN_LOCALE_HOSTS:
+        return IGN_LOCALE_HOSTS[h]
+    if h == "ign.com" or h.endswith(".ign.com"):
+        return ("ign", "IGN")
+    return None
+
+
+def ign_outlet_for_url(url: str | None) -> tuple[str, str] | None:
+    if not url:
+        return None
+    try:
+        host = urllib.parse.urlparse(str(url).strip()).netloc
+    except Exception:
+        return None
+    return ign_outlet_for_host(host)
+
+
+def normalize_ign_scale(raw_score: float | None, scale_max: float | None, score_norm: float | None = None) -> tuple[float | None, float, float | None]:
+    """IGN scores are out of 10. Convert mistaken /100 rows without changing the 0–100 norm."""
+    scale = float(scale_max) if scale_max is not None else IGN_CANONICAL_SCALE
+    raw = float(raw_score) if raw_score is not None else None
+    norm = float(score_norm) if score_norm is not None else None
+    if scale == IGN_CANONICAL_SCALE and (raw is None or raw <= IGN_CANONICAL_SCALE + 0.05):
+        if norm is None and raw is not None:
+            norm = raw / IGN_CANONICAL_SCALE * 100.0
+        return raw, IGN_CANONICAL_SCALE, norm
+    # Percentage-shaped native score (80/100) → 8.0/10.
+    if raw is not None and scale == 100.0 and raw > IGN_CANONICAL_SCALE + 0.05:
+        raw = raw / 10.0
+    elif raw is not None and raw > IGN_CANONICAL_SCALE + 0.05 and (norm is None or abs(norm - raw) < 0.05):
+        # raw stored as already-normalized 0–100 with a wrong scale label.
+        if norm is None:
+            norm = raw
+        raw = raw / 10.0
+    if norm is None and raw is not None:
+        norm = raw / IGN_CANONICAL_SCALE * 100.0
+    return raw, IGN_CANONICAL_SCALE, norm
+
+
 def publication_merge_name(name: str) -> str:
     """Display-oriented name; strip MC regional suffix for known shared brands."""
     bare = _OUTLET_COUNTRY_SUFFIX.sub("", name).strip() or name.strip()
@@ -621,7 +707,13 @@ def outlet_merge_key(review: dict) -> str:
     Prefer the publication display name (slugified) over API-provided slugs —
     MC and OC often disagree on slugs (multiplayer-it vs multiplayerit) for the
     same outlet, which used to create duplicate critic rows.
+
+    IGN locale hosts (es.ign.com, …) always win over a bare "IGN" publication
+    name so regional reviews do not collapse into the English outlet.
     """
+    ign = ign_outlet_for_url(review.get("url") or review.get("review_url"))
+    if ign:
+        return ign[0]
     name = (review.get("publication") or review.get("outlet") or "").strip()
     if name:
         return canonicalize_outlet_slug(slugify(publication_merge_name(name)))
@@ -699,6 +791,20 @@ def merge_reviews(existing: list[dict], new_reviews: list[dict]) -> list[dict]:
             review["excerpt"] = decode_text(review.get("excerpt"))
         if review.get("publication"):
             review["publication"] = decode_text(review.get("publication"))
+        ign = ign_outlet_for_url(review.get("url"))
+        if ign:
+            review["slug"] = ign[0]
+            review["publication"] = ign[1]
+            raw, scale, norm = normalize_ign_scale(
+                review.get("raw_score"),
+                review.get("scale_max"),
+                review.get("score"),
+            )
+            if raw is not None:
+                review["raw_score"] = raw
+            review["scale_max"] = scale
+            if norm is not None:
+                review["score"] = norm
         key = outlet_merge_key(review)
         if key in PSEUDO_OUTLET_SLUGS:
             continue

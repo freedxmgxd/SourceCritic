@@ -7,7 +7,22 @@ alwaysApply: true
 
 Scraping, content validation, URL recovery, and catalog expansion are **outlet-first**, not game-first.
 
-- Prefer `--outlets` (or `--outlet` / outlet `--slugs`) over per-game loops.
-- One outlet shares HTML layout and score scale, so batching by outlet expands many games with fewer mismatches.
-- Default tools: `validate_review_content.py --outlets=…`, `recover_review_urls.py --outlets=…`, `backfill_outlet_urls.py --outlets=…`, `scrape_catalog.py --outlets-only --outlet …`.
-- Game filters (`--slugs` for games, `--ids`) are for debugging a single title, not the normal expansion path.
+Even when the trigger is **one game / one review**, run the full outlet routine for every outlet touched. That is preventive hygiene, not optional extra work.
+
+## Three steps (per outlet)
+
+1. **Update reviews we already have** for that outlet  
+   `validate_review_content.py --outlets=OUTLET --write`  
+   then `recover_review_urls.py --outlets=OUTLET --write` (and backfill if hub/empty URLs).
+
+2. **Scrape new reviews for games already in the catalog** from that outlet  
+   `scrape_catalog.py --outlets-only --outlet OUTLET --stale-days 0`  
+   Before importing to the DB, verify URL/title match the game (reject wrong-game attachments).
+
+3. **Only then bring new games** via discovery/feeds for that outlet ecosystem  
+   `discover_recent.py` / `collect.py --reviews` (feeds that include the outlet).
+
+## Tooling defaults
+
+- Prefer `--outlets` / `--outlet` over per-game loops.
+- Game filters (`--slugs` for games, `--ids`) are for debugging a single title after the outlet pass, not a substitute for steps 1–3.

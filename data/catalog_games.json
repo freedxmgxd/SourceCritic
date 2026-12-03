@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-03T00:14:23Z",
+  "updated_at": "2026-12-03T02:18:19Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -274,7 +274,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:18:23Z"
+      "last_scraped_at": "2026-12-03T02:10:35Z"
     },
     "clive-barkers-hellraiser-revival": {
       "slug": "clive-barkers-hellraiser-revival",
@@ -289,7 +289,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:20:57Z"
+      "last_scraped_at": "2026-12-03T02:03:23Z"
     },
     "red-dead-redemption-2": {
       "slug": "red-dead-redemption-2",
@@ -421,7 +421,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:13:54Z"
+      "last_scraped_at": "2026-12-03T02:16:30Z"
     },
     "goldeneye-007": {
       "slug": "goldeneye-007",
@@ -486,7 +486,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:12:01Z"
+      "last_scraped_at": "2026-12-03T02:15:02Z"
     },
     "the-orange-box": {
       "slug": "the-orange-box",
@@ -648,7 +648,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:12:10Z"
+      "last_scraped_at": "2026-12-03T02:16:19Z"
     },
     "grand-theft-auto-san-andreas": {
       "slug": "grand-theft-auto-san-andreas",
@@ -877,7 +877,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:11:26Z"
+      "last_scraped_at": "2026-12-03T02:14:57Z"
     },
     "final-fantasy-ix": {
       "slug": "final-fantasy-ix",
@@ -951,7 +951,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:27:08Z"
+      "last_scraped_at": "2026-12-03T02:17:51Z"
     },
     "madden-nfl-2002": {
       "slug": "madden-nfl-2002",
@@ -979,7 +979,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:12:11Z"
+      "last_scraped_at": "2026-12-03T02:16:21Z"
     },
     "the-legend-of-zelda-ocarina-of-time-3d": {
       "slug": "the-legend-of-zelda-ocarina-of-time-3d",
@@ -1068,7 +1068,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:17:29Z"
+      "last_scraped_at": "2026-12-03T02:16:52Z"
     },
     "bioshock-infinite": {
       "slug": "bioshock-infinite",
@@ -1086,7 +1086,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:14:03Z"
+      "last_scraped_at": "2026-12-03T02:15:26Z"
     },
     "halo-3": {
       "slug": "halo-3",
@@ -1198,7 +1198,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:17:13Z"
+      "last_scraped_at": "2026-12-03T02:16:49Z"
     },
     "metal-gear-solid-3-subsistence": {
       "slug": "metal-gear-solid-3-subsistence",
@@ -1226,7 +1226,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:17:33Z"
+      "last_scraped_at": "2026-12-03T02:16:53Z"
     },
     "metal-gear-solid-4-guns-of-the-patriots": {
       "slug": "metal-gear-solid-4-guns-of-the-patriots",
@@ -1473,7 +1473,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:13:20Z"
+      "last_scraped_at": "2026-12-03T02:15:20Z"
     },
     "mewgenics": {
       "slug": "mewgenics",
@@ -1549,7 +1549,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:01Z"
+      "last_scraped_at": "2026-12-03T02:14:24Z"
     },
     "007-first-light": {
       "slug": "007-first-light",
@@ -1565,7 +1565,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:13:51Z"
+      "last_scraped_at": "2026-12-03T02:14:16Z"
     },
     "denshattack": {
       "slug": "denshattack",
@@ -1699,7 +1699,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:23:37Z"
+      "last_scraped_at": "2026-12-03T02:17:30Z"
     },
     "pragmata": {
       "slug": "pragmata",
@@ -1824,7 +1824,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:06Z"
+      "last_scraped_at": "2026-12-03T02:15:58Z"
     },
     "1348-ex-voto": {
       "slug": "1348-ex-voto",
@@ -1839,7 +1839,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:13:59Z"
+      "last_scraped_at": "2026-12-03T02:14:18Z"
     },
     "tokyo-scramble": {
       "slug": "tokyo-scramble",
@@ -1959,7 +1959,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:22:33Z"
+      "last_scraped_at": "2026-12-03T02:12:23Z"
     },
     "r-type-dimensions-iii": {
       "slug": "r-type-dimensions-iii",
@@ -1989,7 +1989,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:20:56Z"
+      "last_scraped_at": "2026-12-03T02:11:34Z"
     },
     "serious-sam-shatterverse": {
       "slug": "serious-sam-shatterverse",
@@ -2019,7 +2019,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:29:14Z"
+      "last_scraped_at": "2026-12-03T02:18:02Z"
     },
     "outbound": {
       "slug": "outbound",
@@ -2049,7 +2049,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:17:29Z"
+      "last_scraped_at": "2026-12-03T02:16:51Z"
     },
     "dark-scrolls": {
       "slug": "dark-scrolls",
@@ -2064,7 +2064,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:24:03Z"
+      "last_scraped_at": "2026-12-03T02:17:35Z"
     },
     "halloween": {
       "slug": "halloween",
@@ -2094,7 +2094,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:10Z"
+      "last_scraped_at": "2026-12-03T02:14:34Z"
     },
     "gear-club-unlimited-3": {
       "slug": "gear-club-unlimited-3",
@@ -2184,7 +2184,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:25:37Z"
+      "last_scraped_at": "2026-12-03T02:13:34Z"
     },
     "god-of-war-sons-of-sparta": {
       "slug": "god-of-war-sons-of-sparta",
@@ -2259,7 +2259,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:15:45Z"
+      "last_scraped_at": "2026-12-03T02:16:40Z"
     },
     "marvel-tokon-fighting-souls": {
       "slug": "marvel-tokon-fighting-souls",
@@ -2321,7 +2321,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:28:50Z"
+      "last_scraped_at": "2026-12-03T02:18:00Z"
     },
     "nitro-gen-omega": {
       "slug": "nitro-gen-omega",
@@ -2381,7 +2381,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:23:20Z"
+      "last_scraped_at": "2026-12-03T02:12:51Z"
     },
     "the-mound-omen-of-cthulhu": {
       "slug": "the-mound-omen-of-cthulhu",
@@ -2411,7 +2411,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:09:47Z"
+      "last_scraped_at": "2026-12-03T02:14:44Z"
     },
     "and-roger": {
       "slug": "and-roger",
@@ -2426,7 +2426,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:17Z"
+      "last_scraped_at": "2026-12-03T02:16:08Z"
     },
     "final-fantasy-vii-remake-intergrade": {
       "slug": "final-fantasy-vii-remake-intergrade",
@@ -2666,7 +2666,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:11:05Z"
+      "last_scraped_at": "2026-12-03T02:14:54Z"
     },
     "splatoon-raiders": {
       "slug": "splatoon-raiders",
@@ -3024,7 +3024,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:57:04Z"
+      "last_scraped_at": "2026-12-03T02:15:42Z"
     },
     "sid-meiers-civilization-beyond-earth": {
       "slug": "sid-meiers-civilization-beyond-earth",
@@ -3060,7 +3060,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:10:34Z"
+      "last_scraped_at": "2026-12-03T02:14:50Z"
     },
     "xcom-enemy-unknown": {
       "slug": "xcom-enemy-unknown",
@@ -3218,7 +3218,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:18:59Z"
+      "last_scraped_at": "2026-12-03T02:17:00Z"
     },
     "metal-gear-rising-revengeance": {
       "slug": "metal-gear-rising-revengeance",
@@ -3369,7 +3369,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:10:01Z"
+      "last_scraped_at": "2026-12-03T02:14:45Z"
     },
     "stellaris": {
       "slug": "stellaris",
@@ -3424,7 +3424,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:18:44Z"
+      "last_scraped_at": "2026-12-03T02:10:48Z"
     },
     "armello": {
       "slug": "armello",
@@ -3442,7 +3442,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:10:48Z"
+      "last_scraped_at": "2026-12-03T02:14:51Z"
     },
     "we-happy-few": {
       "slug": "we-happy-few",
@@ -3536,7 +3536,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:11:42Z"
+      "last_scraped_at": "2026-12-03T02:16:16Z"
     },
     "black-mesa": {
       "slug": "black-mesa",
@@ -3554,7 +3554,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:55:17Z"
+      "last_scraped_at": "2026-12-03T02:15:29Z"
     },
     "total-war-warhammer": {
       "slug": "total-war-warhammer",
@@ -3773,7 +3773,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:26:21Z"
+      "last_scraped_at": "2026-12-03T02:17:45Z"
     },
     "watch-dogs-2": {
       "slug": "watch-dogs-2",
@@ -3905,7 +3905,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:13:10Z"
+      "last_scraped_at": "2026-12-03T02:15:18Z"
     },
     "railway-empire": {
       "slug": "railway-empire",
@@ -4021,7 +4021,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:15Z"
+      "last_scraped_at": "2026-12-03T02:14:37Z"
     },
     "far-cry-5": {
       "slug": "far-cry-5",
@@ -4187,7 +4187,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:20:47Z"
+      "last_scraped_at": "2026-12-03T02:17:08Z"
     },
     "mordhau": {
       "slug": "mordhau",
@@ -4223,7 +4223,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:27:21Z"
+      "last_scraped_at": "2026-12-03T02:17:52Z"
     },
     "final-fantasy-xv-royal-edition": {
       "slug": "final-fantasy-xv-royal-edition",
@@ -4329,7 +4329,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:51:18Z"
+      "last_scraped_at": "2026-12-03T02:14:59Z"
     },
     "dragon-ball-fighterz": {
       "slug": "dragon-ball-fighterz",
@@ -4369,7 +4369,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:21:13Z"
+      "last_scraped_at": "2026-12-03T02:03:30Z"
     },
     "bloodstained-ritual-of-the-night": {
       "slug": "bloodstained-ritual-of-the-night",
@@ -4387,7 +4387,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:15:05Z"
+      "last_scraped_at": "2026-12-03T02:15:36Z"
     },
     "black-clover-quartet-knights": {
       "slug": "black-clover-quartet-knights",
@@ -4407,7 +4407,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:14:18Z"
+      "last_scraped_at": "2026-12-03T02:15:27Z"
     },
     "wasteland-3": {
       "slug": "wasteland-3",
@@ -4443,7 +4443,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:01Z"
+      "last_scraped_at": "2026-12-03T02:14:21Z"
     },
     "outer-wilds": {
       "slug": "outer-wilds",
@@ -4609,7 +4609,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:22:19Z"
+      "last_scraped_at": "2026-12-03T02:03:37Z"
     },
     "digimon-survive": {
       "slug": "digimon-survive",
@@ -4676,7 +4676,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:21:29Z"
+      "last_scraped_at": "2026-12-03T02:11:51Z"
     },
     "century-age-of-ashes": {
       "slug": "century-age-of-ashes",
@@ -4694,7 +4694,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:19:25Z"
+      "last_scraped_at": "2026-12-03T02:11:00Z"
     },
     "life-is-strange-true-colors": {
       "slug": "life-is-strange-true-colors",
@@ -4730,7 +4730,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:14Z"
+      "last_scraped_at": "2026-12-03T02:14:36Z"
     },
     "final-fantasy-tactics-the-ivalice-chronicles": {
       "slug": "final-fantasy-tactics-the-ivalice-chronicles",
@@ -4802,7 +4802,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:27:52Z"
+      "last_scraped_at": "2026-12-03T02:17:55Z"
     },
     "farthest-frontier": {
       "slug": "farthest-frontier",
@@ -4856,7 +4856,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:03Z"
+      "last_scraped_at": "2026-12-03T02:15:54Z"
     },
     "one-piece-pirate-warriors-4": {
       "slug": "one-piece-pirate-warriors-4",
@@ -4966,7 +4966,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:23:52Z"
+      "last_scraped_at": "2026-12-03T02:13:05Z"
     },
     "everspace-2": {
       "slug": "everspace-2",
@@ -5064,7 +5064,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:23:14Z"
+      "last_scraped_at": "2026-12-03T02:03:45Z"
     },
     "the-great-ace-attorney-chronicles": {
       "slug": "the-great-ace-attorney-chronicles",
@@ -5232,7 +5232,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:25:52Z"
+      "last_scraped_at": "2026-12-03T02:13:53Z"
     },
     "steelrising": {
       "slug": "steelrising",
@@ -5528,7 +5528,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:30:56Z"
+      "last_scraped_at": "2026-12-03T02:18:12Z"
     },
     "eternal-strands": {
       "slug": "eternal-strands",
@@ -5582,7 +5582,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:52:13Z"
+      "last_scraped_at": "2026-12-03T02:15:05Z"
     },
     "the-king-of-fighters-xv": {
       "slug": "the-king-of-fighters-xv",
@@ -5656,7 +5656,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:18:03Z"
+      "last_scraped_at": "2026-12-03T02:10:16Z"
     },
     "dark-souls": {
       "slug": "dark-souls",
@@ -5675,7 +5675,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:24:22Z"
+      "last_scraped_at": "2026-12-03T02:04:03Z"
     },
     "dark-souls-ii": {
       "slug": "dark-souls-ii",
@@ -5692,7 +5692,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:24:22Z"
+      "last_scraped_at": "2026-12-03T02:04:04Z"
     },
     "divinity-original-sin-ii": {
       "slug": "divinity-original-sin-ii",
@@ -6021,7 +6021,7 @@
         "restore-separate"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:24:28Z"
+      "last_scraped_at": "2026-12-03T02:13:14Z"
     },
     "dragon-s-dogma-dark-arisen": {
       "slug": "dragon-s-dogma-dark-arisen",
@@ -6271,7 +6271,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:56:25Z"
+      "last_scraped_at": "2026-12-03T02:15:38Z"
     },
     "citizen-sleeper": {
       "slug": "citizen-sleeper",
@@ -6469,7 +6469,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:11:19Z"
+      "last_scraped_at": "2026-12-03T02:14:55Z"
     },
     "kingdom-come-deliverance-ii": {
       "slug": "kingdom-come-deliverance-ii",
@@ -6504,7 +6504,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:49:05Z"
+      "last_scraped_at": "2026-12-03T02:14:46Z"
     },
     "nine-sols": {
       "slug": "nine-sols",
@@ -6539,7 +6539,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:19:58Z"
+      "last_scraped_at": "2026-12-03T02:03:17Z"
     },
     "symphonia": {
       "slug": "symphonia",
@@ -6591,7 +6591,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:21Z"
+      "last_scraped_at": "2026-12-03T02:16:10Z"
     },
     "another-crab-s-treasure": {
       "slug": "another-crab-s-treasure",
@@ -6608,7 +6608,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:19Z"
+      "last_scraped_at": "2026-12-03T02:14:40Z"
     },
     "armored-core-vi-fires-of-rubicon": {
       "slug": "armored-core-vi-fires-of-rubicon",
@@ -6628,7 +6628,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:50:01Z"
+      "last_scraped_at": "2026-12-03T02:14:52Z"
     },
     "lost-records-bloom-rage": {
       "slug": "lost-records-bloom-rage",
@@ -6697,7 +6697,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:13:46Z"
+      "last_scraped_at": "2026-12-03T02:16:28Z"
     },
     "age-of-mythology-retold": {
       "slug": "age-of-mythology-retold",
@@ -6715,7 +6715,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:05Z"
+      "last_scraped_at": "2026-12-03T02:14:28Z"
     },
     "wwe-2k23": {
       "slug": "wwe-2k23",
@@ -6970,7 +6970,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:55:24Z"
+      "last_scraped_at": "2026-12-03T02:15:31Z"
     },
     "castlevania-dominus-collection": {
       "slug": "castlevania-dominus-collection",
@@ -6988,7 +6988,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:18:38Z"
+      "last_scraped_at": "2026-12-03T02:16:57Z"
     },
     "balatro": {
       "slug": "balatro",
@@ -7006,7 +7006,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:12:01Z"
+      "last_scraped_at": "2026-12-03T02:15:01Z"
     },
     "dynasty-warriors-origins": {
       "slug": "dynasty-warriors-origins",
@@ -7044,7 +7044,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:06Z"
+      "last_scraped_at": "2026-12-03T02:14:30Z"
     },
     "mouse-p-i-for-hire": {
       "slug": "mouse-p-i-for-hire",
@@ -7342,7 +7342,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T13:52:29Z"
+      "last_scraped_at": "2026-12-03T02:15:11Z"
     },
     "star-wars-outlaws": {
       "slug": "star-wars-outlaws",
@@ -7573,7 +7573,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:14:03Z"
+      "last_scraped_at": "2026-12-03T02:16:31Z"
     },
     "bioshock-2-remastered": {
       "slug": "bioshock-2-remastered",
@@ -7901,7 +7901,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:19:34Z"
+      "last_scraped_at": "2026-12-03T02:17:03Z"
     },
     "lost-ark": {
       "slug": "lost-ark",
@@ -7971,7 +7971,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:18:18Z"
+      "last_scraped_at": "2026-12-03T02:10:23Z"
     },
     "neverwinter": {
       "slug": "neverwinter",
@@ -8109,7 +8109,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:21Z"
+      "last_scraped_at": "2026-12-03T02:14:43Z"
     },
     "speedrunners": {
       "slug": "speedrunners",
@@ -8164,7 +8164,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:24:49Z"
+      "last_scraped_at": "2026-12-03T02:17:39Z"
     },
     "portal": {
       "slug": "portal",
@@ -8216,7 +8216,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:01Z"
+      "last_scraped_at": "2026-12-03T02:14:22Z"
     },
     "deiland": {
       "slug": "deiland",
@@ -8234,7 +8234,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:26:07Z"
+      "last_scraped_at": "2026-12-03T02:17:43Z"
     },
     "dead-by-daylight": {
       "slug": "dead-by-daylight",
@@ -8252,7 +8252,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:25:13Z"
+      "last_scraped_at": "2026-12-03T02:04:10Z"
     },
     "metal-gear-solid-v-ground-zeroes": {
       "slug": "metal-gear-solid-v-ground-zeroes",
@@ -8304,7 +8304,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:23:54Z"
+      "last_scraped_at": "2026-12-03T02:17:32Z"
     },
     "limbo": {
       "slug": "limbo",
@@ -8355,7 +8355,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:19:44Z"
+      "last_scraped_at": "2026-12-03T02:03:15Z"
     },
     "for-honor": {
       "slug": "for-honor",
@@ -8547,7 +8547,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:20:12Z"
+      "last_scraped_at": "2026-12-03T02:11:07Z"
     },
     "satisfactory": {
       "slug": "satisfactory",
@@ -8630,7 +8630,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:16:44Z"
+      "last_scraped_at": "2026-12-03T02:09:39Z"
     },
     "naruto-to-boruto-shinobi-striker": {
       "slug": "naruto-to-boruto-shinobi-striker",
@@ -8751,7 +8751,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:10:25Z"
+      "last_scraped_at": "2026-12-03T02:14:49Z"
     },
     "pirates-of-black-cove-gold": {
       "slug": "pirates-of-black-cove-gold",
@@ -8803,7 +8803,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:17:47Z"
+      "last_scraped_at": "2026-12-03T02:16:55Z"
     },
     "syberia": {
       "slug": "syberia",
@@ -8853,7 +8853,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:24:12Z"
+      "last_scraped_at": "2026-12-03T02:17:37Z"
     },
     "freedom-force-vs-the-3rd-reich": {
       "slug": "freedom-force-vs-the-3rd-reich",
@@ -9124,7 +9124,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:21:47Z"
+      "last_scraped_at": "2026-12-03T02:17:16Z"
     },
     "gran-turismo-2": {
       "slug": "gran-turismo-2",
@@ -9234,7 +9234,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:15:59Z"
+      "last_scraped_at": "2026-12-03T02:16:41Z"
     },
     "god-of-war-ii": {
       "slug": "god-of-war-ii",
@@ -11934,7 +11934,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:11:05Z"
+      "last_scraped_at": "2026-12-03T02:16:15Z"
     },
     "backyard-baseball": {
       "slug": "backyard-baseball",
@@ -11949,7 +11949,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:11:52Z"
+      "last_scraped_at": "2026-12-03T02:15:00Z"
     },
     "bellwright": {
       "slug": "bellwright",
@@ -11968,7 +11968,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:12:54Z"
+      "last_scraped_at": "2026-12-03T02:16:25Z"
     },
     "clue-murder-by-death": {
       "slug": "clue-murder-by-death",
@@ -11983,7 +11983,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:21:12Z"
+      "last_scraped_at": "2026-12-03T02:17:12Z"
     },
     "demons-night-fever": {
       "slug": "demons-night-fever",
@@ -11998,7 +11998,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:26:51Z"
+      "last_scraped_at": "2026-12-03T02:17:48Z"
     },
     "desktop-explorer": {
       "slug": "desktop-explorer",
@@ -12014,7 +12014,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:27:02Z"
+      "last_scraped_at": "2026-12-03T02:17:50Z"
     },
     "doloc-town": {
       "slug": "doloc-town",
@@ -12029,7 +12029,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:29:50Z"
+      "last_scraped_at": "2026-12-03T02:18:06Z"
     },
     "dracamar": {
       "slug": "dracamar",
@@ -12044,7 +12044,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:31:38Z"
+      "last_scraped_at": "2026-12-03T02:18:16Z"
     },
     "dressmaker": {
       "slug": "dressmaker",
@@ -12379,7 +12379,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:20:38Z"
+      "last_scraped_at": "2026-12-03T02:17:07Z"
     },
     "diablo": {
       "slug": "diablo",
@@ -12606,7 +12606,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:08Z"
+      "last_scraped_at": "2026-12-03T02:16:00Z"
     },
     "contraband-police": {
       "slug": "contraband-police",
@@ -12620,7 +12620,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:22:18Z"
+      "last_scraped_at": "2026-12-03T02:17:22Z"
     },
     "cosmoteer-starship-architect-and-commander": {
       "slug": "cosmoteer-starship-architect-and-commander",
@@ -12633,7 +12633,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:22:48Z"
+      "last_scraped_at": "2026-12-03T02:17:24Z"
     },
     "system-shock-2-25th-anniversary-remaster": {
       "slug": "system-shock-2-25th-anniversary-remaster",
@@ -12664,7 +12664,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:10:16Z"
+      "last_scraped_at": "2026-12-03T02:16:12Z"
     },
     "amazing-cultivation-simulator": {
       "slug": "amazing-cultivation-simulator",
@@ -12677,7 +12677,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:12Z"
+      "last_scraped_at": "2026-12-03T02:16:06Z"
     },
     "inkbound": {
       "slug": "inkbound",
@@ -12704,7 +12704,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:30:42Z"
+      "last_scraped_at": "2026-12-03T02:18:10Z"
     },
     "diplomacy-is-not-an-option": {
       "slug": "diplomacy-is-not-an-option",
@@ -12717,7 +12717,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:28:34Z"
+      "last_scraped_at": "2026-12-03T02:17:58Z"
     },
     "democracy-4": {
       "slug": "democracy-4",
@@ -12730,7 +12730,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:26:35Z"
+      "last_scraped_at": "2026-12-03T02:17:47Z"
     },
     "cataclismo": {
       "slug": "cataclismo",
@@ -12743,7 +12743,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:19:10Z"
+      "last_scraped_at": "2026-12-03T02:17:02Z"
     },
     "escape-simulator": {
       "slug": "escape-simulator",
@@ -12769,7 +12769,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:04Z"
+      "last_scraped_at": "2026-12-03T02:15:56Z"
     },
     "conquerors-blade": {
       "slug": "conquerors-blade",
@@ -12782,7 +12782,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:21:49Z"
+      "last_scraped_at": "2026-12-03T02:17:18Z"
     },
     "100-orange-juice": {
       "slug": "100-orange-juice",
@@ -12795,7 +12795,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:13:53Z"
+      "last_scraped_at": "2026-12-03T02:15:50Z"
     },
     "5d-chess-with-multiverse-time-travel": {
       "slug": "5d-chess-with-multiverse-time-travel",
@@ -12808,7 +12808,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:00Z"
+      "last_scraped_at": "2026-12-03T02:15:52Z"
     },
     "aimlabs": {
       "slug": "aimlabs",
@@ -12821,7 +12821,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:09Z"
+      "last_scraped_at": "2026-12-03T02:16:02Z"
     },
     "albion-online": {
       "slug": "albion-online",
@@ -12835,7 +12835,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:10Z"
+      "last_scraped_at": "2026-12-03T02:16:04Z"
     },
     "battlestar-galactica-deadlock": {
       "slug": "battlestar-galactica-deadlock",
@@ -12849,7 +12849,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:12:21Z"
+      "last_scraped_at": "2026-12-03T02:15:12Z"
     },
     "beholder-conductor": {
       "slug": "beholder-conductor",
@@ -12862,7 +12862,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:12:38Z"
+      "last_scraped_at": "2026-12-03T02:16:23Z"
     },
     "biology-battle": {
       "slug": "biology-battle",
@@ -12875,7 +12875,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:13:31Z"
+      "last_scraped_at": "2026-12-03T02:16:27Z"
     },
     "black-desert": {
       "slug": "black-desert",
@@ -12888,7 +12888,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:14:29Z"
+      "last_scraped_at": "2026-12-03T02:15:29Z"
     },
     "blazblue-entropy-effect": {
       "slug": "blazblue-entropy-effect",
@@ -12902,7 +12902,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:14:41Z"
+      "last_scraped_at": "2026-12-03T02:16:33Z"
     },
     "blood-bar-tycoon": {
       "slug": "blood-bar-tycoon",
@@ -12915,7 +12915,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:14:56Z"
+      "last_scraped_at": "2026-12-03T02:16:35Z"
     },
     "bloons-td-6": {
       "slug": "bloons-td-6",
@@ -12928,7 +12928,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:15:11Z"
+      "last_scraped_at": "2026-12-03T02:16:36Z"
     },
     "blue-protocol": {
       "slug": "blue-protocol",
@@ -12941,7 +12941,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:15:30Z"
+      "last_scraped_at": "2026-12-03T02:16:38Z"
     },
     "brawlhalla": {
       "slug": "brawlhalla",
@@ -12955,7 +12955,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:16:16Z"
+      "last_scraped_at": "2026-12-03T02:16:43Z"
     },
     "bread-fred": {
       "slug": "bread-fred",
@@ -12969,7 +12969,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:16:31Z"
+      "last_scraped_at": "2026-12-03T02:16:44Z"
     },
     "buckshot-roulette": {
       "slug": "buckshot-roulette",
@@ -12983,7 +12983,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:16:59Z"
+      "last_scraped_at": "2026-12-03T02:16:47Z"
     },
     "commander-conquest-of-the-americas-gold": {
       "slug": "commander-conquest-of-the-americas-gold",
@@ -12996,7 +12996,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:21:44Z"
+      "last_scraped_at": "2026-12-03T02:17:14Z"
     },
     "content-warning": {
       "slug": "content-warning",
@@ -13010,7 +13010,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:22:03Z"
+      "last_scraped_at": "2026-12-03T02:17:20Z"
     },
     "counter-strike-2": {
       "slug": "counter-strike-2",
@@ -13024,7 +13024,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:23:04Z"
+      "last_scraped_at": "2026-12-03T02:17:26Z"
     },
     "dead-as-disco": {
       "slug": "dead-as-disco",
@@ -13038,7 +13038,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:25:03Z"
+      "last_scraped_at": "2026-12-03T02:17:41Z"
     },
     "digimon-masters-online": {
       "slug": "digimon-masters-online",
@@ -13051,7 +13051,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:27:46Z"
+      "last_scraped_at": "2026-12-03T02:17:54Z"
     },
     "doki-doki-literature-club": {
       "slug": "doki-doki-literature-club",
@@ -13065,7 +13065,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:29:35Z"
+      "last_scraped_at": "2026-12-03T02:18:05Z"
     },
     "don-t-starve-together": {
       "slug": "don-t-starve-together",
@@ -13078,7 +13078,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:30:06Z"
+      "last_scraped_at": "2026-12-03T02:18:08Z"
     },
     "dota-underlords": {
       "slug": "dota-underlords",
@@ -13091,7 +13091,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:31:22Z"
+      "last_scraped_at": "2026-12-03T02:18:14Z"
     },
     "dragon-ball-gekishin-squadra": {
       "slug": "dragon-ball-gekishin-squadra",
@@ -13105,7 +13105,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:32:02Z"
+      "last_scraped_at": "2026-12-03T02:18:18Z"
     },
     "ebaseball-pro-spirit": {
       "slug": "ebaseball-pro-spirit",
@@ -13132,7 +13132,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T18:20:24Z"
+      "last_scraped_at": "2026-12-03T02:17:05Z"
     },
     "dying-light-the-beast-restored-land": {
       "slug": "dying-light-the-beast-restored-land",
@@ -13504,7 +13504,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T17:32:31Z"
+      "last_scraped_at": "2026-12-03T02:14:48Z"
     },
     "ark-survival-of-the-fittest": {
       "slug": "ark-survival-of-the-fittest",
@@ -13617,7 +13617,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T17:35:54Z"
+      "last_scraped_at": "2026-12-03T02:15:33Z"
     },
     "bradley-the-badger": {
       "slug": "bradley-the-badger",
@@ -13670,7 +13670,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T17:37:24Z"
+      "last_scraped_at": "2026-12-03T02:17:10Z"
     },
     "countryballs-conquest": {
       "slug": "countryballs-conquest",
@@ -13701,7 +13701,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T17:38:13Z"
+      "last_scraped_at": "2026-12-03T02:17:28Z"
     },
     "dandara-trials-of-fear-edition": {
       "slug": "dandara-trials-of-fear-edition",
@@ -13724,7 +13724,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T17:38:52Z"
+      "last_scraped_at": "2026-12-03T02:17:34Z"
     },
     "deadlock": {
       "slug": "deadlock",
@@ -13737,7 +13737,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-11-21T17:39:11Z"
+      "last_scraped_at": "2026-12-03T02:13:42Z"
     },
     "dice-people": {
       "slug": "dice-people",
@@ -14766,7 +14766,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-02T23:51:10Z"
+      "last_scraped_at": "2026-12-03T02:15:35Z"
     },
     "eternal-darkness-sanitys-requiem": {
       "slug": "eternal-darkness-sanitys-requiem",
@@ -14816,7 +14816,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-02T23:50:54Z"
+      "last_scraped_at": "2026-12-03T02:15:06Z"
     },
     "celeste": {
       "slug": "celeste",
@@ -14830,7 +14830,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-02T23:51:19Z"
+      "last_scraped_at": "2026-12-03T00:34:53Z"
     },
     "forza-motorsport-2005": {
       "slug": "forza-motorsport-2005",
@@ -14871,7 +14871,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:03Z"
+      "last_scraped_at": "2026-12-03T02:14:26Z"
     },
     "vagrant-story": {
       "slug": "vagrant-story",
@@ -15020,7 +15020,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-02T23:50:59Z"
+      "last_scraped_at": "2026-12-03T02:15:07Z"
     },
     "super-mario-sunshine": {
       "slug": "super-mario-sunshine",
@@ -15484,7 +15484,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-02T23:51:06Z"
+      "last_scraped_at": "2026-12-03T02:15:14Z"
     },
     "klonoa-2-lunateas-veil": {
       "slug": "klonoa-2-lunateas-veil",
@@ -15614,7 +15614,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-02T23:51:25Z"
+      "last_scraped_at": "2026-12-03T02:12:44Z"
     },
     "ninja-gaiden-2004": {
       "slug": "ninja-gaiden-2004",
@@ -15844,7 +15844,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-02T23:51:02Z"
+      "last_scraped_at": "2026-12-03T02:15:10Z"
     },
     "god-of-war-collection": {
       "slug": "god-of-war-collection",
@@ -16052,7 +16052,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-02T23:50:47Z"
+      "last_scraped_at": "2026-12-03T02:14:55Z"
     },
     "animal-well": {
       "slug": "animal-well",
@@ -16093,7 +16093,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T00:14:18Z"
+      "last_scraped_at": "2026-12-03T02:14:39Z"
     },
     "the-sims-2": {
       "slug": "the-sims-2",
@@ -16145,7 +16145,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-02T23:51:05Z"
+      "last_scraped_at": "2026-12-03T02:15:13Z"
     },
     "diablo-iii-ultimate-evil-edition": {
       "slug": "diablo-iii-ultimate-evil-edition",

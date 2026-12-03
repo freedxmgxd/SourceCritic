@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-03T00:13:51Z",
+  "updated_at": "2026-12-03T02:15:49Z",
   "outlets": {
     "but-why-tho": {
       "slug": "but-why-tho",
@@ -5463,7 +5463,9 @@
       "slug": "pc-gamer",
       "name": "PC Gamer",
       "homepage": "https://www.pcgamer.com/",
-      "review_index_urls": [],
+      "review_index_urls": [
+        "https://www.pcgamer.com/sitemap.xml"
+      ],
       "scrape_adapter": "custom:pc-gamer",
       "scale": "0-100",
       "discovered_via": [
@@ -13347,7 +13349,7 @@
     "ign-espana": {
       "slug": "ign-espana",
       "name": "IGN",
-      "homepage": null,
+      "homepage": "https://es.ign.com/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",

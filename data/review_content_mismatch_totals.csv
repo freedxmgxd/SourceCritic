@@ -1,15 +1,15 @@
 outlet_slug,excluded
-ign,215
-eurogamer,211
+ign,233
 gaming-nexus,210
+eurogamer,206
 gamersky,142
 cheat-code-central,117
 ausgamers,103
 inven,91
-pc-gamer,79
 gamescreed,64
 ztgd,64
 games-tm,60
+pc-gamer,58
 gamesradar,56
 game-chronicles,55
 hardcore-gamer,54
@@ -53,7 +53,6 @@ saudi-gamer,22
 screenhub,22
 cd-action,20
 gamer-limit,20
-ign-au,20
 pc-invasion,20
 wham-gaming,20
 checkpoint-gaming,19
@@ -69,6 +68,7 @@ loot-level-chill,18
 ms-xbox-world,18
 yahoo,18
 hobby-consolas,17
+ign-au,17
 psx-brasil,17
 3djuegos,16
 da-gameboyz,16
@@ -514,4 +514,4 @@ wade-d-mcginnis,1
 wolf-s-gaming-blog,1
 xbox-exclusive,1
 xbox-nation-magazine,1
-TOTAL,5183
+TOTAL,5172

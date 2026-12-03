@@ -1,20 +1,15 @@
 {
-  "generated_at": "2026-12-02T23:47:43Z",
+  "generated_at": "2026-12-03T12:54:58Z",
   "totals": {
     "recovered": 0,
-    "archived": 120,
-    "excluded": 144
+    "archived": 0,
+    "excluded": 2
   },
   "outlets": {
-    "gamepro": {
+    "ign": {
       "recovered": 0,
-      "archived": 90,
-      "excluded": 135
-    },
-    "my-gamer": {
-      "recovered": 0,
-      "archived": 30,
-      "excluded": 9
+      "archived": 0,
+      "excluded": 2
     }
   }
 }
