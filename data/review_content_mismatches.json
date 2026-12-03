@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T14:52:49Z",
+  "generated_at": "2026-12-03T19:10:57Z",
   "tolerance": 5.0,
-  "mismatch_count": 5143,
-  "unchecked_count": 14013,
+  "mismatch_count": 5166,
+  "unchecked_count": 14029,
   "totals_per_outlet": {
-    "ign": 236,
+    "ign": 235,
     "gaming-nexus": 210,
-    "eurogamer": 206,
+    "eurogamer": 208,
     "gamersky": 142,
     "cheat-code-central": 117,
     "ausgamers": 103,
@@ -80,6 +80,7 @@
     "eurogamer-poland": 16,
     "game-informer": 16,
     "gameskinny": 16,
+    "nintendo-life": 16,
     "pcgamesn": 16,
     "console-monster": 15,
     "geek-culture-podcast": 15,
@@ -108,6 +109,7 @@
     "pc-aficionado": 12,
     "player-2": 12,
     "press-start": 12,
+    "push-square": 12,
     "quarter-to-three": 12,
     "sector-sk": 12,
     "siliconera": 12,
@@ -215,7 +217,6 @@
     "nintendo-insider": 6,
     "nintendoworldreport": 6,
     "pc-format": 6,
-    "polygon": 6,
     "raider-king": 6,
     "rpg-fan": 6,
     "stwgames-italia": 6,
@@ -11841,6 +11842,17 @@
       "page_title": "Rain World review"
     },
     {
+      "review_id": 56939,
+      "game_slug": "rayman-legends-retold",
+      "game_title": "Rayman Legends Retold",
+      "outlet_slug": "eurogamer",
+      "url": "https://www.eurogamer.net/rayman-legends-retold-review",
+      "our_score": 60.0,
+      "page_score": 50.0,
+      "reason": "score_mismatch",
+      "page_title": "Rayman Legends Retold is the Ubisoft version of a Disney live-action remake, and no, that isn't a compliment"
+    },
+    {
       "review_id": 4355,
       "game_slug": "red-dead-redemption",
       "game_title": "Red Dead Redemption",
@@ -12565,6 +12577,17 @@
       "page_score": 50.0,
       "reason": "score_mismatch",
       "page_title": "Vampyr review - a beautiful premise wasted in this bland action RPG"
+    },
+    {
+      "review_id": 56940,
+      "game_slug": "virtue-and-a-sledgehammer",
+      "game_title": "Virtue and a Sledgehammer",
+      "outlet_slug": "eurogamer",
+      "url": "https://www.eurogamer.net/virtue-and-a-sledgehammer-review",
+      "our_score": 60.0,
+      "page_score": 50.0,
+      "reason": "score_mismatch",
+      "page_title": "Acclaimed narrative game Virtue and a Sledgehammer is proof of how difficult it can be to make a truly great story about trauma"
     },
     {
       "review_id": 42434,
@@ -30692,7 +30715,7 @@
       "our_score": 88.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 53227,
@@ -31077,7 +31100,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 31439,
@@ -31220,7 +31243,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 3397,
@@ -31268,17 +31291,6 @@
     },
     {
       "review_id": 32236,
-      "game_slug": "grand-theft-auto-chinatown-wars",
-      "game_title": "Grand Theft Auto: Chinatown Wars",
-      "outlet_slug": "ign",
-      "url": "https://ds.ign.com/articles/962/962794p1.html",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
-    },
-    {
-      "review_id": 56640,
       "game_slug": "grand-theft-auto-chinatown-wars",
       "game_title": "Grand Theft Auto: Chinatown Wars",
       "outlet_slug": "ign",
@@ -31423,7 +31435,7 @@
     {
       "review_id": 55440,
       "game_slug": "half-life-2-deathmatch",
-      "game_title": "Half-Life 2",
+      "game_title": "Half-Life 2: Deathmatch",
       "outlet_slug": "ign",
       "url": "https://pc.ign.com/articles/566/566202p1.html",
       "our_score": 97.0,
@@ -31506,7 +31518,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 18675,
@@ -31693,7 +31705,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 2807,
@@ -31825,7 +31837,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 35761,
@@ -31891,7 +31903,7 @@
       "our_score": 88.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 52353,
@@ -31913,7 +31925,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 36694,
@@ -32001,7 +32013,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 705,
@@ -32012,7 +32024,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 4275,
@@ -32111,7 +32123,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 4313,
@@ -32166,7 +32178,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 45163,
@@ -32276,7 +32288,7 @@
       "our_score": 69.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 217,
@@ -32287,7 +32299,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 38844,
@@ -32298,7 +32310,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 39227,
@@ -32430,7 +32442,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 5654,
@@ -32441,7 +32453,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 47360,
@@ -32474,7 +32486,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 56925,
@@ -32485,7 +32497,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 237,
@@ -32518,7 +32530,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 56923,
@@ -32529,7 +32541,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 2056,
@@ -32573,7 +32585,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 40327,
@@ -32661,7 +32673,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 615,
@@ -32694,7 +32706,7 @@
       "our_score": 99.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 775,
@@ -32716,7 +32728,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 41075,
@@ -32727,7 +32739,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 3220,
@@ -32749,7 +32761,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 4097,
@@ -32760,7 +32772,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 2726,
@@ -32958,7 +32970,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 6439,
@@ -40661,6 +40673,182 @@
       "page_title": "The Legend of Zelda: Ocarina of Time Switch 2 Review | Nintendo Insider"
     },
     {
+      "review_id": 23531,
+      "game_slug": "apex-legends",
+      "game_title": "Apex Legends",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/switch-eshop/apex_legends",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Apex Legends (Switch) - A Great Game Hamstrung By A Compromised Switch Port"
+    },
+    {
+      "review_id": 23735,
+      "game_slug": "ark-survival-evolved",
+      "game_title": "ARK: Survival Evolved",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/nintendo-switch/ark_survival_evolved",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Ark: Survival Evolved (Switch) - An Ambitious Survival Epic That's Borderline Unplayable On Switch"
+    },
+    {
+      "review_id": 31082,
+      "game_slug": "digimon-world-next-order",
+      "game_title": "Digimon World: Next Order",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/nintendo-switch/digimon-world-next-order",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Digimon World: Next Order (Switch) - A Repetitive, Open-World Grind For Die-Hard Fans Only"
+    },
+    {
+      "review_id": 10480,
+      "game_slug": "disgaea-mayhem",
+      "game_title": "Disgaea Mayhem",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/nintendo-switch-2/disgaea-mayhem",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Disgaea Mayhem (Switch 2) - The Tactical RPG Series Tackles Action To Mixed Results"
+    },
+    {
+      "review_id": 27814,
+      "game_slug": "dragon-ball-sparking-zero",
+      "game_title": "Dragon Ball: Sparking! Zero",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/nintendo-switch-2/dragon-ball-sparking-zero",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Review: DRAGON BALL: Sparking! ZERO (Switch 2) - A Brilliant Brawler With A Colossal Roster"
+    },
+    {
+      "review_id": 33872,
+      "game_slug": "kingdom-hearts-hd-1-5-2-5-remix",
+      "game_title": "Kingdom Hearts HD 1.5 + 2.5 ReMIX",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/switch-eshop/kingdom-hearts-hd-1-5-plus-2-5-remix-cloud-version",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Kingdom Hearts - HD 1.5 + 2.5 ReMix - Cloud Version (Switch) - The Worst Way To Play These Games"
+    },
+    {
+      "review_id": 33987,
+      "game_slug": "kingdom-hearts-hd-2-8-final-chapter-prologue",
+      "game_title": "Kingdom Hearts HD 2.8 Final Chapter Prologue",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/switch-eshop/kingdom-hearts-hd-2-8-final-chapter-prologue-cloud-version",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Kingdom Hearts HD 2.8 Final Chapter Prologue - Cloud Version (Switch) - The Heart's Just Not In It"
+    },
+    {
+      "review_id": 34276,
+      "game_slug": "life-is-strange-double-exposure",
+      "game_title": "Life is Strange: Double Exposure",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/nintendo-switch/life-is-strange-double-exposure",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Life Is Strange: Double Exposure (Switch) - Not Quite Picture Perfect On Switch"
+    },
+    {
+      "review_id": 49193,
+      "game_slug": "lost-ember",
+      "game_title": "Lost Ember",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/switch-eshop/lost_ember",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Lost Ember (Switch) - An Artistic Experience That Fails To Live Up To Its Potential"
+    },
+    {
+      "review_id": 37275,
+      "game_slug": "paladins",
+      "game_title": "Paladins: Champions of the Realm",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/switch-eshop/paladins_-_founders_pack",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Review: Paladins - Founder's Pack (Switch eShop)"
+    },
+    {
+      "review_id": 10375,
+      "game_slug": "r-type-dimensions-iii",
+      "game_title": "R-Type Dimensions III",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/nintendo-switch/r-type-dimensions-iii",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: R-Type Dimensions III (Switch) - A Novel Remaster But A Purist's Nightmare"
+    },
+    {
+      "review_id": 9937,
+      "game_slug": "rugrats-retro-rewind-collection",
+      "game_title": "Rugrats: Retro Rewind Collection",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/switch-eshop/rugrats-retro-rewind-collection",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Rugrats: Retro Rewind Collection (Switch) - A Janky Compilation Carried By Nostalgia"
+    },
+    {
+      "review_id": 38466,
+      "game_slug": "secret-neighbor",
+      "game_title": "Secret Neighbor",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/switch-eshop/secret_neighbor",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Secret Neighbor (Switch) - An Intriguing Premise, But Unbalanced And Tedious"
+    },
+    {
+      "review_id": 14331,
+      "game_slug": "sonic-frontiers",
+      "game_title": "Sonic Frontiers",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/nintendo-switch-2/sonic-frontiers-definitive-edition",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Sonic Frontiers - Definitive Edition (Switch 2) - Fans Deserve Better Than This"
+    },
+    {
+      "review_id": 42289,
+      "game_slug": "warhammer-40-000-rogue-trader",
+      "game_title": "Warhammer 40,000: Rogue Trader",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/nintendo-switch-2/warhammer-40000-rogue-trader",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Warhammer 40,000: Rogue Trader (Switch 2) - A Hard Pass For A Great Game"
+    },
+    {
+      "review_id": 12017,
+      "game_slug": "wild-blue-skies",
+      "game_title": "Wild Blue Skies",
+      "outlet_slug": "nintendo-life",
+      "url": "https://nintendolife.com/reviews/switch-eshop/wild-blue-skies",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Wild Blue Skies (Switch) - An Unoriginal Alternative To Star Fox 64"
+    },
+    {
       "review_id": 52587,
       "game_slug": "resident-evil-4",
       "game_title": "Resident Evil 4 (2023)",
@@ -44731,72 +44919,6 @@
       "page_title": "The Legend of Zelda: Ocarina of Time remake review - hey, listen, it's a 10/10"
     },
     {
-      "review_id": 16706,
-      "game_slug": "dark-souls-iii",
-      "game_title": "Dark Souls III",
-      "outlet_slug": "polygon",
-      "url": "https://polygon.com/2016/4/4/11265022/dark-souls-3-review-from-software-ps4-playstation-4-xbox-one-pc-windows",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Dark Souls 3 review"
-    },
-    {
-      "review_id": 31216,
-      "game_slug": "divinity-original-sin-ii",
-      "game_title": "Divinity: Original Sin II",
-      "outlet_slug": "polygon",
-      "url": "https://polygon.com/2017/9/15/16316126/divinity-original-sin-2-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Divinity: Original Sin 2 review"
-    },
-    {
-      "review_id": 28872,
-      "game_slug": "final-fantasy-xv-windows-edition",
-      "game_title": "Final Fantasy XV",
-      "outlet_slug": "polygon",
-      "url": "https://polygon.com/2016/11/28/13661570/final-fantasy-15-review-xv-ff15-ps4-playstation-4-xbox-one-square-enix",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Final Fantasy 15 review"
-    },
-    {
-      "review_id": 15384,
-      "game_slug": "remember-me-2013",
-      "game_title": "Remember Me (2013)",
-      "outlet_slug": "polygon",
-      "url": "https://polygon.com/game/remember-me/3067",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Remember Me | Polygon.com"
-    },
-    {
-      "review_id": 38589,
-      "game_slug": "sid-meier-s-civilization-vi",
-      "game_title": "Sid Meier's Civilization VI",
-      "outlet_slug": "polygon",
-      "url": "https://polygon.com/2016/10/25/13398612/sid-meiers-civilization-6-review-PC-mac-windows",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Sid Meier's Civilization 6 review"
-    },
-    {
-      "review_id": 18456,
-      "game_slug": "total-war-warhammer-ii",
-      "game_title": "Total War: WARHAMMER II",
-      "outlet_slug": "polygon",
-      "url": "https://polygon.com/2017/9/27/16374900/total-war-warhammer-2-review-pc",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Total War: Warhammer 2 review"
-    },
-    {
       "review_id": 15980,
       "game_slug": "castlevania-lords-of-shadow-mirror-of-fate",
       "game_title": "Castlevania: Lords of Shadow - Mirror of Fate",
@@ -45620,6 +45742,138 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Review: The Prisoning: Fletcher\u2019s Quest (Nintendo Switch)"
+    },
+    {
+      "review_id": 9975,
+      "game_slug": "1348-ex-voto",
+      "game_title": "1348 Ex Voto",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps5/1348-ex-voto",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: 1348 Ex Voto (PS5) - An Intriguing But Disappointing PS5 Console Exclusive"
+    },
+    {
+      "review_id": 10697,
+      "game_slug": "aliens-fireteam-elite-2",
+      "game_title": "Aliens: Fireteam Elite 2",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps5/aliens-fireteam-elite-2",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Aliens: Fireteam Elite 2 (PS5) - A Deeply Disappointing Downgrade of a Sequel"
+    },
+    {
+      "review_id": 1686,
+      "game_slug": "clive-barkers-hellraiser-revival",
+      "game_title": "Clive Barker's Hellraiser: Revival",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps5/hellraiser-revival",
+      "our_score": 50.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Review: Hellraiser: Revival (PS5) - Faithful Adaptation Let Down by Severe Gameplay Woes"
+    },
+    {
+      "review_id": 11088,
+      "game_slug": "dead-or-alive-6-last-round",
+      "game_title": "Dead or Alive 6: Last Round",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps5/dead-or-alive-6-last-round",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Dead or Alive 6: Last Round (PS5) - Dead on Arrival"
+    },
+    {
+      "review_id": 10780,
+      "game_slug": "echoes-of-aincrad",
+      "game_title": "Echoes of Aincrad",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps5/echoes-of-aincrad-sword-art-online",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Echoes of Aincrad: Sword Art Online (PS5) - Squandered Potential at Every Turn"
+    },
+    {
+      "review_id": 47137,
+      "game_slug": "gothic-1-remake",
+      "game_title": "Gothic 1 Remake",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps5/gothic-1-remake",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Gothic 1 Remake (PS5) - Cult Classic Returns, Warts and All"
+    },
+    {
+      "review_id": 33631,
+      "game_slug": "killer-klowns-from-outer-space-the-game",
+      "game_title": "Killer Klowns from Outer Space: The Game",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps5/killer-klowns-from-outer-space-the-game",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Killer Klowns from Outer Space: The Game (PS5) - A Lacking Attempt on a Cult Classic"
+    },
+    {
+      "review_id": 18138,
+      "game_slug": "lost-ember",
+      "game_title": "Lost Ember",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps4/lost_ember",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Lost Ember - This Game About Shifting Between Animals Is a Bit Ruff"
+    },
+    {
+      "review_id": 19321,
+      "game_slug": "one-piece-world-seeker",
+      "game_title": "One Piece: World Seeker",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps4/one_piece_world_seeker",
+      "our_score": 30.0,
+      "page_score": 22.22,
+      "reason": "score_mismatch",
+      "page_title": "Review: One Piece: World Seeker - A Lifeless, Clearly Unfinished Game That Shouldn't Have Been Released"
+    },
+    {
+      "review_id": 49114,
+      "game_slug": "vampire-the-masquerade-bloodlines-2",
+      "game_title": "Vampire: The Masquerade - Bloodlines 2",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps5/vampire-the-masquerade-bloodlines-2",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Vampire: The Masquerade - Bloodlines 2 (PS5) - A Disastrously Paced, Technical Mess of a Sequel"
+    },
+    {
+      "review_id": 42221,
+      "game_slug": "warframe",
+      "game_title": "Warframe",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps4/warframe",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Warframe (PlayStation 4)"
+    },
+    {
+      "review_id": 48498,
+      "game_slug": "we-happy-few",
+      "game_title": "We Happy Few",
+      "outlet_slug": "push-square",
+      "url": "https://pushsquare.com/reviews/ps4/we_happy_few",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: We Happy Few (PS4)"
     },
     {
       "review_id": 43141,
