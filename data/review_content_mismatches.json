@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T19:55:35Z",
+  "generated_at": "2026-12-04T15:41:31Z",
   "tolerance": 5.0,
-  "mismatch_count": 5152,
-  "unchecked_count": 14025,
+  "mismatch_count": 5149,
+  "unchecked_count": 14024,
   "totals_per_outlet": {
     "ign": 236,
     "gaming-nexus": 210,
-    "eurogamer": 194,
+    "eurogamer": 192,
     "gamersky": 142,
     "cheat-code-central": 117,
     "ausgamers": 103,
@@ -174,7 +174,6 @@
     "nme": 8,
     "ppe-pl": 8,
     "sick-critic": 8,
-    "vg247": 8,
     "andrenoob": 7,
     "areajugones": 7,
     "chicas-gamers": 7,
@@ -195,6 +194,7 @@
     "thumb-culture": 7,
     "todojuegos": 7,
     "tom-s-hardware-italia": 7,
+    "vg247": 7,
     "videogamer": 7,
     "viewport": 7,
     "x-one-magazine-uk": 7,
@@ -11787,17 +11787,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 48868,
-      "game_slug": "quantum-break",
-      "game_title": "Quantum Break",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/articles/2016-04-01-quantum-break-review",
-      "our_score": 75.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Quantum Break review"
-    },
-    {
       "review_id": 56939,
       "game_slug": "rayman-legends-retold",
       "game_title": "Rayman Legends Retold",
@@ -12115,17 +12104,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 39791,
-      "game_slug": "stray-gods-the-roleplaying-musical",
-      "game_title": "Stray Gods: The Roleplaying Musical",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/stray-gods-a-roleplaying-musical-review-greek-melodrama-fails-to-reach-lofty-expectations",
-      "our_score": 60.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Stray Gods: A Roleplaying Musical review - Greek melodrama fails to reach lofty expectations"
     },
     {
       "review_id": 39970,
@@ -53882,17 +53860,6 @@
       "page_score": 50.0,
       "reason": "score_mismatch",
       "page_title": "Metal Gear Solid Master Collection (Vol 1) review: A soft collection of solid games"
-    },
-    {
-      "review_id": 51156,
-      "game_slug": "steelrising",
-      "game_title": "Steelrising",
-      "outlet_slug": "vg247",
-      "url": "https://vg247.com/steelrising-review",
-      "our_score": 60.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "Steel Rising review \u2014 A ballet of French steampunk and Souls that\u2019s more tedious than tour de force"
     },
     {
       "review_id": 21987,

@@ -1023,7 +1023,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 37719,plants-vs-zombies-garden-warfare-2-deluxe-edition,Plants vs Zombies: Garden Warfare 2,eurogamer,https://eurogamer.it/articles/2016-02-18-plants-vs-zombies-garden-warfare-2-recensione,80.0,,game_mismatch,Eurogamer.net
 4383,portal-2,Portal 2,eurogamer,https://eurogamer.it/articles/2011-04-19-portal-2-recensione,100.0,,game_mismatch,Eurogamer.net
 17460,quantum-break,Quantum Break,eurogamer,https://eurogamer.it/articles/2016-04-01-quantum-break-recensione,80.0,,game_mismatch,Eurogamer.net
-48868,quantum-break,Quantum Break,eurogamer,https://eurogamer.net/articles/2016-04-01-quantum-break-review,75.0,50.0,score_mismatch,Quantum Break review
 56939,rayman-legends-retold,Rayman Legends Retold,eurogamer,https://www.eurogamer.net/rayman-legends-retold-review,60.0,50.0,score_mismatch,"Rayman Legends Retold is the Ubisoft version of a Disney live-action remake, and no, that isn't a compliment"
 4355,red-dead-redemption,Red Dead Redemption,eurogamer,https://eurogamer.it/articles/red-dead-redemption-recensione,90.0,,game_mismatch,Eurogamer.net
 5894,resident-evil-code-veronica,Resident Evil Code: Veronica,eurogamer,https://www.eurogamer.net/resident-evil-code-veronica-review,90.0,60.0,score_mismatch,Resident Evil: Code Veronica HD review
@@ -1053,7 +1052,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 21364,steelrising,Steelrising,eurogamer,https://eurogamer.it/steelrising-recensione,70.0,,game_mismatch,Eurogamer.net
 15865,stellaris,Stellaris,eurogamer,https://eurogamer.it/articles/2016-05-09-stellaris-recensione,80.0,,game_mismatch,Eurogamer.net
 21962,stranger-of-paradise-final-fantasy-origin,Stranger of Paradise: Final Fantasy Origin,eurogamer,https://eurogamer.it/articles/stranger-of-paradise-final-fantasy-origin-recensione,70.0,,game_mismatch,Eurogamer.net
-39791,stray-gods-the-roleplaying-musical,Stray Gods: The Roleplaying Musical,eurogamer,https://eurogamer.net/stray-gods-a-roleplaying-musical-review-greek-melodrama-fails-to-reach-lofty-expectations,60.0,50.0,score_mismatch,Stray Gods: A Roleplaying Musical review - Greek melodrama fails to reach lofty expectations
 39970,super-mario-3d-world,Super Mario 3D World,eurogamer,https://eurogamer.it/articles/2013-11-19-super-mario-3d-world-review-recensione_5,90.0,,game_mismatch,Eurogamer.net
 268,super-mario-galaxy-2,Super Mario Galaxy 2,eurogamer,https://eurogamer.it/articles/super-mario-galaxy-2-recensione,100.0,,game_mismatch,Eurogamer.net
 2096,super-mario-odyssey,Super Mario Odyssey,eurogamer,https://eurogamer.it/articles/2017-10-26-super-mario-odyssey-recensione,90.0,,game_mismatch,Eurogamer.net
@@ -4850,7 +4848,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 13996,crimson-desert,Crimson Desert,vg247,https://vg247.com/crimson-desert-review,60.0,50.0,score_mismatch,Crimson Desert Review: Story Buried in the Sandbox
 26327,death-stranding,Death Stranding,vg247,https://vg247.com/2019/11/01/death-stranding-review,60.0,50.0,score_mismatch,"Death Stranding review - interesting, incredibly pretty, and kind of dull"
 35227,metal-gear-solid-master-collection-vol-1-bonus-content,Metal Gear Solid: Master Collection Vol. 1,vg247,https://vg247.com/metal-gear-solid-master-collection-vol-1-review,60.0,50.0,score_mismatch,Metal Gear Solid Master Collection (Vol 1) review: A soft collection of solid games
-51156,steelrising,Steelrising,vg247,https://vg247.com/steelrising-review,60.0,50.0,score_mismatch,Steel Rising review — A ballet of French steampunk and Souls that’s more tedious than tour de force
 21987,stranger-of-paradise-final-fantasy-origin,Stranger of Paradise: Final Fantasy Origin,vg247,https://vg247.com/stranger-of-paradise-final-fantasy-origin-review,60.0,50.0,score_mismatch,Stranger of Paradise: Final Fantasy Origin review – One of the best 3/5 games I’ve played in years
 21545,tiny-tinas-wonderlands,Tiny Tina's Wonderlands,vg247,https://vg247.com/tiny-tinas-wonderland-review,60.0,50.0,score_mismatch,Tiny Tina's Wonderlands review – Borderlands gets a magic makeover
 1482,castlevania-belmonts-curse,Castlevania: Belmont's Curse,vgames,https://vgames.co.il/article/32811.html,85.0,,game_mismatch,ביקורת: Castlevania: Belmont’s Curse - החזרה הגדולה
