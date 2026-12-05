@@ -2743,6 +2743,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 54603,dead-by-daylight,Dead by Daylight,ign,https://es.ign.com/dead-by-daylight-xbox-one/120268/review/dead-by-daylight-analisis-multiplataforma,60.0,90.0,score_mismatch,Dead by Daylight. Análisis multiplataforma
 26286,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding/157191/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
 54610,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding-ps4/157191/review/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
+26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,68.0,score_mismatch,Death Stranding Review - IGN
 26849,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-1/124789/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 54631,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-pc/124789/review/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 4828,devil-may-cry,Devil May Cry,ign,https://ps2.ign.com/reviews/15620.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2781,6 +2782,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 3866,gran-turismo-3-a-spec,Gran Turismo 3: A-Spec,ign,https://ps2.ign.com/reviews/13846.html,98.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 32214,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962778p1.html,95.0,,game_mismatch,IGN Brasil
 32236,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,IGN Brasil
+56640,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 3466,grand-theft-auto-double-pack,Grand Theft Auto Double Pack,ign,https://xbox.ign.com/articles/457/457994p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 1980,grand-theft-auto-iii,Grand Theft Auto III,ign,https://ps2.ign.com/reviews/15548.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 323,grand-theft-auto-iv,Grand Theft Auto IV,ign,https://xbox360.ign.com/articles/869/869381p1.html,100.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"

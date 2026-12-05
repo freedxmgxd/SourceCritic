@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T15:35:47Z",
+  "updated_at": "2026-12-05T16:34:37Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -40461,7 +40461,7 @@
       "platforms": [
         "pc-microsoft-windows"
       ],
-      "hypes": 5
+      "hypes": 6
     },
     "mermaids-are-seafood": {
       "slug": "mermaids-are-seafood",
@@ -41035,7 +41035,7 @@
         "ps5",
         "xbox-series-x-s"
       ],
-      "hypes": 22
+      "hypes": 23
     },
     "giri-jump-star-rush": {
       "slug": "giri-jump-star-rush",
@@ -45640,7 +45640,7 @@
       "platforms": [
         "pc-microsoft-windows"
       ],
-      "hypes": 4
+      "hypes": 5
     },
     "nexus-eternal-ruin": {
       "slug": "nexus-eternal-ruin",
@@ -73283,7 +73283,7 @@
       "platforms": [
         "pc-microsoft-windows"
       ],
-      "hypes": 1
+      "hypes": 2
     },
     "earn-your-legacy": {
       "slug": "earn-your-legacy",
@@ -74184,7 +74184,7 @@
       "platforms": [
         "pc-microsoft-windows"
       ],
-      "hypes": 3
+      "hypes": 4
     },
     "to-kill-a-god": {
       "slug": "to-kill-a-god",
@@ -75839,7 +75839,7 @@
       "platforms": [
         "pc-microsoft-windows"
       ],
-      "hypes": 10
+      "hypes": 11
     },
     "blade-of-mercy-bloody-countess": {
       "slug": "blade-of-mercy-bloody-countess",
@@ -82670,7 +82670,7 @@
       "platforms": [
         "pc-microsoft-windows"
       ],
-      "hypes": 0
+      "hypes": 1
     },
     "clinical-memory": {
       "slug": "clinical-memory",
@@ -89643,6 +89643,896 @@
       "igdb_id": 432768,
       "released_on": "2027-01-01",
       "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "splashchaos": {
+      "slug": "splashchaos",
+      "title": "SplashChaos",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 431278,
+      "released_on": "2026-11-24",
+      "platforms": [
+        "web-browser"
+      ],
+      "hypes": 0
+    },
+    "nibs-signal": {
+      "slug": "nibs-signal",
+      "title": "Nib's Signal",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 421304,
+      "released_on": "2026-11-25",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "deadshift": {
+      "slug": "deadshift",
+      "title": "Deadshift",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433015,
+      "released_on": "2026-11-25",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "candy-diggers": {
+      "slug": "candy-diggers",
+      "title": "Candy Diggers",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433040,
+      "released_on": "2026-11-25",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "rare-on-the-line": {
+      "slug": "rare-on-the-line",
+      "title": "Rare on the Line",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433043,
+      "released_on": "2026-11-25",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "digging-deep-2": {
+      "slug": "digging-deep-2",
+      "title": "Digging Deep 2",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433065,
+      "released_on": "2026-11-26",
+      "platforms": [
+        "android"
+      ],
+      "hypes": 0
+    },
+    "paid-parking-simulator": {
+      "slug": "paid-parking-simulator",
+      "title": "Paid Parking Simulator",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433126,
+      "released_on": "2026-11-26",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "sort-it-together": {
+      "slug": "sort-it-together",
+      "title": "Sort It Together",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 431781,
+      "released_on": "2026-11-27",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "kawaii-kaiju-beam": {
+      "slug": "kawaii-kaiju-beam",
+      "title": "Kawaii Kaiju: Beam!",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433127,
+      "released_on": "2026-11-28",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "cronalis": {
+      "slug": "cronalis",
+      "title": "Cronalis",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 432541,
+      "released_on": "2026-11-30",
+      "platforms": [
+        "web-browser"
+      ],
+      "hypes": 0
+    },
+    "nothing-to-see-here": {
+      "slug": "nothing-to-see-here",
+      "title": "Nothing to See Here",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 432159,
+      "released_on": "2026-11-30",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "funkspiel-kronhafen": {
+      "slug": "funkspiel-kronhafen",
+      "title": "Funkspiel Kronhafen",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 431818,
+      "released_on": "2026-12-01",
+      "platforms": [
+        "web-browser"
+      ],
+      "hypes": 0
+    },
+    "cashcities": {
+      "slug": "cashcities",
+      "title": "CashCities",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 432937,
+      "released_on": "2026-12-01",
+      "platforms": [
+        "web-browser"
+      ],
+      "hypes": 0
+    },
+    "wordeen": {
+      "slug": "wordeen",
+      "title": "Wordeen",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433050,
+      "released_on": "2026-12-01",
+      "platforms": [
+        "ios"
+      ],
+      "hypes": 0
+    },
+    "tidy-bakery": {
+      "slug": "tidy-bakery",
+      "title": "Tidy Bakery",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 427162,
+      "released_on": "2026-12-01",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "a-knights-fury-the-vaults-of-venom": {
+      "slug": "a-knights-fury-the-vaults-of-venom",
+      "title": "A Knight's Fury: The Vaults of Venom",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433167,
+      "released_on": "2026-12-01",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "phantom-gear": {
+      "slug": "phantom-gear",
+      "title": "Phantom Gear",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 141108,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "virus-infinite": {
+      "slug": "virus-infinite",
+      "title": "Virus Infinite",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 252591,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "mecharise": {
+      "slug": "mecharise",
+      "title": "Mecharise",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 297140,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "the-time-game": {
+      "slug": "the-time-game",
+      "title": "The Time Game",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 310054,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "pc-microsoft-windows",
+        "linux",
+        "mac"
+      ],
+      "hypes": 0
+    },
+    "survie-apocalyptique-europe-2100": {
+      "slug": "survie-apocalyptique-europe-2100",
+      "title": "Survie Apocalyptique: Europe 2100",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433076,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "web-browser"
+      ],
+      "hypes": 0
+    },
+    "hollow-galley": {
+      "slug": "hollow-galley",
+      "title": "Hollow Galley",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433090,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "walkers": {
+      "slug": "walkers",
+      "title": "Walkers",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 421153,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "perfect-ninja-painter-4": {
+      "slug": "perfect-ninja-painter-4",
+      "title": "Perfect Ninja Painter 4",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 402059,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "pc-microsoft-windows",
+        "mac"
+      ],
+      "hypes": 0
+    },
+    "night-hunter": {
+      "slug": "night-hunter",
+      "title": "Night Hunter",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 173380,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "mac"
+      ],
+      "hypes": 1
+    },
+    "no-card-feelings": {
+      "slug": "no-card-feelings",
+      "title": "No Card Feelings",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433044,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "quasar": {
+      "slug": "quasar",
+      "title": "Quasar",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 95489,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "pc-microsoft-windows",
+        "linux",
+        "mac"
+      ],
+      "hypes": 0
+    },
+    "final-fist": {
+      "slug": "final-fist",
+      "title": "Final Fist",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 416235,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "paranormal-research-society": {
+      "slug": "paranormal-research-society",
+      "title": "Paranormal Research Society",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 391870,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "inside-the-shadows": {
+      "slug": "inside-the-shadows",
+      "title": "Inside the Shadows",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 408319,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "underburrow": {
+      "slug": "underburrow",
+      "title": "Underburrow",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 432847,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "web-browser"
+      ],
+      "hypes": 0
+    },
+    "arcadeous": {
+      "slug": "arcadeous",
+      "title": "Arcadeous",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433129,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "rogoz-fishing": {
+      "slug": "rogoz-fishing",
+      "title": "Rogoz Fishing",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433166,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "batya-in-the-building-10-years-later": {
+      "slug": "batya-in-the-building-10-years-later",
+      "title": "Batya in the Building: 10 Years Later",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433195,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "ps4"
+      ],
+      "hypes": 0
+    },
+    "newbie-dentist-simulator": {
+      "slug": "newbie-dentist-simulator",
+      "title": "Newbie Dentist Simulator",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433056,
+      "released_on": "2026-12-05",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "abyssal-lapidary": {
+      "slug": "abyssal-lapidary",
+      "title": "Abyssal Lapidary",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 411093,
+      "released_on": "2026-12-10",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 1
+    },
+    "star-archive-tidying-up-is-a-kind-of-magic": {
+      "slug": "star-archive-tidying-up-is-a-kind-of-magic",
+      "title": "Star Archive: Tidying Up Is a Kind of Magic",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433180,
+      "released_on": "2026-12-10",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "lambda-neros-r": {
+      "slug": "lambda-neros-r",
+      "title": "Lambda Neros R",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 412767,
+      "released_on": "2026-12-11",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "project-sena": {
+      "slug": "project-sena",
+      "title": "Project Sena",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433154,
+      "released_on": "2026-12-12",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "kins": {
+      "slug": "kins",
+      "title": "Kins",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433108,
+      "released_on": "2026-12-15",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "space-cat-forever": {
+      "slug": "space-cat-forever",
+      "title": "Space Cat Forever",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433142,
+      "released_on": "2026-12-18",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "minibot-world": {
+      "slug": "minibot-world",
+      "title": "Minibot World",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 419215,
+      "released_on": "2026-12-31",
+      "platforms": [
+        "web-browser"
+      ],
+      "hypes": 0
+    },
+    "fish-fish-pop": {
+      "slug": "fish-fish-pop",
+      "title": "Fish Fish Pop",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433042,
+      "released_on": "2026-12-31",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "lsd-revamped": {
+      "slug": "lsd-revamped",
+      "title": "LSD: Revamped",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 25031,
+      "released_on": "2026-12-31",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "bear-wars": {
+      "slug": "bear-wars",
+      "title": "Bear Wars",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 433062,
+      "released_on": "2026-12-31",
+      "platforms": [
+        "web-browser"
+      ],
+      "hypes": 0
+    },
+    "the-wonderland-killings": {
+      "slug": "the-wonderland-killings",
+      "title": "The Wonderland Killings",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 425688,
+      "released_on": "2026-12-31",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "puzzleso": {
+      "slug": "puzzleso",
+      "title": "PuzzlesO",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 425837,
+      "released_on": "2026-12-31",
+      "platforms": [
+        "web-browser"
+      ],
+      "hypes": 0
+    },
+    "overtime-nightmare": {
+      "slug": "overtime-nightmare",
+      "title": "Overtime! Nightmare",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 433026,
+      "released_on": "2027-01-01",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "big-giant-skateboard": {
+      "slug": "big-giant-skateboard",
+      "title": "Big Giant Skateboard",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 432696,
+      "released_on": "2027-01-01",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "sweep-together": {
+      "slug": "sweep-together",
+      "title": "Sweep Together",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 432329,
+      "released_on": "2027-01-01",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "jetpack-mosaic": {
+      "slug": "jetpack-mosaic",
+      "title": "Jetpack Mosaic",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 433208,
+      "released_on": "2027-01-01",
+      "platforms": [
+        "pc-microsoft-windows"
+      ],
+      "hypes": 0
+    },
+    "cascabel": {
+      "slug": "cascabel",
+      "title": "Cascabel",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 423260,
+      "released_on": "2027-01-02",
+      "platforms": [
+        "web-browser",
         "pc-microsoft-windows"
       ],
       "hypes": 0

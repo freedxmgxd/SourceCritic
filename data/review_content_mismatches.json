@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-04T15:41:31Z",
+  "generated_at": "2026-12-05T16:40:20Z",
   "tolerance": 5.0,
-  "mismatch_count": 5149,
+  "mismatch_count": 5151,
   "unchecked_count": 14024,
   "totals_per_outlet": {
-    "ign": 236,
+    "ign": 238,
     "gaming-nexus": 210,
     "eurogamer": 192,
     "gamersky": 142,
@@ -30707,6 +30707,17 @@
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
     },
     {
+      "review_id": 26253,
+      "game_slug": "death-stranding",
+      "game_title": "Death Stranding",
+      "outlet_slug": "ign",
+      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
+      "our_score": 95.0,
+      "page_score": 68.0,
+      "reason": "score_mismatch",
+      "page_title": "Death Stranding Review - IGN"
+    },
+    {
       "review_id": 26849,
       "game_slug": "destiny-2",
       "game_title": "Destiny 2",
@@ -31123,6 +31134,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "IGN Brasil"
+    },
+    {
+      "review_id": 56640,
+      "game_slug": "grand-theft-auto-chinatown-wars",
+      "game_title": "Grand Theft Auto: Chinatown Wars",
+      "outlet_slug": "ign",
+      "url": "https://ds.ign.com/articles/962/962794p1.html",
+      "our_score": 92.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 3466,
