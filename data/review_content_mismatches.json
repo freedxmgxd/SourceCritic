@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-06T17:42:41Z",
+  "generated_at": "2026-12-07T19:17:37Z",
   "tolerance": 5.0,
-  "mismatch_count": 5151,
-  "unchecked_count": 14019,
+  "mismatch_count": 5155,
+  "unchecked_count": 14025,
   "totals_per_outlet": {
-    "ign": 238,
+    "ign": 237,
     "gaming-nexus": 210,
-    "eurogamer": 192,
+    "eurogamer": 197,
     "gamersky": 142,
     "cheat-code-central": 117,
     "ausgamers": 103,
@@ -12106,6 +12106,17 @@
       "page_title": "Eurogamer.net"
     },
     {
+      "review_id": 39791,
+      "game_slug": "stray-gods-the-roleplaying-musical",
+      "game_title": "Stray Gods: The Roleplaying Musical",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.net/stray-gods-a-roleplaying-musical-review-greek-melodrama-fails-to-reach-lofty-expectations",
+      "our_score": 60.0,
+      "page_score": 50.0,
+      "reason": "score_mismatch",
+      "page_title": "Stray Gods: A Roleplaying Musical review - Greek melodrama fails to reach lofty expectations"
+    },
+    {
       "review_id": 39970,
       "game_slug": "super-mario-3d-world",
       "game_title": "Super Mario 3D World",
@@ -12271,6 +12282,28 @@
       "page_title": "Eurogamer.net"
     },
     {
+      "review_id": 41205,
+      "game_slug": "the-thaumaturge",
+      "game_title": "The Thaumaturge",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.de/the-thaumaturge-im-test-ein-polnisches-persona-mit-charme-und-herz",
+      "our_score": 60.0,
+      "page_score": 50.0,
+      "reason": "score_mismatch",
+      "page_title": "The Thaumaturge im Test: Ein polnisches Persona mit Charme und Herz"
+    },
+    {
+      "review_id": 41206,
+      "game_slug": "the-thaumaturge",
+      "game_title": "The Thaumaturge",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.net/the-thaumaturge-review-a-refreshingly-different-polish-rpg",
+      "our_score": 60.0,
+      "page_score": 50.0,
+      "reason": "score_mismatch",
+      "page_title": "The Thaumaturge review - a refreshingly different Polish RPG"
+    },
+    {
       "review_id": 47247,
       "game_slug": "the-witcher-3-wild-hunt",
       "game_title": "The Witcher 3: Wild Hunt",
@@ -12280,6 +12313,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
+    },
+    {
+      "review_id": 41288,
+      "game_slug": "thick-as-thieves",
+      "game_title": "Thick as Thieves",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.de/thick-as-thieves-test",
+      "our_score": 40.0,
+      "page_score": 25.0,
+      "reason": "score_mismatch",
+      "page_title": "Thick as Thieves im Test: Warren Spectors Stealth-Hoffnung ist eine herbe Entt\u00e4uschung"
     },
     {
       "review_id": 21497,
@@ -12489,6 +12533,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
+    },
+    {
+      "review_id": 42614,
+      "game_slug": "world-soccer-winning-eleven-7-international",
+      "game_title": "World Soccer Winning Eleven 7 International",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.net/article.php?article_id=55024",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Winning Eleven 7 International"
     },
     {
       "review_id": 15742,
@@ -30705,17 +30760,6 @@
       "page_score": 68.0,
       "reason": "score_mismatch",
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
-    },
-    {
-      "review_id": 26253,
-      "game_slug": "death-stranding",
-      "game_title": "Death Stranding",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
-      "our_score": 95.0,
-      "page_score": 68.0,
-      "reason": "score_mismatch",
-      "page_title": "Death Stranding Review - IGN"
     },
     {
       "review_id": 26849,

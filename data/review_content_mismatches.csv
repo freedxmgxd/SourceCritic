@@ -1052,6 +1052,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 21364,steelrising,Steelrising,eurogamer,https://eurogamer.it/steelrising-recensione,70.0,,game_mismatch,Eurogamer.net
 15865,stellaris,Stellaris,eurogamer,https://eurogamer.it/articles/2016-05-09-stellaris-recensione,80.0,,game_mismatch,Eurogamer.net
 21962,stranger-of-paradise-final-fantasy-origin,Stranger of Paradise: Final Fantasy Origin,eurogamer,https://eurogamer.it/articles/stranger-of-paradise-final-fantasy-origin-recensione,70.0,,game_mismatch,Eurogamer.net
+39791,stray-gods-the-roleplaying-musical,Stray Gods: The Roleplaying Musical,eurogamer,https://eurogamer.net/stray-gods-a-roleplaying-musical-review-greek-melodrama-fails-to-reach-lofty-expectations,60.0,50.0,score_mismatch,Stray Gods: A Roleplaying Musical review - Greek melodrama fails to reach lofty expectations
 39970,super-mario-3d-world,Super Mario 3D World,eurogamer,https://eurogamer.it/articles/2013-11-19-super-mario-3d-world-review-recensione_5,90.0,,game_mismatch,Eurogamer.net
 268,super-mario-galaxy-2,Super Mario Galaxy 2,eurogamer,https://eurogamer.it/articles/super-mario-galaxy-2-recensione,100.0,,game_mismatch,Eurogamer.net
 2096,super-mario-odyssey,Super Mario Odyssey,eurogamer,https://eurogamer.it/articles/2017-10-26-super-mario-odyssey-recensione,90.0,,game_mismatch,Eurogamer.net
@@ -1067,7 +1068,10 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 4968,the-legend-of-zelda-ocarina-of-time-3d,The Legend of Zelda: Ocarina of Time 3D,eurogamer,https://eurogamer.it/articles/2011-06-17-the-legend-of-zelda-ocarina-of-time-3ds-recensione,100.0,,game_mismatch,Eurogamer.net
 41087,the-legend-of-zelda-skyward-sword,The Legend of Zelda: Skyward Sword,eurogamer,https://eurogamer.it/articles/2011-11-18-the-legend-of-zelda-skyward-sword-recensione,100.0,,game_mismatch,Eurogamer.net
 18361,the-red-strings-club,The Red Strings Club,eurogamer,https://eurogamer.it/articles/2018-02-12-the-red-strings-club-recensione,90.0,,game_mismatch,Eurogamer.net
+41205,the-thaumaturge,The Thaumaturge,eurogamer,https://eurogamer.de/the-thaumaturge-im-test-ein-polnisches-persona-mit-charme-und-herz,60.0,50.0,score_mismatch,The Thaumaturge im Test: Ein polnisches Persona mit Charme und Herz
+41206,the-thaumaturge,The Thaumaturge,eurogamer,https://eurogamer.net/the-thaumaturge-review-a-refreshingly-different-polish-rpg,60.0,50.0,score_mismatch,The Thaumaturge review - a refreshingly different Polish RPG
 47247,the-witcher-3-wild-hunt,The Witcher 3: Wild Hunt,eurogamer,https://eurogamer.it/articles/2015-05-12-the-witcher-3-wild-hunt-finalmente-recensione,90.0,,game_mismatch,Eurogamer.net
+41288,thick-as-thieves,Thick as Thieves,eurogamer,https://eurogamer.de/thick-as-thieves-test,40.0,25.0,score_mismatch,Thick as Thieves im Test: Warren Spectors Stealth-Hoffnung ist eine herbe Enttäuschung
 21497,tiny-tinas-wonderlands,Tiny Tina's Wonderlands,eurogamer,https://eurogamer.it/articles/tiny-tina-wonderlands-recensione,80.0,,game_mismatch,Eurogamer.net
 41455,tom-clancy-s-the-division-2,Tom Clancy's The Division 2,eurogamer,https://eurogamer.it/articles/2019-03-14-the-division-2-recensione,90.0,,game_mismatch,Eurogamer.net
 17303,tom-clancys-ghost-recon-wildlands,Tom Clancy's Ghost Recon: Wildlands,eurogamer,https://eurogamer.it/articles/2017-03-07-ghost-recon-wildlands-recensione,80.0,,game_mismatch,Eurogamer.net
@@ -1087,6 +1091,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 17171,watch-dogs-2,Watch Dogs 2,eurogamer,https://eurogamer.it/articles/2016-11-14-watch-dogs-2-recensione,80.0,,game_mismatch,Eurogamer.net
 16152,we-happy-few,We Happy Few,eurogamer,https://eurogamer.it/articles/2018-08-10-we-happy-few-recensione,70.0,,game_mismatch,Eurogamer.net
 21884,we-were-here-forever,We Were Here Forever,eurogamer,https://eurogamer.it/we-were-here-forever-recensione,70.0,,game_mismatch,Eurogamer.net
+42614,world-soccer-winning-eleven-7-international,World Soccer Winning Eleven 7 International,eurogamer,https://eurogamer.net/article.php?article_id=55024,90.0,,game_mismatch,Winning Eleven 7 International
 15742,xcom-2,XCOM 2,eurogamer,https://eurogamer.it/articles/2016-02-01-xcom-2-recensione,90.0,,game_mismatch,Eurogamer.net
 15127,xcom-enemy-unknown,XCOM: Enemy Unknown,eurogamer,https://eurogamer.it/articles/2012-10-08-videogiochi-xcom-enemy-unknown-review-recensione,80.0,,game_mismatch,Eurogamer.net
 47400,xenoblade-chronicles-2,Xenoblade Chronicles 2,eurogamer,https://eurogamer.it/articles/2017-11-30-xenoblade-chronicles-2-recensione,90.0,,game_mismatch,Eurogamer.net
@@ -2743,7 +2748,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 54603,dead-by-daylight,Dead by Daylight,ign,https://es.ign.com/dead-by-daylight-xbox-one/120268/review/dead-by-daylight-analisis-multiplataforma,60.0,90.0,score_mismatch,Dead by Daylight. Análisis multiplataforma
 26286,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding/157191/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
 54610,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding-ps4/157191/review/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
-26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,68.0,score_mismatch,Death Stranding Review - IGN
 26849,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-1/124789/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 54631,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-pc/124789/review/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 4828,devil-may-cry,Devil May Cry,ign,https://ps2.ign.com/reviews/15620.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
