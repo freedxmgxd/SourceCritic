@@ -996,27 +996,33 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 .port-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 .port-filter button {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
   border-radius: 999px;
-  padding: 4px 10px 4px 12px;
+  padding: 3px 10px;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   cursor: pointer;
 }
+.port-filter button:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
 .port-filter .port-score {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  font-size: 0.95rem;
   color: var(--accent);
 }
 .port-filter button[aria-pressed="true"] {
@@ -1029,18 +1035,44 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   color: var(--muted);
   font-size: 0.92rem;
 }
-.ports { margin: 8px 0 20px; }
-.port-card {
+.ports {
+  margin: 8px 0 22px;
+}
+.ports .port-card {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  align-items: baseline;
+  align-items: center;
+  gap: 12px;
   border-top: 1px solid var(--line);
   padding: 10px 0;
 }
-.port-card h3 { margin: 0; font-size: 1rem; }
-.port-card p { margin: 0; }
-.port-card .port-score { margin-left: auto; font-weight: 700; }
+.ports .port-card:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.port-card .port-copy {
+  min-width: 0;
+  flex: 1;
+}
+.port-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.port-card .port-meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.port-card .port-score {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.port-card .score-pending {
+  color: var(--muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
 
 .filter-reset {
   appearance: none;
@@ -2762,7 +2794,7 @@ fn port_stat(
     tagged: &[(&ReviewView, Vec<String>)],
     mu_global: f64,
     port: Option<&str>,
-) -> (Option<i64>, usize) {
+) -> (Option<f64>, usize) {
     let mut sum = 0.0;
     let mut n = 0usize;
     for (review, keys) in tagged {
@@ -2780,15 +2812,15 @@ fn port_stat(
     if n == 0 {
         (None, 0)
     } else {
-        (Some((sum / n as f64).round() as i64), n)
+        (Some(sum / n as f64), n)
     }
 }
 
-fn port_score_html(score: Option<i64>, count: usize) -> String {
+fn port_score_html(score: Option<f64>, count: usize) -> String {
     let Some(score) = score else {
         return "<span class=\"score-pending\">No score yet</span>".to_string();
     };
-    let figure = score_figure(score as f64, "score score-compact", "");
+    let figure = score_figure(score, "score score-compact", "");
     if count > 0 && count < 10 {
         format!("{figure}{}", early_badge(count as i64, false))
     } else {
@@ -2796,15 +2828,24 @@ fn port_score_html(score: Option<i64>, count: usize) -> String {
     }
 }
 
-fn port_score_plain(score: Option<i64>, count: usize) -> String {
+fn port_chip_score(score: Option<f64>) -> String {
     match score {
-        None => "No score yet".to_string(),
-        Some(score) if count > 0 && count < 10 => format!("{score}, provisional score"),
-        Some(score) => score.to_string(),
+        Some(value) => score_figure(value, "score score-compact score-meta-num", ""),
+        None => "<span class=\"score-pending\">—</span>".to_string(),
     }
 }
 
-fn port_chip(key: &str, label: &str, score: Option<i64>, count: usize, pressed: bool) -> String {
+fn port_score_plain(score: Option<f64>, count: usize) -> String {
+    match score {
+        None => "No score yet".to_string(),
+        Some(score) if count > 0 && count < 10 => {
+            format!("{}, provisional score", fmt_score(score))
+        }
+        Some(score) => fmt_score(score),
+    }
+}
+
+fn port_chip(key: &str, label: &str, score: Option<f64>, count: usize, pressed: bool) -> String {
     let plain = port_score_plain(score, count);
     format!(
         "<button type=\"button\" data-port=\"{key}\" data-count=\"{count}\" aria-pressed=\"{pressed}\" aria-label=\"{label}, score {plain}\">\
@@ -2815,7 +2856,7 @@ fn port_chip(key: &str, label: &str, score: Option<i64>, count: usize, pressed: 
         label = esc(label),
         plain = esc(&plain),
         count = count,
-        score_html = port_score_html(score, count),
+        score_html = port_chip_score(score),
         pressed = if pressed { "true" } else { "false" },
     )
 }
@@ -2836,25 +2877,26 @@ fn ports_section(game: &GameView, tagged: &[(&ReviewView, Vec<String>)]) -> Stri
     for key in ports {
         let (score, count) = port_stat(tagged, game.mu_global, Some(&key));
         let label = platform_label(&key);
-        let date = port_release_date(game, &key)
-            .map(|date| format!("<p class=\"muted\">Released {}</p>", esc(&date)))
-            .unwrap_or_default();
-        let reviews = if count == 1 {
+        let mut meta = if count == 1 {
             "1 review".to_string()
         } else {
             format!("{count} reviews")
         };
+        if let Some(date) = port_release_date(game, &key) {
+            meta.push_str(" · Released ");
+            meta.push_str(&date);
+        }
         html.push_str(&format!(
             "<article class=\"port-card\" data-port=\"{key}\">\
-               <h3>{label}</h3>\
-               {date}\
-               <p class=\"port-count\">{reviews}</p>\
-               <p class=\"port-score\">{score}</p>\
+               <div class=\"port-copy\">\
+                 <h3>{label}</h3>\
+                 <p class=\"port-meta\">{meta}</p>\
+               </div>\
+               <div class=\"port-score\">{score}</div>\
              </article>",
             key = esc(&key),
             label = esc(&label),
-            date = date,
-            reviews = esc(&reviews),
+            meta = esc(&meta),
             score = port_score_html(score, count),
         ));
     }
@@ -4519,11 +4561,10 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         reviews.push_str(
             "<div class=\"port-filter\" id=\"port-filter\" role=\"group\" aria-label=\"Filter by platform\">",
         );
-        let all_score = score.map(|value| value.round() as i64);
-        reviews.push_str(&port_chip("all", "All", all_score, scored, true));
+        reviews.push_str(&port_chip("all", "All", score, scored, true));
         for key in &catalog_ports {
-            let (score, count) = port_stat(&tagged, game.mu_global, Some(key));
-            reviews.push_str(&port_chip(key, &platform_label(key), score, count, false));
+            let (port_score, count) = port_stat(&tagged, game.mu_global, Some(key));
+            reviews.push_str(&port_chip(key, &platform_label(key), port_score, count, false));
         }
         reviews.push_str("</div>");
         reviews.push_str("<p class=\"port-filter-meta\" id=\"port-filter-meta\"></p>");
@@ -7955,10 +7996,10 @@ mod tests {
         assert!(shared.contains("data-platforms=\"pc ps5\""), "{shared}");
         let switch_2 = port_article(&html, "switch-2");
         assert!(switch_2.contains("Nintendo Switch 2"), "{switch_2}");
-        assert!(switch_2.contains("Released Dec 3, 2026"), "{switch_2}");
-        assert!(switch_2.contains("1 review"), "{switch_2}");
+        assert!(switch_2.contains("1 review · Released Dec 3, 2026"), "{switch_2}");
         assert!(switch_2.contains(">60<"), "{switch_2}");
         assert!(switch_2.contains("provisional score"), "{switch_2}");
+        assert!(switch_2.contains("score-compact"), "{switch_2}");
         let pc = port_article(&html, "pc");
         assert!(pc.contains(">70<"), "{pc}");
         assert!(pc.contains("provisional score"), "{pc}");
@@ -7968,7 +8009,14 @@ mod tests {
         assert!(port_article(&html, "switch").contains("No score yet"));
         assert!(port_article(&html, "xbox-series").contains("No score yet"));
         assert!(port_article(&html, "xbox-series").contains("0 reviews"));
-        let all = html
+        let filter = html
+            .split("id=\"port-filter\"")
+            .nth(1)
+            .unwrap_or("")
+            .split("</div>")
+            .next()
+            .unwrap_or("");
+        let all = filter
             .split("data-port=\"all\"")
             .nth(1)
             .unwrap_or("")
@@ -7976,7 +8024,9 @@ mod tests {
             .next()
             .unwrap_or("");
         assert!(all.contains(">74<"), "{all}");
-        let pc_chip = html
+        assert!(all.contains("score-meta-num"), "{all}");
+        assert!(!all.contains("class=\"provisional\""), "{all}");
+        let pc_chip = filter
             .split("data-port=\"pc\"")
             .nth(1)
             .unwrap_or("")
@@ -7984,7 +8034,8 @@ mod tests {
             .next()
             .unwrap_or("");
         assert!(pc_chip.contains(">70<"), "{pc_chip}");
-        assert!(pc_chip.contains("provisional score"), "{pc_chip}");
+        assert!(pc_chip.contains("score-meta-num"), "{pc_chip}");
+        assert!(!pc_chip.contains("class=\"provisional\""), "{pc_chip}");
         let ld = game_json_ld(&game, "thief-remastered");
         assert!(ld.contains("\"@type\":\"AggregateRating\""), "{ld}");
         assert!(ld.contains("\"ratingValue\":\"74\""), "{ld}");
