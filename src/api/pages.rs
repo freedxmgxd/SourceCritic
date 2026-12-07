@@ -3564,9 +3564,10 @@ fn week_carousel(all_games: &[GameView]) -> String {
                     .as_deref()
                     .and_then(ordinal_date)
                     .is_some_and(|released| released == day)
+                    && release_calendar_game(game)
             })
             .collect();
-        // Home carousel: top 3 by IGDB hype (expectation), then title.
+        // Home carousel: top 3 of the curated day by IGDB hype, then title.
         day_games.sort_by(|a, b| {
             b.hypes
                 .cmp(&a.hypes)
@@ -6386,6 +6387,96 @@ fn release_coming_row(game: &GameView) -> String {
     )
 }
 
+/// `(N, M)` popularity bar for `/releases/` and the home week carousel.
+/// A game with no verifiable outlet review is listed when IGDB hypes ≥ N, or
+/// when it is on PS5, Xbox Series X/S, Switch 2, or Switch and hypes ≥ M.
+/// Tuned so a normal week lands around 15–40 games.
+const RELEASE_HYPE_BAR: (i64, i64) = (5, 2);
+
+/// Coming soon is the next four weeks, then stops.
+const RELEASE_COMING_CAP: usize = 60;
+
+const RELEASE_MAJOR_PLATFORMS: &[&str] = &["ps5", "xbox-series", "switch", "switch-2"];
+
+fn release_title_is_junk(title: &str) -> bool {
+    let trimmed = title.trim();
+    if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("null") {
+        return true;
+    }
+    // Title stand-in for IGDB types other than main game, remake, remaster,
+    // and expanded game: bundle, pack, soundtrack, demo, DLC, expansion, season pass.
+    let mut previous = String::new();
+    for word in trimmed
+        .split(|ch: char| !ch.is_ascii_alphanumeric())
+        .filter(|word| !word.is_empty())
+    {
+        let word = word.to_ascii_lowercase();
+        if matches!(
+            word.as_str(),
+            "bundle"
+                | "bundles"
+                | "pack"
+                | "packs"
+                | "soundtrack"
+                | "soundtracks"
+                | "demo"
+                | "demos"
+                | "dlc"
+                | "expansion"
+                | "expansions"
+        ) {
+            return true;
+        }
+        if previous == "season" && (word == "pass" || word == "passes") {
+            return true;
+        }
+        previous = word;
+    }
+    false
+}
+
+fn release_has_outlet_review(game: &GameView) -> bool {
+    game.reviews.iter().any(|review| {
+        review.verifiable && is_public_outlet(&review.outlet_slug)
+    })
+}
+
+fn release_on_major_platform(game: &GameView) -> bool {
+    game.platforms.iter().any(|platform| {
+        let key = platform_key(platform);
+        RELEASE_MAJOR_PLATFORMS.iter().any(|major| key == *major)
+    })
+}
+
+fn release_passes_hype_bar(game: &GameView) -> bool {
+    let (any_platform, major_platform) = RELEASE_HYPE_BAR;
+    game.hypes >= any_platform
+        || (release_on_major_platform(game) && game.hypes >= major_platform)
+}
+
+/// Junk is dropped first. What remains is listed with one verifiable outlet
+/// review, or when it clears `RELEASE_HYPE_BAR`.
+fn release_calendar_game(game: &GameView) -> bool {
+    if release_title_is_junk(&game.title) {
+        return false;
+    }
+    release_has_outlet_review(game) || release_passes_hype_bar(game)
+}
+
+fn release_date(game: &GameView) -> Option<i64> {
+    // Original launch only. A later platform port is not a new release.
+    game.released_on.as_deref().and_then(ordinal_date)
+}
+
+fn release_sort(a: &GameView, b: &GameView) -> std::cmp::Ordering {
+    let da = release_date(a).unwrap_or(0);
+    let db = release_date(b).unwrap_or(0);
+    da.cmp(&db)
+        .then_with(|| release_has_outlet_review(b).cmp(&release_has_outlet_review(a)))
+        .then_with(|| b.hypes.cmp(&a.hypes))
+        .then_with(|| a.title.cmp(&b.title))
+}
+
 fn release_week_sections<'a>(
     all_games: &'a [GameView],
     monday: i64,
@@ -6395,31 +6486,20 @@ fn release_week_sections<'a>(
     let mut out: Vec<&GameView> = all_games
         .iter()
         .filter(|game| {
-            game.released_on
-                .as_deref()
-                .and_then(ordinal_date)
-                .is_some_and(|day| (monday..=sunday).contains(&day))
+            release_date(game).is_some_and(|day| (monday..=sunday).contains(&day))
+                && release_calendar_game(game)
         })
         .collect();
-    out.sort_by(|a, b| {
-        let da = a.released_on.as_deref().and_then(ordinal_date).unwrap_or(0);
-        let db = b.released_on.as_deref().and_then(ordinal_date).unwrap_or(0);
-        da.cmp(&db).then_with(|| a.title.cmp(&b.title))
-    });
+    out.sort_by(|a, b| release_sort(a, b));
     let mut coming: Vec<&GameView> = all_games
         .iter()
         .filter(|game| {
-            game.released_on
-                .as_deref()
-                .and_then(ordinal_date)
-                .is_some_and(|day| day > sunday && day <= soon_end)
+            release_date(game).is_some_and(|day| day > sunday && day <= soon_end)
+                && release_calendar_game(game)
         })
         .collect();
-    coming.sort_by(|a, b| {
-        let da = a.released_on.as_deref().and_then(ordinal_date).unwrap_or(0);
-        let db = b.released_on.as_deref().and_then(ordinal_date).unwrap_or(0);
-        da.cmp(&db).then_with(|| a.title.cmp(&b.title))
-    });
+    coming.sort_by(|a, b| release_sort(a, b));
+    coming.truncate(RELEASE_COMING_CAP);
     (out, coming)
 }
 
@@ -7483,6 +7563,119 @@ mod tests {
         assert_eq!(html.matches("class=\"release-row\"").count(), 3, "{html}");
     }
 
+    fn dated_game(slug: &str, title: &str, day: &str, platforms: &[&str], hypes: i64) -> GameView {
+        let mut game = bare_game(slug, title, 2026, platforms, None);
+        game.released_on = Some(day.into());
+        game.hypes = hypes;
+        game.review_count = 0;
+        game.reviews.clear();
+        game
+    }
+
+    #[test]
+    fn release_calendar_keeps_reviewed_games_and_drops_junk() {
+        let monday = days_from_civil(2026, 12, 7);
+        let sunday = monday + 6;
+        let day = "2026-12-08";
+        let mut reviewed = dated_game("thin", "Thin Title", day, &["pc"], 0);
+        reviewed.reviews = vec![bare_review(
+            "Worth a look.",
+            "https://www.ign.com/articles/thin-title-review",
+            &[],
+        )];
+        reviewed.review_count = 1;
+        let mut aggregator = dated_game("users", "User Score Only", day, &["pc"], 0);
+        aggregator.reviews = vec![bare_review(
+            "Loved it.",
+            "https://www.metacritic.com/game/user-score-only/",
+            &[],
+        )];
+        aggregator.reviews[0].outlet_slug = "metacritic-users".into();
+        aggregator.review_count = 1;
+        let mut port = dated_game("palia", "Palia", "2023-12-14", &["switch-2"], 400);
+        port.platform_releases = vec![("switch-2".into(), day.into())];
+        port.reviews = vec![bare_review(
+            "Still cozy.",
+            "https://www.ign.com/articles/palia-review",
+            &[],
+        )];
+        port.review_count = 1;
+        let games = vec![
+            reviewed,
+            aggregator,
+            dated_game("indie", "Polish Pierogi Simulator", day, &["pc"], 0),
+            dated_game("drill", "Desktop Drill", day, &["pc"], 1),
+            dated_game("null", "Null", day, &["pc"], 50),
+            dated_game("blank", "   ", day, &["pc"], 50),
+            dated_game("bundle", "Power Racing Bundle 4", day, &["switch"], 80),
+            dated_game("demo", "Citystate Demo", day, &["pc"], 40),
+            dated_game("dlc", "Layton Season Pass", day, &["switch"], 30),
+            dated_game("ost", "Guns of Eschaton Soundtrack", day, &["pc"], 20),
+            dated_game("pack", "EchoMon: Pack & Stack", day, &["pc"], 9),
+            dated_game("backpack", "Backpack Alchemist", day, &["pc"], 6),
+            dated_game("major", "Mouse Work", day, &["switch-2"], 2),
+            dated_game("quiet", "Hakuoki Side Story", day, &["switch"], 1),
+            dated_game("pc-hit", "Replaced", day, &["android"], 5),
+            port,
+        ];
+        assert!(release_title_is_junk("Null"));
+        assert!(release_title_is_junk("  "));
+        assert!(!release_title_is_junk("Null Vector"));
+        assert!(!release_title_is_junk("Backpack Alchemist"));
+        assert!(!release_title_is_junk("The Wolf Among Us Remastered"));
+        let (out, _) = release_week_sections(&games, monday, sunday);
+        let titles: Vec<&str> = out.iter().map(|game| game.title.as_str()).collect();
+        assert_eq!(
+            titles,
+            vec![
+                "Thin Title",
+                "Backpack Alchemist",
+                "Replaced",
+                "Mouse Work",
+            ],
+            "{titles:?}"
+        );
+        assert!(withhold_page(&games[4]).is_some(), "junk still follows the game-page rule");
+        let indexed = bare_game("bundle-scored", "Power Racing Bundle 4", 2026, &["switch"], Some(80.0));
+        assert!(withhold_page(&indexed).is_none());
+        assert!(!release_calendar_game(&indexed));
+    }
+
+    #[test]
+    fn release_sections_sort_reviewed_first_and_cap_coming_soon() {
+        let monday = days_from_civil(2026, 12, 7);
+        let sunday = monday + 6;
+        let mut reviewed = dated_game("anc", "Ancestors", "2026-12-08", &["ps5"], 15);
+        reviewed.reviews = vec![bare_review(
+            "A long trip.",
+            "https://www.eurogamer.net/ancestors-review",
+            &[],
+        )];
+        reviewed.review_count = 1;
+        let mut games = vec![
+            dated_game("replaced", "Replaced", "2026-12-08", &["android"], 142),
+            reviewed,
+        ];
+        for index in 0..(RELEASE_COMING_CAP + 5) {
+            let mut game = dated_game(
+                &format!("soon-{index}"),
+                &format!("Soon {index:02}"),
+                "2026-12-31",
+                &["pc"],
+                index as i64 + RELEASE_HYPE_BAR.0,
+            );
+            game.release_year = Some(2026);
+            games.push(game);
+        }
+        let (out, coming) = release_week_sections(&games, monday, sunday);
+        assert_eq!(out.len(), 2, "{:?}", out.iter().map(|game| &game.title).collect::<Vec<_>>());
+        assert_eq!(out[0].title, "Ancestors");
+        assert_eq!(out[1].title, "Replaced");
+        assert_eq!(coming.len(), RELEASE_COMING_CAP);
+        assert_eq!(coming[0].hypes, (RELEASE_COMING_CAP + 4) as i64 + RELEASE_HYPE_BAR.0);
+        assert!(coming.iter().all(|game| game.title != "Soon 00"));
+    }
+
     #[test]
     fn iso_week_monday_matches_calendar() {
         let monday = monday_of_iso_week(2026, 49);
@@ -8324,6 +8517,132 @@ mod tests {
                 || critics.contains("best games"),
             "{critics}"
         );
+    }
+
+    #[test]
+    fn december_2026_release_week_is_curated() {
+        let Ok(db) = crate::db::Database::open("sourcecritic.db") else {
+            return;
+        };
+        let games = db.list_games().expect("games");
+        let monday = days_from_civil(2026, 12, 7);
+        let sunday = monday + 6;
+        let (out, coming) = release_week_sections(&games, monday, sunday);
+        assert!(
+            (15..=40).contains(&out.len()),
+            "this week listed {}: {:?}",
+            out.len(),
+            out.iter().map(|game| &game.title).collect::<Vec<_>>()
+        );
+        assert!(
+            out.iter().any(|game| game.slug == "attack-on-titan-3"),
+            "Attack on Titan 3 has a verifiable review in the window"
+        );
+        assert!(coming.len() <= RELEASE_COMING_CAP, "coming {}", coming.len());
+        assert!(
+            coming.iter().all(|game| {
+                release_date(game).is_some_and(|day| day > sunday && day <= monday + 28)
+            }),
+            "coming soon left the four-week window"
+        );
+        for game in out.iter().chain(coming.iter()) {
+            assert!(!release_title_is_junk(&game.title), "{}", game.title);
+            assert_ne!(game.slug, "palia");
+            assert_ne!(game.slug, "monster-hunter-wilds");
+        }
+        for game in &games {
+            let Some(day) = release_date(game) else {
+                continue;
+            };
+            if !(monday..=sunday).contains(&day) || release_title_is_junk(&game.title) {
+                continue;
+            }
+            if release_has_outlet_review(game) {
+                assert!(
+                    out.iter().any(|listed| listed.slug == game.slug),
+                    "reviewed game missing: {}",
+                    game.title
+                );
+            }
+        }
+        let ancestors = out.iter().position(|game| game.slug == "ancestors-the-humankind-odyssey");
+        let replaced = out.iter().position(|game| game.slug == "replaced");
+        if let (Some(ancestors), Some(replaced)) = (ancestors, replaced) {
+            assert!(ancestors < replaced, "reviewed games sort ahead of hype");
+        }
+        let range = format_week_range(monday, sunday);
+        let pages = release_pages(&games);
+        let (_, html) = pages
+            .iter()
+            .find(|(_, html)| {
+                html.contains(&range)
+                    && html.contains("<h2>Out this week</h2>")
+                    && !html.contains("noindex")
+            })
+            .expect("curated releases page");
+        assert!(html.len() < 150_000, "html {} bytes", html.len());
+        assert!(html.contains("New game releases"));
+        assert!(html.contains("\"@type\":\"ItemList\""));
+        let description = format!(
+            "{count} games out {range} plus {soon} dated in the following four weeks on SourceCritic.",
+            count = out.len(),
+            soon = coming.len(),
+        );
+        assert!(html.contains(&description), "{description}");
+        let item_list = html
+            .split("\"@type\":\"ItemList\"")
+            .nth(1)
+            .unwrap()
+            .split("</script>")
+            .next()
+            .unwrap();
+        assert_eq!(item_list.matches("\"@type\":\"ListItem\"").count(), out.len());
+        let (out_html, coming_html) = html.split_once("<h2>Coming soon</h2>").unwrap();
+        assert_eq!(out_html.matches("class=\"release-row\"").count(), out.len());
+        assert_eq!(coming_html.matches("class=\"release-row\"").count(), coming.len());
+        assert!(!html.contains("<strong>Null</strong>"));
+        assert!(!html.contains("Power Racing Bundle"));
+        assert!(!html.contains("Polish Pierogi Simulator"));
+        assert!(!html.contains("Desktop Drill"));
+        assert!(!html.contains("/game/palia/"));
+        assert!(!html.contains("/game/monster-hunter-wilds/"));
+        let attack = out_html
+            .split("<strong>Attack on Titan 3</strong>")
+            .nth(1)
+            .expect("attack row")
+            .split("</a>")
+            .next()
+            .unwrap();
+        assert!(attack.contains(">73<"), "{attack}");
+        assert!(attack.contains(".58"), "{attack}");
+        assert!(attack.contains("provisional score"), "{attack}");
+
+        if monday_of_iso_week(iso_year_week(today_ordinal()).0, iso_year_week(today_ordinal()).1) == monday
+        {
+            let carousel = week_carousel(&games);
+            let slide = carousel
+                .split("id=\"week-slide-0\"")
+                .nth(1)
+                .unwrap()
+                .split("id=\"week-slide-1\"")
+                .next()
+                .unwrap();
+            let mut day: Vec<&GameView> = games
+                .iter()
+                .filter(|game| {
+                    release_date(game).is_some_and(|released| released == monday)
+                        && release_calendar_game(game)
+                })
+                .collect();
+            day.sort_by(|a, b| b.hypes.cmp(&a.hypes).then_with(|| a.title.cmp(&b.title)));
+            day.truncate(3);
+            assert_eq!(slide.matches("class=\"release-row\"").count(), day.len());
+            assert!(day.iter().any(|game| game.slug == "attack-on-titan-3"));
+            for game in &day {
+                assert!(slide.contains(&game.title), "carousel missing {}", game.title);
+            }
+            assert!(!slide.contains("Polish Pierogi Simulator"));
+        }
     }
 
     #[test]
