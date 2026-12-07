@@ -45,6 +45,7 @@ from discover_recent import (  # noqa: E402
     author_name,
     backfill_igdb_hypes,
     backfill_released_on_from_igdb,
+    sync_platform_releases,
     ensure_column,
     fetch_igdb_window,
     igdb_token,
@@ -135,6 +136,8 @@ def igdb_game_to_row(row: dict) -> dict:
     return {
         "title": title,
         "released_on": released_on,
+        "released_on_original": bool(row.get("released_on_original")),
+        "platform_releases": row.get("platform_releases") or {},
         "platforms": platforms,
         "summary": row.get("summary"),
         "aliases": row.get("aliases") or [],
@@ -150,6 +153,7 @@ def metadata_for_title(title: str) -> dict | None:
     released_on: str | None = None
     token = igdb_token()
     client_id = os.environ.get("TWITCH_CLIENT_ID")
+    original_release = False
     if token and client_id and meta.get("source") == "igdb" and meta.get("igdb_id"):
         query = f"fields first_release_date; where id = {int(meta['igdb_id'])};"
         request = urllib.request.Request(
@@ -167,6 +171,7 @@ def metadata_for_title(title: str) -> dict | None:
             if rows and isinstance(rows[0], dict) and rows[0].get("first_release_date"):
                 ts = int(rows[0]["first_release_date"])
                 released_on = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
+                original_release = True
         except Exception:  # noqa: BLE001
             pass
     if released_on is None and meta.get("source") == "rawg":
@@ -192,6 +197,7 @@ def metadata_for_title(title: str) -> dict | None:
         "platforms": canon_platforms(meta.get("platforms") or []),
         "cover_url": meta.get("cover_url"),
         "released_on": released_on,
+        "released_on_original": original_release,
         "igdb_id": meta.get("igdb_id"),
     }
 
@@ -203,16 +209,21 @@ def _catalog_apply_release_fields(entry: dict, game: dict) -> bool:
         entry["igdb_id"] = game["igdb_id"]
         changed = True
     released_on = game.get("released_on")
-    if released_on and not entry.get("released_on"):
-        entry["released_on"] = released_on
-        changed = True
-    if released_on and entry.get("release_year") is None:
+    if released_on and game.get("released_on_original"):
+        original = str(released_on)[:10]
+        if entry.get("released_on") != original:
+            entry["released_on"] = original
+            entry["release_year"] = int(original[:4])
+            changed = True
+    elif released_on and entry.get("release_year") is None and game.get("released_on_original"):
         entry["release_year"] = int(str(released_on)[:4])
         changed = True
     platforms = game.get("platforms") or []
-    if platforms and not entry.get("platforms"):
-        entry["platforms"] = list(platforms)
-        changed = True
+    if platforms:
+        merged = canon_platforms([*(entry.get("platforms") or []), *platforms])
+        if merged and merged != entry.get("platforms"):
+            entry["platforms"] = merged
+            changed = True
     if game.get("hypes") is not None:
         try:
             hypes = int(game["hypes"])
@@ -248,12 +259,15 @@ def _ensure_catalog_game_in(
         "external": {},
         "discovered_via": [via],
         "status": "active",
-        "release_year": int(game["released_on"][:4]) if game.get("released_on") else None,
+        "release_year": int(str(game["released_on"])[:4])
+        if game.get("released_on_original") and game.get("released_on")
+        else None,
     }
     if game.get("igdb_id") is not None:
         rows[slug]["igdb_id"] = game["igdb_id"]
-    if game.get("released_on"):
-        rows[slug]["released_on"] = game["released_on"]
+    if game.get("released_on_original") and game.get("released_on"):
+        rows[slug]["released_on"] = str(game["released_on"])[:10]
+        rows[slug]["release_year"] = int(str(game["released_on"])[:4])
     if game.get("platforms"):
         rows[slug]["platforms"] = list(game["platforms"])
     if game.get("hypes") is not None:
@@ -316,29 +330,29 @@ def upsert_calendar_game(
 ) -> str:
     ensure_column(con, "games", "hypes", "INTEGER NOT NULL DEFAULT 0")
     slug, _existed = resolve_game_slug(con, game, versions=versions)
-    year = int(game["released_on"][:4]) if game.get("released_on") else None
-    platforms = json.dumps(game.get("platforms") or [])
+    from discover_recent import release_columns
+
+    platforms, released, year, releases = release_columns(con, slug, game)
     synopsis = game.get("summary")
     try:
         hypes = int(game.get("hypes") or 0)
     except (TypeError, ValueError):
         hypes = 0
     con.execute(
-        """INSERT INTO games (slug, title, release_year, platforms, synopsis, review_count, released_on, cover_path, hypes)
-           VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?, ?, ?)
+        """INSERT INTO games (
+               slug, title, release_year, platforms, synopsis, review_count, released_on, cover_path, hypes, platform_releases
+           )
+           VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?, ?, ?, ?)
            ON CONFLICT(slug) DO UPDATE SET
              title=COALESCE(excluded.title, games.title),
              release_year=COALESCE(excluded.release_year, games.release_year),
-             platforms=CASE
-               WHEN excluded.platforms IS NOT NULL AND excluded.platforms NOT IN ('', '[]')
-                 THEN excluded.platforms
-               ELSE games.platforms
-             END,
+             platforms=COALESCE(excluded.platforms, games.platforms),
              synopsis=COALESCE(games.synopsis, excluded.synopsis),
              released_on=COALESCE(excluded.released_on, games.released_on),
              cover_path=COALESCE(games.cover_path, excluded.cover_path),
+             platform_releases=COALESCE(excluded.platform_releases, games.platform_releases),
              hypes=CASE WHEN excluded.hypes > COALESCE(games.hypes, 0) THEN excluded.hypes ELSE games.hypes END""",
-        (slug, game["title"], year, platforms, synopsis, slug, game.get("released_on"), cover_path, hypes),
+        (slug, game["title"], year, platforms, synopsis, slug, released, cover_path, hypes, releases),
     )
     return slug
 
@@ -527,17 +541,22 @@ def review_from_article(url: str, feed_link: str, outlet: dict) -> dict | None:
             canonical = article_url(feed_link, url)
         if not canonical or is_hub_url(canonical):
             continue
+        excerpt = repair_mojibake(excerpt_of(str(node.get("reviewBody") or node.get("description") or ""))) or ""
+        canonical = canonical.split("#", 1)[0]
+        from platform_keys import attributed_platforms
+
         return {
             "title": repair_mojibake(title) or title,
             "score": None if score is None else round(score, 2),
             "raw_score": raw,
             "scale_max": best,
-            "excerpt": repair_mojibake(excerpt_of(str(node.get("reviewBody") or node.get("description") or ""))) or "",
+            "excerpt": excerpt,
             "author": author_name(node),
             "date": node.get("datePublished"),
-            "url": canonical.split("#", 1)[0],
+            "url": canonical,
             "outlet_slug": outlet.get("slug"),
             "outlet_name": outlet.get("name"),
+            "platforms": attributed_platforms(canonical, excerpt, html),
         }
     return None
 
@@ -753,6 +772,11 @@ def self_check() -> None:
     assert is_hub_url("https://www.ign.com/xbox")
     assert not is_hub_url("https://www.ign.com/articles/foo-review")
     assert canon_platforms(["PlayStation 5", "PC", "Nintendo Switch"]) == ["ps5", "pc", "switch"]
+    assert canon_platforms(["PC (Microsoft Windows)", "Xbox Series X|S", "Nintendo 64"]) == [
+        "pc",
+        "xbox-series",
+        "n64",
+    ]
     start, end = release_window_bounds(date(2026, 12, 3))
     assert start.weekday() == 0
     assert (end - start).days >= 35
@@ -802,6 +826,7 @@ def run(
             calendar_count, versions = sync_release_window(con, today)
             backfill_released_on_from_igdb(con, catalog_path=CATALOG_PATH)
             backfill_igdb_hypes(con, catalog_path=CATALOG_PATH)
+            sync_platform_releases(con, catalog_path=CATALOG_PATH)
         # Collapse any slug twins already in the DB (seed short slug vs title slugify).
         merge_duplicate_games(con, versions=versions or None)
         total_found = total_added = total_rejected = 0

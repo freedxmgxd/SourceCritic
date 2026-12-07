@@ -302,6 +302,9 @@ def fetch_review_url(url: str) -> dict | None:
     excerpt = excerpt_from_html(html)
     if excerpt:
         row["excerpt"] = excerpt
+    from platform_keys import attributed_platforms
+
+    row["platforms"] = attributed_platforms(final, excerpt or "", html)
     return row
 
 

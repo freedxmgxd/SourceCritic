@@ -352,8 +352,10 @@ async fn port_filter_uses_the_platform_each_review_names() {
     assert!(!html.contains("data-port=\"switch-2\""));
     assert!(html.contains("data-platforms=\"ps5\""));
     assert!(html.contains("data-platforms=\"\""));
-    assert!(html.contains("data-platforms=\"ps5 switch\""));
+    assert!(!html.contains("data-platforms=\"ps5 switch\""));
     assert!(!html.contains("data-platforms=\"ps5 switch switch-2\""));
+    assert!(html.contains("No score yet"));
+    assert!(html.contains("class=\"ports\""));
 }
 
 #[tokio::test]

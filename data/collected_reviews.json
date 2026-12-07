@@ -12,6 +12,11 @@
         "author": "Richard Wakeling",
         "date": "2026-09-25T07:00:00-07:00",
         "url": "https://www.gamespot.com/reviews/ace-combat-8-is-utterly-absurd-and-better-off-for-it/",
+        "platforms": [
+          "pc",
+          "ps5",
+          "xbox-series"
+        ],
         "raw_score": 8.0
       }
     ]
@@ -29,6 +34,10 @@
         "author": "Richard Wakeling",
         "date": "2026-10-25T17:00:00-07:00",
         "url": "https://www.gamespot.com/reviews/phantom-blade-zeros-combat-is-so-good-you-wont-care-the-story-makes-no-sense/",
+        "platforms": [
+          "pc",
+          "ps5"
+        ],
         "raw_score": 8.0
       }
     ]
@@ -46,6 +55,11 @@
         "author": "S.E. Doster",
         "date": "2026-10-16T10:00:00-07:00",
         "url": "https://www.gamespot.com/reviews/call-of-duty-modern-warfare-4-campaign-review/",
+        "platforms": [
+          "pc",
+          "ps5",
+          "xbox-series"
+        ],
         "raw_score": 8.0
       }
     ]
@@ -63,6 +77,12 @@
         "author": "Heidi Kemps",
         "date": "2026-10-20T06:00:00-07:00",
         "url": "https://www.gamespot.com/reviews/final-fantasy-resonance-saves-a-great-story-from-live-service-oblivion/",
+        "platforms": [
+          "pc",
+          "ps5",
+          "switch-2",
+          "xbox-series"
+        ],
         "raw_score": 7.0
       }
     ]
@@ -80,6 +100,10 @@
         "author": "Richard Wakeling",
         "date": "2026-10-01T06:00:00-07:00",
         "url": "https://www.gamespot.com/reviews/gears-of-war-e-days-campaign-is-buried-in-the-past/",
+        "platforms": [
+          "pc",
+          "xbox-series"
+        ],
         "raw_score": 7.0
       }
     ]
@@ -97,6 +121,7 @@
         "author": "Sarah Thwaites",
         "date": "2026-12-02T12:05:00.000Z",
         "url": "https://www.ign.com/articles/rayman-legends-retold-review",
+        "platforms": [],
         "raw_score": 9.0
       }
     ]
@@ -114,6 +139,7 @@
         "author": "Sherif Saed",
         "date": "2026-05-14T12:00:03.763450+00:00",
         "url": "https://www.vg247.com/forza-horizon-6-review",
+        "platforms": [],
         "raw_score": 4.0
       }
     ]
@@ -131,6 +157,7 @@
         "author": "Sherif Saed",
         "date": "2026-04-21T16:00:00+00:00",
         "url": "https://www.vg247.com/diablo-4-lord-of-hatred-expansion-review",
+        "platforms": [],
         "raw_score": 4.0
       }
     ]
@@ -148,6 +175,7 @@
         "author": "James Billcliffe",
         "date": "2026-03-18T22:00:00+00:00",
         "url": "https://www.vg247.com/crimson-desert-review",
+        "platforms": [],
         "raw_score": 3.0
       }
     ]

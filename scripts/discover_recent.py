@@ -7,8 +7,9 @@ Every run:
   * a game page only when at least one critic review matched
 
 Edition suffixes (Deluxe, Remastered, …) are stripped only when IGDB marks
-that name as a version of the same game. A port or remaster IGDB lists on
-its own keeps its own page and the year of its own first release.
+that name as a version of the same game. A port attaches to that parent via
+version_parent or parent_game and does not open a second page. The game's
+released_on stays first_release_date; a later port date is stored per platform.
 
 OpenCritic and Metacritic are not requested.
 """
@@ -299,8 +300,10 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
         while True:
             query = (
                 "fields date, human, platform.name, game.id, game.name, game.slug,"
-                " game.cover.image_id, game.game_type, game.summary, game.hypes,"
-                " game.version_parent.id, game.version_parent.name;"
+                " game.cover.image_id, game.game_type.type, game.summary, game.hypes,"
+                " game.first_release_date,"
+                " game.version_parent.id, game.version_parent.name, game.version_parent.first_release_date,"
+                " game.parent_game.id, game.parent_game.name, game.parent_game.first_release_date;"
                 f" where date >= {start_unix} & date < {end_unix};"
                 f" sort date asc; limit {page_size}; offset {offset};"
             )
@@ -328,32 +331,37 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
                 if not _game_type_allowed(game, allowed_types):
                     continue
                 gid = int(game["id"])
-                released_on = _iso_from_unix(row.get("date"))
-                if not released_on:
+                port_date = _iso_from_unix(row.get("date"))
+                if not port_date:
                     continue
-                parent = (
-                    game.get("version_parent")
-                    if isinstance(game.get("version_parent"), dict)
-                    else None
-                )
+                parent = _edition_parent(game)
                 title = str(game["name"])
                 canonical_id = gid
+                original_source = game
                 if parent and parent.get("name"):
                     versions[collapse_words(title)] = collapse_words(str(parent["name"]))
                     title = str(parent["name"])
                     if isinstance(parent.get("id"), int):
                         canonical_id = int(parent["id"])
+                    original_source = parent
+                original = _iso_from_unix(original_source.get("first_release_date"))
+                from platform_keys import platform_key
+
+                port_key = platform_key(str(platform_name))
+                port_releases = {port_key: port_date} if port_key else {}
                 entry = by_id.get(canonical_id)
                 if entry is None:
                     hypes = game.get("hypes")
                     by_id[canonical_id] = {
                         "title": title,
-                        "released_on": released_on,
+                        "released_on": original,
+                        "released_on_original": bool(original),
+                        "platform_releases": port_releases,
                         "platforms": [str(platform_name)],
                         "summary": game.get("summary"),
                         "aliases": [],
                         "igdb_id": canonical_id,
-                        "slug": game.get("slug"),
+                        "slug": (parent or game).get("slug") or game.get("slug"),
                         "cover_url": _cover_url_from_image_id(
                             (game.get("cover") or {}).get("image_id")
                             if isinstance(game.get("cover"), dict)
@@ -363,8 +371,10 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
                         "hypes": int(hypes) if isinstance(hypes, (int, float)) else 0,
                     }
                 else:
-                    if released_on < (entry.get("released_on") or released_on):
-                        entry["released_on"] = released_on
+                    _note_original_release(entry, original)
+                    entry["platform_releases"] = _merge_release_maps(
+                        entry.get("platform_releases"), port_releases
+                    )
                     plats = entry.setdefault("platforms", [])
                     if str(platform_name) not in plats:
                         plats.append(str(platform_name))
@@ -399,19 +409,72 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
         if existing is None:
             deduped[key] = game
             continue
-        # Prefer the row with an earlier date; merge platforms.
-        if (game.get("released_on") or "") < (existing.get("released_on") or ""):
+        # Keep the original launch. Merge every port the window named.
+        if _prefer_original_row(game, existing):
             game["platforms"] = sorted(
                 set(existing.get("platforms") or []) | set(game.get("platforms") or [])
             )
+            game["platform_releases"] = _merge_release_maps(
+                existing.get("platform_releases"), game.get("platform_releases")
+            )
+            _note_original_release(game, existing.get("released_on") if existing.get("released_on_original") else None)
             deduped[key] = game
         else:
             existing["platforms"] = sorted(
                 set(existing.get("platforms") or []) | set(game.get("platforms") or [])
             )
+            existing["platform_releases"] = _merge_release_maps(
+                existing.get("platform_releases"), game.get("platform_releases")
+            )
+            _note_original_release(existing, game.get("released_on") if game.get("released_on_original") else None)
             if existing.get("igdb_id") is None and game.get("igdb_id") is not None:
                 existing["igdb_id"] = game["igdb_id"]
     return list(deduped.values()), versions, None
+
+
+def _edition_parent(game: dict) -> dict | None:
+    """Port editions hang off version_parent, or parent_game when IGDB types them as a port."""
+    version_parent = game.get("version_parent") if isinstance(game.get("version_parent"), dict) else None
+    if version_parent and version_parent.get("name"):
+        return version_parent
+    parent_game = game.get("parent_game") if isinstance(game.get("parent_game"), dict) else None
+    game_type = game.get("game_type") if isinstance(game.get("game_type"), dict) else {}
+    type_name = str(game_type.get("type") or "").strip().lower()
+    if parent_game and parent_game.get("name") and type_name == "port":
+        return parent_game
+    return None
+
+
+def _merge_release_maps(left: dict | None, right: dict | None) -> dict:
+    merged: dict[str, str] = {}
+    for source in (left or {}, right or {}):
+        for key, date in source.items():
+            if not key or not date:
+                continue
+            iso = str(date)[:10]
+            prev = merged.get(str(key))
+            if not prev or iso < prev:
+                merged[str(key)] = iso
+    return merged
+
+
+def _note_original_release(entry: dict, original: str | None) -> None:
+    if not original:
+        return
+    current = entry.get("released_on")
+    if not entry.get("released_on_original") or not current or original < str(current):
+        entry["released_on"] = original
+        entry["released_on_original"] = True
+
+
+def _prefer_original_row(game: dict, existing: dict) -> bool:
+    game_original = bool(game.get("released_on_original") and game.get("released_on"))
+    existing_original = bool(existing.get("released_on_original") and existing.get("released_on"))
+    if game_original and not existing_original:
+        return True
+    if game_original and existing_original and str(game["released_on"]) < str(existing["released_on"]):
+        return True
+    return False
 
 
 def backfill_released_on_from_igdb(
@@ -693,6 +756,215 @@ def backfill_igdb_hypes(
     return updated
 
 
+def _igdb_ref_id(value: object) -> int | None:
+    if isinstance(value, int):
+        return value
+    if isinstance(value, dict) and isinstance(value.get("id"), int):
+        return int(value["id"])
+    return None
+
+
+def sync_platform_releases(
+    con: sqlite3.Connection,
+    *,
+    catalog_path: Path | None = None,
+    batch_size: int = 40,
+) -> int:
+    """Store /release_dates per platform and keep released_on as first_release_date.
+
+    Ports (version_parent, or parent_game when the type is port) do not open a
+    page and do not overwrite the parent's original launch.
+    """
+    token = igdb_token()
+    client_id = os.environ.get("TWITCH_CLIENT_ID")
+    if not token or not client_id:
+        print("IGDB: platform release sync skipped (credentials are not set)")
+        return 0
+
+    path = catalog_path or CATALOG_PATH
+    catalog = None
+    catalog_games: dict = {}
+    if path.exists():
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+        catalog_games = catalog.setdefault("games", {})
+
+    slug_by_igdb: dict[int, str] = {}
+    row_by_slug: dict[str, int] = {}
+    for row in con.execute("SELECT id, slug FROM games"):
+        row_by_slug[row[1]] = row[0]
+        entry = catalog_games.get(row[1]) if isinstance(catalog_games.get(row[1]), dict) else None
+        if not entry or entry.get("igdb_id") is None:
+            continue
+        try:
+            slug_by_igdb[int(entry["igdb_id"])] = row[1]
+        except (TypeError, ValueError):
+            continue
+    if not slug_by_igdb:
+        print("IGDB platform releases: no igdb ids")
+        return 0
+
+    fetched: dict[int, dict] = {}
+
+    def pull_games(ids: list[int]) -> None:
+        for index in range(0, len(ids), batch_size):
+            batch = ids[index : index + batch_size]
+            id_list = ",".join(str(item) for item in batch)
+            query = (
+                "fields id,first_release_date,platforms.name,version_parent,parent_game,game_type.type;"
+                f" where id = ({id_list}); limit {len(batch)};"
+            )
+            try:
+                rows = igdb_post("games", query, token=token, client_id=client_id)
+            except Exception as error:  # noqa: BLE001
+                print(f"IGDB platform release games batch failed ({error})")
+                continue
+            for row in rows:
+                if isinstance(row, dict) and isinstance(row.get("id"), int):
+                    fetched[int(row["id"])] = row
+
+    pull_games(sorted(slug_by_igdb))
+    parent_ids: set[int] = set()
+    for row in fetched.values():
+        for field in ("version_parent", "parent_game"):
+            parent_id = _igdb_ref_id(row.get(field))
+            if parent_id and parent_id not in fetched:
+                parent_ids.add(parent_id)
+    if parent_ids:
+        pull_games(sorted(parent_ids))
+
+    def is_port(row: dict) -> int | None:
+        version_parent = _igdb_ref_id(row.get("version_parent"))
+        if version_parent:
+            return version_parent
+        game_type = row.get("game_type") if isinstance(row.get("game_type"), dict) else {}
+        if str(game_type.get("type") or "").strip().lower() != "port":
+            return None
+        return _igdb_ref_id(row.get("parent_game"))
+
+    def target_slug(igdb_id: int) -> str | None:
+        row = fetched.get(igdb_id)
+        if row is None:
+            return slug_by_igdb.get(igdb_id)
+        parent = is_port(row)
+        if parent and parent in slug_by_igdb:
+            return slug_by_igdb[parent]
+        return slug_by_igdb.get(igdb_id)
+
+    # Release dates for every id we know, routed onto the parent page when this is a port.
+    releases_by_slug: dict[str, dict[str, str]] = {}
+    platforms_by_slug: dict[str, list[str]] = {}
+    original_by_slug: dict[str, str] = {}
+    from platform_keys import platform_key
+
+    for igdb_id, row in fetched.items():
+        slug = target_slug(igdb_id)
+        if not slug or slug not in row_by_slug:
+            continue
+        parent = is_port(row)
+        names = []
+        for plat in row.get("platforms") or []:
+            if isinstance(plat, dict) and plat.get("name"):
+                names.append(str(plat["name"]))
+        if names and not (parent and parent in slug_by_igdb and slug == slug_by_igdb.get(parent) and igdb_id != parent):
+            platforms_by_slug.setdefault(slug, []).extend(names)
+        elif names and slug == slug_by_igdb.get(parent or -1):
+            platforms_by_slug.setdefault(slug, []).extend(names)
+        if parent and slug == slug_by_igdb.get(parent):
+            continue
+        original = _iso_from_unix(row.get("first_release_date"))
+        if original and not parent:
+            previous = original_by_slug.get(slug)
+            if not previous or original < previous:
+                original_by_slug[slug] = original
+
+    date_ids = sorted(set(fetched) | set(slug_by_igdb))
+    for index in range(0, len(date_ids), 20):
+        batch = date_ids[index : index + 20]
+        offset = 0
+        while True:
+            id_list = ",".join(str(item) for item in batch)
+            query = (
+                "fields date,platform.name,game;"
+                f" where game = ({id_list}) & date != null;"
+                f" sort date asc; limit 500; offset {offset};"
+            )
+            try:
+                rows = igdb_post("release_dates", query, token=token, client_id=client_id)
+            except Exception as error:  # noqa: BLE001
+                print(f"IGDB release_dates batch failed ({error})")
+                break
+            if not rows:
+                break
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                game_id = _igdb_ref_id(row.get("game"))
+                platform = row.get("platform") if isinstance(row.get("platform"), dict) else None
+                name = platform.get("name") if platform else None
+                iso = _iso_from_unix(row.get("date"))
+                if game_id is None or not name or not iso:
+                    continue
+                slug = target_slug(game_id)
+                if not slug or slug not in row_by_slug:
+                    continue
+                key = platform_key(str(name))
+                if not key:
+                    continue
+                bucket = releases_by_slug.setdefault(slug, {})
+                previous = bucket.get(key)
+                if not previous or iso < previous:
+                    bucket[key] = iso
+                platforms_by_slug.setdefault(slug, []).append(str(name))
+            if len(rows) < 500:
+                break
+            offset += 500
+
+    updated = 0
+    catalog_changed = False
+    slugs = set(original_by_slug) | set(releases_by_slug) | set(platforms_by_slug)
+    for slug in slugs:
+        game_id = row_by_slug.get(slug)
+        if game_id is None:
+            continue
+        original = original_by_slug.get(slug)
+        payload = {
+            "platforms": platforms_by_slug.get(slug) or [],
+            "platform_releases": releases_by_slug.get(slug) or {},
+            "released_on": original,
+            "released_on_original": bool(original),
+        }
+        platforms, released, year, releases = release_columns(con, slug, payload)
+        con.execute(
+            """UPDATE games
+               SET platforms=COALESCE(?, platforms),
+                   released_on=COALESCE(?, released_on),
+                   release_year=COALESCE(?, release_year),
+                   platform_releases=COALESCE(?, platform_releases)
+               WHERE id=?""",
+            (platforms, released, year, releases, game_id),
+        )
+        updated += 1
+        entry = catalog_games.get(slug)
+        if isinstance(entry, dict) and not entry.get("merged_into") and original:
+            if entry.get("released_on") != original:
+                entry["released_on"] = original
+                entry["release_year"] = int(original[:4])
+                catalog_changed = True
+            if payload["platforms"]:
+                from platform_keys import canon_platforms
+
+                merged = canon_platforms([*(entry.get("platforms") or []), *payload["platforms"]])
+                if merged and merged != entry.get("platforms"):
+                    entry["platforms"] = merged
+                    catalog_changed = True
+    con.commit()
+    if catalog_changed and catalog is not None:
+        catalog["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"IGDB platform releases: updated {updated} games")
+    return updated
+
+
 def author_name(node: dict) -> str | None:
     author = node.get("author")
     if isinstance(author, list):
@@ -740,17 +1012,22 @@ def review_from_page(url: str, outlet: dict) -> dict | None:
             best = float(rating.get("bestRating") or scale)
         except (TypeError, ValueError):
             continue
+        excerpt = repair_mojibake(excerpt_of(str(node.get("reviewBody") or node.get("description") or ""))) or ""
+        article = url.split("#", 1)[0]
+        from platform_keys import attributed_platforms
+
         return {
             "title": repair_mojibake(title) or title,
             "score": round(score, 2),
             "raw_score": raw,
             "scale_max": best,
-            "excerpt": repair_mojibake(excerpt_of(str(node.get("reviewBody") or node.get("description") or ""))) or "",
+            "excerpt": excerpt,
             "author": author_name(node),
             "date": node.get("datePublished"),
-            "url": url.split("#", 1)[0],
+            "url": article,
             "outlet_slug": outlet.get("slug"),
             "outlet_name": outlet.get("name"),
+            "platforms": attributed_platforms(article, excerpt, html),
         }
     return None
 
@@ -958,6 +1235,100 @@ def repair_seed_text(path: Path) -> None:
         print(f"repaired {path.name}")
 
 
+def ensure_platform_release_column(con: sqlite3.Connection) -> None:
+    ensure_column(con, "games", "platform_releases", "TEXT")
+
+
+def _parse_json_list(raw: str | None) -> list[str]:
+    if not raw:
+        return []
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(parsed, list):
+        return []
+    return [str(item) for item in parsed if isinstance(item, str)]
+
+
+def _parse_json_map(raw: str | None) -> dict[str, str]:
+    if not raw:
+        return {}
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError:
+        return {}
+    if not isinstance(parsed, dict):
+        return {}
+    return {str(key): str(value)[:10] for key, value in parsed.items() if value}
+
+
+def merged_platform_names(existing_json: str | None, incoming: list) -> str | None:
+    from platform_keys import canon_platforms
+
+    names = _parse_json_list(existing_json)
+    names.extend(str(item) for item in incoming if item)
+    merged = canon_platforms(names)
+    if not merged:
+        return existing_json
+    return json.dumps(merged)
+
+
+def merged_platform_releases(existing_json: str | None, incoming: dict | None) -> str | None:
+    from platform_keys import platform_key
+
+    canon: dict[str, str] = {}
+    for key, date in _parse_json_map(existing_json).items():
+        mapped = platform_key(key)
+        if not mapped or len(date) < 10:
+            continue
+        prev = canon.get(mapped)
+        if not prev or date < prev:
+            canon[mapped] = date[:10]
+    for key, date in (incoming or {}).items():
+        mapped = platform_key(str(key))
+        iso = str(date)[:10] if date else ""
+        if not mapped or len(iso) < 10:
+            continue
+        prev = canon.get(mapped)
+        if not prev or iso < prev:
+            canon[mapped] = iso
+    if not canon:
+        return existing_json
+    return json.dumps(canon, sort_keys=True)
+
+
+def release_columns(con: sqlite3.Connection, slug: str, game: dict) -> tuple[str | None, str | None, int | None, str | None]:
+    """Platforms, original released_on, year, and per-port dates to write.
+
+    A port date never replaces released_on. first_release_date does, including
+    when a later port date was stored there before.
+    """
+    ensure_platform_release_column(con)
+    row = con.execute(
+        "SELECT platforms, released_on, release_year, platform_releases FROM games WHERE slug=?",
+        (slug,),
+    ).fetchone()
+    existing_platforms = row[0] if row else None
+    existing_released = row[1] if row else None
+    existing_year = row[2] if row else None
+    existing_releases = row[3] if row else None
+    platforms = merged_platform_names(existing_platforms, game.get("platforms") or [])
+    releases = merged_platform_releases(existing_releases, game.get("platform_releases") or {})
+    released = existing_released
+    year = existing_year
+    incoming = game.get("released_on")
+    if incoming and game.get("released_on_original"):
+        # first_release_date replaces a port day that was stored here earlier.
+        released = str(incoming)[:10]
+        year = int(released[:4])
+    elif incoming and not released:
+        # An unflagged date may only fill a blank. It cannot move the calendar.
+        released = str(incoming)[:10]
+        year = int(released[:4])
+    return platforms, released, year, releases
+
+
 def store_games(con: sqlite3.Connection, games: list[dict]) -> None:
     from game_identity import find_canonical_game, list_db_games, load_catalog_igdb_index
 
@@ -976,25 +1347,21 @@ def store_games(con: sqlite3.Connection, games: list[dict]) -> None:
             catalog_igdb=catalog_igdb,
         )
         slug = hit["slug"] if hit is not None else slugify(game["title"])
-        year = None
-        if game.get("released_on"):
-            year = int(game["released_on"][:4])
-        platforms = json.dumps(game.get("platforms") or [])
+        platforms, released, year, releases = release_columns(con, slug, game)
         synopsis = game.get("summary")
         con.execute(
-            """INSERT INTO games (slug, title, release_year, platforms, synopsis, review_count, released_on)
-               VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?)
+            """INSERT INTO games (
+                   slug, title, release_year, platforms, synopsis, review_count, released_on, platform_releases
+               )
+               VALUES (?, ?, ?, ?, ?, COALESCE((SELECT review_count FROM games WHERE slug=?), 0), ?, ?)
                ON CONFLICT(slug) DO UPDATE SET
                  title=COALESCE(excluded.title, games.title),
                  release_year=COALESCE(excluded.release_year, games.release_year),
-                 platforms=CASE
-                   WHEN excluded.platforms IS NOT NULL AND excluded.platforms NOT IN ('', '[]')
-                     THEN excluded.platforms
-                   ELSE games.platforms
-                 END,
+                 platforms=COALESCE(excluded.platforms, games.platforms),
                  synopsis=COALESCE(games.synopsis, excluded.synopsis),
-                 released_on=COALESCE(excluded.released_on, games.released_on)""",
-            (slug, game["title"], year, platforms, synopsis, slug, game.get("released_on")),
+                 released_on=COALESCE(excluded.released_on, games.released_on),
+                 platform_releases=COALESCE(excluded.platform_releases, games.platform_releases)""",
+            (slug, game["title"], year, platforms, synopsis, slug, released, releases),
         )
         for review in game["reviews"]:
             upsert_review(con, slug, review)
@@ -1035,15 +1402,22 @@ def remember_catalog(games: list[dict]) -> None:
             if game.get("igdb_id") is not None and entry.get("igdb_id") is None:
                 entry["igdb_id"] = game["igdb_id"]
                 changed = True
-            if game.get("released_on") and not entry.get("released_on"):
-                entry["released_on"] = game["released_on"]
+            if game.get("released_on_original") and game.get("released_on"):
+                original = str(game["released_on"])[:10]
+                if entry.get("released_on") != original:
+                    entry["released_on"] = original
+                    entry["release_year"] = int(original[:4])
+                    changed = True
+            elif game.get("released_on") and not entry.get("released_on") and game.get("released_on_original"):
+                entry["released_on"] = str(game["released_on"])[:10]
                 changed = True
-            if game.get("released_on") and entry.get("release_year") is None:
-                entry["release_year"] = int(str(game["released_on"])[:4])
-                changed = True
-            if game.get("platforms") and not entry.get("platforms"):
-                entry["platforms"] = list(game["platforms"])
-                changed = True
+            if game.get("platforms"):
+                from platform_keys import canon_platforms
+
+                merged = canon_platforms([*(entry.get("platforms") or []), *game["platforms"]])
+                if merged and merged != entry.get("platforms"):
+                    entry["platforms"] = merged
+                    changed = True
             continue
         rows[slug] = {
             "slug": slug,
@@ -1052,14 +1426,19 @@ def remember_catalog(games: list[dict]) -> None:
             "external": {},
             "discovered_via": ["igdb-window"],
             "status": "active",
-            "release_year": int(game["released_on"][:4]) if game.get("released_on") else None,
+            "release_year": int(str(game["released_on"])[:4])
+            if game.get("released_on_original") and game.get("released_on")
+            else None,
         }
         if game.get("igdb_id") is not None:
             rows[slug]["igdb_id"] = game["igdb_id"]
-        if game.get("released_on"):
-            rows[slug]["released_on"] = game["released_on"]
+        if game.get("released_on_original") and game.get("released_on"):
+            rows[slug]["released_on"] = str(game["released_on"])[:10]
+            rows[slug]["release_year"] = int(str(game["released_on"])[:4])
         if game.get("platforms"):
-            rows[slug]["platforms"] = list(game["platforms"])
+            from platform_keys import canon_platforms
+
+            rows[slug]["platforms"] = canon_platforms(list(game["platforms"]))
         active.append(rows[slug])
         changed = True
     if changed:
@@ -1100,7 +1479,12 @@ def run(db_path: Path) -> None:
     watched_missing: list[str] = []
     if igdb_error:
         print(f"IGDB: {igdb_error}; using the known recent-release list")
-        games = [dict(game) for game in FALLBACK_GAMES]
+        games = []
+        for game in FALLBACK_GAMES:
+            row = dict(game)
+            # These dates are each edition's first release, not a later port.
+            row["released_on_original"] = True
+            games.append(row)
     else:
         print(f"IGDB: {len(games)} games in the window")
         have = {collapse_words(game["title"]) for game in games}
@@ -1163,6 +1547,50 @@ def self_check() -> None:
     assert not slug_hit("https://example.com/hades-ii-deluxe-review", {"title": "Hades II", "aliases": []})
     assert recent_enough("2026-11-10", date(2026, 11, 26))
     assert not recent_enough("2026-10-01", date(2026, 11, 26))
+    port = {
+        "name": "Palia - Switch 2 Edition",
+        "game_type": {"type": "port"},
+        "parent_game": {"id": 1, "name": "Palia", "first_release_date": 1_702_598_400},
+    }
+    assert _edition_parent(port)["name"] == "Palia"
+    edition = {"version_parent": {"name": "Monster Hunter Wilds", "first_release_date": 1}}
+    assert _edition_parent(edition)["name"] == "Monster Hunter Wilds"
+    con = sqlite3.connect(":memory:")
+    con.execute(
+        """CREATE TABLE games (
+               slug TEXT PRIMARY KEY, platforms TEXT, released_on TEXT,
+               release_year INT, platform_releases TEXT
+           )"""
+    )
+    con.execute(
+        "INSERT INTO games VALUES ('palia', ?, '2026-12-01', 2026, NULL)",
+        ('["switch-2"]',),
+    )
+    platforms, released, year, releases = release_columns(
+        con,
+        "palia",
+        {
+            "platforms": ["PC (Microsoft Windows)", "Nintendo Switch"],
+            "released_on": "2023-08-10",
+            "released_on_original": True,
+            "platform_releases": {"switch-2": "2026-12-01", "PC (Microsoft Windows)": "2023-08-10"},
+        },
+    )
+    assert released == "2023-08-10", released
+    assert year == 2023
+    assert json.loads(platforms) == ["switch-2", "pc", "switch"], platforms
+    con.execute("UPDATE games SET released_on='2023-08-10', release_year=2023 WHERE slug='palia'")
+    _, released, _, releases = release_columns(
+        con,
+        "palia",
+        {
+            "released_on": "2026-12-01",
+            "released_on_original": False,
+            "platform_releases": {"Nintendo Switch 2": "2026-12-01"},
+        },
+    )
+    assert released == "2023-08-10", released
+    assert json.loads(releases)["switch-2"] == "2026-12-01"
     print("discover self-check ok")
 
 

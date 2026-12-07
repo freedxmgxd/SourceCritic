@@ -358,6 +358,15 @@ def resolve_outlet(con: sqlite3.Connection, slug: str, name: str) -> tuple[int, 
     return oid, canon
 
 
+def _platforms_json(review: dict) -> str | None:
+    raw = review.get("platforms")
+    if not isinstance(raw, list):
+        return None
+    from platform_keys import canon_platforms
+
+    return json.dumps(canon_platforms([item for item in raw if isinstance(item, str)]))
+
+
 def upsert_review(con: sqlite3.Connection, game_slug: str, review: dict) -> None:
     """Insert a critic row, or fold it into the existing (outlet, URL) row."""
     outlet_id, outlet_slug = resolve_outlet(
@@ -395,12 +404,13 @@ def upsert_review(con: sqlite3.Connection, game_slug: str, review: dict) -> None
         "raw_score": review.get("raw_score"),
         "scale_max": review.get("scale_max"),
     }
+    platforms_json = _platforms_json(review)
     if match is None:
         con.execute(
             """INSERT INTO reviews (
                    outlet_id, game_id, raw_score, scale_max, raw_score_norm, z_score,
-                   excerpt, review_url, reviewed_on, reviewer
-               ) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?)""",
+                   excerpt, review_url, reviewed_on, reviewer, platforms
+               ) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?)""",
             (
                 outlet_id,
                 game_id,
@@ -411,6 +421,7 @@ def upsert_review(con: sqlite3.Connection, game_slug: str, review: dict) -> None
                 url,
                 reviewed_on,
                 reviewer,
+                platforms_json,
             ),
         )
         return
@@ -424,10 +435,28 @@ def upsert_review(con: sqlite3.Connection, game_slug: str, review: dict) -> None
         "scale_max": match["scale_max"],
     }
     chosen = prefer_review(incumbent, incoming)
+    if platforms_json is None:
+        con.execute(
+            """UPDATE reviews
+               SET raw_score=?, scale_max=?, raw_score_norm=?, excerpt=?,
+                   review_url=?, reviewed_on=?, reviewer=?
+               WHERE id=?""",
+            (
+                chosen.get("raw_score"),
+                chosen.get("scale_max"),
+                0.0 if chosen.get("score") is None else float(chosen["score"]),
+                chosen.get("excerpt") or None,
+                chosen.get("url"),
+                normalize_date(chosen.get("date")),
+                chosen.get("author"),
+                match["id"],
+            ),
+        )
+        return
     con.execute(
         """UPDATE reviews
            SET raw_score=?, scale_max=?, raw_score_norm=?, excerpt=?,
-               review_url=?, reviewed_on=?, reviewer=?
+               review_url=?, reviewed_on=?, reviewer=?, platforms=?
            WHERE id=?""",
         (
             chosen.get("raw_score"),
@@ -437,6 +466,7 @@ def upsert_review(con: sqlite3.Connection, game_slug: str, review: dict) -> None
             chosen.get("url"),
             normalize_date(chosen.get("date")),
             chosen.get("author"),
+            platforms_json,
             match["id"],
         ),
     )

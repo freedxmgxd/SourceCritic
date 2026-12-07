@@ -1029,6 +1029,18 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   color: var(--muted);
   font-size: 0.92rem;
 }
+.ports { margin: 8px 0 20px; }
+.port-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.port-card h3 { margin: 0; font-size: 1rem; }
+.port-card p { margin: 0; }
+.port-card .port-score { margin-left: auto; font-weight: 700; }
 
 .filter-reset {
   appearance: none;
@@ -1861,47 +1873,25 @@ const SITE_JS: &str = r#"
     var bar = document.getElementById("port-filter");
     var meta = document.getElementById("port-filter-meta");
     if (!list || !bar) return;
-    var hero = document.getElementById("score-hero-value");
-    var heroMeta = document.getElementById("score-hero-meta");
-    if (hero && !hero.getAttribute("data-base-html")) hero.setAttribute("data-base-html", hero.innerHTML);
-    if (heroMeta && !heroMeta.getAttribute("data-base-html")) heroMeta.setAttribute("data-base-html", heroMeta.innerHTML);
     function apply(port) {
-      var shown = 0;
-      var rawSum = 0;
-      var rawN = 0;
-      var mappedSum = 0;
-      var mappedN = 0;
       function consider(row) {
         var plats = (row.getAttribute("data-platforms") || "").split(/\s+/).filter(Boolean);
         var ok = port === "all" || plats.indexOf(port) !== -1;
         row.hidden = !ok;
-        if (!ok || !row.classList.contains("review")) return;
-        shown += 1;
-        var raw = num(row, "data-raw-norm");
-        var mapped = num(row, "data-mapped");
-        if (isFinite(raw)) { rawSum += raw; rawN += 1; }
-        if (isFinite(mapped)) { mappedSum += mapped; mappedN += 1; }
       }
       Array.prototype.forEach.call(list.querySelectorAll(".review"), consider);
       var notes = document.getElementById("unscored-reviews");
       if (notes) Array.prototype.forEach.call(notes.querySelectorAll(".unscored"), consider);
+      var active = null;
       Array.prototype.forEach.call(bar.querySelectorAll("[data-port]"), function (btn) {
-        btn.setAttribute("aria-pressed", btn.getAttribute("data-port") === port ? "true" : "false");
+        var on = btn.getAttribute("data-port") === port;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) active = btn;
       });
-      var label = port === "all" ? "All platforms" : (bar.querySelector('[data-port="' + port + '"] .port-name') || {}).textContent || port;
-      if (port === "all") {
-        if (hero) hero.innerHTML = hero.getAttribute("data-base-html") || hero.innerHTML;
-        if (heroMeta) heroMeta.innerHTML = heroMeta.getAttribute("data-base-html") || heroMeta.innerHTML;
-      } else {
-        var score = mappedN ? Math.round(mappedSum / mappedN) : 0;
-        var mean = rawN ? Math.round(rawSum / rawN) : 0;
-        if (hero) hero.innerHTML = '<span class="whole">' + score + "</span>";
-        if (heroMeta) {
-          heroMeta.textContent = label + " · simple mean " + mean + " · " + shown + (shown === 1 ? " review" : " reviews");
-        }
-      }
-      if (meta) {
-        meta.textContent = label + " · " + shown + (shown === 1 ? " review" : " reviews");
+      if (meta && active) {
+        var label = port === "all" ? "All platforms" : (active.querySelector(".port-name") || {}).textContent || port;
+        var count = active.getAttribute("data-count") || "0";
+        meta.textContent = label + " · " + count + (count === "1" ? " review" : " reviews");
       }
     }
     bar.addEventListener("click", function (ev) {
@@ -2711,215 +2701,16 @@ fn collect_years(games: &[GameView]) -> Vec<i32> {
     years
 }
 
-/// Platforms named in a review's own text or URL. A bare "PlayStation" does not
-/// survive when the same text also names PlayStation 2, 3, 4, or 5.
 pub fn mentioned_platforms(text: &str) -> Vec<String> {
-    let hay: String = text
-        .chars()
-        .map(|ch| {
-            if ch.is_ascii_alphanumeric() {
-                ch.to_ascii_lowercase()
-            } else {
-                ' '
-            }
-        })
-        .collect();
-    const PHRASES: &[(&str, &str)] = &[
-        ("nintendo switch 2", "switch-2"),
-        ("switch 2", "switch-2"),
-        ("nintendo switch", "switch"),
-        ("playstation 5", "ps5"),
-        ("playstation 4", "ps4"),
-        ("playstation 3", "ps3"),
-        ("playstation 2", "ps2"),
-        ("playstation vita", "vita"),
-        ("ps vita", "vita"),
-        ("playstation portable", "psp"),
-        ("xbox series x s", "xbox-series"),
-        ("xbox series x", "xbox-series"),
-        ("xbox series s", "xbox-series"),
-        ("xbox series", "xbox-series"),
-        ("series x", "xbox-series"),
-        ("series s", "xbox-series"),
-        ("xbox one", "xbox-one"),
-        ("xbox 360", "xbox-360"),
-        ("nintendo 64", "n64"),
-        ("nintendo 3ds", "3ds"),
-        ("nintendo ds", "ds"),
-        ("game boy advance", "gba"),
-        ("game boy color", "gbc"),
-        ("game boy", "gb"),
-        ("game cube", "gamecube"),
-        ("gamecube", "gamecube"),
-        ("wii u", "wii-u"),
-        ("dreamcast", "dreamcast"),
-        ("meta quest", "meta-quest"),
-        ("iphone", "ios"),
-        ("ipad", "ios"),
-        ("windows", "pc"),
-        ("ps5", "ps5"),
-        ("ps4", "ps4"),
-        ("ps3", "ps3"),
-        ("ps2", "ps2"),
-        ("ps1", "ps1"),
-        ("psvita", "vita"),
-        ("switch", "switch"),
-        ("playstation", "ps1"),
-        ("xbox", "xbox"),
-        ("wii", "wii"),
-        ("3ds", "3ds"),
-        ("n64", "n64"),
-        ("psp", "psp"),
-        ("vita", "vita"),
-        ("pc", "pc"),
-    ];
-    let mut keys: Vec<String> = Vec::new();
-    for (phrase, key) in PHRASES {
-        if has_phrase(&hay, phrase) && !keys.iter().any(|existing| existing == key) {
-            keys.push((*key).to_string());
-        }
-    }
-    let specific_playstation = keys.iter().any(|key| {
-        matches!(key.as_str(), "ps5" | "ps4" | "ps3" | "ps2" | "vita" | "psp")
-    });
-    if specific_playstation {
-        keys.retain(|key| key != "ps1");
-    }
-    if keys.iter().any(|key| key == "switch-2") {
-        keys.retain(|key| key != "switch");
-    }
-    if keys
-        .iter()
-        .any(|key| matches!(key.as_str(), "xbox-series" | "xbox-one" | "xbox-360"))
-    {
-        keys.retain(|key| key != "xbox");
-    }
-    if keys.iter().any(|key| key == "wii-u") {
-        keys.retain(|key| key != "wii");
-    }
-    keys.sort();
-    keys
-}
-
-fn has_phrase(hay: &str, needle: &str) -> bool {
-    let mut start = 0;
-    while let Some(rel) = hay[start..].find(needle) {
-        let index = start + rel;
-        let before_ok = hay[..index]
-            .chars()
-            .next_back()
-            .map(|ch| !ch.is_ascii_alphanumeric())
-            .unwrap_or(true);
-        let after = index + needle.len();
-        let after_ok = hay[after..]
-            .chars()
-            .next()
-            .map(|ch| !ch.is_ascii_alphanumeric())
-            .unwrap_or(true);
-        if before_ok && after_ok {
-            return true;
-        }
-        start = after;
-        if start >= hay.len() {
-            break;
-        }
-    }
-    false
+    crate::platforms::mentioned_platforms(text)
 }
 
 fn platform_key(raw: &str) -> String {
-    let lower = raw.trim().to_lowercase();
-    match lower.as_str() {
-        "playstation 5" | "ps5" | "playstation-5" | "playstation5" => "ps5".into(),
-        "playstation 4" | "ps4" | "playstation-4" | "playstation4" => "ps4".into(),
-        "playstation 3" | "ps3" | "playstation-3" | "playstation3" => "ps3".into(),
-        "playstation 2" | "ps2" | "playstation-2" | "playstation2" => "ps2".into(),
-        "playstation" | "ps1" | "psx" => "ps1".into(),
-        "playstation vita" | "ps vita" | "psvita" | "vita" | "playstation-vita" => "vita".into(),
-        "psp" | "playstation portable" | "playstation-portable" => "psp".into(),
-        "xbox series x" | "xbox series x/s" | "xbox series s" | "xbox-series-x" | "xbxs" => {
-            "xbox-series".into()
-        }
-        "xbox one" | "xbox-one" => "xbox-one".into(),
-        "nintendo switch 2" | "switch 2" | "nintendo-switch-2" => "switch-2".into(),
-        "nintendo switch" | "switch" | "nintendo-switch" => "switch".into(),
-        "nintendo 3ds" | "3ds" => "3ds".into(),
-        "nintendo ds" | "nds" | "ds" => "ds".into(),
-        "nintendo gamecube" | "gamecube" | "game cube" | "gc" => "gamecube".into(),
-        "wii u" | "wiiu" => "wii-u".into(),
-        "wii" => "wii".into(),
-        "nintendo 64" | "n64" => "n64".into(),
-        "super nintendo" | "snes" | "super nes" => "snes".into(),
-        "nes" | "nintendo entertainment system" => "nes".into(),
-        "game boy advance" | "gba" => "gba".into(),
-        "game boy color" | "gbc" => "gbc".into(),
-        "game boy" | "gb" => "gb".into(),
-        "xbox 360" | "x360" => "xbox-360".into(),
-        "xbox" => "xbox".into(),
-        "pc" | "windows pc" | "windows" => "pc".into(),
-        "mac" | "macos" | "os x" => "mac".into(),
-        "linux" => "linux".into(),
-        "ios" | "iphone/ipad" | "iphone" | "ipad" | "ios iphone ipad"
-        | "ios (iphone/ipad)" | "iphone / ipad" | "ios-iphone-ipad" => "ios".into(),
-        "android" => "android".into(),
-        "stadia" => "stadia".into(),
-        other => other
-            .chars()
-            .map(|ch| if ch.is_ascii_alphanumeric() { ch } else { '-' })
-            .collect::<String>()
-            .trim_matches('-')
-            .to_string(),
-    }
+    crate::platforms::platform_key(raw)
 }
 
 fn platform_label(key: &str) -> String {
-    match key {
-        "ps5" => "PlayStation 5".into(),
-        "ps4" => "PlayStation 4".into(),
-        "ps3" => "PlayStation 3".into(),
-        "ps2" => "PlayStation 2".into(),
-        "ps1" => "PlayStation".into(),
-        "vita" => "PlayStation Vita".into(),
-        "psp" => "PSP".into(),
-        "xbox-series" => "Xbox Series X/S".into(),
-        "xbox-one" => "Xbox One".into(),
-        "xbox-360" => "Xbox 360".into(),
-        "xbox" => "Xbox".into(),
-        "switch-2" => "Nintendo Switch 2".into(),
-        "switch" => "Nintendo Switch".into(),
-        "3ds" => "Nintendo 3DS".into(),
-        "ds" => "Nintendo DS".into(),
-        "gamecube" => "GameCube".into(),
-        "wii-u" => "Wii U".into(),
-        "wii" => "Wii".into(),
-        "n64" => "Nintendo 64".into(),
-        "snes" => "SNES".into(),
-        "nes" => "NES".into(),
-        "gba" => "Game Boy Advance".into(),
-        "gbc" => "Game Boy Color".into(),
-        "gb" => "Game Boy".into(),
-        "pc" => "PC".into(),
-        "mac" => "Mac".into(),
-        "linux" => "Linux".into(),
-        "ios" => "iOS".into(),
-        "android" => "Android".into(),
-        "stadia" => "Stadia".into(),
-        other => other
-            .split('-')
-            .filter(|part| !part.is_empty())
-            .map(|part| {
-                if part.eq_ignore_ascii_case("playstation") {
-                    return "PlayStation".to_string();
-                }
-                let mut chars = part.chars();
-                match chars.next() {
-                    Some(first) => format!("{}{}", first.to_uppercase(), chars.as_str()),
-                    None => String::new(),
-                }
-            })
-            .collect::<Vec<_>>()
-            .join(" "),
-    }
+    crate::platforms::platform_label(key)
 }
 
 fn catalog_port_keys(game: &GameView) -> Vec<String> {
@@ -2934,71 +2725,44 @@ fn catalog_port_keys(game: &GameView) -> Vec<String> {
     keys
 }
 
-/// Ports that arrived later, when the original platform is also a release.
-/// An untagged review belongs to the original releases, not to that later port.
-fn later_ports(catalog: &[String]) -> Vec<&'static str> {
-    let mut later = Vec::new();
-    let has = |key: &str| catalog.iter().any(|item| item == key);
-    if has("switch") && has("switch-2") {
-        later.push("switch-2");
-    }
-    if has("wii") && has("wii-u") {
-        later.push("wii-u");
-    }
-    later
-}
-
 fn named_port_keys(review: &ReviewView) -> Vec<String> {
-    let mut keys: Vec<String> = review
-        .platforms
-        .iter()
-        .map(|platform| platform_key(platform))
-        .filter(|key| !key.is_empty())
-        .collect();
-    if keys.is_empty() {
-        let mut text = review.excerpt.clone().unwrap_or_default();
-        if let Some(url) = &review.review_url {
-            text.push(' ');
-            text.push_str(url);
-        }
-        keys = mentioned_platforms(&text);
-    }
+    let url = review.review_url.as_deref().unwrap_or("");
+    let excerpt = review.excerpt.as_deref().unwrap_or("");
+    let path = crate::platforms::path_platform_keys(url);
+    let mut keys = if !path.is_empty() {
+        path
+    } else if !review.platforms.is_empty() {
+        review
+            .platforms
+            .iter()
+            .map(|platform| platform_key(platform))
+            .filter(|key| !key.is_empty())
+            .collect()
+    } else {
+        crate::platforms::attributed_platforms(url, excerpt)
+    };
     keys.sort();
     keys.dedup();
     keys
 }
 
-/// Chips are the game's own releases. A review that names one of them stays on
-/// those only. A review that names some other machine stays on All. A review
-/// that names nothing stays on the original releases, not on a later port.
+/// A review stays on the catalog ports it names. A name that is not one of
+/// those ports, or no name at all, counts in the overall score only.
 fn review_port_keys(review: &ReviewView, catalog: &[String]) -> Vec<String> {
-    let named = named_port_keys(review);
-    let mut matched: Vec<String> = named
-        .iter()
-        .filter(|key| catalog.iter().any(|item| item == *key))
-        .cloned()
+    let mut matched: Vec<String> = named_port_keys(review)
+        .into_iter()
+        .filter(|key| catalog.iter().any(|item| item == key))
         .collect();
     matched.sort();
     matched.dedup();
-    if !matched.is_empty() {
-        return matched;
-    }
-    if !named.is_empty() {
-        return Vec::new();
-    }
-    let later = later_ports(catalog);
-    catalog
-        .iter()
-        .filter(|key| !later.iter().any(|port| port == key))
-        .cloned()
-        .collect()
+    matched
 }
 
-fn port_score(
+fn port_stat(
     tagged: &[(&ReviewView, Vec<String>)],
     mu_global: f64,
     port: Option<&str>,
-) -> String {
+) -> (Option<i64>, usize) {
     let mut sum = 0.0;
     let mut n = 0usize;
     for (review, keys) in tagged {
@@ -3014,23 +2778,88 @@ fn port_score(
         n += 1;
     }
     if n == 0 {
-        "—".to_string()
+        (None, 0)
     } else {
-        format!("{}", (sum / n as f64).round() as i64)
+        (Some((sum / n as f64).round() as i64), n)
     }
 }
 
-fn port_chip(key: &str, label: &str, score: &str, pressed: bool) -> String {
+fn port_score_html(score: Option<i64>, count: usize) -> String {
+    let Some(score) = score else {
+        return "<span class=\"score-pending\">No score yet</span>".to_string();
+    };
+    let figure = score_figure(score as f64, "score score-compact", "");
+    if count > 0 && count < 10 {
+        format!("{figure}{}", early_badge(count as i64, false))
+    } else {
+        figure
+    }
+}
+
+fn port_score_plain(score: Option<i64>, count: usize) -> String {
+    match score {
+        None => "No score yet".to_string(),
+        Some(score) if count > 0 && count < 10 => format!("{score}, provisional score"),
+        Some(score) => score.to_string(),
+    }
+}
+
+fn port_chip(key: &str, label: &str, score: Option<i64>, count: usize, pressed: bool) -> String {
+    let plain = port_score_plain(score, count);
     format!(
-        "<button type=\"button\" data-port=\"{key}\" aria-pressed=\"{pressed}\" aria-label=\"{label}, score {score}\">\
+        "<button type=\"button\" data-port=\"{key}\" data-count=\"{count}\" aria-pressed=\"{pressed}\" aria-label=\"{label}, score {plain}\">\
            <span class=\"port-name\">{label}</span>\
-           <span class=\"port-score\">{score}</span>\
+           <span class=\"port-score\">{score_html}</span>\
          </button>",
         key = esc(key),
         label = esc(label),
-        score = esc(score),
+        plain = esc(&plain),
+        count = count,
+        score_html = port_score_html(score, count),
         pressed = if pressed { "true" } else { "false" },
     )
+}
+
+fn port_release_date(game: &GameView, key: &str) -> Option<String> {
+    game.platform_releases
+        .iter()
+        .find(|(platform, _)| platform == key)
+        .map(|(_, date)| format_release_day(date))
+}
+
+fn ports_section(game: &GameView, tagged: &[(&ReviewView, Vec<String>)]) -> String {
+    let ports = catalog_port_keys(game);
+    if ports.is_empty() {
+        return String::new();
+    }
+    let mut html = String::from("<section class=\"ports\"><h2>Platforms</h2>");
+    for key in ports {
+        let (score, count) = port_stat(tagged, game.mu_global, Some(&key));
+        let label = platform_label(&key);
+        let date = port_release_date(game, &key)
+            .map(|date| format!("<p class=\"muted\">Released {}</p>", esc(&date)))
+            .unwrap_or_default();
+        let reviews = if count == 1 {
+            "1 review".to_string()
+        } else {
+            format!("{count} reviews")
+        };
+        html.push_str(&format!(
+            "<article class=\"port-card\" data-port=\"{key}\">\
+               <h3>{label}</h3>\
+               {date}\
+               <p class=\"port-count\">{reviews}</p>\
+               <p class=\"port-score\">{score}</p>\
+             </article>",
+            key = esc(&key),
+            label = esc(&label),
+            date = date,
+            reviews = esc(&reviews),
+            score = port_score_html(score, count),
+        ));
+    }
+    html.push_str("</section>");
+    html
 }
 
 fn days_from_civil(year: i64, month: u32, day: u32) -> i64 {
@@ -4690,11 +4519,11 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         reviews.push_str(
             "<div class=\"port-filter\" id=\"port-filter\" role=\"group\" aria-label=\"Filter by platform\">",
         );
-        let all_score = port_score(&tagged, game.mu_global, None);
-        reviews.push_str(&port_chip("all", "All", &all_score, true));
+        let all_score = score.map(|value| value.round() as i64);
+        reviews.push_str(&port_chip("all", "All", all_score, scored, true));
         for key in &catalog_ports {
-            let score = port_score(&tagged, game.mu_global, Some(key));
-            reviews.push_str(&port_chip(key, &platform_label(key), &score, false));
+            let (score, count) = port_stat(&tagged, game.mu_global, Some(key));
+            reviews.push_str(&port_chip(key, &platform_label(key), score, count, false));
         }
         reviews.push_str("</div>");
         reviews.push_str("<p class=\"port-filter-meta\" id=\"port-filter-meta\"></p>");
@@ -4827,6 +4656,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         consensus_score,
         &scored_reviews,
     );
+    let ports = ports_section(game, &tagged);
     format!(
         "{crumbs}<div class=\"game-hero\">{cover}<div class=\"text\">\
            <h1 class=\"page\">{title}</h1>\
@@ -4843,6 +4673,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
            <p class=\"lead\">The published score is adjusted by each outlet&apos;s history. See <a href=\"/score/\">how the score works</a>.</p>\
          </div></div>\
          {critics_say}\
+         {ports}\
          {reviews}\
          {more}\
          {similar}\
@@ -4861,6 +4692,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         meta = meta,
         cover = cover,
         critics_say = critics_say,
+        ports = ports,
         reviews = reviews,
         more = more,
         similar = similar,
@@ -5760,7 +5592,13 @@ pages.extend(release_pages(&all_games));
 pub fn games_index_json(games: &[GameView]) -> String {
     let mut items = Vec::new();
     for game in games {
-        let platforms: Vec<String> = game.platforms.iter().map(|platform| platform_key(platform)).collect();
+        let mut platforms = Vec::new();
+        for platform in &game.platforms {
+            let key = platform_key(platform);
+            if !key.is_empty() && !platforms.iter().any(|existing: &String| existing == &key) {
+                platforms.push(key);
+            }
+        }
         let labels = platforms
             .iter()
             .map(|key| platform_label(key))
@@ -7850,6 +7688,7 @@ mod tests {
             released_on: None,
             platforms: platforms.iter().map(|platform| (*platform).to_string()).collect(),
             platform_years: Vec::new(),
+            platform_releases: Vec::new(),
             synopsis: None,
             agg_score: score,
             simple_mean: score,
@@ -8027,6 +7866,216 @@ mod tests {
         assert!(CSS.contains(".unscored[hidden]"));
     }
 
+    fn port_article(html: &str, key: &str) -> String {
+        let marker = format!("<article class=\"port-card\" data-port=\"{key}\">");
+        let rest = html.split(&marker).nth(1).unwrap_or("");
+        rest.split("</article>").next().unwrap_or("").to_string()
+    }
+
+    fn review_block(html: &str, url: &str) -> String {
+        html.split("<div class=\"review\"")
+            .skip(1)
+            .find(|block| block.contains(url))
+            .unwrap_or("")
+            .to_string()
+    }
+
+    #[test]
+    fn port_scores_follow_only_reviews_that_name_that_port() {
+        let mut game = bare_game(
+            "thief-remastered",
+            "Thief",
+            2026,
+            &[
+                "pc-microsoft-windows",
+                "ps5",
+                "xbox-series-x-s",
+                "switch",
+                "switch-2",
+            ],
+            Some(74.0),
+        );
+        game.review_count = 3;
+        game.mu_global = 70.0;
+        game.simple_mean = Some(84.0);
+        game.released_on = Some("2026-12-03".into());
+        game.platform_releases = vec![
+            ("pc".into(), "2026-12-03".into()),
+            ("switch-2".into(), "2026-12-03".into()),
+        ];
+        let mut nintendo = bare_review(
+            "",
+            "https://www.nintendolife.com/reviews/nintendo-switch-2/thief-the-dark-project-remastered",
+            &[],
+        );
+        nintendo.outlet_slug = "nintendo-life".into();
+        nintendo.outlet_name = "Nintendo Life".into();
+        nintendo.z_score = -1.0;
+        let mut pc_only = bare_review(
+            "A faithful remaster.",
+            "https://www.pcgamer.com/games/third-person-shooter/thief-review/",
+            &[],
+        );
+        pc_only.outlet_slug = "pc-gamer".into();
+        pc_only.outlet_name = "PC Gamer".into();
+        pc_only.z_score = 2.2;
+        let mut both = bare_review(
+            "The PC and PlayStation 5 builds are the ones reviewed here.",
+            "https://www.eurogamer.net/thief-the-dark-project-remastered-review",
+            &[],
+        );
+        both.outlet_slug = "eurogamer".into();
+        both.outlet_name = "Eurogamer".into();
+        game.reviews = vec![nintendo, pc_only, both];
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: std::slice::from_ref(&game),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let html = game_page(&game, "name", &ctx);
+        assert_eq!(hero_adjusted_score(&html), Some(74.0), "{html}");
+        assert_eq!(hero_review_count(&html), Some(3), "{html}");
+        assert_eq!(html.matches("<div class=\"review\"").count(), 3, "{html}");
+        let switch_review = review_block(
+            &html,
+            "nintendolife.com/reviews/nintendo-switch-2/thief-the-dark-project-remastered",
+        );
+        assert!(
+            switch_review.contains("data-platforms=\"switch-2\""),
+            "{switch_review}"
+        );
+        let pc_review = review_block(&html, "pcgamer.com/games/third-person-shooter/thief-review");
+        assert!(pc_review.contains("data-platforms=\"\""), "{pc_review}");
+        let shared = review_block(&html, "eurogamer.net/thief-the-dark-project-remastered-review");
+        assert!(shared.contains("data-platforms=\"pc ps5\""), "{shared}");
+        let switch_2 = port_article(&html, "switch-2");
+        assert!(switch_2.contains("Nintendo Switch 2"), "{switch_2}");
+        assert!(switch_2.contains("Released Dec 3, 2026"), "{switch_2}");
+        assert!(switch_2.contains("1 review"), "{switch_2}");
+        assert!(switch_2.contains(">60<"), "{switch_2}");
+        assert!(switch_2.contains("provisional score"), "{switch_2}");
+        let pc = port_article(&html, "pc");
+        assert!(pc.contains(">70<"), "{pc}");
+        assert!(pc.contains("provisional score"), "{pc}");
+        assert!(pc.contains("1 review"), "{pc}");
+        let ps5 = port_article(&html, "ps5");
+        assert!(ps5.contains(">70<"), "{ps5}");
+        assert!(port_article(&html, "switch").contains("No score yet"));
+        assert!(port_article(&html, "xbox-series").contains("No score yet"));
+        assert!(port_article(&html, "xbox-series").contains("0 reviews"));
+        let all = html
+            .split("data-port=\"all\"")
+            .nth(1)
+            .unwrap_or("")
+            .split("</button>")
+            .next()
+            .unwrap_or("");
+        assert!(all.contains(">74<"), "{all}");
+        let pc_chip = html
+            .split("data-port=\"pc\"")
+            .nth(1)
+            .unwrap_or("")
+            .split("</button>")
+            .next()
+            .unwrap_or("");
+        assert!(pc_chip.contains(">70<"), "{pc_chip}");
+        assert!(pc_chip.contains("provisional score"), "{pc_chip}");
+        let ld = game_json_ld(&game, "thief-remastered");
+        assert!(ld.contains("\"@type\":\"AggregateRating\""), "{ld}");
+        assert!(ld.contains("\"ratingValue\":\"74\""), "{ld}");
+        assert!(ld.contains("\"ratingCount\":3"), "{ld}");
+        assert!(ld.contains("\"PC\""), "{ld}");
+        assert!(!ld.contains("pc-microsoft-windows"), "{ld}");
+        assert!(!ld.contains("xbox-series-x-s"), "{ld}");
+        let index = games_index_json(std::slice::from_ref(&game));
+        let items: Vec<serde_json::Value> = serde_json::from_str(&index).unwrap();
+        let keys: std::collections::BTreeSet<String> =
+            items[0].as_object().unwrap().keys().cloned().collect();
+        let expected: std::collections::BTreeSet<String> = [
+            "cover",
+            "early",
+            "mean",
+            "platform_labels",
+            "platforms",
+            "provisional",
+            "released",
+            "reviews",
+            "score",
+            "slug",
+            "title",
+            "year",
+        ]
+        .into_iter()
+        .map(str::to_string)
+        .collect();
+        assert_eq!(keys, expected);
+        assert_eq!(items[0]["reviews"], 3);
+        assert_eq!(items[0]["score"], 74.0);
+        let platforms = items[0]["platforms"].as_array().unwrap();
+        assert!(platforms.iter().any(|item| item == "pc"));
+        assert!(platforms.iter().any(|item| item == "xbox-series"));
+        assert!(!platforms.iter().any(|item| item == "pc-microsoft-windows"));
+        assert!(!platforms.iter().any(|item| item == "xbox-series-x-s"));
+        let cell = release_score_cell(&game);
+        assert!(cell.contains(">74<"), "{cell}");
+        assert!(!cell.contains("port-card"), "{cell}");
+        assert!(!cell.contains("Nintendo Switch 2"), "{cell}");
+
+        let mut elden = bare_game(
+            "elden-ring",
+            "Elden Ring",
+            2022,
+            &["pc", "ps5", "switch-2"],
+            Some(92.0),
+        );
+        elden.review_count = 1;
+        elden.reviews = vec![bare_review(
+            "A landmark open world.",
+            "https://www.ign.com/articles/elden-ring-review",
+            &[],
+        )];
+        let elden_ctx = PageCtx {
+            games: std::slice::from_ref(&elden),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let elden_html = game_page(&elden, "name", &elden_ctx);
+        let original = review_block(&elden_html, "ign.com/articles/elden-ring-review");
+        assert!(original.contains("data-platforms=\"\""), "{original}");
+        assert!(port_article(&elden_html, "switch-2").contains("No score yet"));
+
+        let mut oot = bare_game(
+            "ocarina",
+            "Ocarina of Time",
+            1998,
+            &["nintendo-64"],
+            Some(96.0),
+        );
+        oot.review_count = 1;
+        oot.reviews = vec![bare_review(
+            "Ocarina of Time is honestly as close to video game perfection.",
+            "https://www.nintendolife.com/reviews/n64/legend_of_zelda_ocarina_of_time",
+            &[],
+        )];
+        let oot_ctx = PageCtx {
+            games: std::slice::from_ref(&oot),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let oot_html = game_page(&oot, "name", &oot_ctx);
+        let n64 = port_article(&oot_html, "n64");
+        assert!(n64.contains("Nintendo 64"), "{n64}");
+        assert!(n64.contains("1 review"), "{n64}");
+        assert!(n64.contains("provisional score"), "{n64}");
+        let oot_review = review_block(&oot_html, "/reviews/n64/");
+        assert!(oot_review.contains("data-platforms=\"n64\""), "{oot_review}");
+    }
+
     #[test]
     fn breath_of_the_wild_ports_ignore_machines_the_game_never_shipped_on() {
         let catalog = vec!["switch".into(), "switch-2".into(), "wii-u".into()];
@@ -8048,9 +8097,40 @@ mod tests {
         unverifiable.verifiable = true;
         assert!(counts_for_score(&unverifiable));
         let original = bare_review("A landmark adventure.", "https://ign.com/articles/zelda", &[]);
+        assert!(review_port_keys(&original, &catalog).is_empty());
+        let nintendo_life = bare_review(
+            "Ocarina of Time is honestly as close to video game perfection.",
+            "https://www.nintendolife.com/reviews/n64/legend_of_zelda_ocarina_of_time",
+            &[],
+        );
         assert_eq!(
-            review_port_keys(&original, &catalog),
-            vec!["switch".to_string(), "wii-u".to_string()]
+            review_port_keys(&nintendo_life, &["n64".to_string()]),
+            vec!["n64".to_string()]
+        );
+        assert_eq!(platform_key("nintendo-64"), "n64");
+        let switch_2_url = bare_review(
+            "",
+            "https://www.nintendolife.com/reviews/nintendo-switch-2/thief-the-dark-project-remastered",
+            &[],
+        );
+        assert_eq!(
+            review_port_keys(
+                &switch_2_url,
+                &["pc".to_string(), "ps5".to_string(), "switch".to_string(), "switch-2".to_string()]
+            ),
+            vec!["switch-2".to_string()]
+        );
+        let pc_only = bare_review(
+            "",
+            "https://www.pcgamer.com/games/third-person-shooter/thief-review/",
+            &[],
+        );
+        assert!(
+            review_port_keys(
+                &pc_only,
+                &["pc".to_string(), "ps4".to_string(), "ps5".to_string(), "switch".to_string()]
+            )
+            .is_empty()
         );
         let aside = bare_review(
             "It doesn't feature eye-popping graphics like games on PC and PS4.",
@@ -8193,6 +8273,100 @@ mod tests {
                 || critics.contains("best games"),
             "{critics}"
         );
+    }
+
+    #[test]
+    fn catalog_ports_keep_the_overall_score_and_the_original_date() {
+        let Ok(db) = crate::db::Database::open("sourcecritic.db") else {
+            return;
+        };
+        let Some(thief) = db.get_game("thief-remastered").unwrap() else {
+            return;
+        };
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: std::slice::from_ref(&thief),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let html = game_page(&thief, "name", &ctx);
+        assert_eq!(hero_adjusted_score(&html).map(|score| score.round() as i64), Some(84));
+        assert_eq!(hero_review_count(&html), Some(3), "{html}");
+        let nintendo = review_block(&html, "nintendolife.com/reviews/nintendo-switch-2/");
+        assert!(nintendo.contains("data-platforms=\"switch-2\""), "{nintendo}");
+        let pc_gamer = review_block(&html, "pcgamer.com/");
+        assert!(pc_gamer.contains("data-platforms=\"\""), "{pc_gamer}");
+        let euro = review_block(&html, "eurogamer.net/");
+        assert!(euro.contains("data-platforms=\"\""), "{euro}");
+        let switch_2 = port_article(&html, "switch-2");
+        assert!(switch_2.contains("1 review"), "{switch_2}");
+        assert!(switch_2.contains("provisional score"), "{switch_2}");
+        assert!(port_article(&html, "pc").contains("No score yet"));
+        assert!(port_article(&html, "ps5").contains("No score yet"));
+        assert!(port_article(&html, "xbox-series").contains("No score yet"));
+        assert!(!html.contains("data-port=\"pc-microsoft-windows\""));
+        assert!(!html.contains("data-port=\"xbox-series-x-s\""));
+        let ld = game_json_ld(&thief, "thief-remastered");
+        assert!(ld.contains("\"ratingCount\":3"), "{ld}");
+        assert!(ld.contains("\"ratingValue\":\"84\""), "{ld}");
+        let index = games_index_json(std::slice::from_ref(&thief));
+        assert!(!index.contains("port_score"));
+        assert!(index.contains("\"reviews\":3"));
+        let cell = release_score_cell(&thief);
+        assert!(cell.contains(">83<"), "{cell}");
+        assert!(cell.contains(".67"), "{cell}");
+        assert!(cell.contains("provisional score"), "{cell}");
+        assert!(!cell.contains("port-card"), "{cell}");
+        assert!(!cell.contains("Nintendo Switch 2"), "{cell}");
+
+        let elden = db.get_game("elden-ring").unwrap().expect("elden ring");
+        let ports = catalog_port_keys(&elden);
+        assert!(ports.iter().any(|key| key == "switch-2"));
+        let original = elden.reviews.iter().find(|review| {
+            review
+                .review_url
+                .as_deref()
+                .unwrap_or("")
+                .contains("destructoid.com/reviews/review-elden-ring")
+        });
+        let original = original.expect("the 2022 Destructoid Elden Ring review");
+        assert!(
+            !review_port_keys(original, &ports).iter().any(|key| key == "switch-2"),
+            "{:?}",
+            original.review_url
+        );
+
+        let oot = db
+            .get_game("the-legend-of-zelda-ocarina-of-time")
+            .unwrap()
+            .expect("oot");
+        let oot_ports = catalog_port_keys(&oot);
+        assert_eq!(oot_ports, vec!["n64".to_string()]);
+        let life = oot
+            .reviews
+            .iter()
+            .find(|review| {
+                review
+                    .review_url
+                    .as_deref()
+                    .unwrap_or("")
+                    .contains("/reviews/n64/")
+            })
+            .expect("nintendo life oot");
+        assert_eq!(review_port_keys(life, &oot_ports), vec!["n64".to_string()]);
+
+        let palia = db.get_game("palia").unwrap().expect("palia");
+        assert!(
+            palia.released_on.as_deref().unwrap_or("").starts_with("2023-"),
+            "{:?}",
+            palia.released_on
+        );
+        let wilds = db.get_game("monster-hunter-wilds").unwrap().expect("wilds");
+        assert_eq!(wilds.released_on.as_deref(), Some("2025-02-28"));
     }
 
     #[test]

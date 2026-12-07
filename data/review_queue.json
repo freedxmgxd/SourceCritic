@@ -3,6 +3,22 @@
     {
       "outlet_slug": "gamespot",
       "outlet_name": "GameSpot",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "score": 90.0,
+      "scale_max": 10.0,
+      "excerpt": "2026's The Legend of Zelda: Ocarina of Time is a reverent remake, remaining true to all the silliness and solemnity of the original, modernizing some gameplay elements with an elegance that feels so natural, it's as if it had always been there, and respecting the original design ethos enough to trust that all of the exploration and adventure will still feel great. For fans, to play this remake is ",
+      "author": "Steve Watts",
+      "date": "2026-11-04T03:00:00-08:00",
+      "url": "https://www.gamespot.com/reviews/the-zelda-ocarina-of-time-remake-shows-that-a-masterpiece-is-ageless/",
+      "platforms": [
+        "switch-2"
+      ],
+      "raw_score": 9.0,
+      "reason": "unmatched"
+    },
+    {
+      "outlet_slug": "gamespot",
+      "outlet_name": "GameSpot",
       "title": "Godzilla: Destroy All Monsters Melee",
       "score": 70.0,
       "scale_max": 10.0,
@@ -10,7 +26,31 @@
       "author": "Kurt Indovina",
       "date": "2026-11-02T06:00:00-08:00",
       "url": "https://www.gamespot.com/reviews/godzilla-destroy-all-monsters-melee-remastered-is-a-faithful-if-flawed-remaster/",
+      "platforms": [
+        "pc",
+        "ps5",
+        "switch-2",
+        "xbox-series"
+      ],
       "raw_score": 7.0,
+      "reason": "unmatched"
+    },
+    {
+      "outlet_slug": "gamespot",
+      "outlet_name": "GameSpot",
+      "title": "Valor Mortis",
+      "score": 60.0,
+      "scale_max": 10.0,
+      "excerpt": "The soulslike genre has been around long enough now that it's easy to pick out its most recognizable traits. Whether it's managing stamina in combat, the risk of losing progression with each death, health items and enemies that respawn when you reach a bonfire, lantern, or some other recognizable checkpoint; all of the best in the genre adapt these in their own distinct ways.",
+      "author": "Alessandro Barbosa",
+      "date": "2026-10-12T06:00:00-07:00",
+      "url": "https://www.gamespot.com/reviews/valor-mortis-is-a-first-person-soulslike-that-tries-too-much/",
+      "platforms": [
+        "pc",
+        "ps5",
+        "xbox-series"
+      ],
+      "raw_score": 6.0,
       "reason": "unmatched"
     },
     {
@@ -23,6 +63,11 @@
       "author": "Richard Wakeling",
       "date": "2026-10-09T13:13:21-07:00",
       "url": "https://www.gamespot.com/reviews/dragons-dogma-2-dark-arisen-is-great-but-at-a-cost/",
+      "platforms": [
+        "pc",
+        "ps5",
+        "xbox-series"
+      ],
       "raw_score": 8.0,
       "reason": "unmatched"
     }

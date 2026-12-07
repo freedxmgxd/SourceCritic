@@ -875,31 +875,10 @@ def dedupe_seed_reviews(seed: dict) -> tuple[dict, int]:
 
 
 def canon_platforms(names: list[str]) -> list[str]:
-    alias = {
-        "playstation 5": "ps5",
-        "ps5": "ps5",
-        "playstation 4": "ps4",
-        "ps4": "ps4",
-        "xbox series x/s": "xbox-series",
-        "xbox series x": "xbox-series",
-        "xbox series s": "xbox-series",
-        "xbox one": "xbox-one",
-        "nintendo switch 2": "switch-2",
-        "nintendo switch": "switch",
-        "pc": "pc",
-        "windows pc": "pc",
-        "windows": "pc",
-    }
-    out: list[str] = []
-    seen: set[str] = set()
-    for name in names:
-        key = alias.get(name.strip().lower())
-        if key is None:
-            key = re.sub(r"[^a-z0-9]+", "-", name.strip().lower()).strip("-")
-        if key and key not in seen:
-            seen.add(key)
-            out.append(key)
-    return out
+    """Canonical platform keys. The alias table lives in data/platform_keys.json."""
+    from platform_keys import canon_platforms as canon
+
+    return canon(names)
 
 
 def download_cover(game_slug: str, cover_url: str | None) -> str | None:

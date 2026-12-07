@@ -56,6 +56,9 @@ jobs:
           python3 scripts/validate_review_content.py --outlets="$outlets" --write
           python3 scripts/recover_review_urls.py --outlets="$outlets" --write
 
+      - name: Tag review platforms
+        run: cargo run --release --bin tag_review_platforms -- .
+
       - name: Recompute scores
         run: cargo run --release --bin recompute
         env:

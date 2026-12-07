@@ -1,6 +1,10 @@
 {
   "version": 1,
+<<<<<<< HEAD
   "updated_at": "2026-12-06T17:36:46Z",
+=======
+  "updated_at": "2026-12-04T01:57:27Z",
+>>>>>>> dd676eb (Show per-port scores on game pages from outlet-named platforms.)
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -20397,12 +20401,21 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T16:04:30Z",
       "igdb_id": 151467,
-      "released_on": "2026-12-01",
-      "release_year": 2026,
+      "released_on": "2023-12-14",
+      "release_year": 2023,
       "platforms": [
+<<<<<<< HEAD
         "switch-2"
       ],
       "hypes": 4
+=======
+        "switch",
+        "switch-2",
+        "pc",
+        "ps5",
+        "xbox-series"
+      ]
+>>>>>>> dd676eb (Show per-port scores on game pages from outlet-named platforms.)
     },
     "path-of-exile-2": {
       "slug": "path-of-exile-2",
@@ -23649,12 +23662,20 @@
       "igdb_id": 420884,
       "released_on": "2026-11-10",
       "platforms": [
+<<<<<<< HEAD
         "PC (Microsoft Windows)",
         "Mac",
         "PlayStation 5",
         "Xbox Series X|S"
       ],
       "hypes": 0
+=======
+        "pc",
+        "mac",
+        "ps5",
+        "xbox-series"
+      ]
+>>>>>>> dd676eb (Show per-port scores on game pages from outlet-named platforms.)
     },
     "warhammer-survivors": {
       "slug": "warhammer-survivors",
@@ -23669,6 +23690,7 @@
       "igdb_id": 376145,
       "released_on": "2026-11-10",
       "platforms": [
+<<<<<<< HEAD
         "Android",
         "iOS",
         "Nintendo Switch",
@@ -23678,6 +23700,16 @@
         "Xbox Series X|S"
       ],
       "hypes": 12
+=======
+        "android",
+        "ios",
+        "switch",
+        "switch-2",
+        "pc",
+        "ps5",
+        "xbox-series"
+      ]
+>>>>>>> dd676eb (Show per-port scores on game pages from outlet-named platforms.)
     },
     "world-of-warcraft-forever": {
       "slug": "world-of-warcraft-forever",
@@ -23694,10 +23726,16 @@
       "igdb_id": 417650,
       "released_on": "2026-11-04",
       "platforms": [
+<<<<<<< HEAD
         "PC (Microsoft Windows)",
         "Mac"
       ],
       "hypes": 10
+=======
+        "pc",
+        "mac"
+      ]
+>>>>>>> dd676eb (Show per-port scores on game pages from outlet-named platforms.)
     },
     "bayonetta-3": {
       "slug": "bayonetta-3",
@@ -24608,8 +24646,11 @@
       "status": "active",
       "release_year": 2025,
       "igdb_id": 279661,
-      "released_on": "2026-12-04",
+      "released_on": "2025-02-28",
       "platforms": [
+        "pc",
+        "ps5",
+        "xbox-series",
         "switch-2"
       ],
       "hypes": 104

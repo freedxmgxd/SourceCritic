@@ -381,16 +381,21 @@ def collect_feed(outlet: dict, index: dict[str, list[dict]], queue: list[dict], 
             if not title or (score is None and not unscored):
                 continue
             game, reason = attach(index, str(title), None)
+            excerpt = excerpt_of(str(node.get("reviewBody") or node.get("description") or ""))
+            article = article_url(node.get("url") if isinstance(node.get("url"), str) else None, link)
+            from platform_keys import attributed_platforms
+
             record = {
                 "outlet_slug": outlet.get("slug"),
                 "outlet_name": outlet.get("name"),
                 "title": title,
                 "score": None if score is None else round(score, 2),
                 "scale_max": scale,
-                "excerpt": excerpt_of(str(node.get("reviewBody") or node.get("description") or "")),
+                "excerpt": excerpt,
                 "author": (node.get("author") or {}).get("name") if isinstance(node.get("author"), dict) else node.get("author"),
                 "date": node.get("datePublished"),
-                "url": article_url(node.get("url") if isinstance(node.get("url"), str) else None, link),
+                "url": article,
+                "platforms": attributed_platforms(article or "", excerpt or "", page),
             }
             try:
                 if raw_value is not None and not unscored:
