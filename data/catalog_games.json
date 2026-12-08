@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T19:13:45Z",
+  "updated_at": "2026-12-08T18:17:24Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -24445,7 +24445,8 @@
         "linux",
         "pc",
         "mac",
-        "switch"
+        "switch",
+        "ps5"
       ],
       "hypes": 4
     },
@@ -32049,7 +32050,8 @@
       "released_on": "2026-11-28",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -33126,7 +33128,8 @@
       "igdb_id": 431537,
       "released_on": "2026-11-30",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -33526,7 +33529,8 @@
       "igdb_id": 432716,
       "released_on": "2026-11-30",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -34325,7 +34329,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 422683,
-      "released_on": "2026-12-01",
+      "released_on": "2026-12-07",
       "platforms": [
         "pc",
         "mac",
@@ -41626,9 +41630,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2025,
+      "release_year": 2026,
       "igdb_id": 381639,
-      "released_on": "2025-12-15",
+      "released_on": "2026-12-08",
       "platforms": [
         "android",
         "mac",
@@ -45396,7 +45400,7 @@
         "pc",
         "ps5"
       ],
-      "hypes": 144
+      "hypes": 146
     },
     "ffff-fatal-five-finger-fillet": {
       "slug": "ffff-fatal-five-finger-fillet",
@@ -52320,7 +52324,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 1
+      "hypes": 2
     },
     "taisho-romance-theater": {
       "slug": "taisho-romance-theater",
@@ -61516,9 +61520,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 244399,
-      "released_on": "2026-12-31",
+      "released_on": "2027-03-31",
       "platforms": [
         "linux",
         "pc"
@@ -63304,7 +63308,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 1
+      "hypes": 2
     },
     "wiblu": {
       "slug": "wiblu",
@@ -73026,9 +73030,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 402440,
-      "released_on": "2026-12-31",
+      "released_on": "2027-06-30",
       "platforms": [
         "pc"
       ],
@@ -77890,7 +77894,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 410974,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-07",
       "platforms": [
         "pc"
       ],
@@ -89517,7 +89521,8 @@
       "igdb_id": 412367,
       "released_on": "2027-01-01",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
