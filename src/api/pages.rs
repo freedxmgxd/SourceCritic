@@ -13,23 +13,38 @@ use crate::SITE_URL;
 
 const CSS: &str = r#"
 :root {
-  --bg: #f0ebe8;
-  --bg-deep: #e2d8d4;
-  --ink: #1a1218;
-  --muted: #6a5963;
-  --line: #d0c3c8;
-  --panel: #fdfbfa;
-  --accent: #8b1e4a;
-  --accent-soft: #f3e0e8;
-  --accent-mid: #e4c4d0;
+  --bg: #F8F5F2;
+  --bg-deep: #EFEAE6;
+  --ink: #29252A;
+  --muted: #6B5C64;
+  --line: #D9CDD2;
+  --panel: #FFFFFF;
+  --accent: #782D4D;
+  --accent-soft: #F3E8EC;
+  --accent-mid: #E4D5DB;
+  --band: #351F2B;
+  --on-band: #F8F5F2;
+  --on-band-muted: #C4B4BB;
+  --on-band-accent: #D9CDD2;
   --danger: #c2410c;
   --cmp-high: #7a3d96;
   --cmp-low: #c24747;
-  --code-bg: #1a1218;
-  --code-ink: #eddfe6;
-  --surface-hover: #f4ecef;
-  --surface-muted: #f6f0f2;
-  --text-body: #2a1f26;
+  --code-bg: #351F2B;
+  --code-ink: #F8F5F2;
+  --surface-hover: #F3EEEF;
+  --surface-muted: #F3EFED;
+  --text-body: #29252A;
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-score: "IBM Plex Mono", "IBM Plex Sans", ui-monospace, monospace;
+  --fs-h1: 1.85rem;
+  --fs-h2: 1.15rem;
+  --fs-h3: 1.05rem;
+  --fs-body: 1rem;
+  --fs-small: 0.88rem;
+  --fs-score: 1.8rem;
+  --lh-body: 1.55;
 }
 
 * { box-sizing: border-box; }
@@ -38,11 +53,10 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  font: 16px/1.55 "IBM Plex Sans", "Segoe UI", sans-serif;
-  background:
-    radial-gradient(circle at 12% 0%, #faf6f5 0%, transparent 42%),
-    radial-gradient(circle at 88% 8%, var(--accent-soft) 0%, transparent 36%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  background: var(--bg);
 }
 
 main {
@@ -52,7 +66,7 @@ main {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(26, 18, 24, 0.08);
+  box-shadow: 0 18px 40px rgba(41, 37, 42, 0.08);
 }
 
 header {
@@ -60,18 +74,32 @@ header {
   flex-direction: column;
   align-items: stretch;
   gap: 14px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  margin: -28px -32px 16px;
+  padding: 18px 32px 16px;
+  background: var(--band);
+  color: var(--on-band);
+  border-bottom: none;
+  border-radius: 17px 17px 0 0;
 }
 
 .brand {
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
   color: var(--ink);
+  line-height: 0;
 }
+
+.brand svg {
+  display: block;
+  height: 1.55rem;
+  width: auto;
+}
+
+.brand .wm-critic { fill: var(--accent); }
+
+header .brand { color: var(--on-band); }
+header .brand .wm-critic { fill: var(--on-band-accent); }
 
 nav {
   display: flex;
@@ -105,7 +133,7 @@ nav a[aria-current="page"] {
   .nav-group + .nav-group {
     margin-left: 6px;
     padding-left: 22px;
-    border-left: 1px solid var(--line);
+    border-left: 1px solid color-mix(in srgb, var(--on-band) 22%, transparent);
   }
 }
 
@@ -215,28 +243,28 @@ header .site-nav a {
   padding: 0 0 2px;
   border-radius: 0;
   background: none;
-  color: var(--muted);
+  color: var(--on-band-muted);
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.3;
 }
 
 header .site-nav a:hover {
-  color: var(--ink);
+  color: var(--on-band);
   background: none;
 }
 
 header .site-nav a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--on-band);
   background: none;
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--accent);
+  box-shadow: inset 0 -2px 0 var(--on-band-accent);
 }
 
 .page {
   margin: 28px 0 10px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.85rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -251,7 +279,7 @@ header .site-nav a[aria-current="page"] {
   padding: 0;
   list-style: none;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--fs-small);
 }
 
 .crumbs li { display: inline; }
@@ -261,7 +289,7 @@ header .site-nav a[aria-current="page"] {
   border-radius: 0;
   background: none;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--fs-small);
 }
 
 .crumbs a:hover { color: var(--accent); background: none; }
@@ -274,8 +302,8 @@ header .site-nav a[aria-current="page"] {
 
 .related h2 {
   margin: 0 0 10px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
 }
 
 .lead, .muted {
@@ -309,7 +337,7 @@ header .site-nav a[aria-current="page"] {
 .row > span:first-child { min-width: 0; flex: 1 1 auto; }
 .row strong {
   display: block;
-  font-size: 1.05rem;
+  font-size: var(--fs-h3);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -368,7 +396,7 @@ header .site-nav a[aria-current="page"] {
 }
 .week-carousel-head h2 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--fs-h2);
 }
 .week-carousel-head a {
   color: var(--accent);
@@ -530,8 +558,8 @@ header .site-nav a[aria-current="page"] {
 }
 .critics-say h2 {
   margin: 0 0 10px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
 }
 .critics-say-body p {
   margin: 0 0 12px;
@@ -547,8 +575,8 @@ header .site-nav a[aria-current="page"] {
 .reviews { margin-top: 22px; }
 .reviews h2 {
   margin: 0 0 10px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
 }
 .review, .unscored {
   display: grid;
@@ -604,7 +632,7 @@ header .site-nav a[aria-current="page"] {
 
 .score {
   font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.8rem;
+  font-size: var(--fs-score);
   font-weight: 600;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -676,7 +704,7 @@ header .site-nav a[aria-current="page"] {
 }
 .score-pair-item .score-compact {
   font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.8rem;
+  font-size: var(--fs-score);
   font-weight: 600;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -721,8 +749,8 @@ header .site-nav a[aria-current="page"] {
 
 .step h2 {
   margin: 0 0 8px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.2rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -1112,13 +1140,13 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   padding: 22px 22px 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--panel);
 }
 
 .about-block > h2 {
   margin: 0 0 8px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -1342,14 +1370,17 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 }
 
 .site-footer {
-  margin-top: 28px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  margin: 28px -32px -40px;
+  padding: 16px 32px 24px;
+  border-top: none;
+  background: var(--band);
+  color: var(--on-band-muted);
   font-size: 0.9rem;
+  border-radius: 0 0 17px 17px;
 }
 .site-footer nav { margin-bottom: 8px; }
-.site-footer a { color: var(--accent); }
+.site-footer a { color: var(--on-band-accent); }
+.site-footer a:hover { color: var(--on-band); }
 
 .cookie-banner {
   position: fixed;
@@ -1424,6 +1455,14 @@ html.sc-consent-set .cookie-banner,
 
 @media (max-width: 720px) {
   main { padding: 22px 18px 32px; }
+  header {
+    margin: -22px -18px 14px;
+    padding: 16px 18px 14px;
+  }
+  .site-footer {
+    margin: 24px -18px -32px;
+    padding: 14px 18px 20px;
+  }
   .nav-group { column-gap: 14px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .filters { grid-template-columns: 1fr; }
@@ -3387,6 +3426,17 @@ fn best_menu_markup(items: &[BestNavItem], path: &str) -> String {
     html
 }
 
+const BRAND_LOCKUP: &str = include_str!("../../assets/brand/lockup.svg");
+
+fn brand_lockup_markup() -> String {
+    BRAND_LOCKUP
+        .replace(
+            "role=\"img\" aria-label=\"SourceCritic\"",
+            "aria-hidden=\"true\" focusable=\"false\"",
+        )
+        .replace('\n', "")
+}
+
 fn site_header(section: Section, path: Option<&str>) -> String {
     let path = path.unwrap_or("");
     let on_ranking = path.starts_with("/outlets/ranking");
@@ -3395,9 +3445,10 @@ fn site_header(section: Section, path: Option<&str>) -> String {
         Err(poisoned) => poisoned.into_inner().clone(),
     };
     let best = best_menu_markup(&items, path);
+    let lockup = brand_lockup_markup();
     format!(
         "<header>\
-           <a class=\"brand\" href=\"/\">SourceCritic</a>\
+           <a class=\"brand\" href=\"/\" aria-label=\"SourceCritic\">{lockup}</a>\
            <nav class=\"site-nav\" aria-label=\"Site\">\
              <div class=\"nav-group\">\
                <a href=\"/\"{games}>Games</a>\
@@ -5263,6 +5314,7 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
            <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\
            <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\
            <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\
+           <meta name=\"theme-color\" content=\"#351F2B\">\
            <meta property=\"og:title\" content=\"{title_html}\">\
            <meta property=\"og:description\" content=\"{description_html}\">\
            <meta property=\"og:image\" content=\"{image}\">\
