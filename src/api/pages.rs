@@ -13,23 +13,38 @@ use crate::SITE_URL;
 
 const CSS: &str = r#"
 :root {
-  --bg: #f0ebe8;
-  --bg-deep: #e2d8d4;
-  --ink: #1a1218;
-  --muted: #6a5963;
-  --line: #d0c3c8;
-  --panel: #fdfbfa;
-  --accent: #8b1e4a;
-  --accent-soft: #f3e0e8;
-  --accent-mid: #e4c4d0;
+  --bg: #F8F5F2;
+  --bg-deep: #EFEAE6;
+  --ink: #29252A;
+  --muted: #6B5C64;
+  --line: #D9CDD2;
+  --panel: #FFFFFF;
+  --accent: #782D4D;
+  --accent-soft: #F3E8EC;
+  --accent-mid: #E4D5DB;
+  --band: #351F2B;
+  --on-band: #F8F5F2;
+  --on-band-muted: #C4B4BB;
+  --on-band-accent: #D9CDD2;
   --danger: #c2410c;
   --cmp-high: #7a3d96;
   --cmp-low: #c24747;
-  --code-bg: #1a1218;
-  --code-ink: #eddfe6;
-  --surface-hover: #f4ecef;
-  --surface-muted: #f6f0f2;
-  --text-body: #2a1f26;
+  --code-bg: #351F2B;
+  --code-ink: #F8F5F2;
+  --surface-hover: #F3EEEF;
+  --surface-muted: #F3EFED;
+  --text-body: #29252A;
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-score: "IBM Plex Mono", "IBM Plex Sans", ui-monospace, monospace;
+  --fs-h1: 1.85rem;
+  --fs-h2: 1.15rem;
+  --fs-h3: 1.05rem;
+  --fs-body: 1rem;
+  --fs-small: 0.88rem;
+  --fs-score: 1.8rem;
+  --lh-body: 1.55;
 }
 
 * { box-sizing: border-box; }
@@ -38,11 +53,10 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  font: 16px/1.55 "IBM Plex Sans", "Segoe UI", sans-serif;
-  background:
-    radial-gradient(circle at 12% 0%, #faf6f5 0%, transparent 42%),
-    radial-gradient(circle at 88% 8%, var(--accent-soft) 0%, transparent 36%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  background: var(--bg);
 }
 
 main {
@@ -52,7 +66,7 @@ main {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(26, 18, 24, 0.08);
+  box-shadow: 0 18px 40px rgba(41, 37, 42, 0.08);
 }
 
 header {
@@ -60,18 +74,32 @@ header {
   flex-direction: column;
   align-items: stretch;
   gap: 14px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  margin: -28px -32px 16px;
+  padding: 18px 32px 16px;
+  background: var(--band);
+  color: var(--on-band);
+  border-bottom: none;
+  border-radius: 17px 17px 0 0;
 }
 
 .brand {
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
   color: var(--ink);
+  line-height: 0;
 }
+
+.brand svg {
+  display: block;
+  height: 1.55rem;
+  width: auto;
+}
+
+.brand .wm-critic { fill: var(--accent); }
+
+header .brand { color: var(--on-band); }
+header .brand .wm-critic { fill: var(--on-band-accent); }
 
 nav {
   display: flex;
@@ -105,7 +133,7 @@ nav a[aria-current="page"] {
   .nav-group + .nav-group {
     margin-left: 6px;
     padding-left: 22px;
-    border-left: 1px solid var(--line);
+    border-left: 1px solid color-mix(in srgb, var(--on-band) 22%, transparent);
   }
 }
 
@@ -215,28 +243,28 @@ header .site-nav a {
   padding: 0 0 2px;
   border-radius: 0;
   background: none;
-  color: var(--muted);
+  color: var(--on-band-muted);
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.3;
 }
 
 header .site-nav a:hover {
-  color: var(--ink);
+  color: var(--on-band);
   background: none;
 }
 
 header .site-nav a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--on-band);
   background: none;
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--accent);
+  box-shadow: inset 0 -2px 0 var(--on-band-accent);
 }
 
 .page {
   margin: 28px 0 10px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.85rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -251,7 +279,7 @@ header .site-nav a[aria-current="page"] {
   padding: 0;
   list-style: none;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--fs-small);
 }
 
 .crumbs li { display: inline; }
@@ -261,7 +289,7 @@ header .site-nav a[aria-current="page"] {
   border-radius: 0;
   background: none;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--fs-small);
 }
 
 .crumbs a:hover { color: var(--accent); background: none; }
@@ -274,8 +302,8 @@ header .site-nav a[aria-current="page"] {
 
 .related h2 {
   margin: 0 0 10px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
 }
 
 .lead, .muted {
@@ -309,7 +337,7 @@ header .site-nav a[aria-current="page"] {
 .row > span:first-child { min-width: 0; flex: 1 1 auto; }
 .row strong {
   display: block;
-  font-size: 1.05rem;
+  font-size: var(--fs-h3);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -368,7 +396,7 @@ header .site-nav a[aria-current="page"] {
 }
 .week-carousel-head h2 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--fs-h2);
 }
 .week-carousel-head a {
   color: var(--accent);
@@ -476,19 +504,19 @@ header .site-nav a[aria-current="page"] {
   gap: 10px 18px;
   margin: 0 0 16px;
   padding: 16px 18px;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
+  border: 2px solid var(--accent);
   border-radius: 14px;
-  background:
-    linear-gradient(135deg, #faf0f4 0%, #f3e0e8 55%, #faf6f5 100%);
+  background: var(--accent);
+  color: var(--on-band);
 }
 
 .score-hero-value {
-  font-family: "IBM Plex Serif", Georgia, serif;
+  font-family: var(--font-score);
   font-size: clamp(2.6rem, 6vw, 3.4rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.04em;
-  color: var(--accent);
+  color: var(--on-band);
   font-variant-numeric: tabular-nums;
 }
 
@@ -501,7 +529,7 @@ header .site-nav a[aria-current="page"] {
 }
 
 .score-hero-label {
-  color: var(--accent);
+  color: var(--on-band-accent);
   font-size: 0.78rem;
   font-weight: 650;
   letter-spacing: 0.06em;
@@ -509,8 +537,22 @@ header .site-nav a[aria-current="page"] {
 }
 
 .score-hero-meta {
-  color: var(--muted);
+  color: color-mix(in srgb, var(--on-band) 78%, transparent);
   font-size: 0.92rem;
+}
+
+/* Provisional hero: outline, no solid fill. */
+.score-hero:has([data-provisional="1"]) {
+  background: transparent;
+  color: var(--ink);
+}
+.score-hero:has([data-provisional="1"]) .score-hero-value { color: var(--accent); font-weight: 500; }
+.score-hero:has([data-provisional="1"]) .score-hero-label { color: var(--accent); }
+.score-hero:has([data-provisional="1"]) .score-hero-meta { color: var(--muted); }
+.score-hero:has([data-provisional="1"]) .provisional {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--muted);
+  background: transparent;
 }
 
 .synopsis {
@@ -530,8 +572,8 @@ header .site-nav a[aria-current="page"] {
 }
 .critics-say h2 {
   margin: 0 0 10px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
 }
 .critics-say-body p {
   margin: 0 0 12px;
@@ -547,8 +589,8 @@ header .site-nav a[aria-current="page"] {
 .reviews { margin-top: 22px; }
 .reviews h2 {
   margin: 0 0 10px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
 }
 .review, .unscored {
   display: grid;
@@ -602,23 +644,47 @@ header .site-nav a[aria-current="page"] {
   .cover-lg { width: 110px; height: 156px; }
 }
 
-.score {
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: var(--accent);
+.score:not(.score-meta-num) {
+  font-family: var(--font-score);
+  font-size: var(--fs-score);
+  font-weight: 700;
+  color: var(--on-band);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.18em 0.42em 0.14em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  text-align: right;
+  text-align: center;
   flex: none;
   margin-left: 12px;
-  padding-left: 8px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .score-compact {
   display: inline-flex;
-  justify-content: flex-end;
-  min-width: 7.5ch;
+  justify-content: center;
+  align-items: baseline;
+  min-width: 3.4rem;
+}
+
+/* Established list badge stays solid; provisional scores go outline + lighter weight. */
+a.row:has(.provisional) > .score:not(.score-meta-num),
+.release-row:has(.provisional) .score:not(.score-meta-num) {
+  background: transparent;
+  color: var(--accent);
+  font-weight: 500;
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+}
+
+.score-pending {
+  background: transparent !important;
+  border-color: var(--line) !important;
+  color: var(--muted) !important;
+  font-weight: 500 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.95rem !important;
 }
 
 /* Decision: only the sorted figure is the headline. Sort by score shows the
@@ -675,14 +741,26 @@ header .site-nav a[aria-current="page"] {
   min-width: 3.2rem;
 }
 .score-pair-item .score-compact {
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-family: var(--font-score);
+  font-size: var(--fs-score);
+  font-weight: 700;
+  color: var(--on-band);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.18em 0.42em 0.14em;
   font-variant-numeric: tabular-nums;
 }
-.score-pair .cmp-low .score-compact { color: var(--cmp-low); }
-.score-pair .cmp-high .score-compact { color: var(--cmp-high); }
+.score-pair .cmp-low .score-compact {
+  color: #fff;
+  background: var(--cmp-low);
+  border-color: var(--cmp-low);
+}
+.score-pair .cmp-high .score-compact {
+  color: #fff;
+  background: var(--cmp-high);
+  border-color: var(--cmp-high);
+}
 .score-pair-item small {
   margin: 0;
   color: var(--muted);
@@ -721,8 +799,8 @@ header .site-nav a[aria-current="page"] {
 
 .step h2 {
   margin: 0 0 8px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.2rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -1112,13 +1190,13 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   padding: 22px 22px 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--panel);
 }
 
 .about-block > h2 {
   margin: 0 0 8px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -1274,13 +1352,15 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 .provisional, .early {
   display: inline-block;
   margin-left: 6px;
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.02em;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
   white-space: nowrap;
 }
 
@@ -1342,14 +1422,17 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 }
 
 .site-footer {
-  margin-top: 28px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  margin: 28px -32px -40px;
+  padding: 16px 32px 24px;
+  border-top: none;
+  background: var(--band);
+  color: var(--on-band-muted);
   font-size: 0.9rem;
+  border-radius: 0 0 17px 17px;
 }
 .site-footer nav { margin-bottom: 8px; }
-.site-footer a { color: var(--accent); }
+.site-footer a { color: var(--on-band-accent); }
+.site-footer a:hover { color: var(--on-band); }
 
 .cookie-banner {
   position: fixed;
@@ -1424,6 +1507,14 @@ html.sc-consent-set .cookie-banner,
 
 @media (max-width: 720px) {
   main { padding: 22px 18px 32px; }
+  header {
+    margin: -22px -18px 14px;
+    padding: 16px 18px 14px;
+  }
+  .site-footer {
+    margin: 24px -18px -32px;
+    padding: 14px 18px 20px;
+  }
   .nav-group { column-gap: 14px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .filters { grid-template-columns: 1fr; }
@@ -1440,10 +1531,164 @@ html.sc-consent-set .cookie-banner,
   .row { gap: 10px; }
   .row-secondary { display: none !important; }
   .row strong { white-space: normal; overflow-wrap: anywhere; }
-  .score { font-size: 1.4rem; margin-left: 6px; padding-left: 0; }
+  .score:not(.score-meta-num) { font-size: 1.35rem; margin-left: 6px; }
   .score-pair { gap: 10px; }
   .score-pair-item .score-compact { font-size: 1.35rem; }
   .cover { width: 44px; height: 62px; }
+}
+
+.brand-board { display: grid; gap: 28px; }
+.brand-board section {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+.brand-board h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+}
+.brand-board .lockup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 36px;
+  align-items: center;
+}
+.brand-board .lockup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.brand-board .lockup-card.on-dark {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--band);
+}
+.brand-board .lockup-card figcaption {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.brand-board .lockup-card.on-dark figcaption { color: var(--on-band-muted); }
+.brand-board img.logo {
+  display: block;
+  height: auto;
+}
+.brand-board .marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  align-items: flex-end;
+}
+.brand-board .mark-size {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.brand-board .swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.brand-board .swatch {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.brand-board .swatch .chip {
+  height: 64px;
+}
+.brand-board .swatch p {
+  margin: 0;
+  padding: 8px 10px 10px;
+  font-size: 0.82rem;
+  color: var(--text-body);
+}
+.brand-board .swatch code {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+.brand-board .type-samples {
+  display: grid;
+  gap: 12px;
+}
+.brand-board .type-samples .serif {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.brand-board .type-samples .sans {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+.brand-board .type-samples .score-demo {
+  font-family: var(--font-score);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.brand-board .badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  align-items: center;
+}
+.brand-board .badge-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.brand-board .mock-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--band);
+  color: var(--on-band);
+}
+.brand-board .mock-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.brand-board .mock-header a {
+  color: var(--on-band-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.brand-board .mock-header a[aria-current] {
+  color: var(--on-band);
+  box-shadow: inset 0 -2px 0 var(--on-band-accent);
+}
+.brand-board .mock-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.brand-board .mock-row strong { display: block; font-size: var(--fs-h3); }
+.brand-board .mock-row small { color: var(--muted); }
+.brand-board .poster {
+  width: min(100%, 960px);
+  border-radius: 14px;
+  border: 1px solid var(--line);
 }
 
 .crypto-list { display: grid; gap: 12px; margin: 16px 0 0; }
@@ -2618,6 +2863,11 @@ pub(super) async fn about(State(state): State<AppState>) -> impl IntoResponse {
     ok(Section::About, "About", &about_page())
 }
 
+pub(super) async fn brand(State(state): State<AppState>) -> impl IntoResponse {
+    publish_nav_from_state(&state);
+    ok(Section::Other, "Brand", &brand_page())
+}
+
 pub(super) async fn outlets(
     State(state): State<AppState>,
     Query(query): Query<SortQuery>,
@@ -3387,6 +3637,17 @@ fn best_menu_markup(items: &[BestNavItem], path: &str) -> String {
     html
 }
 
+const BRAND_LOCKUP: &str = include_str!("../../assets/brand/lockup.svg");
+
+fn brand_lockup_markup() -> String {
+    BRAND_LOCKUP
+        .replace(
+            "role=\"img\" aria-label=\"SourceCritic\"",
+            "aria-hidden=\"true\" focusable=\"false\"",
+        )
+        .replace('\n', "")
+}
+
 fn site_header(section: Section, path: Option<&str>) -> String {
     let path = path.unwrap_or("");
     let on_ranking = path.starts_with("/outlets/ranking");
@@ -3395,9 +3656,10 @@ fn site_header(section: Section, path: Option<&str>) -> String {
         Err(poisoned) => poisoned.into_inner().clone(),
     };
     let best = best_menu_markup(&items, path);
+    let lockup = brand_lockup_markup();
     format!(
         "<header>\
-           <a class=\"brand\" href=\"/\">SourceCritic</a>\
+           <a class=\"brand\" href=\"/\" aria-label=\"SourceCritic\">{lockup}</a>\
            <nav class=\"site-nav\" aria-label=\"Site\">\
              <div class=\"nav-group\">\
                <a href=\"/\"{games}>Games</a>\
@@ -3431,6 +3693,7 @@ fn site_footer() -> String {
          <a href=\"/privacy/\">Privacy</a>\
          <a href=\"/terms/\">Terms</a>\
          <a href=\"/about/\">About</a>\
+         <a href=\"/brand/\">Brand</a>\
          <a href=\"#cookie-banner\" id=\"cookie-settings\">Cookie settings</a>\
        </nav>\
        <p>Game metadata and cover art come from IGDB, powered by Twitch. Reviews remain the property of each publication: SourceCritic shows the score, a short excerpt, and a link.</p>\
@@ -4759,6 +5022,101 @@ fn step(n: u8, title: &str, prose: &str, math: &str, code: &str) -> String {
     )
 }
 
+fn brand_page() -> String {
+    String::from(
+        "<h1 class=\"page\">Brand</h1>\
+         <p class=\"lead\">Independent editorial critic scores — calibrated, not cheerled. \
+         The identity borrows from serious magazines: wine chrome, warm paper, a gauge mark for adjustment.</p>\
+         <div class=\"brand-board\">\
+           <section>\
+             <h2>Identity board</h2>\
+             <p class=\"muted\">Full sheet with lockups, palette, type, badges, and chrome mock.</p>\
+             <img class=\"poster\" src=\"/brand-kit/brand-board.jpg\" width=\"1600\" height=\"900\" alt=\"SourceCritic brand identity board\">\
+           </section>\
+           <section>\
+             <h2>Logo</h2>\
+             <div class=\"lockup-row\">\
+               <figure class=\"lockup-card\">\
+                 <img class=\"logo\" src=\"/brand-kit/lockup-on-light.svg\" width=\"236\" height=\"36\" alt=\"Horizontal lockup on light\">\
+                 <figcaption>Horizontal · light</figcaption>\
+               </figure>\
+               <figure class=\"lockup-card\">\
+                 <img class=\"logo\" src=\"/brand-kit/lockup-stacked.svg\" width=\"160\" height=\"88\" alt=\"Stacked lockup\" style=\"height:88px\">\
+                 <figcaption>Stacked</figcaption>\
+               </figure>\
+               <figure class=\"lockup-card on-dark\">\
+                 <img class=\"logo\" src=\"/brand-kit/lockup-on-dark.svg\" width=\"236\" height=\"36\" alt=\"Horizontal lockup on dark\">\
+                 <figcaption>Horizontal · dark</figcaption>\
+               </figure>\
+             </div>\
+           </section>\
+           <section>\
+             <h2>Symbol</h2>\
+             <p class=\"muted\">Open score ring with a 12 o’clock reference tick and a needle nudged to the calibrated value.</p>\
+             <div class=\"marks\">\
+               <div class=\"mark-size\"><img src=\"/brand-kit/mark.svg\" width=\"64\" height=\"64\" alt=\"\"><span>64</span></div>\
+               <div class=\"mark-size\"><img src=\"/brand-kit/mark.svg\" width=\"32\" height=\"32\" alt=\"\"><span>32</span></div>\
+               <div class=\"mark-size\"><img src=\"/brand-kit/mark.svg\" width=\"16\" height=\"16\" alt=\"\"><span>16</span></div>\
+               <div class=\"mark-size\" style=\"padding:12px;border-radius:12px;background:var(--band)\">\
+                 <img src=\"/brand-kit/mark-on-dark.svg\" width=\"48\" height=\"48\" alt=\"\">\
+                 <span style=\"color:var(--on-band-muted)\">on dark</span>\
+               </div>\
+             </div>\
+           </section>\
+           <section>\
+             <h2>Palette</h2>\
+             <div class=\"swatches\">\
+               <div class=\"swatch\"><div class=\"chip\" style=\"background:#782D4D\"></div><p>Burgundy<code>#782D4D</code></p></div>\
+               <div class=\"swatch\"><div class=\"chip\" style=\"background:#351F2B\"></div><p>Deep wine<code>#351F2B</code></p></div>\
+               <div class=\"swatch\"><div class=\"chip\" style=\"background:#F8F5F2;border-bottom:1px solid var(--line)\"></div><p>Warm white<code>#F8F5F2</code></p></div>\
+               <div class=\"swatch\"><div class=\"chip\" style=\"background:#D9CDD2\"></div><p>Muted rose<code>#D9CDD2</code></p></div>\
+               <div class=\"swatch\"><div class=\"chip\" style=\"background:#29252A\"></div><p>Charcoal<code>#29252A</code></p></div>\
+               <div class=\"swatch\"><div class=\"chip\" style=\"background:#FFFFFF;border-bottom:1px solid var(--line)\"></div><p>Panel<code>#FFFFFF</code></p></div>\
+             </div>\
+           </section>\
+           <section>\
+             <h2>Typography</h2>\
+             <div class=\"type-samples\">\
+               <div class=\"serif\">SourceCritic — editorial serif</div>\
+               <div class=\"sans\">UI, tables, and body copy in IBM Plex Sans.</div>\
+               <div class=\"score-demo\">94</div>\
+               <p class=\"muted\">Scores use bold tabular Mono numerals — the most recognizable mark in the product UI.</p>\
+             </div>\
+           </section>\
+           <section>\
+             <h2>Score badges</h2>\
+             <div class=\"badge-row\">\
+               <div class=\"badge-demo\">\
+                 <span class=\"score score-compact\"><span class=\"whole\">94</span></span>\
+                 <span class=\"muted\">Established — solid fill</span>\
+               </div>\
+               <div class=\"badge-demo\">\
+                 <span class=\"score score-compact\" style=\"background:transparent;color:var(--accent);font-weight:500;border-color:color-mix(in srgb, var(--accent) 50%, var(--line))\"><span class=\"whole\">88</span></span>\
+                 <span class=\"provisional\">provisional score</span>\
+                 <span class=\"muted\">Provisional — outline + label</span>\
+               </div>\
+             </div>\
+           </section>\
+           <section>\
+             <h2>Chrome mock</h2>\
+             <div class=\"mock-header\">\
+               <img src=\"/brand-kit/lockup-on-dark.svg\" width=\"200\" height=\"30\" alt=\"SourceCritic\">\
+               <nav aria-label=\"Mock site\">\
+                 <a href=\"/\" aria-current=\"page\">Games</a>\
+                 <a href=\"/releases/\">Releases</a>\
+                 <a href=\"/outlets/\">Outlets</a>\
+                 <a href=\"/about/\">About</a>\
+               </nav>\
+             </div>\
+             <div class=\"mock-row\" style=\"margin-top:14px\">\
+               <span><strong>Baldur’s Gate 3</strong><small>simple mean 96.4 · 85 reviews · 2023</small></span>\
+               <span class=\"score score-compact\"><span class=\"whole\">95</span><span class=\"frac\">.77</span></span>\
+             </div>\
+           </section>\
+         </div>"
+    )
+}
+
 fn about_page() -> String {
     let contact_faq = match CONTACT_EMAIL {
         Some(_) => {
@@ -5263,6 +5621,7 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
            <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\
            <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\
            <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\
+           <meta name=\"theme-color\" content=\"#351F2B\">\
            <meta property=\"og:title\" content=\"{title_html}\">\
            <meta property=\"og:description\" content=\"{description_html}\">\
            <meta property=\"og:image\" content=\"{image}\">\
@@ -5305,7 +5664,7 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
            {gtm_head}\
            <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\
            <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\
-           <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap\" rel=\"stylesheet\">\
+           <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap\" rel=\"stylesheet\">\
            {katex}\
            <style>{CSS}</style>\
            <script>{SITE_JS}</script>\
@@ -5578,6 +5937,21 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
             Some("/about/"),
             &Seo {
                 description: "Where SourceCritic scores come from, how reviews are collected, and how to get in touch.".into(),
+                ..Seo::default()
+            },
+        )
+        .0,
+    ));
+    pages.push((
+        "brand/index.html".into(),
+        document(
+            Section::Other,
+            "SourceCritic brand identity",
+            &brand_page(),
+            Some("/brand/"),
+            &Seo {
+                description: "SourceCritic logo, palette, typography, and score badge system.".into(),
+                image: Some(format!("{SITE_URL}/brand-kit/brand-board.jpg")),
                 ..Seo::default()
             },
         )
