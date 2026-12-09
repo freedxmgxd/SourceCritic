@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-08T18:17:24Z",
+  "updated_at": "2026-12-09T20:51:28Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -8570,7 +8570,9 @@
         "pc",
         "ps5",
         "xbox-one",
-        "switch"
+        "switch",
+        "android",
+        "ios"
       ],
       "release_year": 2021,
       "hypes": 6
@@ -28102,7 +28104,8 @@
       "released_on": "2026-11-25",
       "platforms": [
         "pc",
-        "switch"
+        "switch",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -29134,7 +29137,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429126,
-      "released_on": "2026-11-26",
+      "released_on": "2026-12-08",
       "platforms": [
         "pc"
       ],
@@ -30524,7 +30527,9 @@
       "igdb_id": 425133,
       "released_on": "2026-11-27",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -30630,7 +30635,8 @@
       "igdb_id": 423226,
       "released_on": "2026-11-27",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -31547,7 +31553,8 @@
       "igdb_id": 425096,
       "released_on": "2026-11-27",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -31583,7 +31590,9 @@
       "igdb_id": 431719,
       "released_on": "2026-11-27",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -38537,7 +38546,8 @@
       "released_on": "2026-12-03",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "ps5"
       ],
       "hypes": 1
     },
@@ -38647,7 +38657,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 428419,
-      "released_on": "2026-12-03",
+      "released_on": "2026-12-08",
       "platforms": [
         "pc"
       ],
@@ -39316,7 +39326,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432743,
-      "released_on": "2026-12-03",
+      "released_on": "2026-12-08",
       "platforms": [
         "pc"
       ],
@@ -41127,7 +41137,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432381,
-      "released_on": "2026-12-07",
+      "released_on": "2026-12-08",
       "platforms": [
         "pc"
       ],
@@ -41545,7 +41555,9 @@
         "ps5",
         "xbox-one",
         "xbox-series",
-        "switch"
+        "switch",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -41882,7 +41894,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424962,
-      "released_on": "2026-12-08",
+      "released_on": "2026-12-07",
       "platforms": [
         "pc"
       ],
@@ -42894,7 +42906,7 @@
         "ps5",
         "xbox-series"
       ],
-      "hypes": 1
+      "hypes": 2
     },
     "stage-tour": {
       "slug": "stage-tour",
@@ -47306,7 +47318,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431255,
-      "released_on": "2026-12-18",
+      "released_on": "2026-12-08",
       "platforms": [
         "pc"
       ],
@@ -50746,9 +50758,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 149823,
-      "released_on": "2026-12-31",
+      "released_on": "2027-06-30",
       "platforms": [
         "pc",
         "ps5",
@@ -52838,11 +52850,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 289950,
-      "released_on": "2026-12-31",
+      "released_on": "2027-09-30",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series"
       ],
       "hypes": 1
     },
@@ -58271,9 +58284,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 324816,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -59757,13 +59770,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 334203,
-      "released_on": "2026-12-31",
+      "released_on": "2027-06-30",
       "platforms": [
         "pc",
         "mac",
-        "linux"
+        "linux",
+        "xbox-series",
+        "ps4",
+        "switch"
       ],
       "hypes": 1
     },
@@ -60355,7 +60371,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 349030,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-08",
       "platforms": [
         "pc"
       ],
@@ -69129,7 +69145,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 357030,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-08",
       "platforms": [
         "pc",
         "mac",
@@ -70588,9 +70604,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 397820,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc",
         "mac"
@@ -73381,7 +73397,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 361645,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-09",
       "platforms": [
         "pc"
       ],
@@ -75334,7 +75350,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 405768,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-27",
       "platforms": [
         "pc"
       ],
@@ -76081,7 +76097,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 334333,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-08",
       "platforms": [
         "pc"
       ],
@@ -78540,7 +78556,8 @@
       "igdb_id": 412725,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -78992,9 +79009,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 413534,
-      "released_on": "2026-12-31",
+      "released_on": "2027-03-31",
       "platforms": [
         "steamvr",
         "meta-quest"
@@ -81627,9 +81644,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 240657,
-      "released_on": "2026-12-31",
+      "released_on": "2027-02-15",
       "platforms": [
         "pc"
       ],
@@ -82143,7 +82160,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0
+      "hypes": 1
     },
     "what-killed-rachel": {
       "slug": "what-killed-rachel",
@@ -82207,9 +82224,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414655,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-27",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -88109,9 +88127,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 306921,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -89733,7 +89751,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 333047,
-      "released_on": "2027-01-01",
+      "released_on": "2027-01-27",
       "platforms": [
         "switch",
         "pc",
@@ -92364,7 +92382,9 @@
       "igdb_id": 433290,
       "released_on": "2026-12-14",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -92455,7 +92475,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0
+      "hypes": 1
     },
     "go-deep": {
       "slug": "go-deep",
@@ -92750,6 +92770,26 @@
         "pc"
       ],
       "hypes": 0
+    },
+    "flatout-4-total-insanity": {
+      "slug": "flatout-4-total-insanity",
+      "title": "FlatOut 4: Total Insanity",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2017,
+      "igdb_id": 27043,
+      "released_on": "2017-03-17",
+      "platforms": [
+        "playstation-vr2",
+        "ps4",
+        "pc",
+        "xbox-one"
+      ],
+      "hypes": 1
     }
   }
 }

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T18:22:59Z",
+  "generated_at": "2026-12-09T20:56:57Z",
   "tolerance": 5.0,
-  "mismatch_count": 5481,
-  "unchecked_count": 13736,
+  "mismatch_count": 5482,
+  "unchecked_count": 13735,
   "totals_per_outlet": {
     "ign": 567,
     "gaming-nexus": 210,
@@ -483,6 +483,7 @@
     "pcworld": 1,
     "pixel-byte": 1,
     "player-it": 1,
+    "polygon": 1,
     "powerpyx": 1,
     "psx-extreme": 1,
     "reloader": 1,
@@ -48404,6 +48405,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "The Legend of Zelda: Ocarina of Time remake review - hey, listen, it's a 10/10"
+    },
+    {
+      "review_id": 16917,
+      "game_slug": "hellblade-senuas-sacrifice",
+      "game_title": "Hellblade: Senua's Sacrifice",
+      "outlet_slug": "polygon",
+      "url": "https://polygon.com/2017/9/6/16256058/hellblade-senuas-sacrifice-review",
+      "our_score": 85.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Hellblade: Senua\u2019s Sacrifice review"
     },
     {
       "review_id": 15980,
