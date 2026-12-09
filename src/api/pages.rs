@@ -23,6 +23,7 @@ const CSS: &str = r#"
   --accent-soft: #F3E8EC;
   --accent-mid: #E4D5DB;
   --band: #351F2B;
+  --brass: #B08D57;
   --on-band: #F8F5F2;
   --on-band-muted: #C4B4BB;
   --on-band-accent: #D9CDD2;
@@ -34,10 +35,10 @@ const CSS: &str = r#"
   --surface-hover: #F3EEEF;
   --surface-muted: #F3EFED;
   --text-body: #29252A;
-  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-serif: "Libre Bodoni", "IBM Plex Serif", Georgia, serif;
   --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-score: "IBM Plex Mono", "IBM Plex Sans", ui-monospace, monospace;
+  --font-score: "Libre Bodoni", "IBM Plex Serif", Georgia, serif;
   --fs-h1: 1.85rem;
   --fs-h2: 1.15rem;
   --fs-h3: 1.05rem;
@@ -65,8 +66,8 @@ main {
   padding: 28px 32px 40px;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(41, 37, 42, 0.08);
+  border-radius: 2px;
+  box-shadow: none;
 }
 
 header {
@@ -78,8 +79,9 @@ header {
   padding: 18px 32px 16px;
   background: var(--band);
   color: var(--on-band);
-  border-bottom: none;
-  border-radius: 17px 17px 0 0;
+  border-bottom: 2px solid var(--brass);
+  box-shadow: 0 1px 0 var(--brass);
+  border-radius: 1px 1px 0 0;
 }
 
 .brand {
@@ -92,14 +94,11 @@ header {
 
 .brand svg {
   display: block;
-  height: 1.55rem;
+  height: 1.85rem;
   width: auto;
 }
 
-.brand .wm-critic { fill: var(--accent); }
-
 header .brand { color: var(--on-band); }
-header .brand .wm-critic { fill: var(--on-band-accent); }
 
 nav {
   display: flex;
@@ -266,8 +265,9 @@ header .site-nav a[aria-current="page"] {
   font-family: var(--font-serif);
   font-size: var(--fs-h1);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   line-height: 1.15;
+  color: var(--accent);
 }
 
 .crumbs {
@@ -482,9 +482,10 @@ header .site-nav a[aria-current="page"] {
   width: 140px;
   height: 198px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 1px;
   background: var(--accent-mid);
-  box-shadow: 0 10px 24px rgba(26, 18, 24, 0.14);
+  border: 1px solid var(--brass);
+  box-shadow: none;
 }
 
 .game-hero {
@@ -503,11 +504,37 @@ header .site-nav a[aria-current="page"] {
   align-items: flex-end;
   gap: 10px 18px;
   margin: 0 0 16px;
-  padding: 16px 18px;
-  border: 2px solid var(--accent);
-  border-radius: 14px;
-  background: var(--accent);
-  color: var(--on-band);
+  padding: 16px 20px;
+  border: 2px solid var(--brass);
+  border-radius: 1px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brass) 55%, transparent);
+  position: relative;
+}
+
+.score-hero::before,
+.score-hero::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.score-hero::before {
+  left: -1px;
+  border-width: 10px 8px 10px 0;
+  border-color: transparent var(--brass) transparent transparent;
+}
+
+.score-hero::after {
+  right: -1px;
+  border-width: 10px 0 10px 8px;
+  border-color: transparent transparent transparent var(--brass);
 }
 
 .score-hero-value {
@@ -515,8 +542,8 @@ header .site-nav a[aria-current="page"] {
   font-size: clamp(2.6rem, 6vw, 3.4rem);
   font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -0.04em;
-  color: var(--on-band);
+  letter-spacing: -0.02em;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -529,28 +556,34 @@ header .site-nav a[aria-current="page"] {
 }
 
 .score-hero-label {
-  color: var(--on-band-accent);
+  color: var(--brass);
   font-size: 0.78rem;
   font-weight: 650;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .score-hero-meta {
-  color: color-mix(in srgb, var(--on-band) 78%, transparent);
+  color: var(--muted);
   font-size: 0.92rem;
 }
 
-/* Provisional hero: outline, no solid fill. */
+/* Provisional hero: lighter outline frame. */
 .score-hero:has([data-provisional="1"]) {
   background: transparent;
+  border-color: color-mix(in srgb, var(--brass) 55%, var(--line));
+  box-shadow: none;
   color: var(--ink);
 }
-.score-hero:has([data-provisional="1"]) .score-hero-value { color: var(--accent); font-weight: 500; }
-.score-hero:has([data-provisional="1"]) .score-hero-label { color: var(--accent); }
+.score-hero:has([data-provisional="1"])::before,
+.score-hero:has([data-provisional="1"])::after {
+  opacity: 0.45;
+}
+.score-hero:has([data-provisional="1"]) .score-hero-value { color: var(--ink); font-weight: 500; }
+.score-hero:has([data-provisional="1"]) .score-hero-label { color: var(--brass); }
 .score-hero:has([data-provisional="1"]) .score-hero-meta { color: var(--muted); }
 .score-hero:has([data-provisional="1"]) .provisional {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-color: color-mix(in srgb, var(--brass) 45%, var(--line));
   color: var(--muted);
   background: transparent;
 }
@@ -645,21 +678,47 @@ header .site-nav a[aria-current="page"] {
 }
 
 .score:not(.score-meta-num) {
+  position: relative;
   font-family: var(--font-score);
   font-size: var(--fs-score);
   font-weight: 700;
-  color: var(--on-band);
-  background: var(--accent);
-  border: 2px solid var(--accent);
-  border-radius: 10px;
-  padding: 0.18em 0.42em 0.14em;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--brass);
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brass) 45%, transparent);
+  padding: 0.18em 0.55em 0.14em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-align: center;
   flex: none;
   margin-left: 12px;
   line-height: 1.05;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+}
+
+.score:not(.score-meta-num)::before,
+.score:not(.score-meta-num)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.score:not(.score-meta-num)::before {
+  left: -1px;
+  border-width: 7px 6px 7px 0;
+  border-color: transparent var(--brass) transparent transparent;
+}
+
+.score:not(.score-meta-num)::after {
+  right: -1px;
+  border-width: 7px 0 7px 6px;
+  border-color: transparent transparent transparent var(--brass);
 }
 
 .score-compact {
@@ -669,13 +728,21 @@ header .site-nav a[aria-current="page"] {
   min-width: 3.4rem;
 }
 
-/* Established list badge stays solid; provisional scores go outline + lighter weight. */
+/* Provisional: outline-only brass frame, lighter weight. */
 a.row:has(.provisional) > .score:not(.score-meta-num),
 .release-row:has(.provisional) .score:not(.score-meta-num) {
   background: transparent;
-  color: var(--accent);
+  color: var(--ink);
   font-weight: 500;
-  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  border-color: color-mix(in srgb, var(--brass) 50%, var(--line));
+  box-shadow: none;
+}
+
+a.row:has(.provisional) > .score:not(.score-meta-num)::before,
+a.row:has(.provisional) > .score:not(.score-meta-num)::after,
+.release-row:has(.provisional) .score:not(.score-meta-num)::before,
+.release-row:has(.provisional) .score:not(.score-meta-num)::after {
+  opacity: 0.4;
 }
 
 .score-pending {
@@ -685,6 +752,12 @@ a.row:has(.provisional) > .score:not(.score-meta-num),
   font-weight: 500 !important;
   font-family: var(--font-sans) !important;
   font-size: 0.95rem !important;
+  box-shadow: none !important;
+}
+
+.score-pending::before,
+.score-pending::after {
+  display: none !important;
 }
 
 /* Decision: only the sorted figure is the headline. Sort by score shows the
@@ -1353,14 +1426,14 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   display: inline-block;
   margin-left: 6px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 1px;
   background: transparent;
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--brass) 55%, var(--line));
   color: var(--muted);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: lowercase;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -1424,11 +1497,12 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 .site-footer {
   margin: 28px -32px -40px;
   padding: 16px 32px 24px;
-  border-top: none;
+  border-top: 2px solid var(--brass);
+  box-shadow: 0 -1px 0 var(--brass);
   background: var(--band);
   color: var(--on-band-muted);
   font-size: 0.9rem;
-  border-radius: 0 0 17px 17px;
+  border-radius: 0 0 1px 1px;
 }
 .site-footer nav { margin-bottom: 8px; }
 .site-footer a { color: var(--on-band-accent); }
@@ -5409,7 +5483,7 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
            {gtm_head}\
            <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\
            <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\
-           <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap\" rel=\"stylesheet\">\
+           <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&family=Libre+Bodoni:wght@500;600;700&display=swap\" rel=\"stylesheet\">\
            {katex}\
            <style>{CSS}</style>\
            <script>{SITE_JS}</script>\

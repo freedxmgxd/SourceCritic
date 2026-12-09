@@ -22,7 +22,7 @@ def main() -> None:
     ).fetchall()
     font = ImageFont.load_default()
     for slug, title, cover, score in rows:
-        card = Image.new("RGB", (1200, 630), (250, 244, 245))
+        card = Image.new("RGB", (1200, 630), (248, 245, 242))
         draw = ImageDraw.Draw(card)
         cover_path = None
         if cover:
@@ -39,8 +39,8 @@ def main() -> None:
             except OSError:
                 cover_path = None
         score_text = "—" if score is None else str(int(round(score)))
-        draw.text((520, 220), title[:80], fill=(26, 18, 24), font=font)
-        draw.text((520, 280), f"SourceCritic  {score_text}", fill=(139, 30, 74), font=font)
+        draw.text((520, 220), title[:80], fill=(41, 37, 42), font=font)
+        draw.text((520, 280), f"SourceCritic  {score_text}", fill=(120, 45, 77), font=font)
         card.save(out / f"{slug}.jpg", "JPEG", quality=80, optimize=True)
     print(f"og cards {len(rows)} -> {out}")
 
