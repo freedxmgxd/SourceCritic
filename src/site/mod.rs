@@ -101,6 +101,11 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
             fs::copy(&src, out_dir.join(name))?;
         }
     }
+    let brand_src = PathBuf::from("static/brand");
+    let brand_dst = out_dir.join("brand-kit");
+    if brand_src.is_dir() {
+        let _ = copy_dir_recursive(&brand_src, &brand_dst)?;
+    }
     if let Ok(mut games) = db.list_games() {
         games.retain(|game| pages::withhold_page(game).is_none());
         fs::write(out_dir.join("games-index.json"), pages::games_index_json(&games))?;

@@ -63,6 +63,8 @@ pub fn app(db: Database) -> Router {
         .route("/score/", get(pages::method))
         .route("/about", get(pages::about))
         .route("/about/", get(pages::about))
+        .route("/brand", get(pages::brand))
+        .route("/brand/", get(pages::brand))
         .route("/privacy", get(pages::privacy))
         .route("/privacy/", get(pages::privacy))
         .route("/terms", get(pages::terms))
@@ -85,6 +87,7 @@ pub fn app(db: Database) -> Router {
         .route("/games", get(list_games))
         .route("/games/{slug}", get(get_game))
         .nest_service("/covers", ServeDir::new("static/covers"))
+        .nest_service("/brand-kit", ServeDir::new("static/brand"))
         .route_service("/favicon.ico", ServeFile::new("static/favicon.ico"))
         .route_service("/favicon.svg", ServeFile::new("static/favicon.svg"))
         .route_service(
