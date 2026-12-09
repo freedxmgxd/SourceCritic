@@ -1052,6 +1052,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 21364,steelrising,Steelrising,eurogamer,https://eurogamer.it/steelrising-recensione,70.0,,game_mismatch,Eurogamer.net
 15865,stellaris,Stellaris,eurogamer,https://eurogamer.it/articles/2016-05-09-stellaris-recensione,80.0,,game_mismatch,Eurogamer.net
 21962,stranger-of-paradise-final-fantasy-origin,Stranger of Paradise: Final Fantasy Origin,eurogamer,https://eurogamer.it/articles/stranger-of-paradise-final-fantasy-origin-recensione,70.0,,game_mismatch,Eurogamer.net
+39791,stray-gods-the-roleplaying-musical,Stray Gods: The Roleplaying Musical,eurogamer,https://eurogamer.net/stray-gods-a-roleplaying-musical-review-greek-melodrama-fails-to-reach-lofty-expectations,60.0,50.0,score_mismatch,Stray Gods: A Roleplaying Musical review - Greek melodrama fails to reach lofty expectations
 39970,super-mario-3d-world,Super Mario 3D World,eurogamer,https://eurogamer.it/articles/2013-11-19-super-mario-3d-world-review-recensione_5,90.0,,game_mismatch,Eurogamer.net
 268,super-mario-galaxy-2,Super Mario Galaxy 2,eurogamer,https://eurogamer.it/articles/super-mario-galaxy-2-recensione,100.0,,game_mismatch,Eurogamer.net
 2096,super-mario-odyssey,Super Mario Odyssey,eurogamer,https://eurogamer.it/articles/2017-10-26-super-mario-odyssey-recensione,90.0,,game_mismatch,Eurogamer.net
@@ -2705,244 +2706,573 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 3362,the-legend-of-zelda-the-wind-waker,The Legend of Zelda: The Wind Waker,ic-games,https://ic-games.co.uk/index.php?location=1&articleid=112&x=335&y=10,94.0,,game_mismatch,We're getting things ready
 5713,tom-clancys-splinter-cell-chaos-theory,Tom Clancy's Splinter Cell: Chaos Theory,ic-games,https://ic-games.co.uk/index.php?location=1&articleid=2751,94.0,,game_mismatch,We're getting things ready
 42556,world-of-warcraft,World of Warcraft,ic-games,https://ic-games.co.uk/index.php?location=1&articleid=2530,94.0,,game_mismatch,We're getting things ready
-23143,another-crab-s-treasure,Another Crab's Treasure,ign,https://ign.com/articles/another-crabs-treasure-review,80.0,,game_mismatch,Another Crab’s Treasure Review - IGN
-55390,ark-2,ARK 2,ign,https://ign.com/articles/2016/09/20/batman-the-telltale-seres-episode-2-children-of-arkham-review,80.0,,game_mismatch,Batman: The Telltale Series Episode 2: Children of Arkham Review - IGN
+8026,007-first-light,007 First Light,ign,https://ign.com/articles/007-first-light-review,90.0,,game_mismatch,Client Challenge
+9971,1348-ex-voto,1348 Ex Voto,ign,https://ign.com/articles/1348-ex-voto-review,40.0,,game_mismatch,Client Challenge
+19241,a-plague-tale-innocence,A Plague Tale: Innocence,ign,https://ign.com/articles/2019/05/13/a-plague-tale-innocence-review?sf102673646=1,70.0,,game_mismatch,Client Challenge
+23185,absolver,Absolver,ign,https://ign.com/articles/2017/08/29/absolver-review,76.0,,game_mismatch,Client Challenge
+7901,ace-combat-8-wings-of-theve,Ace Combat 8: Wings of Theve,ign,https://ign.com/articles/ace-combat-8-wings-of-theve-review,90.0,,game_mismatch,Client Challenge
+23397,ai-limit,AI LIMIT,ign,https://ign.com/articles/ai-limit-review,50.0,,game_mismatch,Client Challenge
+10692,aliens-fireteam-elite-2,Aliens: Fireteam Elite 2,ign,https://ign.com/articles/aliens-fireteam-elite-2-review,70.0,,game_mismatch,Client Challenge
+20038,among-us,Among Us,ign,https://ign.com/articles/among-us-review,90.0,,game_mismatch,Client Challenge
+17907,ancestors-the-humankind-odyssey,Ancestors: The Humankind Odyssey,ign,https://ign.com/articles/2019/08/26/ancestors-the-humankind-odyssey-review,70.0,,game_mismatch,Client Challenge
+56122,animal-crossing-new-horizons,Animal Crossing: New Horizons,ign,https://www.ign.com/articles/animal-crossing-new-horizons-review-for-switch,90.0,,game_mismatch,Client Challenge
+23143,another-crab-s-treasure,Another Crab's Treasure,ign,https://ign.com/articles/another-crabs-treasure-review,80.0,,game_mismatch,Client Challenge
+23505,apex-legends,Apex Legends,ign,https://ign.com/articles/2019/02/12/apex-legends-review,90.0,,game_mismatch,Client Challenge
+23594,arc-raiders,ARC Raiders,ign,https://ign.com/articles/arc-raiders-review,90.0,,game_mismatch,Client Challenge
+55390,ark-2,ARK 2,ign,https://ign.com/articles/2016/09/20/batman-the-telltale-seres-episode-2-children-of-arkham-review,80.0,,game_mismatch,Client Challenge
+23719,ark-survival-evolved,ARK: Survival Evolved,ign,https://ign.com/articles/2017/09/01/ark-survival-evolved-review,77.0,,game_mismatch,Client Challenge
+15063,arma-3,Arma 3,ign,https://ign.com/articles/2013/09/19/arma-3-review,70.0,,game_mismatch,Client Challenge
+16103,armello,Armello,ign,https://ign.com/articles/2015/09/09/armello-review,56.0,,game_mismatch,Client Challenge
+23832,armored-core-vi-fires-of-rubicon,Armored Core VI: Fires of Rubicon,ign,https://ign.com/articles/armored-core-6-fires-of-rubicon-review,80.0,,game_mismatch,Client Challenge
 56113,assassins-creed-ii,Assassin's Creed II,ign,https://www.ign.com/articles/2019/05/24/assassins-creed-iii-remastered-for-switch-review,50.0,,game_mismatch,Assassin's Creed III Remastered for Switch Review - IGN
 4564,astro-bot,Astro Bot,ign,https://jp.ign.com/astro-bot/76400/review/ps5,90.0,,game_mismatch,PS5を持っているならば、ぜひプレイリストに加えるべき秀作『アストロボット』レビュー
-3507,baldurs-gate-ii-shadows-of-amn,Baldur's Gate II: Shadows of Amn,ign,https://pc.ign.com/reviews/13437.html,94.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-4907,batman-arkham-city,Batman: Arkham City,ign,https://xbox360.ign.com/articles/119/1199706p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+4546,astro-bot,Astro Bot,ign,https://ign.com/articles/astro-bot-review,90.0,,game_mismatch,Client Challenge
+30305,atomic-heart,Atomic Heart,ign,https://ign.com/articles/atomic-heart-review,80.0,,game_mismatch,Client Challenge
+56947,attack-on-titan-3,Attack on Titan 3,ign,https://www.ign.com/articles/attack-on-titan-3-review,70.0,,game_mismatch,Client Challenge
+10312,backyard-baseball,Backyard Baseball,ign,https://ign.com/articles/backyard-baseball-review-2026,50.0,,game_mismatch,Client Challenge
+24049,balatro,Balatro,ign,https://ign.com/articles/balatro-review,90.0,,game_mismatch,Client Challenge
+2615,baldurs-gate-3,Baldur's Gate 3,ign,https://ign.com/articles/baldurs-gate-3-review,100.0,,game_mismatch,Client Challenge
+3507,baldurs-gate-ii-shadows-of-amn,Baldur's Gate II: Shadows of Amn,ign,https://pc.ign.com/reviews/13437.html,94.0,,game_mismatch,Client Challenge
+30974,banishers-ghosts-of-new-eden,Banishers: Ghosts of New Eden,ign,https://ign.com/articles/banishers-ghosts-of-new-eden-review,70.0,,game_mismatch,Client Challenge
+4907,batman-arkham-city,Batman: Arkham City,ign,https://xbox360.ign.com/articles/119/1199706p1.html,95.0,,game_mismatch,Client Challenge
+24308,battlestar-galactica-deadlock,Battlestar Galactica Deadlock,ign,https://ign.com/articles/2017/12/13/battlestar-galactica-deadlock-review-2,78.0,,game_mismatch,Client Challenge
+56917,bayonetta,Bayonetta,ign,https://www.ign.com/articles/2009/12/22/bayonetta-review,95.0,,game_mismatch,Client Challenge
+56117,bayonetta-2,Bayonetta 2,ign,https://www.ign.com/articles/2014/10/13/bayonetta-2-review,95.0,,game_mismatch,Client Challenge
+56918,bayonetta-3,Bayonetta 3,ign,https://www.ign.com/articles/bayonetta-3-review,90.0,,game_mismatch,Client Challenge
+56919,bayonetta-origins-cereza-and-the-lost-demon,Bayonetta Origins: Cereza and the Lost Demon,ign,https://www.ign.com/articles/bayonetta-origins-cereza-and-the-lost-demon-review,90.0,,game_mismatch,Client Challenge
+17645,berserk-and-the-band-of-the-hawk,Berserk and the Band of the Hawk,ign,https://ign.com/articles/2017/02/21/berserk-and-the-band-of-the-hawk-review,63.0,,game_mismatch,Client Challenge
+7525,big-walk,Big Walk,ign,https://ign.com/articles/big-walk-review,90.0,,game_mismatch,Client Challenge
 2329,bioshock,BioShock,ign,https://xbox360.ign.com/articles/813/813214p1.html,97.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-2349,bioshock,BioShock,ign,https://xbox360.ign.com/articles/813/813749p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+2349,bioshock,BioShock,ign,https://xbox360.ign.com/articles/813/813749p1.html,95.0,,game_mismatch,Client Challenge
 24403,bioshock-2,BioShock 2,ign,https://xbox360.ign.com/articles/106/1066915p1.html,91.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 24408,bioshock-2,BioShock 2,ign,https://xbox360.ign.com/articles/106/1066941p1.html,90.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-56488,bioshock-2,BioShock 2,ign,https://xbox360.ign.com/articles/106/1066941p1.html,90.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+56488,bioshock-2,BioShock 2,ign,https://xbox360.ign.com/articles/106/1066941p1.html,90.0,,game_mismatch,Client Challenge
+5427,bioshock-infinite,BioShock Infinite,ign,https://ign.com/articles/2013/03/22/bioshock-infinite-pc-review,95.0,,game_mismatch,Client Challenge
+54522,black-desert,Black Desert,ign,https://ign.com/articles/2016/03/17/black-desert-online-review,70.0,,game_mismatch,Client Challenge
+16414,black-mesa,Black Mesa,ign,https://ign.com/articles/black-mesa-review,80.0,,game_mismatch,Client Challenge
 24562,black-myth-wukong,Black Myth: Wukong,ign,https://jp.ign.com/black-myth-wukong/76174/review/rpg,70.0,,game_mismatch,『黒神話：悟空』レビュー アクションRPGとしての単調さは否定できないが、作りこまれた無数のボス敵たちが待つ、どこまでも美しい世界に一見の価値あり
-55391,blood-of-steel,Blood Arena Path of Steel,ign,https://ign.com/articles/2009/10/20/the-venture-bros-blood-of-the-father-heart-of-steel-review,80.0,,game_mismatch,"The Venture Bros.: ""Blood of the Father, Heart of Steel"" Review - IGN"
-5926,burnout-3-takedown,Burnout 3: Takedown,ign,https://xbox.ign.com/articles/544/544204p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+24527,black-myth-wukong,Black Myth: Wukong,ign,https://ign.com/articles/black-myth-wukong-review-pc,80.0,,game_mismatch,Client Challenge
+55391,blood-of-steel,Blood Arena Path of Steel,ign,https://ign.com/articles/2009/10/20/the-venture-bros-blood-of-the-father-heart-of-steel-review,80.0,,game_mismatch,Client Challenge
+56118,bloodborne,Bloodborne,ign,https://www.ign.com/articles/2015/11/23/bloodborne-the-old-hunters-review,80.0,,game_mismatch,Client Challenge
+19058,bloodstained-ritual-of-the-night,Bloodstained: Ritual of the Night,ign,https://ign.com/articles/2019/06/25/bloodstained-ritual-of-the-night-review,88.0,,game_mismatch,Client Challenge
+24689,blue-prince,Blue Prince,ign,https://ign.com/articles/blue-prince-review,90.0,,game_mismatch,Client Challenge
+14893,borderlands-2,Borderlands 2,ign,https://ign.com/articles/2012/09/14/borderlands-2-review,90.0,,game_mismatch,Client Challenge
+24843,breathedge,Breathedge,ign,https://ign.com/articles/breathedge-review,50.0,,game_mismatch,Client Challenge
+5926,burnout-3-takedown,Burnout 3: Takedown,ign,https://xbox.ign.com/articles/544/544204p1.html,95.0,,game_mismatch,Client Challenge
+9013,cairn,Cairn,ign,https://ign.com/articles/cairn-review,90.0,,game_mismatch,Client Challenge
 5366,call-of-duty-4-modern-warfare,Call of Duty 4: Modern Warfare,ign,https://xbox360.ign.com/articles/832/832599p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-5369,call-of-duty-4-modern-warfare,Call of Duty 4: Modern Warfare,ign,https://xbox360.ign.com/articles/833/833308p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+5369,call-of-duty-4-modern-warfare,Call of Duty 4: Modern Warfare,ign,https://xbox360.ign.com/articles/833/833308p1.html,94.0,,game_mismatch,Client Challenge
 6071,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043366p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 6091,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043265p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55716,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043265p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-1489,castlevania-belmonts-curse,Castlevania: Belmont's Curse,ign,https://ign.com/articles/castlevania-belmonts-curse-review,80.0,,game_mismatch,Castlevania: Belmont’s Curse Brings Konami’s Beloved Series Into the Modern Era With a Fast-paced Focus on Action First - Review
-25105,champions-online,Champions Online,ign,https://pc.ign.com/articles/102/1025378p1.html,76.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-5053,chrono-cross,Chrono Cross,ign,https://psx.ign.com/reviews/12503.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-18520,chrono-trigger,Chrono Trigger,ign,https://ds.ign.com/articles/932/932438p1.html,88.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+55716,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043265p1.html,94.0,,game_mismatch,Client Challenge
+1102,call-of-duty-modern-warfare-4,Call of Duty: Modern Warfare 4,ign,https://ign.com/articles/call-of-duty-modern-warfare-4-dmz-review,80.0,,game_mismatch,Client Challenge
+24940,castlevania-anniversary-collection,Castlevania Anniversary Collection,ign,https://ign.com/articles/2019/05/24/castlevania-anniversary-collection-review,80.0,,game_mismatch,Client Challenge
+1489,castlevania-belmonts-curse,Castlevania: Belmont's Curse,ign,https://ign.com/articles/castlevania-belmonts-curse-review,80.0,,game_mismatch,Client Challenge
+15565,castlevania-lords-of-shadow-2,Castlevania: Lords of Shadow 2,ign,https://ign.com/articles/2014/02/25/castlevania-lords-of-shadow-2-review,65.0,,game_mismatch,Client Challenge
+16025,castlevania-lords-of-shadow-mirror-of-fate,Castlevania: Lords of Shadow - Mirror of Fate,ign,https://ign.com/articles/2013/03/05/castlevania-lords-of-shadow-mirror-of-fate-review,47.0,,game_mismatch,Client Challenge
+56119,celeste,Celeste,ign,https://www.ign.com/articles/2018/01/25/celeste-review,100.0,,game_mismatch,Client Challenge
+19965,century-age-of-ashes,Century: Age of Ashes,ign,https://ign.com/articles/century-age-of-ashes-review,70.0,,game_mismatch,Client Challenge
+25105,champions-online,Champions Online,ign,https://pc.ign.com/articles/102/1025378p1.html,76.0,,game_mismatch,Client Challenge
+25256,chivalry-2,Chivalry 2,ign,https://ign.com/articles/chivalry-2-review,90.0,,game_mismatch,Client Challenge
+25372,chivalry-medieval-warfare,Chivalry: Medieval Warfare,ign,https://ign.com/articles/2012/10/29/chivalry-medieval-warfare-review,79.0,,game_mismatch,Client Challenge
+5053,chrono-cross,Chrono Cross,ign,https://psx.ign.com/reviews/12503.html,97.0,,game_mismatch,Client Challenge
+18520,chrono-trigger,Chrono Trigger,ign,https://ds.ign.com/articles/932/932438p1.html,88.0,,game_mismatch,Client Challenge
 53227,city-hunter,City Hunter,ign,https://kr.ign.com/city-hunter/14385/review/sitiheonteo-ribyu,80.0,,game_mismatch,시티헌터 리뷰
-1679,clive-barkers-hellraiser-revival,Clive Barker's Hellraiser: Revival,ign,https://ign.com/articles/hellraiser-revival-review,60.0,,game_mismatch,Hellraiser: Revival Review
+25485,clair-obscur-expedition-33,Clair Obscur: Expedition 33,ign,https://ign.com/articles/clair-obscur-expedition-33-review,90.0,,game_mismatch,Client Challenge
+1679,clive-barkers-hellraiser-revival,Clive Barker's Hellraiser: Revival,ign,https://ign.com/articles/hellraiser-revival-review,60.0,,game_mismatch,Client Challenge
+19005,code-vein,Code Vein,ign,https://ign.com/articles/2019/09/26/code-vein-review,70.0,,game_mismatch,Client Challenge
 19950,coffee-talk,Coffee Talk,ign,https://jp.ign.com/coffee-talk/41212/review/va-11-hall-a,74.0,,game_mismatch,『コーヒートーク』レビュー、『VA-11 Hall-A』に大きく影響を受けたアドベンチャーゲーム
 54083,coffee-talk,Coffee Talk,ign,https://jp.ign.com/coffee-talk/41212/va-11-hall-a,74.0,,game_mismatch,『コーヒートーク』レビュー、『VA-11 Hall-A』に大きく影響を受けたアドベンチャーゲーム
-28387,company-of-heroes,Company of Heroes,ign,https://pc.ign.com/articles/732/732059p1.html,94.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
+28387,company-of-heroes,Company of Heroes,ign,https://pc.ign.com/articles/732/732059p1.html,94.0,,game_mismatch,Client Challenge
+25735,company-of-heroes-2,Company of Heroes 2,ign,https://ign.com/articles/2013/06/26/company-of-heroes-2-review,84.0,,game_mismatch,Client Challenge
+13027,control-resonant,CONTROL Resonant,ign,https://ign.com/articles/control-resonant-review,80.0,,game_mismatch,Client Challenge
 13968,crimson-desert,Crimson Desert,ign,https://jp.ign.com/crimson-desert/83023/review/200,80.0,,game_mismatch,『紅の砂漠』レビュー 荒削りだが、200時間プレイしても底の見えない圧倒的ボリュームの冒険とスローライフが待つ欲張りなオープンワールド
+13997,crimson-desert,Crimson Desert,ign,https://ign.com/articles/crimson-desert-review,60.0,,game_mismatch,Client Challenge
+56941,cronos-lazarus,Cronos: Lazarus,ign,https://www.ign.com/articles/cronos-lazarus-dlc-review,70.0,,game_mismatch,Client Challenge
+20786,crusader-kings-iii,Crusader Kings III,ign,https://ign.com/articles/crusader-kings-3-review,100.0,,game_mismatch,Client Challenge
+25839,cuphead,Cuphead,ign,https://ign.com/articles/2017/10/02/cuphead-review,88.0,,game_mismatch,Client Challenge
+20577,curse-of-the-dead-gods,Curse of the Dead Gods,ign,https://ign.com/articles/curse-of-the-dead-gods-review,90.0,,game_mismatch,Client Challenge
 23040,cyberpunk-2077,Cyberpunk 2077,ign,https://jp.ign.com/cyberpunk-2077/48777/review/2077,100.0,,game_mismatch,ついにリリースされる2020年最大の期待作『サイバーパンク2077』レビュー
-26057,dark-sector,Dark Sector,ign,https://xbox360.ign.com/articles/860/860317p1.html,77.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+23070,cyberpunk-2077,Cyberpunk 2077,ign,https://ign.com/articles/cyberpunk-2077-review,90.0,,game_mismatch,Client Challenge
+26057,dark-sector,Dark Sector,ign,https://xbox360.ign.com/articles/860/860317p1.html,77.0,,game_mismatch,Client Challenge
 19424,dark-souls,Dark Souls,ign,https://es.ign.com/dark-souls-remastered/133633/analisis-de-dark-souls-remastered-para-ps4-one-y-pc,77.0,9.0,score_mismatch,"Análisis de Dark Souls Remastered para PS4, One y PC"
 54376,dark-souls,Dark Souls,ign,https://es.ign.com/dark-souls-remastered-ps4/133633/review/analisis-de-dark-souls-remastered-para-ps4-one-y-pc,77.0,9.0,score_mismatch,"Análisis de Dark Souls Remastered para PS4, One y PC"
-26128,dc-universe-online,DC Universe Online,ign,https://ps3.ign.com/articles/114/1143430p1.html,70.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+16645,dark-souls-iii,Dark Souls III,ign,https://ign.com/articles/2016/04/04/dark-souls-3-review,95.0,,game_mismatch,Client Challenge
+15647,darkest-dungeon,Darkest Dungeon,ign,https://ign.com/articles/2016/01/27/darkest-dungeon-review,91.0,,game_mismatch,Client Challenge
+56948,dawn-of-war-iv,"Warhammer 40,000: Dawn of War IV",ign,https://www.ign.com/articles/warhammer-40000-dawn-of-war-4-review,90.0,,game_mismatch,Client Challenge
+56937,dawn-of-war-iv,"Warhammer 40,000: Dawn of War IV",ign,https://www.ign.com/articles/warhammer-40000-dawn-of-war-iv-review,85.0,,game_mismatch,Client Challenge
+26128,dc-universe-online,DC Universe Online,ign,https://ps3.ign.com/articles/114/1143430p1.html,70.0,,game_mismatch,Client Challenge
 26189,dead-by-daylight,Dead by Daylight,ign,https://es.ign.com/dead-by-deadlight/120268/dead-by-daylight-analisis-multiplataforma,60.0,90.0,score_mismatch,Dead by Daylight. Análisis multiplataforma
 54603,dead-by-daylight,Dead by Daylight,ign,https://es.ign.com/dead-by-daylight-xbox-one/120268/review/dead-by-daylight-analisis-multiplataforma,60.0,90.0,score_mismatch,Dead by Daylight. Análisis multiplataforma
+26182,dead-by-daylight,Dead by Daylight,ign,https://ign.com/articles/dead-by-daylight-review,90.0,,game_mismatch,Client Challenge
+18322,dead-cells,Dead Cells,ign,https://ign.com/articles/2018/08/11/dead-cells-review,95.0,,game_mismatch,Client Challenge
+11083,dead-or-alive-6-last-round,Dead or Alive 6: Last Round,ign,https://ign.com/articles/dead-or-alive-6-last-round-review,60.0,,game_mismatch,Client Challenge
+55397,deadlock,Deadlock,ign,https://ign.com/articles/2017/12/13/battlestar-galactica-deadlock-review-2,78.0,,game_mismatch,Client Challenge
 26286,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding/157191/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
 54610,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding-ps4/157191/review/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
-26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,68.0,score_mismatch,Death Stranding Review - IGN
+26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,,game_mismatch,Client Challenge
+26529,death-stranding-2-on-the-beach,Death Stranding 2: On The Beach,ign,https://ign.com/articles/death-stranding-2-on-the-beach-review,90.0,,game_mismatch,Client Challenge
+8281,denshattack,Denshattack!,ign,https://ign.com/articles/denshattack-review,90.0,,game_mismatch,Client Challenge
 26849,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-1/124789/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 54631,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-pc/124789/review/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
-4828,devil-may-cry,Devil May Cry,ign,https://ps2.ign.com/reviews/15620.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-18578,devil-may-cry-hd-collection,Devil May Cry HD Collection,ign,https://xbox360.ign.com/articles/122/1222054p1.html,75.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+26799,destiny-2,Destiny 2,ign,https://ign.com/articles/2017/09/15/destiny-2-review,85.0,,game_mismatch,Client Challenge
+21155,detroit-become-human,Detroit: Become Human,ign,https://ign.com/articles/2018/05/24/detroit-become-human-review,80.0,,game_mismatch,Client Challenge
+4828,devil-may-cry,Devil May Cry,ign,https://ps2.ign.com/reviews/15620.html,96.0,,game_mismatch,Client Challenge
+53504,devil-may-cry-5,Devil May Cry 5,ign,https://ign.com/articles/2019/03/06/devil-may-cry-5-review,95.0,,game_mismatch,Client Challenge
+18578,devil-may-cry-hd-collection,Devil May Cry HD Collection,ign,https://xbox360.ign.com/articles/122/1222054p1.html,75.0,,game_mismatch,Client Challenge
+53045,diablo,Diablo,ign,https://ign.com/articles/diablo-review-scott-adkins,70.0,,game_mismatch,Client Challenge
+27041,diablo-iv,Diablo IV,ign,https://ign.com/articles/diablo-4-review,90.0,,game_mismatch,Client Challenge
+27191,digimon-story-time-stranger,Digimon Story Time Stranger,ign,https://ign.com/articles/digimon-story-time-stranger-review,80.0,,game_mismatch,Client Challenge
+19898,digimon-survive,Digimon Survive,ign,https://ign.com/articles/digimon-survive-review,60.0,,game_mismatch,Client Challenge
+27340,disco-elysium,Disco Elysium,ign,https://ign.com/articles/2019/10/16/disco-elysium-review,96.0,,game_mismatch,Client Challenge
+15146,dishonored,Dishonored,ign,https://ign.com/articles/2012/10/08/dishonored-review,92.0,,game_mismatch,Client Challenge
+16827,dishonored-2,Dishonored 2,ign,https://ign.com/articles/2016/11/14/dishonored-2-review,93.0,,game_mismatch,Client Challenge
+27450,dispatch,Dispatch,ign,https://ign.com/articles/dispatch-review,90.0,,game_mismatch,Client Challenge
+19481,divinity-original-sin-ii,Divinity: Original Sin II,ign,https://ign.com/articles/2017/09/21/divinity-original-sin-2-review,96.0,,game_mismatch,Client Challenge
+15338,dmc-devil-may-cry,DmC: Devil May Cry,ign,https://ign.com/articles/2013/01/14/dmc-devil-may-cry-review-360,89.0,,game_mismatch,Client Challenge
+55398,do-no-harm,Do No Harm,ign,https://ign.com/articles/2013/01/31/do-no-harm-pilot-review,40.0,,game_mismatch,Client Challenge
+15275,dont-starve,Don't Starve,ign,https://ign.com/articles/2014/01/14/dont-starve-ps4-review-2,75.0,,game_mismatch,Client Challenge
+7140,doom-the-dark-ages-revelations,DOOM: The Dark Ages | Revelations,ign,https://ign.com/articles/doom-the-dark-ages-revelations-review,90.0,,game_mismatch,Client Challenge
+22676,dota-2,Dota 2,ign,https://ign.com/articles/2013/07/24/dota-2-review,94.0,,game_mismatch,Client Challenge
+53521,dragon-age-origins-awakening,Dragon Age: Origins - Awakening,ign,https://ign.com/articles/2010/03/17/dragon-age-origins-awakening-review,85.0,,game_mismatch,Client Challenge
 18939,dragon-ball-fighterz,Dragon Ball FighterZ,ign,https://jp.ign.com/dragon-ball-fighterz/22580/review,89.0,,game_mismatch,ドラゴンボールへの愛とワクワクが溢れた格闘ゲーム「ドラゴンボール ファイターズ」レビュー
+18945,dragon-ball-fighterz,Dragon Ball FighterZ,ign,https://ign.com/articles/2018/01/22/dragon-ball-fighterz-review,85.0,,game_mismatch,Client Challenge
+27798,dragon-ball-sparking-zero,Dragon Ball: Sparking! Zero,ign,https://ign.com/articles/dragon-ball-sparking-zero-review,70.0,,game_mismatch,Client Challenge
+17242,dragon-ball-xenoverse-2,Dragon Ball: Xenoverse 2,ign,https://ign.com/articles/2016/10/28/dragon-ball-xenoverse-2-review?watch=,75.0,,game_mismatch,Client Challenge
 21578,dragon-quest-xi-s-echoes-of-an-elusive-age,Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition,ign,https://jp.ign.com/dragon-quest-xi-s/39137/review/xi-s,92.0,,game_mismatch,より便利でリッチ、だがベストバージョンとは言い切れない『ドラゴンクエストXI 過ぎ去りし時を求めて S』レビュー
 54256,dragon-quest-xi-s-echoes-of-an-elusive-age,Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition,ign,https://jp.ign.com/dragon-quest-xi-s/39137/xi-s,92.0,,game_mismatch,より便利でリッチ、だがベストバージョンとは言い切れない『ドラゴンクエストXI 過ぎ去りし時を求めて S』レビュー
-55399,due-process,Due Process,ign,https://ign.com/articles/2018/11/20/arrow-season-7-episode-6-due-process-review,87.0,,game_mismatch,"Arrow Season 7, Episode 6: ""Due Process"" Review - IGN"
-28277,east-india-company-gold,East India Company,ign,https://pc.ign.com/articles/100/1009404p1.html,77.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-28664,eve-online,EVE Online,ign,https://pc.ign.com/articles/425/425535p1.html,80.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
+12955,dragons-dogma-2-dark-arisen,Dragon's Dogma 2: Dark Arisen,ign,https://ign.com/articles/dragons-dogma-2-dark-arisen-review,80.0,,game_mismatch,Client Challenge
+27950,dredge,DREDGE,ign,https://ign.com/articles/dredge-review,80.0,,game_mismatch,Client Challenge
+55399,due-process,Due Process,ign,https://ign.com/articles/2018/11/20/arrow-season-7-episode-6-due-process-review,87.0,,game_mismatch,Client Challenge
+20997,dune-awakening,Dune: Awakening,ign,https://ign.com/articles/dune-awakening-review,80.0,,game_mismatch,Client Challenge
+28032,dune-spice-wars,Dune: Spice Wars,ign,https://ign.com/articles/dune-spice-wars-review,90.0,,game_mismatch,Client Challenge
+28064,dynasty-warriors-origins,Dynasty Warriors: Origins,ign,https://ign.com/articles/dynasty-warriors-origins-review,90.0,,game_mismatch,Client Challenge
+28277,east-india-company-gold,East India Company,ign,https://pc.ign.com/articles/100/1009404p1.html,77.0,,game_mismatch,Client Challenge
+10772,echoes-of-aincrad,Echoes of Aincrad,ign,https://ign.com/articles/echoes-of-aincrad-review,60.0,,game_mismatch,Client Challenge
+28497,elden-ring-nightreign,Elden Ring Nightreign,ign,https://ign.com/articles/elden-ring-nightreign-review,70.0,,game_mismatch,Client Challenge
+43091,elden-ring-shadow-of-the-erdtree,Elden Ring: Shadow of the Erdtree,ign,https://ign.com/articles/elden-ring-shadow-of-the-erdtree-dlc-review,100.0,,game_mismatch,Client Challenge
+16806,endless-space-2,Endless Space 2,ign,https://ign.com/articles/2017/05/24/endless-space-2-review,79.0,,game_mismatch,Client Challenge
+43323,enshrouded,Enshrouded,ign,https://ign.com/articles/enshrouded-review,80.0,,game_mismatch,Client Challenge
+44513,eternal-strands,Eternal Strands,ign,https://ign.com/articles/eternal-strands-review,70.0,,game_mismatch,Client Challenge
+28664,eve-online,EVE Online,ign,https://pc.ign.com/articles/425/425535p1.html,80.0,,game_mismatch,Client Challenge
+20632,everspace-2,EVERSPACE 2,ign,https://ign.com/articles/everspace-2-review,70.0,,game_mismatch,Client Challenge
+28722,f1-25,F1 25,ign,https://ign.com/articles/f1-25-review,80.0,,game_mismatch,Client Challenge
+28776,f1-manager-2022,F1 Manager 2022,ign,https://ign.com/articles/f1-manager-2022-review,80.0,,game_mismatch,Client Challenge
+19570,fable,Fable,ign,https://ign.com/articles/2014/02/03/fable-anniversary-review,80.0,,game_mismatch,Client Challenge
+17104,factorio,Factorio,ign,https://ign.com/articles/factorio-review,80.0,,game_mismatch,Client Challenge
+20469,fall-guys,Fall Guys,ign,https://ign.com/articles/fall-guys-ultimate-knockout-review,80.0,,game_mismatch,Client Challenge
 14756,fallout-3,Fallout 3,ign,https://xbox360.ign.com/articles/924/924165p1.html,96.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 14807,fallout-3,Fallout 3,ign,https://xbox360.ign.com/articles/924/924158p1.html,88.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55925,fallout-3,Fallout 3,ign,https://xbox360.ign.com/articles/924/924158p1.html,88.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-4595,final-fantasy-ix,Final Fantasy IX,ign,https://psx.ign.com/reviews/12190.html,92.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-43201,final-fantasy-vii-remake-intergrade,Final Fantasy VII Remake Intergrade,ign,https://ign.com/articles/final-fantasy-7-remake-intergrade-episode-intermission-dlc-review,80.0,,game_mismatch,Final Fantasy 7 Remake: Intergrade - Episode: INTERmission Review - IGN
-28844,final-fantasy-xiv-online,Final Fantasy XIV Online,ign,https://pc.ign.com/articles/112/1123824p1.html,55.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-29044,final-fantasy-xvi,Final Fantasy XVI,ign,https://ign.com/articles/final-fantasy-16-review,90.0,,game_mismatch,Final Fantasy 16 Review - IGN
+55925,fallout-3,Fallout 3,ign,https://xbox360.ign.com/articles/924/924158p1.html,88.0,,game_mismatch,Client Challenge
+16714,fallout-4,Fallout 4,ign,https://ign.com/articles/2015/11/09/fallout-4-review,95.0,,game_mismatch,Client Challenge
+17975,far-cry-5,Far Cry 5,ign,https://ign.com/articles/2018/03/28/far-cry-5-review,89.0,,game_mismatch,Client Challenge
+44261,farthest-frontier,Farthest Frontier,ign,https://ign.com/articles/farthest-frontier-review,70.0,,game_mismatch,Client Challenge
+43316,fields-of-mistria,Fields of Mistria,ign,https://ign.com/articles/fields-of-mistria-review,90.0,,game_mismatch,Client Challenge
+4595,final-fantasy-ix,Final Fantasy IX,ign,https://psx.ign.com/reviews/12190.html,92.0,,game_mismatch,Client Challenge
+42853,final-fantasy-resonance,Final Fantasy Resonance,ign,https://ign.com/articles/final-fantasy-resonance-review,80.0,,game_mismatch,Client Challenge
+20092,final-fantasy-tactics-the-ivalice-chronicles,FINAL FANTASY TACTICS - The Ivalice Chronicles,ign,https://ign.com/articles/final-fantasy-tactics-the-ivalice-chronicles-review,90.0,,game_mismatch,Client Challenge
+43201,final-fantasy-vii-remake-intergrade,Final Fantasy VII Remake Intergrade,ign,https://ign.com/articles/final-fantasy-7-remake-intergrade-episode-intermission-dlc-review,80.0,,game_mismatch,Client Challenge
+28844,final-fantasy-xiv-online,Final Fantasy XIV Online,ign,https://pc.ign.com/articles/112/1123824p1.html,55.0,,game_mismatch,Client Challenge
+28917,final-fantasy-xv-windows-edition,Final Fantasy XV,ign,https://ign.com/articles/2016/11/28/final-fantasy-xv-review,82.0,,game_mismatch,Client Challenge
+29044,final-fantasy-xvi,Final Fantasy XVI,ign,https://ign.com/articles/final-fantasy-16-review,90.0,,game_mismatch,Client Challenge
 29106,final-fantasy-xvi,Final Fantasy XVI,ign,https://jp.ign.com/final-fantasy-xvi/68878/review/xvi,80.0,,game_mismatch,『ファイナルファンタジーXVI』レビュー ファイナルファンタジーとは何かを探る旅路
 12397,fire-emblem-fortunes-weave,Fire Emblem: Fortune's Weave,ign,https://jp.ign.com/fire-emblem-fortunes-weave/84535,100.0,,game_mismatch,『ファイアーエムブレム 万紫千紅』レビュー、これは「ファイアーエムブレム」の満漢全席！
-29149,flipnote-studio,Flipnote Studio,ign,https://ds.ign.com/articles/101/1013689p1.html,90.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-31439,freedom-force,Freedom Force,ign,https://pc.ign.com/articles/356/356162p1.html,93.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-31468,freedom-force-vs-the-3rd-reich,Freedom Force vs The 3rd Reich,ign,https://pc.ign.com/articles/593/593194p1.html,90.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-5139,gears-of-war,Gears of War,ign,https://xbox360.ign.com/articles/744/744356p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+12385,fire-emblem-fortunes-weave,Fire Emblem: Fortune's Weave,ign,https://ign.com/articles/fire-emblem-fortunes-weave-review,100.0,,game_mismatch,Client Challenge
+29149,flipnote-studio,Flipnote Studio,ign,https://ds.ign.com/articles/101/1013689p1.html,90.0,,game_mismatch,Client Challenge
+29168,for-honor,For Honor,ign,https://ign.com/articles/2017/02/18/for-honor-review,80.0,,game_mismatch,Client Challenge
+31282,forza-horizon-4,Forza Horizon 4,ign,https://ign.com/articles/2018/09/25/forza-horizon-4-review,96.0,,game_mismatch,Client Challenge
+6856,forza-horizon-6,Forza Horizon 6,ign,https://ign.com/articles/forza-horizon-6-review,100.0,,game_mismatch,Client Challenge
+31439,freedom-force,Freedom Force,ign,https://pc.ign.com/articles/356/356162p1.html,93.0,,game_mismatch,Client Challenge
+31468,freedom-force-vs-the-3rd-reich,Freedom Force vs The 3rd Reich,ign,https://pc.ign.com/articles/593/593194p1.html,90.0,,game_mismatch,Client Challenge
+16206,frostpunk,Frostpunk,ign,https://ign.com/articles/2018/04/25/frostpunk-review,90.0,,game_mismatch,Client Challenge
+31564,frostpunk-2,Frostpunk 2,ign,https://ign.com/articles/frostpunk-2-review,80.0,,game_mismatch,Client Challenge
+43799,furi,Furi,ign,https://ign.com/articles/2016/07/13/furi-review,68.0,,game_mismatch,Client Challenge
+5139,gears-of-war,Gears of War,ign,https://xbox360.ign.com/articles/744/744356p1.html,94.0,,game_mismatch,Client Challenge
 31680,gears-of-war-2,Gears of War 2,ign,https://xbox360.ign.com/articles/926/926305p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 31701,gears-of-war-2,Gears of War 2,ign,https://xbox360.ign.com/articles/926/926329p1.html,92.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-56624,gears-of-war-2,Gears of War 2,ign,https://xbox360.ign.com/articles/926/926329p1.html,92.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-52515,god-of-war-2005,God of War (2005),ign,https://ps2.ign.com/articles/596/596778p1.html,98.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-32009,god-of-war-ii,God of War II,ign,https://ps2.ign.com/articles/763/763624p1.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+56624,gears-of-war-2,Gears of War 2,ign,https://xbox360.ign.com/articles/926/926329p1.html,92.0,,game_mismatch,Client Challenge
+1412,gears-of-war-e-day,Gears of War: E-Day,ign,https://ign.com/articles/gears-of-war-e-day-review,90.0,,game_mismatch,Client Challenge
+31785,ghost-of-tsushima,Ghost of Tsushima,ign,https://ign.com/articles/ghost-of-tsushima-review,90.0,,game_mismatch,Client Challenge
+14291,ghost-of-yotei,Ghost of Yotei,ign,https://ign.com/articles/ghost-of-yotei-dlc-review-echoes-of-sekigahara-and-most-wanted,80.0,,game_mismatch,Client Challenge
+4610,god-of-war,God of War,ign,https://ign.com/articles/2018/04/12/god-of-war-review,100.0,,game_mismatch,Client Challenge
+52515,god-of-war-2005,God of War (2005),ign,https://ps2.ign.com/articles/596/596778p1.html,98.0,,game_mismatch,Client Challenge
+32009,god-of-war-ii,God of War II,ign,https://ps2.ign.com/articles/763/763624p1.html,97.0,,game_mismatch,Client Challenge
 32107,god-of-war-iii,God of War III,ign,https://ps3.ign.com/articles/107/1075153p1.html,94.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 32112,god-of-war-iii,God of War III,ign,https://ps3.ign.com/articles/107/1075014p1.html,93.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-56636,god-of-war-iii,God of War III,ign,https://ps3.ign.com/articles/107/1075153p1.html,94.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+56636,god-of-war-iii,God of War III,ign,https://ps3.ign.com/articles/107/1075153p1.html,94.0,,game_mismatch,Client Challenge
 5785,god-of-war-ragnarok,God of War: Ragnarok,ign,https://jp.ign.com/god-of-war-ragnarok/63640/review,100.0,,game_mismatch,『ゴッド・オブ・ウォー ラグナロク』レビュー ゲームに慣れ親しんだ人もそうでない人もぜひ触れるべき一本
-2387,goldeneye-007,GoldenEye 007,ign,https://ign64.ign.com/reviews/1991.html,97.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-3397,gran-turismo,Gran Turismo,ign,https://psx.ign.com/articles/152/152226p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-32173,gran-turismo-2,Gran Turismo 2,ign,https://psx.ign.com/reviews/11426.html,98.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-3866,gran-turismo-3-a-spec,Gran Turismo 3: A-Spec,ign,https://ps2.ign.com/reviews/13846.html,98.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+5767,god-of-war-ragnarok,God of War: Ragnarok,ign,https://ign.com/articles/god-of-war-ragnarok-review,100.0,,game_mismatch,Client Challenge
+11158,god-of-war-sons-of-sparta,God of War: Sons of Sparta,ign,https://ign.com/articles/god-of-war-sons-of-sparta-review,60.0,,game_mismatch,Client Challenge
+2387,goldeneye-007,GoldenEye 007,ign,https://ign64.ign.com/reviews/1991.html,97.0,,game_mismatch,Client Challenge
+14091,gothic-1-remake,Gothic 1 Remake,ign,https://ign.com/articles/gothic-1-remake-review,70.0,,game_mismatch,Client Challenge
+3397,gran-turismo,Gran Turismo,ign,https://psx.ign.com/articles/152/152226p1.html,95.0,,game_mismatch,Client Challenge
+32173,gran-turismo-2,Gran Turismo 2,ign,https://psx.ign.com/reviews/11426.html,98.0,,game_mismatch,Client Challenge
+3866,gran-turismo-3-a-spec,Gran Turismo 3: A-Spec,ign,https://ps2.ign.com/reviews/13846.html,98.0,,game_mismatch,Client Challenge
 32214,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962778p1.html,95.0,,game_mismatch,IGN Brasil
 32236,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,IGN Brasil
-56640,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-3466,grand-theft-auto-double-pack,Grand Theft Auto Double Pack,ign,https://xbox.ign.com/articles/457/457994p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-1980,grand-theft-auto-iii,Grand Theft Auto III,ign,https://ps2.ign.com/reviews/15548.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+56640,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,Client Challenge
+3466,grand-theft-auto-double-pack,Grand Theft Auto Double Pack,ign,https://xbox.ign.com/articles/457/457994p1.html,94.0,,game_mismatch,Client Challenge
+1980,grand-theft-auto-iii,Grand Theft Auto III,ign,https://ps2.ign.com/reviews/15548.html,96.0,,game_mismatch,Client Challenge
 323,grand-theft-auto-iv,Grand Theft Auto IV,ign,https://xbox360.ign.com/articles/869/869381p1.html,100.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 324,grand-theft-auto-iv,Grand Theft Auto IV,ign,https://xbox360.ign.com/articles/869/869485p1.html,100.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55503,grand-theft-auto-iv,Grand Theft Auto IV,ign,https://xbox360.ign.com/articles/869/869485p1.html,100.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-56924,grand-theft-auto-iv,Grand Theft Auto IV,ign,https://xbox360.ign.com/articles/869/869381p1.html,100.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-3545,grand-theft-auto-san-andreas,Grand Theft Auto: San Andreas,ign,https://ps2.ign.com/articles/559/559560p1.html,99.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+55503,grand-theft-auto-iv,Grand Theft Auto IV,ign,https://xbox360.ign.com/articles/869/869485p1.html,100.0,,game_mismatch,Client Challenge
+56924,grand-theft-auto-iv,Grand Theft Auto IV,ign,https://xbox360.ign.com/articles/869/869381p1.html,100.0,,game_mismatch,Client Challenge
+3545,grand-theft-auto-san-andreas,Grand Theft Auto: San Andreas,ign,https://ps2.ign.com/articles/559/559560p1.html,99.0,,game_mismatch,Client Challenge
+485,grand-theft-auto-v,Grand Theft Auto V,ign,https://ign.com/articles/2013/09/16/grand-theft-auto-v-review,100.0,,game_mismatch,Client Challenge
 143,grand-theft-auto-vi,Grand Theft Auto VI,ign,https://jp.ign.com/grand-theft-auto-vi/84630/gta6,90.0,,game_mismatch,『グランド・セフト・オートVI』レビュー 類を見ないリアリティに圧倒される、現代のアメリカン・ニューシネマ
-3623,grand-theft-auto-vice-city,Grand Theft Auto: Vice City,ign,https://ps2.ign.com/articles/375/375564p1.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-5636,grim-fandango,Grim Fandango,ign,https://pc.ign.com/articles/153/153100p1.html,94.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-3145,half-life,Half-Life,ign,https://pc.ign.com/articles/153/153107p1.html,95.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-2246,half-life-2,Half-Life 2,ign,https://pc.ign.com/articles/566/566202p1.html,97.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-55440,half-life-2-deathmatch,Half-Life 2: Deathmatch,ign,https://pc.ign.com/articles/566/566202p1.html,97.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-3787,halo-2,Halo 2,ign,https://xbox.ign.com/articles/557/557509p1.html,98.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+84,grand-theft-auto-vi,Grand Theft Auto VI,ign,https://ign.com/articles/grand-theft-auto-vi-review,100.0,,game_mismatch,Client Challenge
+3623,grand-theft-auto-vice-city,Grand Theft Auto: Vice City,ign,https://ps2.ign.com/articles/375/375564p1.html,97.0,,game_mismatch,Client Challenge
+5636,grim-fandango,Grim Fandango,ign,https://pc.ign.com/articles/153/153100p1.html,94.0,,game_mismatch,Client Challenge
+21424,guild-wars-2,Guild Wars 2,ign,https://ign.com/articles/2012/09/12/guild-wars-2-review,90.0,,game_mismatch,Client Challenge
+15190,guns-of-icarus-online,Guns of Icarus Online,ign,https://ign.com/articles/2012/11/16/guns-of-icarus-online-review,73.0,,game_mismatch,Client Challenge
+32304,hades,Hades,ign,https://ign.com/articles/hades-review,90.0,,game_mismatch,Client Challenge
+4164,hades-ii,Hades II,ign,https://ign.com/articles/hades-2-review,100.0,,game_mismatch,Client Challenge
+3145,half-life,Half-Life,ign,https://pc.ign.com/articles/153/153107p1.html,95.0,,game_mismatch,Client Challenge
+2246,half-life-2,Half-Life 2,ign,https://pc.ign.com/articles/566/566202p1.html,97.0,,game_mismatch,Client Challenge
+55440,half-life-2-deathmatch,Half-Life 2: Deathmatch,ign,https://pc.ign.com/articles/566/566202p1.html,97.0,,game_mismatch,Client Challenge
+32546,half-life-alyx,Half-Life: Alyx,ign,https://ign.com/articles/half-life-alyx-review,100.0,,game_mismatch,Client Challenge
+45809,halloween,Halloween,ign,https://ign.com/articles/halloween-the-game-review,50.0,,game_mismatch,Client Challenge
+3787,halo-2,Halo 2,ign,https://xbox.ign.com/articles/557/557509p1.html,98.0,,game_mismatch,Client Challenge
 5506,halo-3,Halo 3,ign,https://xbox360.ign.com/articles/821/821911p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 5514,halo-3,Halo 3,ign,https://xbox360.ign.com/articles/822/822427p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55700,halo-3,Halo 3,ign,https://xbox360.ign.com/articles/822/822427p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-2157,halo-combat-evolved,Halo: Combat Evolved,ign,https://xbox.ign.com/reviews/15922.html,97.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-33083,homeworld,Homeworld,ign,https://pc.ign.com/articles/153/153786p1.html,95.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-5616,jet-set-radio-2000,Jet Set Radio (2000),ign,https://dreamcast.ign.com/reviews/13512.html,96.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-18675,journey,Journey,ign,https://ps3.ign.com/articles/121/1219641p1.html,90.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55484,judas,Judas,ign,https://ign.com/articles/2017/11/17/marvels-the-punisher-the-judas-goat-review,86.0,,game_mismatch,"Marvel's The Punisher: ""The Judas Goat"" Review - IGN"
-33626,killer-klowns-from-outer-space-the-game,Transport Manager: The Game,ign,https://ign.com/articles/killer-klowns-from-outer-space-the-game-review,70.0,,game_mismatch,Killer Klowns from Outer Space: The Game Review - IGN
-34108,left-4-dead-2,Left 4 Dead 2,ign,https://xbox360.ign.com/articles/104/1045664p1.html,90.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+55700,halo-3,Halo 3,ign,https://xbox360.ign.com/articles/822/822427p1.html,95.0,,game_mismatch,Client Challenge
+2157,halo-combat-evolved,Halo: Combat Evolved,ign,https://xbox.ign.com/reviews/15922.html,97.0,,game_mismatch,Client Challenge
+32667,haven,Haven,ign,https://ign.com/articles/haven-review,80.0,,game_mismatch,Client Challenge
+32790,hell-is-us,Hell is Us,ign,https://ign.com/articles/hell-is-us-review,70.0,,game_mismatch,Client Challenge
+16887,hellblade-senuas-sacrifice,Hellblade: Senua's Sacrifice,ign,https://ign.com/articles/2017/08/08/hellblade-senuas-sacrifice-review,90.0,,game_mismatch,Client Challenge
+18044,helldivers-2,Helldivers 2,ign,https://ign.com/articles/helldivers-2-review,90.0,,game_mismatch,Client Challenge
+32933,hello-kitty-island-adventure,Hello Kitty Island Adventure,ign,https://ign.com/articles/hello-kitty-island-adventure-review,60.0,,game_mismatch,Client Challenge
+32973,high-on-life,High on Life,ign,https://ign.com/articles/high-on-life-review,80.0,,game_mismatch,Client Challenge
+10928,highguard,Highguard,ign,https://ign.com/articles/highguard-review,70.0,,game_mismatch,Client Challenge
+22957,hollow-knight,Hollow Knight,ign,https://ign.com/articles/2018/06/22/hollow-knight-review,94.0,,game_mismatch,Client Challenge
+20171,hollow-knight-silksong,Hollow Knight: Silksong,ign,https://ign.com/articles/hollow-knight-silksong-review,90.0,,game_mismatch,Client Challenge
+33083,homeworld,Homeworld,ign,https://pc.ign.com/articles/153/153786p1.html,95.0,,game_mismatch,Client Challenge
+33207,injustice-2,Injustice 2,ign,https://ign.com/articles/2017/05/16/injustice-2-review,90.0,,game_mismatch,Client Challenge
+33389,injustice-gods-among-us-ultimate-edition,Injustice: Gods Among Us - Ultimate Edition,ign,https://ign.com/articles/2013/11/22/injustice-gods-among-us-ultimate-edition-review,82.0,,game_mismatch,Client Challenge
+33409,inside,INSIDE,ign,https://ign.com/articles/2016/06/28/inside-review,100.0,,game_mismatch,Client Challenge
+54867,inzoi,inZOI,ign,https://ign.com/articles/inzoi-review-early-access,60.0,,game_mismatch,Client Challenge
+22157,it-takes-two,It Takes Two,ign,https://ign.com/articles/it-takes-two-review,90.0,,game_mismatch,Client Challenge
+5616,jet-set-radio-2000,Jet Set Radio (2000),ign,https://dreamcast.ign.com/reviews/13512.html,96.0,,game_mismatch,Client Challenge
+22015,jojos-bizarre-adventure-all-star-battle-r,JoJo's Bizarre Adventure: All-Star Battle R,ign,https://ign.com/articles/jojos-bizarre-adventure-all-star-battle-r-review,70.0,,game_mismatch,Client Challenge
+18675,journey,Journey,ign,https://ps3.ign.com/articles/121/1219641p1.html,90.0,,game_mismatch,Client Challenge
+55484,judas,Judas,ign,https://ign.com/articles/2017/11/17/marvels-the-punisher-the-judas-goat-review,86.0,,game_mismatch,Client Challenge
+17360,katana-zero,Katana ZERO,ign,https://ign.com/articles/2019/04/18/katana-zero-review,87.0,,game_mismatch,Client Challenge
+15300,kerbal-space-program,Kerbal Space Program,ign,https://ign.com/articles/2015/05/15/kerbal-space-program-review,90.0,,game_mismatch,Client Challenge
+33626,killer-klowns-from-outer-space-the-game,Transport Manager: The Game,ign,https://ign.com/articles/killer-klowns-from-outer-space-the-game-review,70.0,,game_mismatch,Client Challenge
+52213,kingdom-come-deliverance,Kingdom Come: Deliverance,ign,https://ign.com/articles/2018/02/17/kingdom-come-deliverance-review,80.0,,game_mismatch,Client Challenge
+33687,kingdom-come-deliverance-ii,Kingdom Come: Deliverance II,ign,https://ign.com/articles/kingdom-come-deliverance-2-review,90.0,,game_mismatch,Client Challenge
+33959,kingdom-hearts-hd-2-8-final-chapter-prologue,Kingdom Hearts HD 2.8 Final Chapter Prologue,ign,https://ign.com/articles/2017/01/26/kingdom-hearts-hd-28-final-chapter-prologue-review,75.0,,game_mismatch,Client Challenge
+34048,kingdom-hearts-iii-re-mind-dlc,Kingdom Hearts III - Re Mind,ign,https://ign.com/articles/kingdom-hearts-3-re-mind-dlc-review,60.0,,game_mismatch,Client Challenge
+51225,knockout-city,Knockout City,ign,https://ign.com/articles/knockout-city-review,90.0,,game_mismatch,Client Challenge
+34108,left-4-dead-2,Left 4 Dead 2,ign,https://xbox360.ign.com/articles/104/1045664p1.html,90.0,,game_mismatch,Client Challenge
 13249,lego-batman-legacy-of-the-dark-knight,LEGO Batman: Legacy of the Dark Knight,ign,https://fr.ign.com/lego-batman-legacy-of-the-dark-knight/88558/test-lego-batman-lheritage-du-chevalier-noir-une-brique-de-plus-dans-la-legende,70.0,,game_mismatch,"Test Lego Batman : l'héritage du Chevalier Noir, une brique de plus dans la légende"
+13218,lego-batman-legacy-of-the-dark-knight,LEGO Batman: Legacy of the Dark Knight,ign,https://ign.com/articles/lego-batman-legacy-of-the-dark-knight-review,80.0,,game_mismatch,Client Challenge
+47535,lies-of-p,Lies of P,ign,https://ign.com/articles/lies-of-p-review,80.0,,game_mismatch,Client Challenge
 34175,life-is-strange,Life is Strange,ign,https://es.ign.com/life-is-strange/99383/life-is-strange-analisis-ps4-xbox-one-y-pc,86.0,68.0,score_mismatch,"Life is Strange. Análisis PS4, Xbox One y PC"
 54902,life-is-strange,Life is Strange,ign,https://es.ign.com/life-is-strange-ps4/99383/review/life-is-strange-analisis-ps4-xbox-one-y-pc,86.0,68.0,score_mismatch,"Life is Strange. Análisis PS4, Xbox One y PC"
 34199,life-is-strange-2,Life is Strange 2,ign,https://jp.ign.com/life-is-strange-2/42772/review/2,70.0,,game_mismatch,『ライフ イズ ストレンジ 2』レビュー、大ヒットしたアドベンチャーゲームの続編は兄弟のロードムービー
+34271,life-is-strange-double-exposure,Life is Strange: Double Exposure,ign,https://ign.com/articles/life-is-strange-double-exposure-review,90.0,,game_mismatch,Client Challenge
+19981,life-is-strange-true-colors,Life is Strange: True Colors,ign,https://ign.com/articles/life-is-strange-true-colors-review,90.0,,game_mismatch,Client Challenge
 34428,like-a-dragon-pirate-yakuza-in-hawaii,Like a Dragon: Pirate Yakuza in Hawaii,ign,https://jp.ign.com/like-a-dragon-pirate-yakuza-in-hawaii/78445/review/8-pirates-in-hawaii,80.0,,game_mismatch,『龍が如く8外伝 Pirates in Hawaii』レビュー！記憶をなくして海賊になっても真島という男の本質は変わらない
+34402,like-a-dragon-pirate-yakuza-in-hawaii,Like a Dragon: Pirate Yakuza in Hawaii,ign,https://ign.com/articles/like-a-dragon-pirate-yakuza-in-hawaii-review,80.0,,game_mismatch,Client Challenge
+21043,little-kitty-big-city,"Little Kitty, Big City",ign,https://ign.com/articles/little-kitty-big-city-review,70.0,,game_mismatch,Client Challenge
+34590,little-nightmares,Little Nightmares,ign,https://ign.com/articles/2017/04/26/little-nightmares-review,88.0,,game_mismatch,Client Challenge
 3688,littlebigplanet,LittleBigPlanet,ign,https://ps3.ign.com/articles/919/919593p1.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 3699,littlebigplanet,LittleBigPlanet,ign,https://ps3.ign.com/articles/919/919111p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55625,littlebigplanet,LittleBigPlanet,ign,https://ps3.ign.com/articles/919/919593p1.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-4862,madden-nfl-2002,Madden NFL 2002,ign,https://ps2.ign.com/reviews/16228.html,92.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-4149,madden-nfl-2003,Madden NFL 2003,ign,https://ps2.ign.com/articles/367/367202p1.html,91.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-5074,madden-nfl-2004,Madden NFL 2004,ign,https://ps2.ign.com/articles/433/433098p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-34857,mafia,Mafia,ign,https://xbox.ign.com/articles/503/503115p1.html,68.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+55625,littlebigplanet,LittleBigPlanet,ign,https://ps3.ign.com/articles/919/919593p1.html,97.0,,game_mismatch,Client Challenge
+34766,lost-ark,Lost Ark,ign,https://ign.com/articles/lost-ark-review,80.0,,game_mismatch,Client Challenge
+4862,madden-nfl-2002,Madden NFL 2002,ign,https://ps2.ign.com/reviews/16228.html,92.0,,game_mismatch,Client Challenge
+4149,madden-nfl-2003,Madden NFL 2003,ign,https://ps2.ign.com/articles/367/367202p1.html,91.0,,game_mismatch,Client Challenge
+5074,madden-nfl-2004,Madden NFL 2004,ign,https://ps2.ign.com/articles/433/433098p1.html,95.0,,game_mismatch,Client Challenge
+34857,mafia,Mafia,ign,https://xbox.ign.com/articles/503/503115p1.html,68.0,,game_mismatch,Client Challenge
 11971,mafia-the-old-country-man-of-honor,Mafia: The Old Country - Man of Honor,ign,https://es.ign.com/mafia-el-viejo-continente-hombre-de-honor/232834/analisis-de-mafia-el-viejo-continente-hombre-de-honor-una-historia-interesante-que-podria-haber-dado,70.0,,game_mismatch,Análisis de Mafia: El viejo continente - Hombre de honor: una historia interesante que podría haber dado más de sí
-34924,mario-kart-super-circuit,Mario Kart: Super Circuit,ign,https://pocket.ign.com/articles/165/165249p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+34907,manor-lords,Manor Lords,ign,https://ign.com/articles/manor-lords-review-early-access,70.0,,game_mismatch,Client Challenge
+34924,mario-kart-super-circuit,Mario Kart: Super Circuit,ign,https://pocket.ign.com/articles/165/165249p1.html,95.0,,game_mismatch,Client Challenge
+11621,marvel-tokon-fighting-souls,Marvel Tokon: Fighting Souls,ign,https://ign.com/articles/marvel-tokon-fighting-souls-review,90.0,,game_mismatch,Client Challenge
+16604,marvels-midnight-suns,Marvel's Midnight Suns,ign,https://ign.com/articles/marvels-midnight-suns-review,80.0,,game_mismatch,Client Challenge
 2807,mass-effect-2,Mass Effect 2,ign,https://xbox360.ign.com/articles/106/1062898p1.html,96.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 2843,mass-effect-2,Mass Effect 2,ign,https://xbox360.ign.com/articles/106/1063192p1.html,92.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55598,mass-effect-2,Mass Effect 2,ign,https://xbox360.ign.com/articles/106/1063192p1.html,92.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-34966,mass-effect-3,Mass Effect 3,ign,https://xbox360.ign.com/articles/121/1219445p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-35094,metal-gear-metal-gear-2-solid-snake,Metal Gear Solid 3: Snake Eater,ign,https://ps2.ign.com/articles/566/566279p1.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-5598,metal-gear-solid,Metal Gear Solid,ign,https://psx.ign.com/reviews/569.html,98.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-3422,metal-gear-solid-2-sons-of-liberty,Metal Gear Solid 2: Sons of Liberty,ign,https://ps2.ign.com/reviews/14538.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-6005,metal-gear-solid-3-subsistence,Metal Gear Solid 3: Subsistence,ign,https://ps2.ign.com/articles/694/694781p1.html,98.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+55598,mass-effect-2,Mass Effect 2,ign,https://xbox360.ign.com/articles/106/1063192p1.html,92.0,,game_mismatch,Client Challenge
+34966,mass-effect-3,Mass Effect 3,ign,https://xbox360.ign.com/articles/121/1219445p1.html,95.0,,game_mismatch,Client Challenge
+35026,mecha-break,Mecha BREAK,ign,https://ign.com/articles/mecha-break-review,80.0,,game_mismatch,Client Challenge
+50965,meet-your-maker,Meet Your Maker,ign,https://ign.com/articles/meet-your-maker-review,80.0,,game_mismatch,Client Challenge
+35094,metal-gear-metal-gear-2-solid-snake,Metal Gear Solid 3: Snake Eater,ign,https://ps2.ign.com/articles/566/566279p1.html,96.0,,game_mismatch,Client Challenge
+15478,metal-gear-rising-revengeance,Metal Gear Rising: Revengeance,ign,https://ign.com/articles/2013/02/19/metal-gear-rising-revengeance-review,85.0,,game_mismatch,Client Challenge
+5598,metal-gear-solid,Metal Gear Solid,ign,https://psx.ign.com/reviews/569.html,98.0,,game_mismatch,Client Challenge
+3422,metal-gear-solid-2-sons-of-liberty,Metal Gear Solid 2: Sons of Liberty,ign,https://ps2.ign.com/reviews/14538.html,97.0,,game_mismatch,Client Challenge
+6005,metal-gear-solid-3-subsistence,Metal Gear Solid 3: Subsistence,ign,https://ps2.ign.com/articles/694/694781p1.html,98.0,,game_mismatch,Client Challenge
 6145,metal-gear-solid-4-guns-of-the-patriots,Metal Gear Solid 4: Guns of the Patriots,ign,https://ps3.ign.com/articles/881/881472p1.html,100.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 6172,metal-gear-solid-4-guns-of-the-patriots,Metal Gear Solid 4: Guns of the Patriots,ign,https://ps3.ign.com/articles/877/877611p1.html,99.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55720,metal-gear-solid-4-guns-of-the-patriots,Metal Gear Solid 4: Guns of the Patriots,ign,https://ps3.ign.com/articles/877/877611p1.html,99.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-1817,metroid-prime,Metroid Prime,ign,https://cube.ign.com/articles/376/376866p1.html,98.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+55720,metal-gear-solid-4-guns-of-the-patriots,Metal Gear Solid 4: Guns of the Patriots,ign,https://ps3.ign.com/articles/877/877611p1.html,99.0,,game_mismatch,Client Challenge
+35253,metal-gear-solid-v-ground-zeroes,Metal Gear Solid V: Ground Zeroes,ign,https://ign.com/articles/2014/03/18/metal-gear-solid-5-ground-zeroes-review,80.0,,game_mismatch,Client Challenge
+22864,metal-gear-solid-v-the-phantom-pain,Metal Gear Solid V: The Phantom Pain,ign,https://ign.com/articles/2015/08/24/metal-gear-solid-5-the-phantom-pain-review,100.0,,game_mismatch,Client Challenge
+35366,metal-slug-tactics,Metal Slug Tactics,ign,https://ign.com/articles/metal-slug-tactics-review,80.0,,game_mismatch,Client Challenge
+45614,metaphor-refantazio,Metaphor: ReFantazio,ign,https://ign.com/articles/metaphor-refantazio-review,90.0,,game_mismatch,Client Challenge
+1817,metroid-prime,Metroid Prime,ign,https://cube.ign.com/articles/376/376866p1.html,98.0,,game_mismatch,Client Challenge
+7588,mewgenics,Mewgenics,ign,https://ign.com/articles/mewgenics-review,90.0,,game_mismatch,Client Challenge
+35534,middle-earth-shadow-of-mordor,Middle-earth: Shadow of Mordor,ign,https://ign.com/articles/2014/09/26/middle-earth-shadow-of-mordor-review,93.0,,game_mismatch,Client Challenge
 35761,middle-earth-shadow-of-war,Middle-earth: Shadow of War,ign,https://es.ign.com/la-tierra-media-sombras-de-guerra/124160/la-tierra-media-sombras-de-guerra-analisis-para-ps4-xbox-one-y-pc,89.0,,game_mismatch,"La Tierra Media: Sombras de Guerra. Análisis para PS4, Xbox One y PC"
 55003,middle-earth-shadow-of-war,Middle-earth: Shadow of War,ign,https://es.ign.com/la-tierra-media-sombras-de-guerra-xbox-one/124160/review/la-tierra-media-sombras-de-guerra-analisis-para-ps4-xbox-one,89.0,,game_mismatch,"La Tierra Media: Sombras de Guerra. Análisis para PS4, Xbox One y PC"
-35887,minecraft,Minecraft,ign,https://pc.ign.com/articles/121/1213266p1.html,90.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
+35691,middle-earth-shadow-of-war,Middle-earth: Shadow of War,ign,https://ign.com/articles/2017/10/05/middle-earth-shadow-of-war-review,90.0,,game_mismatch,Client Challenge
+6689,mina-the-hollower,Mina the Hollower,ign,https://ign.com/articles/mina-the-hollower-review,100.0,,game_mismatch,Client Challenge
+35887,minecraft,Minecraft,ign,https://pc.ign.com/articles/121/1213266p1.html,90.0,,game_mismatch,Client Challenge
+12671,mixtape,Mixtape,ign,https://ign.com/articles/mixtape-review,100.0,,game_mismatch,Client Challenge
 22192,monster-hunter-rise,Monster Hunter Rise,ign,https://jp.ign.com/monsterhunter-rise/50882/review,100.0,,game_mismatch,『モンスターハンターライズ』レビュー 個性が強いが、新要素と変化がうまく融合した最新作
+22296,monster-hunter-rise,Monster Hunter Rise,ign,https://ign.com/articles/monster-hunter-rise-review,80.0,,game_mismatch,Client Challenge
+36100,monster-hunter-stories,Monster Hunter Stories,ign,https://ign.com/articles/2017/09/08/monster-hunter-stories-review,89.0,,game_mismatch,Client Challenge
+12723,monster-hunter-stories-3-twisted-reflection,Monster Hunter Stories 3: Twisted Reflection,ign,https://ign.com/articles/monster-hunter-stories-3-twisted-reflection-review,90.0,,game_mismatch,Client Challenge
 18231,monster-hunter-world,Monster Hunter: World,ign,https://jp.ign.com/monster-hunter-world/21688/review,97.0,,game_mismatch,ナンバリングは似合わない「モンスターハンター：ワールド」レビュー
-36628,nba-2k1,NBA 2K1,ign,https://dreamcast.ign.com/reviews/14602.html,88.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-52353,new-world-aeternum,New World: Aeternum,ign,https://ign.com/articles/new-world-review,60.0,,game_mismatch,New World Review - IGN
-2201,nfl-2k1,NFL 2K1,ign,https://dreamcast.ign.com/reviews/14601.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-36694,nfl-2k3,NFL 2K3,ign,https://xbox.ign.com/articles/367/367317p1.html,91.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-36715,nhl-2002,NHL 2002,ign,https://ps2.ign.com/reviews/16230.html,92.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-5573,ninja-gaiden-black,Ninja Gaiden Black,ign,https://xbox.ign.com/articles/652/652102p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-19527,okami,Okami,ign,https://ps2.ign.com/articles/733/733122p1.html,91.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+18234,monster-hunter-world,Monster Hunter: World,ign,https://ign.com/articles/2018/01/25/monster-hunter-world-review,95.0,,game_mismatch,Client Challenge
+18541,mordhau,MORDHAU,ign,https://ign.com/articles/2019/05/24/mordhau-review,82.0,,game_mismatch,Client Challenge
+15642,mount-and-blade-ii-bannerlord,Mount & Blade II: Bannerlord,ign,https://ign.com/articles/mount-blade-2-bannerlord-review,60.0,,game_mismatch,Client Challenge
+36348,mouse-p-i-for-hire,MOUSE: P.I. For Hire,ign,https://ign.com/articles/mouse-pi-for-hire-review,60.0,,game_mismatch,Client Challenge
+36514,multiversus,MultiVersus,ign,https://ign.com/articles/multiversus-review,70.0,,game_mismatch,Client Challenge
+50988,naraka-bladepoint,Naraka: Bladepoint,ign,https://ign.com/articles/naraka-bladepoint-review,80.0,,game_mismatch,Client Challenge
+36628,nba-2k1,NBA 2K1,ign,https://dreamcast.ign.com/reviews/14602.html,88.0,,game_mismatch,Client Challenge
+36659,neverwinter,Neverwinter,ign,https://ign.com/articles/2013/06/26/neverwinter-review,68.0,,game_mismatch,Client Challenge
+52353,new-world-aeternum,New World: Aeternum,ign,https://ign.com/articles/new-world-review,60.0,,game_mismatch,Client Challenge
+2201,nfl-2k1,NFL 2K1,ign,https://dreamcast.ign.com/reviews/14601.html,95.0,,game_mismatch,Client Challenge
+36694,nfl-2k3,NFL 2K3,ign,https://xbox.ign.com/articles/367/367317p1.html,91.0,,game_mismatch,Client Challenge
+36715,nhl-2002,NHL 2002,ign,https://ps2.ign.com/reviews/16230.html,92.0,,game_mismatch,Client Challenge
+17785,nier-automata,NieR: Automata,ign,https://ign.com/articles/2017/03/06/nier-automata-review,89.0,,game_mismatch,Client Challenge
+5573,ninja-gaiden-black,Ninja Gaiden Black,ign,https://xbox.ign.com/articles/652/652102p1.html,94.0,,game_mismatch,Client Challenge
+1358,nintendo-switch-sports-resort,Nintendo Switch Sports Resort,ign,https://ign.com/articles/nintendo-switch-sports-resort-review,70.0,,game_mismatch,Client Challenge
+9765,nioh-3,Nioh 3,ign,https://ign.com/articles/nioh-3-review,90.0,,game_mismatch,Client Challenge
+36858,no-man-s-sky,No Man's Sky,ign,https://ign.com/articles/2016/08/16/no-mans-sky-review,60.0,,game_mismatch,Client Challenge
+36882,no-rest-for-the-wicked,No Rest for the Wicked,ign,https://ign.com/articles/no-rest-for-the-wicked-review-early-access,70.0,,game_mismatch,Client Challenge
+19527,okami,Okami,ign,https://ps2.ign.com/articles/733/733122p1.html,91.0,,game_mismatch,Client Challenge
+18469,old-world,Old World,ign,https://ign.com/articles/old-world-review,80.0,,game_mismatch,Client Challenge
+17009,one-piece-burning-blood,One Piece: Burning Blood,ign,https://ign.com/articles/2016/05/31/one-piece-burning-blood-review,65.0,,game_mismatch,Client Challenge
+16322,one-piece-pirate-warriors-3,One Piece: Pirate Warriors 3,ign,https://ign.com/articles/2015/09/11/one-piece-pirate-warriors-3-review,69.0,,game_mismatch,Client Challenge
+20365,one-piece-pirate-warriors-4,One Piece: Pirate Warriors 4,ign,https://ign.com/articles/one-piece-pirate-warriors-4-review,80.0,,game_mismatch,Client Challenge
+19315,one-piece-world-seeker,One Piece: World Seeker,ign,https://ign.com/articles/2019/03/13/one-piece-world-seeker-review,48.0,,game_mismatch,Client Challenge
 12911,onimusha-way-of-the-sword,Onimusha: Way of the Sword,ign,https://jp.ign.com/onimusha-way-of-the-sword/84184/way-of-the-sword,70.0,,game_mismatch,『鬼武者 Way of the Sword』レビュー 多くのことに目をつむる必要はあるが、パリィアクションとしては史上最高クラスの爽快感
+12813,onimusha-way-of-the-sword,Onimusha: Way of the Sword,ign,https://ign.com/articles/onimusha-way-of-the-sword-review,100.0,,game_mismatch,Client Challenge
+13794,orbitals,Orbitals,ign,https://ign.com/articles/orbitals-review,80.0,,game_mismatch,Client Challenge
+36950,ori-and-the-blind-forest,Ori and the Blind Forest,ign,https://ign.com/articles/2015/03/10/ori-and-the-blind-forest-review,85.0,,game_mismatch,Client Challenge
+50325,ori-and-the-will-of-the-wisps,Ori and the Will of the Wisps,ign,https://ign.com/articles/ori-and-the-will-of-the-wisps-review,90.0,,game_mismatch,Client Challenge
+19728,othercide,Othercide,ign,https://ign.com/articles/othercide-review,90.0,,game_mismatch,Client Challenge
+19264,outer-wilds,Outer Wilds,ign,https://ign.com/articles/2019/05/30/outer-wilds-review,84.0,,game_mismatch,Client Challenge
+37038,outward,Outward,ign,https://ign.com/articles/2019/04/11/outward-review,50.0,,game_mismatch,Client Challenge
 37133,overwatch,Overwatch,ign,https://es.ign.com/overwatch/103665/overwatch-analisis-para-ps4-one-y-pc,90.0,10.0,score_mismatch,"Overwatch. Análisis para PS4, One y PC"
 55074,overwatch,Overwatch,ign,https://es.ign.com/overwatch-xbox-one/103665/review/overwatch-analisis-para-ps4-one-y-pc,90.0,10.0,score_mismatch,"Overwatch. Análisis para PS4, One y PC"
-37379,paper-mario,Paper Mario,ign,https://ign64.ign.com/reviews/453.html,90.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-705,perfect-dark-2000,Perfect Dark (2000),ign,https://ign64.ign.com/reviews/3906.html,98.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+37090,overwatch,Overwatch,ign,https://ign.com/articles/overwatch-2-review,80.0,,game_mismatch,Client Challenge
+37289,paladins,Paladins: Champions of the Realm,ign,https://ign.com/articles/2018/05/15/paladins-champions-of-the-realm-review,84.0,,game_mismatch,Client Challenge
+37301,palia,Palia,ign,https://ign.com/articles/palia-review,80.0,,game_mismatch,Client Challenge
+37323,palworld,Palworld,ign,https://ign.com/articles/palworld-review,80.0,,game_mismatch,Client Challenge
+37379,paper-mario,Paper Mario,ign,https://ign64.ign.com/reviews/453.html,90.0,,game_mismatch,Client Challenge
+37393,path-of-exile,Path of Exile,ign,https://ign.com/articles/2013/11/09/path-of-exile-review,88.0,,game_mismatch,Client Challenge
+37410,path-of-exile-2,Path of Exile 2,ign,https://ign.com/articles/path-of-exile-2-review-early-access,80.0,,game_mismatch,Client Challenge
+705,perfect-dark-2000,Perfect Dark (2000),ign,https://ign64.ign.com/reviews/3906.html,98.0,,game_mismatch,Client Challenge
+20547,persona-4-golden,Persona 4 Golden,ign,https://ign.com/articles/2012/11/21/persona-4-golden-review,93.0,,game_mismatch,Client Challenge
+37456,persona-5,Persona 5,ign,https://ign.com/articles/2017/03/29/persona-5-review,97.0,,game_mismatch,Client Challenge
 4275,persona-5-royal,Persona 5 Royal,ign,https://jp.ign.com/persona-5-the-royal/40086/review/5,89.0,,game_mismatch,『ペルソナ5 ザ・ロイヤル』レビュー
-37626,pirates-of-black-cove-gold,Pirates of Black Cove,ign,https://pc.ign.com/articles/118/1188328p1.html,55.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
+4233,persona-5-royal,Persona 5 Royal,ign,https://ign.com/articles/persona-5-royal-review,100.0,,game_mismatch,Client Challenge
+22099,persona-5-strikers,Persona 5 Strikers,ign,https://ign.com/articles/persona-5-strikers-review,80.0,,game_mismatch,Client Challenge
+944,phantom-blade-zero,Phantom Blade Zero,ign,https://ign.com/articles/phantom-blade-zero-review,90.0,,game_mismatch,Client Challenge
+37626,pirates-of-black-cove-gold,Pirates of Black Cove,ign,https://pc.ign.com/articles/118/1188328p1.html,55.0,,game_mismatch,Client Challenge
+37644,planetside-2,PlanetSide 2,ign,https://ign.com/articles/2012/12/01/planetside-2-review,90.0,,game_mismatch,Client Challenge
+37718,plants-vs-zombies-garden-warfare-2-deluxe-edition,Plants vs Zombies: Garden Warfare 2,ign,https://ign.com/articles/2016/02/24/plants-vs-zombies-garden-warfare-2-review,82.0,,game_mismatch,Client Challenge
 14621,pokemon-pokopia,Pokémon Pokopia,ign,https://jp.ign.com/pokemon-pokopia/82907/review,100.0,,game_mismatch,文句なしの満点！『ぽこ あ ポケモン』レビュー
-37834,portal,Portal,ign,https://pc.ign.com/articles/825/825987p1.html,82.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-4407,portal-2,Portal 2,ign,https://xbox360.ign.com/articles/116/1162433p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+14485,pokemon-pokopia,Pokémon Pokopia,ign,https://ign.com/articles/pokemon-pokopia-review,90.0,,game_mismatch,Client Challenge
+37834,portal,Portal,ign,https://pc.ign.com/articles/825/825987p1.html,82.0,,game_mismatch,Client Challenge
+4407,portal-2,Portal 2,ign,https://xbox360.ign.com/articles/116/1162433p1.html,95.0,,game_mismatch,Client Challenge
 9252,pragmata,Pragmata,ign,https://jp.ign.com/pragmata/83140/review/tps,80.0,,game_mismatch,『プラグマタ』レビュー 細部まで計算された緻密さゆえに気になるところもある完全新作TPS
-38082,prince-of-persia-the-sands-of-time,Prince of Persia: The Sands of Time,ign,https://ps2.ign.com/articles/458/458560p1.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-38129,pro-evolution-soccer-2,Pro Evolution Soccer 2,ign,https://ps2.ign.com/articles/388/388730p1.html,90.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-38165,quake-iii-arena-1999,Quake III Arena,ign,https://dreamcast.ign.com/reviews/14507.html,92.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+9164,pragmata,Pragmata,ign,https://ign.com/articles/pragmata-review,80.0,,game_mismatch,Client Challenge
+37922,prince-of-persia-the-lost-crown,Prince of Persia: The Lost Crown,ign,https://ign.com/articles/prince-of-persia-the-lost-crown-review,80.0,,game_mismatch,Client Challenge
+38082,prince-of-persia-the-sands-of-time,Prince of Persia: The Sands of Time,ign,https://ps2.ign.com/articles/458/458560p1.html,96.0,,game_mismatch,Client Challenge
+38129,pro-evolution-soccer-2,Pro Evolution Soccer 2,ign,https://ps2.ign.com/articles/388/388730p1.html,90.0,,game_mismatch,Client Challenge
+38165,quake-iii-arena-1999,Quake III Arena,ign,https://dreamcast.ign.com/reviews/14507.html,92.0,,game_mismatch,Client Challenge
+17449,quantum-break,Quantum Break,ign,https://ign.com/articles/2016/04/01/quantum-break-review,80.0,,game_mismatch,Client Challenge
+16125,rain-world,Rain World,ign,https://ign.com/articles/2017/03/27/rain-world-review,63.0,,game_mismatch,Client Challenge
+56139,rayman-legends-retold,Rayman Legends Retold,ign,https://www.ign.com/articles/rayman-legends-retold-review,90.0,,game_mismatch,Client Challenge
+22124,red-dead-online,Red Dead Online,ign,https://ign.com/articles/2019/06/07/red-dead-online-review,85.0,,game_mismatch,Client Challenge
 4313,red-dead-redemption,Red Dead Redemption,ign,https://xbox360.ign.com/articles/109/1090145p1.html,98.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 4318,red-dead-redemption,Red Dead Redemption,ign,https://xbox360.ign.com/articles/109/1090125p1.html,97.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55647,red-dead-redemption,Red Dead Redemption,ign,https://xbox360.ign.com/articles/109/1090145p1.html,98.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+55647,red-dead-redemption,Red Dead Redemption,ign,https://xbox360.ign.com/articles/109/1090145p1.html,98.0,,game_mismatch,Client Challenge
 1772,red-dead-redemption-2,Red Dead Redemption 2,ign,https://jp.ign.com/red-dead-redemption-2/30228/review/2,93.0,,game_mismatch,膨大な作りこみの果てにロックスターが目指したものは？『レッド・デッド・リデンプション2』レビュー
-2532,resident-evil-4-2005,Resident Evil 4 (2005),ign,https://cube.ign.com/articles/577/577841p1.html,98.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+1699,red-dead-redemption-2,Red Dead Redemption 2,ign,https://ign.com/articles/2018/10/24/red-dead-redemption-2-review,100.0,,game_mismatch,Client Challenge
+15417,remember-me-2013,Remember Me (2013),ign,https://ign.com/articles/2013/06/02/remember-me-review,59.0,,game_mismatch,Client Challenge
+47844,resident-evil-2,Resident Evil 2,ign,https://ign.com/articles/2019/01/22/resident-evil-2-review,90.0,,game_mismatch,Client Challenge
+2532,resident-evil-4-2005,Resident Evil 4 (2005),ign,https://cube.ign.com/articles/577/577841p1.html,98.0,,game_mismatch,Client Challenge
 45163,resident-evil-4-2005,Resident Evil 4 (2005),ign,https://es.ign.com/resident-evil-4/107703/resident-evil-4-analisis-para-ps4-y-xbox-one,80.0,95.0,score_mismatch,Resident Evil 4 - Análisis para PS4 y Xbox One
 52804,resident-evil-4-2005,Resident Evil 4 (2005),ign,https://es.ign.com/resident-evil-4-xbox-one/107703/review/resident-evil-4-analisis-para-ps4-y-xbox-one,80.0,95.0,score_mismatch,Resident Evil 4 - Análisis para PS4 y Xbox One
+48037,resident-evil-7,Resident Evil 7: biohazard,ign,https://ign.com/articles/2017/01/23/resident-evil-7-biohazard-review,77.0,,game_mismatch,Client Challenge
 7305,resident-evil-requiem,Resident Evil Requiem,ign,https://jp.ign.com/resident-evil-9/82730/review/re2re4,90.0,,game_mismatch,『バイオハザード レクイエム』レビュー RE:2とRE:4を融合させた、ナンバリング最高傑作
+7214,resident-evil-requiem,Resident Evil Requiem,ign,https://ign.com/articles/resident-evil-requiem-review,90.0,,game_mismatch,Client Challenge
+13891,resonance-a-plague-tale-legacy,Resonance: A Plague Tale Legacy,ign,https://ign.com/articles/resonance-a-plague-tale-legacy-review,60.0,,game_mismatch,Client Challenge
 13572,rhythm-heaven-groove,Rhythm Heaven Groove,ign,https://es.ign.com/rhythm-heaven-groove/230990/analisis-de-rhythm-paradise-groove-una-nueva-dosis-de-ritmo-y-buen-rollo,80.0,,game_mismatch,Análisis de Rhythm Paradise Groove. Una nueva dosis de ritmo y buen rollo
 13604,rhythm-heaven-groove,Rhythm Heaven Groove,ign,https://fr.ign.com/rhythm-heaven-groove/90373/test-rhythm-paradise-groove-le-tube-de-lete,70.0,,game_mismatch,"Test : Rhythm Paradise Groove, le tube de l'été ?"
-38238,rock-band-3,Rock Band 3,ign,https://xbox360.ign.com/articles/113/1130389p1.html,85.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-38496,shogun-total-war-collection,Total War: Shogun 2,ign,https://pc.ign.com/articles/115/1156095p1.html,90.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-38623,sid-meier-s-railroads,Sid Meier's Railroads!,ign,https://pc.ign.com/articles/741/741678p1.html,80.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-6390,sid-meiers-civilization-iv,Sid Meier's Civilization IV,ign,https://pc.ign.com/articles/660/660495p1.html,94.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-15241,sonic-adventure-2,Sonic Adventure 2,ign,https://cube.ign.com/articles/324/324321p1.html,69.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-217,soulcalibur,SoulCalibur,ign,https://dreamcast.ign.com/reviews/10953.html,100.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-38844,soulcalibur-ii,SoulCalibur II,ign,https://cube.ign.com/articles/435/435315p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-39227,ssx-2000,SSX (2000),ign,https://ps2.ign.com/reviews/14022.html,93.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-39263,ssx-3,SSX 3,ign,https://ps2.ign.com/articles/455/455424p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-39298,ssx-tricky,SSX Tricky,ign,https://ps2.ign.com/reviews/15991.html,94.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+13518,rhythm-heaven-groove,Rhythm Heaven Groove,ign,https://ign.com/articles/rhythm-heaven-groove-review,90.0,,game_mismatch,Client Challenge
+49507,risk-of-rain-2,Risk of Rain 2,ign,https://ign.com/articles/2019/04/26/risk-of-rain-2-early-access-review,90.0,,game_mismatch,Client Challenge
+38238,rock-band-3,Rock Band 3,ign,https://xbox360.ign.com/articles/113/1130389p1.html,85.0,,game_mismatch,Client Challenge
+19908,rogue-company,Rogue Company,ign,https://ign.com/articles/rogue-company-review,70.0,,game_mismatch,Client Challenge
+21277,rogue-legacy-2,Rogue Legacy 2,ign,https://ign.com/articles/rogue-legacy-2-review,90.0,,game_mismatch,Client Challenge
+15607,rust,Rust,ign,https://ign.com/articles/2018/02/24/rust-review,70.0,,game_mismatch,Client Challenge
+19363,sable,Sable,ign,https://ign.com/articles/sable-review,70.0,,game_mismatch,Client Challenge
+10126,samson,Samson,ign,https://ign.com/articles/samson-review,40.0,,game_mismatch,Client Challenge
+15198,sanctum-2,Sanctum 2,ign,https://ign.com/articles/2013/05/15/sanctum-2-review,85.0,,game_mismatch,Client Challenge
+8765,saros,Saros,ign,https://ign.com/articles/saros-review,70.0,,game_mismatch,Client Challenge
+38280,satisfactory,Satisfactory,ign,https://ign.com/articles/satisfactory-review,90.0,,game_mismatch,Client Challenge
+38330,sea-of-thieves,Sea of Thieves,ign,https://ign.com/articles/2018/03/28/sea-of-thieves-review,70.0,,game_mismatch,Client Challenge
+19759,sekiro-shadows-die-twice,Sekiro: Shadows Die Twice,ign,https://ign.com/articles/2019/03/21/sekiro-shadows-die-twice-review,95.0,,game_mismatch,Client Challenge
+22619,shadow-gambit-the-cursed-crew,Shadow Gambit: The Cursed Crew,ign,https://ign.com/articles/shadow-gambit-the-cursed-crew-review,90.0,,game_mismatch,Client Challenge
+50585,sherlock-holmes-chapter-one,Sherlock Holmes: Chapter One,ign,https://ign.com/articles/sherlock-holmes-chapter-one-review,60.0,,game_mismatch,Client Challenge
+38496,shogun-total-war-collection,Total War: Shogun 2,ign,https://pc.ign.com/articles/115/1156095p1.html,90.0,,game_mismatch,Client Challenge
+38546,sid-meier-s-civilization-vi,Sid Meier's Civilization VI,ign,https://ign.com/articles/2016/10/26/sid-meiers-civilization-vi-review,94.0,,game_mismatch,Client Challenge
+38623,sid-meier-s-railroads,Sid Meier's Railroads!,ign,https://pc.ign.com/articles/741/741678p1.html,80.0,,game_mismatch,Client Challenge
+14995,sid-meiers-civilization-beyond-earth,Sid Meier's Civilization: Beyond Earth,ign,https://ign.com/articles/2014/10/23/civilization-beyond-earth-review,79.0,,game_mismatch,Client Challenge
+6390,sid-meiers-civilization-iv,Sid Meier's Civilization IV,ign,https://pc.ign.com/articles/660/660495p1.html,94.0,,game_mismatch,Client Challenge
+21687,sid-meiers-civilization-vii,Sid Meier's Civilization VII,ign,https://ign.com/articles/civilization-7-review,70.0,,game_mismatch,Client Challenge
+18833,slay-the-spire,Slay the Spire,ign,https://ign.com/articles/2019/01/25/slay-the-spire-review,90.0,,game_mismatch,Client Challenge
+15927,soma,SOMA,ign,https://ign.com/articles/2015/09/21/soma-review,81.0,,game_mismatch,Client Challenge
+15241,sonic-adventure-2,Sonic Adventure 2,ign,https://cube.ign.com/articles/324/324321p1.html,69.0,,game_mismatch,Client Challenge
+38679,sonic-x-shadow-generations,Sonic x Shadow Generations,ign,https://ign.com/articles/sonic-x-shadow-generations-review,90.0,,game_mismatch,Client Challenge
+217,soulcalibur,SoulCalibur,ign,https://dreamcast.ign.com/reviews/10953.html,100.0,,game_mismatch,Client Challenge
+38844,soulcalibur-ii,SoulCalibur II,ign,https://cube.ign.com/articles/435/435315p1.html,95.0,,game_mismatch,Client Challenge
+38911,spellbreak,Spellbreak,ign,https://ign.com/articles/spellbreak-review,80.0,,game_mismatch,Client Challenge
+13368,splatoon-raiders,Splatoon Raiders,ign,https://ign.com/articles/splatoon-raiders-review,90.0,,game_mismatch,Client Challenge
+39016,split-fiction,Split Fiction,ign,https://ign.com/articles/split-fiction-review,90.0,,game_mismatch,Client Challenge
+39205,splitgate,Splitgate,ign,https://ign.com/articles/2019/06/07/splitgate-arena-warfare-review,71.0,,game_mismatch,Client Challenge
+39227,ssx-2000,SSX (2000),ign,https://ps2.ign.com/reviews/14022.html,93.0,,game_mismatch,Client Challenge
+39263,ssx-3,SSX 3,ign,https://ps2.ign.com/articles/455/455424p1.html,95.0,,game_mismatch,Client Challenge
+39298,ssx-tricky,SSX Tricky,ign,https://ps2.ign.com/reviews/15991.html,94.0,,game_mismatch,Client Challenge
+13677,star-fox,Star Fox,ign,https://ign.com/articles/star-fox-review,80.0,,game_mismatch,Client Challenge
+8684,star-wars-galactic-racer,Star Wars: Galactic Racer,ign,https://ign.com/articles/star-wars-galactic-racer-review,80.0,,game_mismatch,Client Challenge
 20957,star-wars-jedi-fallen-order,Star Wars Jedi: Fallen Order,ign,https://jp.ign.com/jedi-fallen-order/39796/review/star-wars,75.0,,game_mismatch,『Star Wars ジェダイ：フォールン・オーダー』レビュー
 50800,star-wars-jedi-fallen-order,Star Wars Jedi: Fallen Order,ign,https://es.ign.com/star-wars-jedi-fallen-order/157734/analisis-de-star-wars-jedi-fallen-order-para-ps4-xbox-one-y-pc,81.0,90.0,score_mismatch,"Análisis de Star Wars Jedi: Fallen Order para PS4, Xbox One y PC"
 54190,star-wars-jedi-fallen-order,Star Wars Jedi: Fallen Order,ign,https://es.ign.com/star-wars-jedi-fallen-order-xbox-one/157734/review/analisis-de-star-wars-jedi-fallen-order-para-ps4-xbox-one-y-pc,81.0,90.0,score_mismatch,"Análisis de Star Wars Jedi: Fallen Order para PS4, Xbox One y PC"
-6328,star-wars-knights-of-the-old-republic,Star Wars: Knights of the Old Republic,ign,https://xbox.ign.com/articles/428/428645p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-39619,starcraft-ii-wings-of-liberty,Starcraft II: Wings of Liberty,ign,https://pc.ign.com/articles/110/1108642p1.html,90.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
+20902,star-wars-jedi-fallen-order,Star Wars Jedi: Fallen Order,ign,https://ign.com/articles/2019/11/15/star-wars-jedi-fallen-order-review,90.0,,game_mismatch,Client Challenge
+6328,star-wars-knights-of-the-old-republic,Star Wars: Knights of the Old Republic,ign,https://xbox.ign.com/articles/428/428645p1.html,95.0,,game_mismatch,Client Challenge
+39382,star-wars-outlaws,Star Wars Outlaws,ign,https://ign.com/articles/star-wars-outlaws-review,70.0,,game_mismatch,Client Challenge
+39619,starcraft-ii-wings-of-liberty,Starcraft II: Wings of Liberty,ign,https://pc.ign.com/articles/110/1108642p1.html,90.0,,game_mismatch,Client Challenge
+39661,stardew-valley,Stardew Valley,ign,https://ign.com/articles/2016/03/25/stardew-valley-review,88.0,,game_mismatch,Client Challenge
+51154,steelrising,Steelrising,ign,https://ign.com/articles/steelrising-review,60.0,,game_mismatch,Client Challenge
+47690,stellar-blade,Stellar Blade,ign,https://ign.com/articles/stellar-blade-review,70.0,,game_mismatch,Client Challenge
+15888,stellaris,Stellaris,ign,https://ign.com/articles/2016/05/09/stellaris-review,63.0,,game_mismatch,Client Challenge
+21919,stranger-of-paradise-final-fantasy-origin,Stranger of Paradise: Final Fantasy Origin,ign,https://ign.com/articles/stranger-of-paradise-final-fantasy-origin-review,80.0,,game_mismatch,Client Challenge
+21825,stray,Stray,ign,https://ign.com/articles/stray-review,80.0,,game_mismatch,Client Challenge
+39787,stray-gods-the-roleplaying-musical,Stray Gods: The Roleplaying Musical,ign,https://ign.com/articles/stray-gods-the-roleplaying-musical-review,70.0,,game_mismatch,Client Challenge
 39861,street-fighter-iv,Street Fighter IV,ign,https://xbox360.ign.com/articles/953/953770p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 39875,street-fighter-iv,Street Fighter IV,ign,https://xbox360.ign.com/articles/953/953894p1.html,93.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-56847,street-fighter-iv,Street Fighter IV,ign,https://xbox360.ign.com/articles/953/953770p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-6459,super-mario-64,Super Mario 64,ign,https://ign64.ign.com/reviews/606.html,98.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-5654,super-mario-advance-4-super-mario-bros-3,Super Mario Advance 4: Super Mario Bros. 3,ign,https://pocket.ign.com/articles/454/454824p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+56847,street-fighter-iv,Street Fighter IV,ign,https://xbox360.ign.com/articles/953/953770p1.html,95.0,,game_mismatch,Client Challenge
+39954,super-mario-3d-world,Super Mario 3D World,ign,https://ign.com/articles/2013/11/19/super-mario-3d-world-review,96.0,,game_mismatch,Client Challenge
+6459,super-mario-64,Super Mario 64,ign,https://ign64.ign.com/reviews/606.html,98.0,,game_mismatch,Client Challenge
+5654,super-mario-advance-4-super-mario-bros-3,Super Mario Advance 4: Super Mario Bros. 3,ign,https://pocket.ign.com/articles/454/454824p1.html,95.0,,game_mismatch,Client Challenge
 47360,super-mario-bros-wonder,Super Mario Bros. Wonder,ign,https://jp.ign.com/super-mario-bros-wonder/71413/review/2d,90.0,,game_mismatch,2Dマリオが遂げた驚くべき「進化」と変化へのわずかな躊躇『スーパーマリオブラザーズ ワンダー』レビュー
+14150,super-mario-bros-wonder,Super Mario Bros. Wonder,ign,https://ign.com/articles/super-mario-bros-wonder-review,90.0,,game_mismatch,Client Challenge
 452,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/833/833298p1.html,97.0,,game_mismatch,IGN Brasil
-455,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/837/837867p1.html,97.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-56925,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/833/833298p1.html,97.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+455,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/837/837867p1.html,97.0,,game_mismatch,Client Challenge
+56925,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/833/833298p1.html,97.0,,game_mismatch,Client Challenge
 237,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1091239p1.html,100.0,,game_mismatch,IGN Brasil
 266,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1096123p1.html,100.0,,game_mismatch,IGN Brasil
-55499,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1096123p1.html,100.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-56923,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1091239p1.html,100.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+55499,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1096123p1.html,100.0,,game_mismatch,Client Challenge
+56923,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1091239p1.html,100.0,,game_mismatch,Client Challenge
 2056,super-mario-odyssey,Super Mario Odyssey,ign,https://jp.ign.com/super-mario-odyssey/18887/review,100.0,,game_mismatch,「スーパーマリオ オデッセイ」レビュー
+2024,super-mario-odyssey,Super Mario Odyssey,ign,https://ign.com/articles/2017/10/26/super-mario-odyssey-review,100.0,,game_mismatch,Client Challenge
 6506,super-smash-bros-brawl,Super Smash Bros. Brawl,ign,https://wii.ign.com/articles/884/884590p1.html,95.0,,game_mismatch,IGN Brasil
 6493,super-smash-bros-brawl,Super Smash Bros. Brawl,ign,https://wii.ign.com/articles/856/856580p1.html,95.0,,game_mismatch,IGN Brasil
-55726,super-smash-bros-brawl,Super Smash Bros. Brawl,ign,https://wii.ign.com/articles/884/884590p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-40327,syberia,Syberia,ign,https://pc.ign.com/articles/373/373976p1.html,71.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-15529,system-shock-2,System Shock 2,ign,https://pc.ign.com/articles/161/161087p1.html,90.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
+55726,super-smash-bros-brawl,Super Smash Bros. Brawl,ign,https://wii.ign.com/articles/884/884590p1.html,95.0,,game_mismatch,Client Challenge
+40086,super-smash-bros-ultimate,Super Smash Bros. Ultimate,ign,https://ign.com/articles/2018/12/06/super-smash-bros-ultimate-review,94.0,,game_mismatch,Client Challenge
+40237,surviving-mars,Surviving Mars,ign,https://ign.com/articles/2018/03/15/surviving-mars-review,78.0,,game_mismatch,Client Challenge
+40327,syberia,Syberia,ign,https://pc.ign.com/articles/373/373976p1.html,71.0,,game_mismatch,Client Challenge
+17516,system-shock,System Shock,ign,https://ign.com/articles/system-shock-remake-review,90.0,,game_mismatch,Client Challenge
+15529,system-shock-2,System Shock 2,ign,https://pc.ign.com/articles/161/161087p1.html,90.0,,game_mismatch,Client Challenge
+20237,tactical-breach-wizards,Tactical Breach Wizards,ign,https://ign.com/articles/tactical-breach-wizards-review,80.0,,game_mismatch,Client Challenge
+11855,teenage-mutant-ninja-turtles-empire-city,Teenage Mutant Ninja Turtles: Empire City,ign,https://ign.com/articles/teenage-mutant-ninja-turtles-empire-city-review,50.0,,game_mismatch,Client Challenge
 40412,teenage-mutant-ninja-turtles-splintered-fate,Teenage Mutant Ninja Turtles: Splintered Fate,ign,https://es.ign.com/tmnt-splintered-fate/205710/review/analisis-de-tmnt-el-destino-de-splinter-un-alumno-aventajado-de-hades,70.0,,game_mismatch,Análisis de TMNT: El destino de Splinter. Un alumno aventajado de Hades
-2758,tekken-3,Tekken 3,ign,https://psx.ign.com/articles/152/152294p1.html,93.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-5234,the-elder-scrolls-iv-oblivion,The Elder Scrolls IV: Oblivion,ign,https://xbox360.ign.com/articles/698/698400p1.html,93.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-3094,the-elder-scrolls-v-skyrim,The Elder Scrolls V: Skyrim,ign,https://xbox360.ign.com/articles/121/1212136p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+2758,tekken-3,Tekken 3,ign,https://psx.ign.com/articles/152/152294p1.html,93.0,,game_mismatch,Client Challenge
+40505,tell-me-why,Tell Me Why,ign,https://ign.com/articles/tell-me-why-review,70.0,,game_mismatch,Client Challenge
+40610,the-awesome-adventures-of-captain-spirit,The Awesome Adventures of Captain Spirit,ign,https://ign.com/articles/2018/06/26/the-awesome-adventures-of-captain-spirit-review,70.0,,game_mismatch,Client Challenge
+13101,the-blood-of-dawnwalker,The Blood of Dawnwalker,ign,https://ign.com/articles/the-blood-of-dawnwalker-review,90.0,,game_mismatch,Client Challenge
+5234,the-elder-scrolls-iv-oblivion,The Elder Scrolls IV: Oblivion,ign,https://xbox360.ign.com/articles/698/698400p1.html,93.0,,game_mismatch,Client Challenge
+22726,the-elder-scrolls-online,The Elder Scrolls Online,ign,https://ign.com/articles/2014/03/31/the-elder-scrolls-online-review,78.0,,game_mismatch,Client Challenge
+3094,the-elder-scrolls-v-skyrim,The Elder Scrolls V: Skyrim,ign,https://xbox360.ign.com/articles/121/1212136p1.html,95.0,,game_mismatch,Client Challenge
+40714,the-first-berserker-khazan,The First Berserker: Khazan,ign,https://ign.com/articles/the-first-berserker-khazan-review,80.0,,game_mismatch,Client Challenge
+40795,the-forest,The Forest (2014),ign,https://ign.com/articles/2018/05/10/the-forest-review-2,84.0,,game_mismatch,Client Challenge
+22523,the-king-of-fighters-xv,The King of Fighters XV,ign,https://ign.com/articles/the-king-of-fighters-xv-review,80.0,,game_mismatch,Client Challenge
+3964,the-last-of-us,The Last of Us,ign,https://ign.com/articles/2013/06/05/the-last-of-us-review,100.0,,game_mismatch,Client Challenge
 40916,the-last-of-us-part-ii,The Last of Us Part II,ign,https://es.ign.com/the-last-of-us-parte-2-ps4/163315/review/analisis-de-the-last-of-us-parte-2-para-ps4,90.0,,game_mismatch,Análisis de The Last of Us - Parte 2 para PS4
-3908,the-legend-of-zelda-a-link-to-the-past-four-swords,The Legend of Zelda: A Link to the Past / Four Swords,ign,https://pocket.ign.com/articles/379/379258p1.html,97.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+40850,the-last-of-us-part-ii,The Last of Us Part II,ign,https://ign.com/articles/the-last-of-us-part-2-review,100.0,,game_mismatch,Client Challenge
+3908,the-legend-of-zelda-a-link-to-the-past-four-swords,The Legend of Zelda: A Link to the Past / Four Swords,ign,https://pocket.ign.com/articles/379/379258p1.html,97.0,,game_mismatch,Client Challenge
 615,the-legend-of-zelda-breath-of-the-wild,The Legend of Zelda: Breath of the Wild,ign,https://es.ign.com/the-legend-of-zelda-breath-of-the-wild/115415/the-legend-of-zelda-breath-of-the-wild-analisis-para-nintendo-switch,97.0,10.0,score_mismatch,The Legend of Zelda: Breath of the Wild. Análisis para Nintendo Switch
 52660,the-legend-of-zelda-breath-of-the-wild,The Legend of Zelda: Breath of the Wild,ign,https://es.ign.com/the-legend-of-zelda-breath-of-the-wild-nintendo-switch/115415/review/the-legend-of-zelda-breath-of-the-wild-analisis-para-nintend,97.0,10.0,score_mismatch,The Legend of Zelda: Breath of the Wild. Análisis para Nintendo Switch
-3938,the-legend-of-zelda-majoras-mask,The Legend of Zelda: Majora's Mask,ign,https://ign64.ign.com/reviews/1933.html,99.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+546,the-legend-of-zelda-breath-of-the-wild,The Legend of Zelda: Breath of the Wild,ign,https://ign.com/articles/2017/03/02/the-legend-of-zelda-breath-of-the-wild-review,100.0,,game_mismatch,Client Challenge
+3938,the-legend-of-zelda-majoras-mask,The Legend of Zelda: Majora's Mask,ign,https://ign64.ign.com/reviews/1933.html,99.0,,game_mismatch,Client Challenge
+189,the-legend-of-zelda-ocarina-of-time,The Legend of Zelda: Ocarina of Time (1998),ign,https://www.ign.com/articles/1998/11/26/the-legend-of-zelda-ocarina-of-time-review,100.0,,game_mismatch,Client Challenge
 775,the-legend-of-zelda-ocarina-of-time-2026,The Legend of Zelda: Ocarina of Time (2026),ign,https://jp.ign.com/the-legend-of-zelda-ocarina-of-time/84604,100.0,,game_mismatch,『ゼルダの伝説 時のオカリナ』レビュー 僕はこのゲームをクリアしたくなかった
-4995,the-legend-of-zelda-ocarina-of-time-3d,The Legend of Zelda: Ocarina of Time 3D,ign,https://ds.ign.com/articles/117/1177020p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-41075,the-legend-of-zelda-skyward-sword,The Legend of Zelda: Skyward Sword,ign,https://wii.ign.com/articles/121/1212220p1.html,100.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+822,the-legend-of-zelda-ocarina-of-time-2026,The Legend of Zelda: Ocarina of Time (2026),ign,https://ign.com/articles/the-legend-of-zelda-ocarina-of-time-review-remake,90.0,,game_mismatch,Client Challenge
+4995,the-legend-of-zelda-ocarina-of-time-3d,The Legend of Zelda: Ocarina of Time 3D,ign,https://ds.ign.com/articles/117/1177020p1.html,95.0,,game_mismatch,Client Challenge
+41075,the-legend-of-zelda-skyward-sword,The Legend of Zelda: Skyward Sword,ign,https://wii.ign.com/articles/121/1212220p1.html,100.0,,game_mismatch,Client Challenge
 3220,the-legend-of-zelda-tears-of-the-kingdom,The Legend of Zelda: Tears of the Kingdom,ign,https://jp.ign.com/the-legend-of-zelda-tears-of-the-kingdom/67987/review,100.0,,game_mismatch,『ゼルダの伝説 ティアーズ オブ ザ キングダム』レビュー：ハイラル全土を覆い尽くす、途方もない量の遊び
-3348,the-legend-of-zelda-the-wind-waker,The Legend of Zelda: The Wind Waker,ign,https://cube.ign.com/articles/390/390314p1.html,96.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-4097,the-legend-of-zelda-twilight-princess,The Legend of Zelda: Twilight Princess,ign,https://wii.ign.com/articles/746/746691p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-2726,the-orange-box,The Orange Box,ign,https://xbox360.ign.com/articles/826/826062p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+3186,the-legend-of-zelda-tears-of-the-kingdom,The Legend of Zelda: Tears of the Kingdom,ign,https://ign.com/articles/the-legend-of-zelda-tears-of-the-kingdom-review,100.0,,game_mismatch,Client Challenge
+3348,the-legend-of-zelda-the-wind-waker,The Legend of Zelda: The Wind Waker,ign,https://cube.ign.com/articles/390/390314p1.html,96.0,,game_mismatch,Client Challenge
+4097,the-legend-of-zelda-twilight-princess,The Legend of Zelda: Twilight Princess,ign,https://wii.ign.com/articles/746/746691p1.html,95.0,,game_mismatch,Client Challenge
+51894,the-mageseeker-a-league-of-legends-story,The Mageseeker: A League of Legends Story,ign,https://ign.com/articles/the-mageseeker-a-league-of-legends-story-review,70.0,,game_mismatch,Client Challenge
+12125,the-mound-omen-of-cthulhu,The Mound: Omen of Cthulhu,ign,https://ign.com/articles/the-mound-omen-of-cthulhu-review,70.0,,game_mismatch,Client Challenge
+2726,the-orange-box,The Orange Box,ign,https://xbox360.ign.com/articles/826/826062p1.html,95.0,,game_mismatch,Client Challenge
 49237,the-outer-worlds,The Outer Worlds,ign,https://es.ign.com/the-outer-worlds/156869/analisis-de-the-outer-worlds-para-ps4-xbox-one-y-pc,82.0,70.0,score_mismatch,"Análisis de The Outer Worlds para PS4, Xbox One y PC"
 53882,the-outer-worlds,The Outer Worlds,ign,https://es.ign.com/the-outer-worlds-xbox-one/156869/review/analisis-de-the-outer-worlds-para-ps4-xbox-one-y-pc,82.0,70.0,score_mismatch,"Análisis de The Outer Worlds para PS4, Xbox One y PC"
-41517,tom-clancys-splinter-cell,Tom Clancy's Splinter Cell,ign,https://xbox.ign.com/articles/377/377642p1.html,96.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-5698,tom-clancys-splinter-cell-chaos-theory,Tom Clancy's Splinter Cell: Chaos Theory,ign,https://xbox.ign.com/articles/598/598423p1.html,96.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-41575,tom-clancys-splinter-cell-pandora-tomorrow,Tom Clancy's Splinter Cell: Pandora Tomorrow,ign,https://xbox.ign.com/articles/501/501337p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-674,tony-hawks-pro-skater-3,Tony Hawk's Pro Skater 3,ign,https://ps2.ign.com/reviews/14284.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-4737,tony-hawks-pro-skater-4,Tony Hawk's Pro Skater 4,ign,https://ps2.ign.com/articles/375/375225p1.html,93.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-41640,total-war-rome,Rome: Total War,ign,https://pc.ign.com/articles/550/550373p1.html,94.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
+49229,the-outer-worlds,The Outer Worlds,ign,https://ign.com/articles/2019/10/22/the-outer-worlds-review,85.0,,game_mismatch,Client Challenge
+22403,the-pathless,The Pathless,ign,https://ign.com/articles/the-pathless-review,80.0,,game_mismatch,Client Challenge
+10203,the-relic-first-guardian,The Relic: First Guardian,ign,https://ign.com/articles/the-relic-first-guardian-review,40.0,,game_mismatch,Client Challenge
+41170,the-thaumaturge,The Thaumaturge,ign,https://ign.com/articles/the-thaumaturge-review,80.0,,game_mismatch,Client Challenge
+47243,the-witcher-3-wild-hunt,The Witcher 3: Wild Hunt,ign,https://ign.com/articles/2015/05/12/the-witcher-3-the-wild-hunt-review,93.0,,game_mismatch,Client Challenge
+41268,thick-as-thieves,Thick as Thieves,ign,https://ign.com/articles/thick-as-thieves-review,70.0,,game_mismatch,Client Challenge
+41334,tides-of-tomorrow,Tides of Tomorrow,ign,https://ign.com/articles/tides-of-tomorrow-review,70.0,,game_mismatch,Client Challenge
+21504,tiny-tinas-wonderlands,Tiny Tina's Wonderlands,ign,https://ign.com/articles/tiny-tinas-wonderlands-review-pc-xbox-playstation,80.0,,game_mismatch,Client Challenge
+21217,titanfall-2,Titanfall 2,ign,https://ign.com/articles/2016/10/28/titanfall-2-review,90.0,,game_mismatch,Client Challenge
+17315,tom-clancys-ghost-recon-wildlands,Tom Clancy's Ghost Recon: Wildlands,ign,https://ign.com/articles/2017/03/09/ghost-recon-wildlands-review,79.0,,game_mismatch,Client Challenge
+22840,tom-clancys-rainbow-six-siege,Tom Clancy's Rainbow Six Siege,ign,https://ign.com/articles/2015/11/30/rainbow-six-siege-review,79.0,,game_mismatch,Client Challenge
+41517,tom-clancys-splinter-cell,Tom Clancy's Splinter Cell,ign,https://xbox.ign.com/articles/377/377642p1.html,96.0,,game_mismatch,Client Challenge
+5698,tom-clancys-splinter-cell-chaos-theory,Tom Clancy's Splinter Cell: Chaos Theory,ign,https://xbox.ign.com/articles/598/598423p1.html,96.0,,game_mismatch,Client Challenge
+41575,tom-clancys-splinter-cell-pandora-tomorrow,Tom Clancy's Splinter Cell: Pandora Tomorrow,ign,https://xbox.ign.com/articles/501/501337p1.html,95.0,,game_mismatch,Client Challenge
+674,tony-hawks-pro-skater-3,Tony Hawk's Pro Skater 3,ign,https://ps2.ign.com/reviews/14284.html,97.0,,game_mismatch,Client Challenge
+4737,tony-hawks-pro-skater-4,Tony Hawk's Pro Skater 4,ign,https://ps2.ign.com/articles/375/375225p1.html,93.0,,game_mismatch,Client Challenge
+41640,total-war-rome,Rome: Total War,ign,https://pc.ign.com/articles/550/550373p1.html,94.0,,game_mismatch,Client Challenge
+54074,total-war-rome-remastered,Total War: Rome Remastered,ign,https://ign.com/articles/total-war-rome-remastered-review,70.0,,game_mismatch,Client Challenge
+19664,total-war-three-kingdoms,Total War: Three Kingdoms,ign,https://ign.com/articles/2019/05/16/total-war-three-kingdoms-review,93.0,,game_mismatch,Client Challenge
+16464,total-war-warhammer,Total War: WARHAMMER,ign,https://ign.com/articles/2016/05/19/total-war-warhammer-review,86.0,,game_mismatch,Client Challenge
+18405,total-war-warhammer-ii,Total War: WARHAMMER II,ign,https://ign.com/articles/2017/09/25/total-war-warhammer-2-review,91.0,,game_mismatch,Client Challenge
+20683,total-war-warhammer-iii,Total War: WARHAMMER III,ign,https://ign.com/articles/total-war-warhammer-3-review,90.0,,game_mismatch,Client Challenge
+6559,trails-in-the-sky-2nd-chapter,Trails in the Sky 2nd Chapter,ign,https://ign.com/articles/trails-in-the-sky-2nd-chapter-review,90.0,,game_mismatch,Client Challenge
+41730,tribes-of-midgard,Tribes of Midgard,ign,https://ign.com/articles/tribes-of-midgard-review,70.0,,game_mismatch,Client Challenge
 2459,uncharted-2-among-thieves,Uncharted 2: Among Thieves,ign,https://ps3.ign.com/articles/102/1026373p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 2493,uncharted-2-among-thieves,Uncharted 2: Among Thieves,ign,https://ps3.ign.com/articles/103/1034492p1.html,90.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-55585,uncharted-2-among-thieves,Uncharted 2: Among Thieves,ign,https://ps3.ign.com/articles/103/1034492p1.html,90.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-41758,uncharted-3-drakes-deception,Uncharted 3: Drake's Deception,ign,https://ps3.ign.com/articles/121/1210241p1.html,100.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+55585,uncharted-2-among-thieves,Uncharted 2: Among Thieves,ign,https://ps3.ign.com/articles/103/1034492p1.html,90.0,,game_mismatch,Client Challenge
+41758,uncharted-3-drakes-deception,Uncharted 3: Drake's Deception,ign,https://ps3.ign.com/articles/121/1210241p1.html,100.0,,game_mismatch,Client Challenge
 41900,uncharted-4-a-thiefs-end,Uncharted 4: A Thief's End,ign,https://es.ign.com/uncharted-ps4/102900/uncharted-4-el-desenlace-del-ladron-analisis-para-ps4,96.0,90.0,score_mismatch,Uncharted 4: El Desenlace del Ladrón. Análisis para PS4
 55319,uncharted-4-a-thiefs-end,Uncharted 4: A Thief's End,ign,https://es.ign.com/uncharted-4-ps4/102900/review/uncharted-4-el-desenlace-del-ladron-analisis-para,96.0,90.0,score_mismatch,Uncharted 4: El Desenlace del Ladrón. Análisis para PS4
-41993,unreal-tournament-2004,Unreal Tournament 2004,ign,https://pc.ign.com/articles/497/497764p1.html,94.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
+41927,uncharted-4-a-thiefs-end,Uncharted 4: A Thief's End,ign,https://ign.com/articles/2016/05/11/uncharted-4-a-thiefs-end-review,90.0,,game_mismatch,Client Challenge
+41993,unreal-tournament-2004,Unreal Tournament 2004,ign,https://pc.ign.com/articles/497/497764p1.html,94.0,,game_mismatch,Client Challenge
+42018,v-rising,V Rising,ign,https://ign.com/articles/v-rising-review,90.0,,game_mismatch,Client Challenge
+7085,valheim,Valheim,ign,https://ign.com/articles/valheim-review,100.0,,game_mismatch,Client Challenge
 42097,vampire-the-masquerade-bloodhunt,Vampire: The Masquerade - Bloodhunt,ign,https://fr.ign.com/vampire-the-masquerade-blood-hunt/59828/review/test-vampire-the-masquerade-blood-hunt,80.0,,game_mismatch,Test Vampire The Masquerade Blood Hunt
-42132,viewtiful-joe,Viewtiful Joe,ign,https://cube.ign.com/articles/452/452942p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
-6439,virtua-fighter-4,Virtua Fighter 4,ign,https://ps2.ign.com/articles/355/355849p1.html,93.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-42182,virtua-fighter-4-evolution,Virtua Fighter 4: Evolution,ign,https://ps2.ign.com/articles/432/432636p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-42367,warhammer-40-000-space-marine-2,"Warhammer 40,000: Space Marine",ign,https://xbox360.ign.com/articles/119/1193373p1.html,75.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-42529,wipeout-xl,Wipeout XL,ign,https://psx.ign.com/articles/150/150473p1.html,90.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-42566,world-of-warcraft,World of Warcraft,ign,https://pc.ign.com/articles/572/572070p1.html,91.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-42607,world-soccer-winning-eleven-7-international,World Soccer Winning Eleven 7 International,ign,https://ps2.ign.com/articles/491/491237p1.html,91.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
+17843,vampire-the-masquerade-bloodlines-2,Vampire: The Masquerade - Bloodlines 2,ign,https://ign.com/articles/vampire-the-masquerade-bloodlines-2-review,70.0,,game_mismatch,Client Challenge
+17071,vampyr,Vampyr,ign,https://ign.com/articles/2018/06/04/vampyr-review,70.0,,game_mismatch,Client Challenge
+42132,viewtiful-joe,Viewtiful Joe,ign,https://cube.ign.com/articles/452/452942p1.html,95.0,,game_mismatch,Client Challenge
+6439,virtua-fighter-4,Virtua Fighter 4,ign,https://ps2.ign.com/articles/355/355849p1.html,93.0,,game_mismatch,Client Challenge
+42182,virtua-fighter-4-evolution,Virtua Fighter 4: Evolution,ign,https://ps2.ign.com/articles/432/432636p1.html,95.0,,game_mismatch,Client Challenge
+42206,warframe,Warframe,ign,https://ign.com/articles/2013/12/05/warframe-review-2,75.0,,game_mismatch,Client Challenge
+42268,warhammer-40-000-rogue-trader,"Warhammer 40,000: Rogue Trader",ign,https://ign.com/articles/warhammer-40000-rogue-trader-review,80.0,,game_mismatch,Client Challenge
+42367,warhammer-40-000-space-marine-2,"Warhammer 40,000: Space Marine",ign,https://xbox360.ign.com/articles/119/1193373p1.html,75.0,,game_mismatch,Client Challenge
+42438,warhammer-vermintide-2,Warhammer: Vermintide 2,ign,https://ign.com/articles/2018/03/16/warhammer-vermintide-2-review,80.0,,game_mismatch,Client Challenge
+19152,wasteland-3,Wasteland 3,ign,https://ign.com/articles/wasteland-3-review,80.0,,game_mismatch,Client Challenge
+17153,watch-dogs-2,Watch Dogs 2,ign,https://ign.com/articles/2016/11/23/watch-dogs-2-review,85.0,,game_mismatch,Client Challenge
+16145,we-happy-few,We Happy Few,ign,https://ign.com/articles/2018/08/10/we-happy-few-review,73.0,,game_mismatch,Client Challenge
+21869,we-were-here-forever,We Were Here Forever,ign,https://ign.com/articles/we-were-here-forever-review,80.0,,game_mismatch,Client Challenge
+12016,wild-blue-skies,Wild Blue Skies,ign,https://ign.com/articles/wild-blue-skies-review,50.0,,game_mismatch,Client Challenge
+42503,wildgate,Wildgate,ign,https://ign.com/articles/wildgate-review,70.0,,game_mismatch,Client Challenge
+42529,wipeout-xl,Wipeout XL,ign,https://psx.ign.com/articles/150/150473p1.html,90.0,,game_mismatch,Client Challenge
+42566,world-of-warcraft,World of Warcraft,ign,https://pc.ign.com/articles/572/572070p1.html,91.0,,game_mismatch,Client Challenge
+42607,world-soccer-winning-eleven-7-international,World Soccer Winning Eleven 7 International,ign,https://ps2.ign.com/articles/491/491237p1.html,91.0,,game_mismatch,Client Challenge
+42625,wuthering-waves,Wuthering Waves,ign,https://ign.com/articles/wuthering-waves-review,70.0,,game_mismatch,Client Challenge
+42674,wwe-2k23,WWE 2K23,ign,https://ign.com/articles/wwe-2k23-review,80.0,,game_mismatch,Client Challenge
+15720,xcom-2,XCOM 2,ign,https://ign.com/articles/2016/02/01/xcom-2-review,93.0,,game_mismatch,Client Challenge
+15125,xcom-enemy-unknown,XCOM: Enemy Unknown,ign,https://ign.com/articles/2012/10/08/xcom-enemy-unknown-review,82.0,,game_mismatch,Client Challenge
 47393,xenoblade-chronicles-2,Xenoblade Chronicles 2,ign,https://jp.ign.com/xenoblade2/20306/review/2,95.0,,game_mismatch,「ゼノブレイド2」レビュー
+47428,xenoblade-chronicles-2,Xenoblade Chronicles 2,ign,https://ign.com/articles/2017/11/30/xenoblade-chronicles-2-review,85.0,,game_mismatch,Client Challenge
+18758,yakuza-0,Yakuza 0,ign,https://ign.com/articles/2017/01/19/yakuza-0-review,85.0,,game_mismatch,Client Challenge
 38729,sonic-x-shadow-generations,Sonic x Shadow Generations,ign-adria,https://adria.ign.com/sonic-x-shadow-generations/44734/review/sonic-x-shadow-generations-recenzija,80.0,90.0,score_mismatch,Sonic X Shadow Generations recenzija
 781,the-legend-of-zelda-ocarina-of-time-2026,The Legend of Zelda: Ocarina of Time (2026),ign-adria,https://adria.ign.com/the-legend-of-zelda-ocarina-of-time-switch-2-remake/55945/the-legend-of-zelda-ocarina-of-time-recenzija,100.0,,game_mismatch,The Legend of Zelda: Ocarina of Time recenzija
 24404,bioshock-2,BioShock 2,ign-au,https://xbox360.ign.com/articles/106/1066873p1.html,91.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"

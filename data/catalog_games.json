@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T17:36:46Z",
+  "updated_at": "2026-12-08T18:17:24Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -2336,7 +2336,8 @@
       "released_on": "2026-08-06",
       "platforms": [
         "linux",
-        "pc"
+        "pc",
+        "switch"
       ],
       "release_year": 2026,
       "hypes": 3
@@ -2525,10 +2526,14 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T16:02:44Z",
       "igdb_id": 234662,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-16",
       "release_year": 2026,
       "platforms": [
-        "ps5"
+        "ps5",
+        "switch-2",
+        "pc",
+        "mac",
+        "switch"
       ],
       "hypes": 14
     },
@@ -3578,11 +3583,12 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T16:06:06Z",
       "igdb_id": 250155,
-      "released_on": "2026-11-26",
-      "release_year": 2026,
+      "released_on": "2023-10-03",
+      "release_year": 2023,
       "platforms": [
         "ps5",
-        "switch-2"
+        "switch-2",
+        "pc"
       ],
       "hypes": 0
     },
@@ -6216,12 +6222,15 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T14:09:44Z",
       "igdb_id": 10032,
-      "released_on": "2026-12-08",
-      "release_year": 2026,
+      "released_on": "2019-08-27",
+      "release_year": 2019,
       "platforms": [
         "switch-2",
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "pc",
+        "xbox-one"
       ],
       "hypes": 15
     },
@@ -9491,10 +9500,11 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T15:49:34Z",
       "igdb_id": 432764,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-09",
       "release_year": 2026,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -9649,7 +9659,9 @@
         "pc",
         "ps5",
         "xbox-one",
-        "switch"
+        "switch",
+        "android",
+        "ios"
       ],
       "release_year": 2024,
       "hypes": 11
@@ -11009,11 +11021,17 @@
       "status": "active",
       "last_scraped_at": "2026-11-21T14:17:52Z",
       "igdb_id": 325609,
-      "released_on": "2026-12-09",
-      "release_year": 2026,
+      "released_on": "2025-10-22",
+      "release_year": 2025,
       "platforms": [
         "ios",
-        "android"
+        "android",
+        "xbox-series",
+        "web-browser",
+        "switch-2",
+        "pc",
+        "ps5",
+        "switch"
       ],
       "hypes": 69
     },
@@ -11326,11 +11344,12 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T15:13:35Z",
       "igdb_id": 224511,
-      "released_on": "2026-12-31",
+      "released_on": "2026-05-20",
       "release_year": 2026,
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 27
     },
@@ -14913,11 +14932,15 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T15:14:46Z",
       "igdb_id": 309799,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-09",
       "release_year": 2026,
       "platforms": [
         "ps4",
-        "ps5"
+        "ps5",
+        "linux",
+        "android",
+        "pc",
+        "mac"
       ],
       "hypes": 19
     },
@@ -15473,11 +15496,17 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T15:51:48Z",
       "igdb_id": 145937,
-      "released_on": "2026-12-31",
-      "release_year": 2026,
+      "released_on": "2024-05-09",
+      "release_year": 2024,
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 10
     },
@@ -16230,10 +16259,17 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T16:06:35Z",
       "igdb_id": 132516,
-      "released_on": "2026-12-31",
-      "release_year": 2026,
+      "released_on": "2020-09-18",
+      "release_year": 2020,
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "playstation-vr2",
+        "windows-mixed-reality",
+        "pc",
+        "steamvr",
+        "ps5",
+        "oculus-rift"
       ],
       "hypes": 1
     },
@@ -19068,12 +19104,13 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T15:14:32Z",
       "igdb_id": 335295,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-09",
       "release_year": 2026,
       "platforms": [
         "switch",
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 7
     },
@@ -19889,12 +19926,16 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T15:23:14Z",
       "igdb_id": 281275,
-      "released_on": "2026-12-31",
-      "release_year": 2026,
+      "released_on": "2023-12-28",
+      "release_year": 2023,
       "platforms": [
         "ps5",
         "switch",
-        "ps4"
+        "ps4",
+        "xbox-series",
+        "linux",
+        "pc",
+        "xbox-one"
       ],
       "hypes": 1
     },
@@ -20422,8 +20463,8 @@
       "status": "active",
       "last_scraped_at": "2026-12-03T16:05:25Z",
       "igdb_id": 125642,
-      "released_on": "2026-12-11",
-      "release_year": 2026,
+      "released_on": "2024-12-06",
+      "release_year": 2024,
       "platforms": [
         "mac",
         "pc",
@@ -23656,7 +23697,9 @@
         "pc",
         "mac",
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "ios",
+        "android"
       ],
       "hypes": 0
     },
@@ -23808,7 +23851,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 403174,
-      "released_on": "2026-12-01",
+      "released_on": "2026-12-03",
       "platforms": [
         "switch",
         "pc",
@@ -23871,7 +23914,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 361859,
-      "released_on": "2026-11-30",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -24379,7 +24422,8 @@
       "igdb_id": 429690,
       "released_on": "2026-12-04",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 3
     },
@@ -24400,7 +24444,9 @@
       "platforms": [
         "linux",
         "pc",
-        "mac"
+        "mac",
+        "switch",
+        "ps5"
       ],
       "hypes": 4
     },
@@ -24436,7 +24482,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 330893,
-      "released_on": "2026-12-05",
+      "released_on": "2026-12-04",
       "platforms": [
         "pc"
       ],
@@ -24474,7 +24520,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 422218,
-      "released_on": "2026-12-05",
+      "released_on": "2026-12-04",
       "platforms": [
         "pc",
         "linux",
@@ -24495,9 +24541,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 392723,
-      "released_on": "2026-12-05",
+      "released_on": "2026-12-04",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -24514,7 +24561,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 390406,
-      "released_on": "2026-12-06",
+      "released_on": "2026-12-07",
       "platforms": [
         "mac",
         "pc"
@@ -24553,7 +24600,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 410876,
-      "released_on": "2026-12-06",
+      "released_on": "2026-12-05",
       "platforms": [
         "pc",
         "mac"
@@ -24599,7 +24646,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 404917,
-      "hypes": 4
+      "hypes": 4,
+      "released_on": "2026-12-03",
+      "platforms": [
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "ps5"
+      ]
     },
     "monster-hunter-wilds": {
       "slug": "monster-hunter-wilds",
@@ -24756,10 +24810,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 391190,
-      "released_on": "2026-11-23",
+      "released_on": "2026-04-07",
       "platforms": [
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 1
     },
@@ -24795,7 +24850,9 @@
       "platforms": [
         "xbox-one",
         "ps4",
-        "ps5"
+        "ps5",
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -25157,7 +25214,8 @@
       "igdb_id": 416734,
       "released_on": "2026-11-23",
       "platforms": [
-        "pc"
+        "pc",
+        "android"
       ],
       "hypes": 0
     },
@@ -25275,12 +25333,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 229617,
-      "released_on": "2026-11-23",
+      "released_on": "2022-09-12",
       "platforms": [
         "mac",
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -25590,9 +25650,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429553,
-      "released_on": "2026-11-23",
+      "released_on": "2026-10-29",
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -25711,10 +25772,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431741,
-      "released_on": "2026-11-23",
+      "released_on": "2026-11-13",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "web-browser",
+        "android"
       ],
       "hypes": 0
     },
@@ -25749,7 +25812,8 @@
       "igdb_id": 289268,
       "released_on": "2026-11-23",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -25764,9 +25828,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 399394,
-      "released_on": "2026-11-23",
+      "released_on": "2026-07-23",
       "platforms": [
-        "playstation-vr2"
+        "playstation-vr2",
+        "steamvr",
+        "meta-quest"
       ],
       "hypes": 0
     },
@@ -25779,11 +25845,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 321038,
-      "released_on": "2026-11-23",
+      "released_on": "2024-10-18",
       "platforms": [
-        "ps5"
+        "ps5",
+        "xbox-series",
+        "linux",
+        "android",
+        "pc",
+        "ios",
+        "mac"
       ],
       "hypes": 0
     },
@@ -25941,10 +26013,16 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 363945,
-      "released_on": "2026-11-24",
+      "released_on": "2026-05-08",
       "platforms": [
         "ios",
-        "android"
+        "android",
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "ps5",
+        "mac",
+        "switch"
       ],
       "hypes": 4
     },
@@ -25993,12 +26071,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 317979,
-      "released_on": "2026-11-24",
+      "released_on": "2025-11-27",
       "platforms": [
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 1
     },
@@ -26240,7 +26319,8 @@
       "platforms": [
         "xbox-series",
         "ps5",
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -26257,7 +26337,8 @@
       "igdb_id": 302084,
       "released_on": "2026-11-24",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -26270,11 +26351,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 151702,
-      "released_on": "2026-11-24",
+      "released_on": "2025-11-20",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios",
+        "switch"
       ],
       "hypes": 1
     },
@@ -26604,9 +26688,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 371729,
-      "released_on": "2026-11-24",
+      "released_on": "2026-04-08",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 4
     },
@@ -26689,9 +26774,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 373425,
-      "released_on": "2026-11-24",
+      "released_on": "2025-09-04",
       "platforms": [
         "pc"
       ],
@@ -26939,7 +27024,9 @@
       "igdb_id": 341542,
       "released_on": "2026-11-24",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 4
     },
@@ -27059,7 +27146,8 @@
       "igdb_id": 415336,
       "released_on": "2026-11-24",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -27182,9 +27270,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429843,
-      "released_on": "2026-11-24",
+      "released_on": "2026-11-22",
       "platforms": [
-        "android"
+        "android",
+        "web-browser",
+        "linux",
+        "pc"
       ],
       "hypes": 0
     },
@@ -27199,9 +27290,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431528,
-      "released_on": "2026-11-24",
+      "released_on": "2026-08-16",
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "hypes": 0
     },
@@ -27374,11 +27466,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2011,
       "igdb_id": 54424,
-      "released_on": "2026-11-24",
+      "released_on": "2011-08-18",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc",
+        "xbox-one"
       ],
       "hypes": 0
     },
@@ -27463,7 +27557,8 @@
       "igdb_id": 189233,
       "released_on": "2026-11-25",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 1
     },
@@ -27493,9 +27588,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2021,
       "igdb_id": 134587,
-      "released_on": "2026-11-25",
+      "released_on": "2021-02-02",
       "platforms": [
         "ps5"
       ],
@@ -27550,7 +27645,9 @@
       "released_on": "2026-11-25",
       "platforms": [
         "pc",
-        "xbox-series"
+        "xbox-series",
+        "linux",
+        "mac"
       ],
       "hypes": 2
     },
@@ -27584,10 +27681,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414010,
-      "released_on": "2026-11-25",
+      "released_on": "2026-03-04",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -27619,10 +27717,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 427649,
-      "released_on": "2026-11-25",
+      "released_on": "2026-11-02",
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -27687,11 +27786,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 410465,
-      "released_on": "2026-11-25",
+      "released_on": "2022-05-20",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 0
     },
@@ -27721,12 +27821,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 221161,
-      "released_on": "2026-11-25",
+      "released_on": "2022-11-18",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -27758,7 +27859,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 423785,
-      "released_on": "2026-11-25",
+      "released_on": "2026-10-16",
       "platforms": [
         "pc"
       ],
@@ -27914,7 +28015,8 @@
       "igdb_id": 393299,
       "released_on": "2026-11-25",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -27999,7 +28101,8 @@
       "igdb_id": 336467,
       "released_on": "2026-11-25",
       "platforms": [
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -28067,11 +28170,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 430628,
-      "released_on": "2026-11-25",
+      "released_on": "2026-11-10",
       "platforms": [
         "visionos",
         "pc",
-        "ios"
+        "ios",
+        "mac"
       ],
       "hypes": 1
     },
@@ -28488,11 +28592,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2016,
       "igdb_id": 131914,
-      "released_on": "2026-11-25",
+      "released_on": "2016-02-25",
       "platforms": [
-        "pc"
+        "pc",
+        "vita",
+        "switch"
       ],
       "hypes": 0
     },
@@ -28526,7 +28632,8 @@
       "igdb_id": 432005,
       "released_on": "2026-11-25",
       "platforms": [
-        "pc"
+        "pc",
+        "android"
       ],
       "hypes": 0
     },
@@ -28559,9 +28666,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432067,
-      "released_on": "2026-11-25",
+      "released_on": "2026-11-14",
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "hypes": 0
     },
@@ -28593,9 +28701,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432319,
-      "released_on": "2026-11-25",
+      "released_on": "2026-11-20",
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "hypes": 0
     },
@@ -28662,9 +28771,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432779,
-      "released_on": "2026-11-25",
+      "released_on": "2026-11-19",
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "hypes": 0
     },
@@ -28712,11 +28822,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 261194,
-      "released_on": "2026-11-26",
+      "released_on": "2024-08-29",
       "platforms": [
-        "pc"
+        "pc",
+        "ps4",
+        "switch"
       ],
       "hypes": 1
     },
@@ -28823,11 +28935,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 325496,
-      "released_on": "2026-11-26",
+      "released_on": "2026-04-13",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -28899,7 +29012,8 @@
       "released_on": "2026-11-26",
       "platforms": [
         "android",
-        "oculus-quest"
+        "oculus-quest",
+        "oculus-rift"
       ],
       "hypes": 0
     },
@@ -28935,7 +29049,8 @@
       "platforms": [
         "android",
         "ios",
-        "pc"
+        "pc",
+        "ps5"
       ],
       "hypes": 12
     },
@@ -29091,11 +29206,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425973,
-      "released_on": "2026-11-26",
+      "released_on": "2026-10-29",
       "platforms": [
         "ps5",
         "xbox-series",
-        "pc"
+        "pc",
+        "switch-2"
       ],
       "hypes": 0
     },
@@ -29110,10 +29226,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 262671,
-      "released_on": "2026-11-26",
+      "released_on": "2026-03-31",
       "platforms": [
         "switch",
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 7
     },
@@ -29145,10 +29264,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 346205,
-      "released_on": "2026-11-26",
+      "released_on": "2026-01-28",
       "platforms": [
         "xbox-series",
-        "ps5"
+        "ps5",
+        "ps4",
+        "pc"
       ],
       "hypes": 0
     },
@@ -29163,11 +29284,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 397811,
-      "released_on": "2026-11-26",
+      "released_on": "2026-07-30",
       "platforms": [
         "ps5",
         "xbox-series",
-        "switch"
+        "switch",
+        "linux",
+        "pc"
       ],
       "hypes": 4
     },
@@ -29182,10 +29305,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 386448,
-      "released_on": "2026-11-26",
+      "released_on": "2026-09-29",
       "platforms": [
         "ios",
-        "android"
+        "android",
+        "switch-2",
+        "pc",
+        "mac",
+        "switch"
       ],
       "hypes": 1
     },
@@ -29200,11 +29327,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 386228,
-      "released_on": "2026-11-26",
+      "released_on": "2026-08-12",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc",
+        "mac"
       ],
       "hypes": 2
     },
@@ -29219,11 +29348,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 430519,
-      "released_on": "2026-11-26",
+      "released_on": "2026-07-11",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "ps4"
+        "ps4",
+        "pc"
       ],
       "hypes": 0
     },
@@ -29253,11 +29383,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2019,
       "igdb_id": 119787,
-      "released_on": "2026-11-26",
+      "released_on": "2019-07-13",
       "platforms": [
-        "xbox-one"
+        "xbox-one",
+        "web-browser",
+        "ps4",
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -29277,7 +29411,9 @@
         "switch",
         "xbox-one",
         "xbox-series",
-        "pc"
+        "pc",
+        "ps4",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -29290,11 +29426,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2020,
       "igdb_id": 138398,
-      "released_on": "2026-11-26",
+      "released_on": "2020-07-29",
       "platforms": [
-        "ps5"
+        "ps5",
+        "ps4",
+        "android",
+        "pc",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 0
     },
@@ -29377,13 +29518,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 327979,
-      "released_on": "2026-11-26",
+      "released_on": "2025-01-23",
       "platforms": [
         "mac",
         "linux",
-        "pc"
+        "pc",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -29725,9 +29869,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 348658,
-      "released_on": "2026-11-26",
+      "released_on": "2026-11-19",
       "platforms": [
-        "mac"
+        "mac",
+        "pc"
       ],
       "hypes": 2
     },
@@ -29760,11 +29905,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414792,
-      "released_on": "2026-11-26",
+      "released_on": "2026-08-21",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "pc"
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -29796,9 +29942,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 380953,
-      "released_on": "2026-11-26",
+      "released_on": "2026-05-18",
       "platforms": [
-        "switch"
+        "switch",
+        "android",
+        "pc",
+        "ios",
+        "mac"
       ],
       "hypes": 6
     },
@@ -29813,10 +29963,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 346998,
-      "released_on": "2026-11-26",
+      "released_on": "2026-04-07",
       "platforms": [
         "ps5",
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 1
     },
@@ -30068,11 +30219,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2018,
       "igdb_id": 106579,
-      "released_on": "2026-11-26",
+      "released_on": "2018-08-10",
       "platforms": [
-        "ps5"
+        "ps5",
+        "ps4",
+        "linux",
+        "pc",
+        "xbox-one"
       ],
       "hypes": 0
     },
@@ -30085,11 +30240,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 332437,
-      "released_on": "2026-11-26",
+      "released_on": "2025-04-03",
       "platforms": [
-        "playstation-vr2"
+        "playstation-vr2",
+        "meta-quest",
+        "steamvr"
       ],
       "hypes": 0
     },
@@ -30104,9 +30261,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 396106,
-      "released_on": "2026-11-26",
+      "released_on": "2026-04-03",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -30329,7 +30488,9 @@
       "igdb_id": 421928,
       "released_on": "2026-11-27",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -30448,10 +30609,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 388671,
-      "released_on": "2026-11-27",
+      "released_on": "2026-04-23",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -30481,11 +30643,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 337088,
-      "released_on": "2026-11-27",
+      "released_on": "2025-10-15",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc",
+        "mac",
+        "switch"
       ],
       "hypes": 2
     },
@@ -30688,12 +30853,18 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 262790,
-      "released_on": "2026-11-27",
+      "released_on": "2024-01-09",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "linux",
+        "android",
+        "pc",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -30740,14 +30911,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 297597,
-      "released_on": "2026-11-27",
+      "released_on": "2023-05-24",
       "platforms": [
         "xbox-one",
         "pc",
         "ps5",
-        "ps4"
+        "ps4",
+        "android",
+        "switch"
       ],
       "hypes": 0
     },
@@ -31057,7 +31230,8 @@
       "igdb_id": 390084,
       "released_on": "2026-11-27",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -31179,7 +31353,8 @@
       "igdb_id": 416220,
       "released_on": "2026-11-27",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -31334,9 +31509,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 429895,
-      "released_on": "2026-11-27",
+      "released_on": "2027-01-04",
       "platforms": [
         "web-browser"
       ],
@@ -31387,10 +31562,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431645,
-      "released_on": "2026-11-27",
+      "released_on": "2026-03-06",
       "platforms": [
         "xbox-series",
-        "pc"
+        "pc",
+        "xbox-one"
       ],
       "hypes": 0
     },
@@ -31562,11 +31738,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 177207,
-      "released_on": "2026-11-27",
+      "released_on": "2025-10-27",
       "platforms": [
-        "ps5"
+        "ps5",
+        "linux",
+        "android",
+        "pc",
+        "ios",
+        "switch"
       ],
       "hypes": 0
     },
@@ -31581,9 +31762,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 395755,
-      "released_on": "2026-11-27",
+      "released_on": "2026-04-14",
       "platforms": [
-        "e-reader-card-e-reader"
+        "e-reader-card-e-reader",
+        "web-browser",
+        "e-reader---card-e-reader"
       ],
       "hypes": 0
     },
@@ -31770,9 +31953,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 390140,
-      "released_on": "2026-11-28",
+      "released_on": "2026-07-22",
       "platforms": [
-        "mac"
+        "mac",
+        "pc"
       ],
       "hypes": 1
     },
@@ -31787,9 +31971,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431466,
-      "released_on": "2026-11-28",
+      "released_on": "2026-11-10",
       "platforms": [
-        "ps4"
+        "ps4",
+        "android",
+        "pc"
       ],
       "hypes": 0
     },
@@ -31820,11 +32006,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 372054,
-      "released_on": "2026-11-28",
+      "released_on": "2025-10-08",
       "platforms": [
-        "playstation-vr2"
+        "playstation-vr2",
+        "meta-quest"
       ],
       "hypes": 0
     },
@@ -31839,11 +32026,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432192,
-      "released_on": "2026-11-28",
+      "released_on": "2026-09-30",
       "platforms": [
         "pc",
         "mac",
-        "linux"
+        "linux",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -31860,7 +32049,9 @@
       "igdb_id": 432395,
       "released_on": "2026-11-28",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -31929,9 +32120,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 404716,
-      "released_on": "2026-11-29",
+      "released_on": "2026-10-29",
       "platforms": [
-        "switch"
+        "switch",
+        "pc",
+        "ps5",
+        "xbox-one"
       ],
       "hypes": 30
     },
@@ -31997,9 +32191,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432053,
-      "released_on": "2026-11-29",
+      "released_on": "2026-11-04",
       "platforms": [
-        "android"
+        "android",
+        "pc"
       ],
       "hypes": 0
     },
@@ -32134,9 +32329,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432813,
-      "released_on": "2026-11-29",
+      "released_on": "2026-11-04",
       "platforms": [
-        "android"
+        "android",
+        "pc"
       ],
       "hypes": 0
     },
@@ -32259,9 +32455,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 427647,
-      "released_on": "2026-11-30",
+      "released_on": "2026-11-01",
       "platforms": [
-        "ios"
+        "ios",
+        "web-browser",
+        "android"
       ],
       "hypes": 0
     },
@@ -32327,12 +32525,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 260387,
-      "released_on": "2026-11-30",
+      "released_on": "2023-09-14",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -32364,9 +32566,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429359,
-      "released_on": "2026-11-30",
+      "released_on": "2026-11-05",
       "platforms": [
-        "android"
+        "android",
+        "pc",
+        "ios"
       ],
       "hypes": 0
     },
@@ -32660,7 +32864,8 @@
       "released_on": "2026-11-30",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -32725,13 +32930,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2012,
       "igdb_id": 59416,
-      "released_on": "2026-11-30",
+      "released_on": "2012-08-25",
       "platforms": [
         "pc",
         "linux",
-        "mac"
+        "mac",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -32797,7 +33004,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 346527,
-      "released_on": "2026-11-30",
+      "released_on": "2026-12-06",
       "platforms": [
         "pc"
       ],
@@ -32901,7 +33108,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 418619,
-      "released_on": "2026-11-30",
+      "released_on": "2026-12-05",
       "platforms": [
         "pc",
         "mac"
@@ -32921,7 +33128,8 @@
       "igdb_id": 431537,
       "released_on": "2026-11-30",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -33161,11 +33369,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 305382,
-      "released_on": "2026-11-30",
+      "released_on": "2025-02-28",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 1
     },
@@ -33320,7 +33529,8 @@
       "igdb_id": 432716,
       "released_on": "2026-11-30",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -33609,9 +33819,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 267281,
-      "released_on": "2026-12-01",
+      "released_on": "2027-03-31",
       "platforms": [
         "pc",
         "mac"
@@ -33695,9 +33905,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 358369,
-      "released_on": "2026-12-01",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -33818,9 +34028,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 364322,
-      "released_on": "2026-12-01",
+      "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -33871,7 +34082,9 @@
       "igdb_id": 418547,
       "released_on": "2026-12-01",
       "platforms": [
-        "pc"
+        "pc",
+        "switch-2",
+        "switch"
       ],
       "hypes": 1
     },
@@ -33922,7 +34135,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 419836,
-      "released_on": "2026-12-01",
+      "released_on": "2026-11-30",
       "platforms": [
         "pc",
         "linux"
@@ -34116,7 +34329,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 422683,
-      "released_on": "2026-12-01",
+      "released_on": "2026-12-07",
       "platforms": [
         "pc",
         "mac",
@@ -34152,7 +34365,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 423787,
-      "released_on": "2026-12-01",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -34167,12 +34380,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2019,
       "igdb_id": 112074,
-      "released_on": "2026-12-01",
+      "released_on": "2019-01-05",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "linux",
+        "pc",
+        "mac",
+        "switch"
       ],
       "hypes": 0
     },
@@ -34342,12 +34560,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 27907,
-      "released_on": "2026-12-01",
+      "released_on": "2025-12-06",
       "platforms": [
         "switch",
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "linux",
+        "pc",
+        "mac",
+        "xbox-one"
       ],
       "hypes": 0
     },
@@ -34416,7 +34639,9 @@
       "released_on": "2026-12-01",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -34519,7 +34744,8 @@
       "igdb_id": 397059,
       "released_on": "2026-12-01",
       "platforms": [
-        "pc"
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -34569,12 +34795,21 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 121932,
-      "released_on": "2026-12-01",
+      "released_on": "2025-02-05",
       "platforms": [
         "linux",
-        "mac"
+        "mac",
+        "xbox-series",
+        "switch-2",
+        "android",
+        "pc",
+        "ios",
+        "meta-quest",
+        "ps5",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 0
     },
@@ -34744,9 +34979,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 399408,
-      "released_on": "2026-12-01",
+      "released_on": "2026-11-05",
       "platforms": [
-        "pc"
+        "pc",
+        "switch-2",
+        "ps5"
       ],
       "hypes": 1
     },
@@ -35022,11 +35259,18 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2013,
       "igdb_id": 9864,
-      "released_on": "2026-12-01",
+      "released_on": "2013-07-30",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "ps3",
+        "ps4",
+        "pc",
+        "ps5",
+        "wii-u",
+        "xbox-360",
+        "switch"
       ],
       "hypes": 0
     },
@@ -35043,7 +35287,9 @@
       "igdb_id": 431653,
       "released_on": "2026-12-01",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -35262,7 +35508,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 415799,
-      "released_on": "2026-12-01",
+      "released_on": "2026-12-04",
       "platforms": [
         "pc"
       ],
@@ -35384,9 +35630,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 417781,
-      "released_on": "2026-12-01",
+      "released_on": "2026-08-24",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -35451,14 +35698,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 262937,
-      "released_on": "2026-12-01",
+      "released_on": "2024-02-26",
       "platforms": [
         "xbox-one",
         "xbox-series",
         "ps5",
-        "ps4"
+        "ps4",
+        "pc"
       ],
       "hypes": 0
     },
@@ -35561,9 +35809,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432539,
-      "released_on": "2026-12-01",
+      "released_on": "2026-11-02",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -36238,10 +36488,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425268,
-      "released_on": "2026-12-01",
+      "released_on": "2026-09-29",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "android"
       ],
       "hypes": 0
     },
@@ -36364,7 +36615,9 @@
       "igdb_id": 394547,
       "released_on": "2026-12-01",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -36517,12 +36770,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 361811,
-      "released_on": "2026-12-01",
+      "released_on": "2025-08-03",
       "platforms": [
         "mac",
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -36748,12 +37002,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 293035,
-      "released_on": "2026-12-02",
+      "released_on": "2024-11-20",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 8
     },
@@ -36766,11 +37021,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 259708,
-      "released_on": "2026-12-02",
+      "released_on": "2025-07-24",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 3
     },
@@ -36834,15 +37090,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 326858,
-      "released_on": "2026-12-02",
+      "released_on": "2024-12-12",
       "platforms": [
         "pc",
         "xbox-one",
         "xbox-series",
         "ps4",
-        "ps5"
+        "ps5",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -36873,12 +37131,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 429123,
-      "released_on": "2026-12-02",
+      "released_on": "2025-11-05",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -36998,7 +37257,9 @@
       "igdb_id": 150271,
       "released_on": "2026-12-02",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps5"
       ],
       "hypes": 9
     },
@@ -37191,7 +37452,12 @@
       "released_on": "2026-12-02",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "xbox-series",
+        "ps4",
+        "ps5",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 0
     },
@@ -37386,7 +37652,8 @@
       "igdb_id": 397835,
       "released_on": "2026-12-02",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 1
     },
@@ -37487,12 +37754,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2017,
       "igdb_id": 88757,
-      "released_on": "2026-12-02",
+      "released_on": "2017-07-13",
       "platforms": [
         "mac",
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -37507,9 +37776,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 413935,
-      "released_on": "2026-12-02",
+      "released_on": "2026-05-25",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -37524,10 +37795,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 369701,
-      "released_on": "2026-12-02",
+      "released_on": "2026-09-17",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "ps5",
+        "switch"
       ],
       "hypes": 1
     },
@@ -37540,11 +37815,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2021,
       "igdb_id": 195424,
-      "released_on": "2026-12-02",
+      "released_on": "2021-11-18",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "pc",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 0
     },
@@ -37557,9 +37836,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 1986,
       "igdb_id": 432632,
-      "released_on": "2026-12-02",
+      "released_on": "1986-07-31",
       "platforms": [
         "xbox-series",
         "pc",
@@ -37650,11 +37929,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2021,
       "igdb_id": 169990,
-      "released_on": "2026-12-02",
+      "released_on": "2021-05-24",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -37931,9 +38212,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 359867,
-      "released_on": "2026-12-03",
+      "released_on": "2026-12-04",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 1
     },
@@ -37983,11 +38265,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 305107,
-      "released_on": "2026-12-03",
+      "released_on": "2025-07-15",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 51
     },
@@ -38000,11 +38285,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 262869,
-      "released_on": "2026-12-03",
+      "released_on": "2025-11-12",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 1
     },
@@ -38058,7 +38344,9 @@
       "igdb_id": 420911,
       "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -38094,7 +38382,8 @@
       "igdb_id": 396742,
       "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -38163,11 +38452,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 411088,
-      "released_on": "2026-12-03",
+      "released_on": "2026-10-13",
       "platforms": [
         "linux",
         "mac",
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -38184,7 +38475,10 @@
       "igdb_id": 415120,
       "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "switch-2",
+        "ps5"
       ],
       "hypes": 4
     },
@@ -38197,12 +38491,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 325202,
-      "released_on": "2026-12-03",
+      "released_on": "2024-12-06",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "linux",
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -38217,9 +38514,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 394670,
-      "released_on": "2026-12-03",
+      "released_on": "2026-10-27",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 17
     },
@@ -38236,7 +38536,8 @@
       "igdb_id": 415288,
       "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 1
     },
@@ -38249,11 +38550,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 90650,
-      "released_on": "2026-12-03",
+      "released_on": "2023-08-11",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "xbox-one"
       ],
       "hypes": 0
     },
@@ -38287,7 +38590,12 @@
       "igdb_id": 255389,
       "released_on": "2026-12-03",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "linux",
+        "pc",
+        "ps5",
+        "switch"
       ],
       "hypes": 1
     },
@@ -38302,10 +38610,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 428043,
-      "released_on": "2026-12-03",
+      "released_on": "2026-11-01",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -38458,10 +38768,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 244837,
-      "released_on": "2026-12-03",
+      "released_on": "2026-04-22",
       "platforms": [
         "xbox-series",
-        "ps5"
+        "ps5",
+        "linux",
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -38474,12 +38787,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 146042,
-      "released_on": "2026-12-03",
+      "released_on": "2024-09-09",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -38494,11 +38808,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429433,
-      "released_on": "2026-12-03",
+      "released_on": "2026-11-01",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "pc"
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -38515,7 +38830,10 @@
       "igdb_id": 425951,
       "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -38584,13 +38902,15 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 334695,
-      "released_on": "2026-12-03",
+      "released_on": "2026-03-09",
       "platforms": [
         "xbox-one",
         "xbox-series",
         "ps4",
         "ps5",
-        "switch"
+        "switch",
+        "linux",
+        "pc"
       ],
       "hypes": 1
     },
@@ -38643,7 +38963,8 @@
       "released_on": "2026-12-03",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -38695,9 +39016,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431539,
-      "released_on": "2026-12-03",
+      "released_on": "2026-03-31",
       "platforms": [
-        "ios"
+        "ios",
+        "android",
+        "pc"
       ],
       "hypes": 0
     },
@@ -38779,13 +39102,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 385472,
-      "released_on": "2026-12-03",
+      "released_on": "2025-12-18",
       "platforms": [
         "pc",
         "linux",
-        "mac"
+        "mac",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -38936,9 +39262,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 413250,
-      "released_on": "2026-12-03",
+      "released_on": "2026-11-12",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -39126,9 +39454,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 345583,
-      "released_on": "2026-12-04",
+      "released_on": "2025-04-10",
       "platforms": [
         "pc"
       ],
@@ -39182,7 +39510,9 @@
       "igdb_id": 413049,
       "released_on": "2026-12-04",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -39286,10 +39616,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 152121,
-      "released_on": "2026-12-04",
+      "released_on": "2026-06-12",
       "platforms": [
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 5
     },
@@ -39325,7 +39656,8 @@
       "platforms": [
         "android",
         "ios",
-        "pc"
+        "pc",
+        "switch-2"
       ],
       "hypes": 26
     },
@@ -39338,12 +39670,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 141408,
-      "released_on": "2026-12-04",
+      "released_on": "2027-01-08",
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "linux",
+        "pc",
+        "mac"
       ],
       "hypes": 3
     },
@@ -39377,7 +39712,8 @@
       "igdb_id": 421719,
       "released_on": "2026-12-04",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -39394,7 +39730,9 @@
       "igdb_id": 417158,
       "released_on": "2026-12-04",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 1
     },
@@ -39445,11 +39783,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 403736,
-      "released_on": "2026-12-04",
+      "released_on": "2026-06-12",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -39483,7 +39822,8 @@
       "igdb_id": 429520,
       "released_on": "2026-12-04",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -39498,10 +39838,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 420880,
-      "released_on": "2026-12-04",
+      "released_on": "2026-07-24",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -39516,12 +39857,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 407730,
-      "released_on": "2026-12-04",
+      "released_on": "2026-07-17",
       "platforms": [
         "xbox-one",
         "switch",
         "ps4",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -39606,11 +39948,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 371707,
-      "released_on": "2026-12-04",
+      "released_on": "2026-01-23",
       "platforms": [
         "xbox-series",
         "ps4",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -39955,9 +40298,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 287886,
-      "released_on": "2026-12-06",
+      "released_on": "2024-04-21",
       "platforms": [
         "switch",
         "switch-2",
@@ -39977,9 +40320,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 275562,
-      "released_on": "2026-12-06",
+      "released_on": "2026-02-18",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "switch"
       ],
       "hypes": 1
     },
@@ -39992,9 +40338,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 405208,
-      "released_on": "2026-12-07",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -40239,10 +40585,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 427782,
-      "released_on": "2026-12-07",
+      "released_on": "2026-11-01",
       "platforms": [
         "ios",
-        "android"
+        "android",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -40259,7 +40606,8 @@
       "igdb_id": 386292,
       "released_on": "2026-12-07",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 2
     },
@@ -40291,7 +40639,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 404715,
-      "released_on": "2026-12-07",
+      "released_on": "2026-12-10",
       "platforms": [
         "pc",
         "switch-2",
@@ -40360,11 +40708,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 143061,
-      "released_on": "2026-12-07",
+      "released_on": "2023-11-14",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 2
     },
@@ -40396,7 +40747,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 380913,
-      "released_on": "2026-12-07",
+      "released_on": "2026-12-06",
       "platforms": [
         "pc"
       ],
@@ -40413,7 +40764,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431305,
-      "released_on": "2026-12-07",
+      "released_on": "2026-12-18",
       "platforms": [
         "pc"
       ],
@@ -40464,7 +40815,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 350554,
-      "released_on": "2026-12-07",
+      "released_on": "2026-12-05",
       "platforms": [
         "pc"
       ],
@@ -40829,10 +41180,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 420420,
-      "released_on": "2026-12-07",
+      "released_on": "2026-09-26",
       "platforms": [
         "mac",
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -40915,9 +41267,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 418698,
-      "released_on": "2026-12-08",
+      "released_on": "2026-12-07",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -41019,9 +41372,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 152244,
-      "released_on": "2026-12-08",
+      "released_on": "2026-04-14",
       "platforms": [
-        "android"
+        "android",
+        "xbox-series",
+        "pc"
       ],
       "hypes": 142
     },
@@ -41122,11 +41477,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 330638,
-      "released_on": "2026-12-08",
+      "released_on": "2025-06-16",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "ps5",
+        "mac",
+        "switch"
       ],
       "hypes": 5
     },
@@ -41253,10 +41613,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 370982,
-      "released_on": "2026-12-08",
+      "released_on": "2026-03-13",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -41307,11 +41668,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 130287,
-      "released_on": "2026-12-08",
+      "released_on": "2026-03-31",
       "platforms": [
         "xbox-series",
         "ps4",
-        "ps5"
+        "ps5",
+        "linux",
+        "pc",
+        "mac"
       ],
       "hypes": 1
     },
@@ -41420,7 +41784,7 @@
         "mac",
         "pc"
       ],
-      "hypes": 0
+      "hypes": 1
     },
     "pubes": {
       "slug": "pubes",
@@ -41898,7 +42262,8 @@
       "platforms": [
         "pc",
         "mac",
-        "linux"
+        "linux",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -41911,11 +42276,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2021,
       "igdb_id": 138766,
-      "released_on": "2026-12-09",
+      "released_on": "2021-10-28",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "google-stadia",
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5",
+        "xbox-one"
       ],
       "hypes": 12
     },
@@ -41930,12 +42301,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 391021,
-      "released_on": "2026-12-09",
+      "released_on": "2026-04-29",
       "platforms": [
         "xbox-one",
         "xbox-series",
         "ps4",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -42056,11 +42428,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 251927,
-      "released_on": "2026-12-09",
+      "released_on": "2025-06-20",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 3
     },
@@ -42096,7 +42470,8 @@
       "igdb_id": 415258,
       "released_on": "2026-12-09",
       "platforms": [
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -42290,7 +42665,9 @@
       "igdb_id": 430755,
       "released_on": "2026-12-09",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -42457,9 +42834,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 377547,
-      "released_on": "2026-12-10",
+      "released_on": "2024-08-01",
       "platforms": [
         "pc"
       ],
@@ -42537,7 +42914,7 @@
         "switch-2",
         "xbox-series"
       ],
-      "hypes": 14
+      "hypes": 15
     },
     "aeruta": {
       "slug": "aeruta",
@@ -42548,13 +42925,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 277563,
-      "released_on": "2026-12-10",
+      "released_on": "2025-11-05",
       "platforms": [
         "switch",
         "ps4",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -42571,7 +42949,9 @@
       "igdb_id": 416397,
       "released_on": "2026-12-10",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -42638,11 +43018,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 312331,
-      "released_on": "2026-12-10",
+      "released_on": "2024-12-12",
       "platforms": [
-        "pc"
+        "pc",
+        "ps5",
+        "switch"
       ],
       "hypes": 2
     },
@@ -42878,11 +43260,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 104569,
-      "released_on": "2026-12-10",
+      "released_on": "2024-02-14",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 1
     },
@@ -42897,10 +43280,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 330066,
-      "released_on": "2026-12-10",
+      "released_on": "2026-09-08",
       "platforms": [
         "xbox-series",
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 1
     },
@@ -42930,11 +43314,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 208417,
-      "released_on": "2026-12-10",
+      "released_on": "2024-09-26",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 4
     },
@@ -43001,11 +43391,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 395144,
-      "released_on": "2026-12-10",
+      "released_on": "2026-05-18",
       "platforms": [
         "switch",
         "switch-2",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -43020,9 +43411,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429733,
-      "released_on": "2026-12-10",
+      "released_on": "2026-10-12",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -43054,9 +43447,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 428301,
-      "released_on": "2026-12-10",
+      "released_on": "2026-10-29",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -43106,14 +43501,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 168662,
-      "released_on": "2026-12-10",
+      "released_on": "2024-04-11",
       "platforms": [
         "xbox-one",
         "xbox-series",
         "ps5",
-        "ps4"
+        "ps4",
+        "linux",
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -43229,12 +43627,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 142661,
-      "released_on": "2026-12-10",
+      "released_on": "2023-05-31",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "ps5",
+        "mac",
+        "switch"
       ],
       "hypes": 0
     },
@@ -43283,7 +43685,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 317112,
-      "released_on": "2026-12-10",
+      "released_on": "2026-12-31",
       "platforms": [
         "mac",
         "pc",
@@ -43306,7 +43708,9 @@
       "igdb_id": 431882,
       "released_on": "2026-12-10",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -43532,7 +43936,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0
+      "hypes": 1
     },
     "outcity": {
       "slug": "outcity",
@@ -43547,7 +43951,8 @@
       "igdb_id": 347919,
       "released_on": "2026-12-10",
       "platforms": [
-        "pc"
+        "pc",
+        "switch-2"
       ],
       "hypes": 1
     },
@@ -43886,11 +44291,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 328373,
-      "released_on": "2026-12-10",
+      "released_on": "2025-03-24",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 7
     },
@@ -43922,11 +44328,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 420712,
-      "released_on": "2026-12-10",
+      "released_on": "2026-09-19",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -43939,12 +44346,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 280931,
-      "released_on": "2026-12-10",
+      "released_on": "2024-05-16",
       "platforms": [
         "switch",
-        "ps5"
+        "ps5",
+        "xbox-series",
+        "linux",
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -43957,12 +44368,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 188771,
-      "released_on": "2026-12-10",
+      "released_on": "2022-07-03",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "arcade",
+        "evercade",
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -44047,11 +44462,16 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 423385,
-      "released_on": "2026-12-11",
+      "released_on": "2026-08-05",
       "platforms": [
         "pc",
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "switch-2",
+        "android",
+        "ios",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -44069,7 +44489,10 @@
       "released_on": "2026-12-11",
       "platforms": [
         "pc",
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -44084,10 +44507,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 127152,
-      "released_on": "2026-12-11",
+      "released_on": "2026-04-02",
       "platforms": [
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 5
     },
@@ -44120,10 +44544,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 411997,
-      "released_on": "2026-12-11",
+      "released_on": "2026-09-23",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -44196,7 +44623,10 @@
       "released_on": "2026-12-11",
       "platforms": [
         "ps5",
-        "pc"
+        "pc",
+        "xbox-series",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 0
     },
@@ -44231,7 +44661,8 @@
       "released_on": "2026-12-11",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -44244,11 +44675,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 306174,
-      "released_on": "2026-12-11",
+      "released_on": "2024-10-15",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -44732,7 +45166,10 @@
       "released_on": "2026-12-11",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "android",
+        "ios",
+        "xbox-one"
       ],
       "hypes": 0
     },
@@ -44936,9 +45373,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 234344,
-      "released_on": "2026-12-14",
+      "released_on": "2024-05-29",
       "platforms": [
         "android",
         "ios"
@@ -44963,7 +45400,7 @@
         "pc",
         "ps5"
       ],
-      "hypes": 144
+      "hypes": 146
     },
     "ffff-fatal-five-finger-fillet": {
       "slug": "ffff-fatal-five-finger-fillet",
@@ -45008,12 +45445,19 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 200611,
-      "released_on": "2026-12-14",
+      "released_on": "2022-09-27",
       "platforms": [
         "ps5",
-        "switch"
+        "switch",
+        "xbox-series",
+        "web-browser",
+        "linux",
+        "android",
+        "pc",
+        "ios",
+        "mac"
       ],
       "hypes": 2
     },
@@ -45062,10 +45506,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 386172,
-      "released_on": "2026-12-14",
+      "released_on": "2026-05-28",
       "platforms": [
         "ps5",
-        "switch-2"
+        "switch-2",
+        "pc"
       ],
       "hypes": 1
     },
@@ -45219,7 +45664,9 @@
       "released_on": "2026-12-14",
       "platforms": [
         "mac",
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 2
     },
@@ -45513,9 +45960,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 400756,
-      "released_on": "2026-12-15",
+      "released_on": "2026-05-20",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -45583,11 +46031,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 166945,
-      "released_on": "2026-12-15",
+      "released_on": "2022-08-24",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -45646,7 +46096,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 5
+      "hypes": 6
     },
     "nexus-eternal-ruin": {
       "slug": "nexus-eternal-ruin",
@@ -45762,7 +46212,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 420239,
-      "released_on": "2026-12-15",
+      "released_on": "2026-11-30",
       "platforms": [
         "pc"
       ],
@@ -45849,9 +46299,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432205,
-      "released_on": "2026-12-15",
+      "released_on": "2026-11-13",
       "platforms": [
-        "android"
+        "android",
+        "pc"
       ],
       "hypes": 0
     },
@@ -45881,12 +46332,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2012,
       "igdb_id": 22338,
-      "released_on": "2026-12-15",
+      "released_on": "2012-02-16",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "android",
+        "ios",
+        "mac"
       ],
       "hypes": 0
     },
@@ -45974,7 +46428,11 @@
       "platforms": [
         "ps5",
         "xbox-series",
-        "pc"
+        "pc",
+        "android",
+        "ios",
+        "mac",
+        "switch"
       ],
       "hypes": 0
     },
@@ -45987,13 +46445,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 203961,
-      "released_on": "2026-12-16",
+      "released_on": "2025-11-27",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "ps4"
+        "ps4",
+        "pc"
       ],
       "hypes": 0
     },
@@ -46304,9 +46763,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 407733,
-      "released_on": "2026-12-17",
+      "released_on": "2026-08-26",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -46319,11 +46779,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 341884,
-      "released_on": "2026-12-17",
+      "released_on": "2025-04-25",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -46338,9 +46800,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 410832,
-      "released_on": "2026-12-17",
+      "released_on": "2026-08-05",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -46490,13 +46954,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 338929,
-      "released_on": "2026-12-17",
+      "released_on": "2025-04-03",
       "platforms": [
         "pc",
         "linux",
-        "mac"
+        "mac",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -46821,9 +47288,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 377167,
-      "released_on": "2026-12-18",
+      "released_on": "2026-03-20",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -46874,7 +47342,10 @@
       "igdb_id": 379590,
       "released_on": "2026-12-18",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "android",
+        "mac"
       ],
       "hypes": 0
     },
@@ -47177,13 +47648,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 257821,
-      "released_on": "2026-12-18",
+      "released_on": "2025-04-29",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -47578,11 +48051,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2021,
       "igdb_id": 134564,
-      "released_on": "2026-12-22",
+      "released_on": "2021-11-04",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 1
     },
@@ -47595,12 +48074,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 361798,
-      "released_on": "2026-12-23",
+      "released_on": "2025-10-22",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -47718,7 +48199,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425369,
-      "released_on": "2026-12-24",
+      "released_on": "2026-12-04",
       "platforms": [
         "pc"
       ],
@@ -47910,7 +48391,8 @@
       "igdb_id": 369059,
       "released_on": "2026-12-24",
       "platforms": [
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -47923,9 +48405,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 432235,
-      "released_on": "2026-12-24",
+      "released_on": "2025-04-19",
       "platforms": [
         "switch"
       ],
@@ -48045,7 +48527,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429968,
-      "released_on": "2026-12-25",
+      "released_on": "2026-11-09",
       "platforms": [
         "pc"
       ],
@@ -48131,9 +48613,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424945,
-      "released_on": "2026-12-25",
+      "released_on": "2026-09-01",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -48146,12 +48631,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 375422,
-      "released_on": "2026-12-26",
+      "released_on": "2025-12-26",
       "platforms": [
         "ps5",
-        "ps4"
+        "ps4",
+        "switch"
       ],
       "hypes": 0
     },
@@ -48519,7 +49005,9 @@
       "released_on": "2026-12-31",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "android",
+        "ios"
       ],
       "hypes": 2
     },
@@ -48834,7 +49322,8 @@
       "igdb_id": 135823,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "ps4"
       ],
       "hypes": 1
     },
@@ -48847,9 +49336,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 326506,
-      "released_on": "2026-12-31",
+      "released_on": "2025-12-31",
       "platforms": [
         "pc",
         "ios",
@@ -48923,12 +49412,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 328227,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-31",
       "platforms": [
         "switch",
         "xbox-series",
         "ps4",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -49066,9 +49556,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 298340,
-      "released_on": "2026-12-31",
+      "released_on": "2025-03-21",
       "platforms": [
         "pc"
       ],
@@ -49296,7 +49786,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 127780,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-21",
       "platforms": [
         "pc"
       ],
@@ -49439,7 +49929,11 @@
       "platforms": [
         "mac",
         "pc",
-        "linux"
+        "linux",
+        "xbox-series",
+        "ps4",
+        "ps5",
+        "xbox-one"
       ],
       "hypes": 1
     },
@@ -49524,7 +50018,8 @@
       "igdb_id": 345230,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -49970,12 +50465,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 161379,
-      "released_on": "2026-12-31",
+      "released_on": "2025-08-11",
       "platforms": [
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 4
     },
@@ -50458,9 +50954,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 353783,
-      "released_on": "2026-12-31",
+      "released_on": "2024-12-12",
       "platforms": [
         "switch"
       ],
@@ -50980,11 +51476,18 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 281015,
-      "released_on": "2026-12-31",
+      "released_on": "2025-07-31",
       "platforms": [
-        "sega-mega-drive-genesis"
+        "sega-mega-drive-genesis",
+        "arcade",
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 2
     },
@@ -51072,7 +51575,9 @@
       "igdb_id": 313921,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 5
     },
@@ -51318,7 +51823,8 @@
       "igdb_id": 362243,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -51812,13 +52318,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 366163,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
-      "hypes": 1
+      "hypes": 2
     },
     "taisho-romance-theater": {
       "slug": "taisho-romance-theater",
@@ -52091,7 +52597,8 @@
       "igdb_id": 283754,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -52106,9 +52613,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 366712,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-17",
       "platforms": [
-        "ps5"
+        "ps5",
+        "linux",
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -52417,9 +52927,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 338988,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-14",
       "platforms": [
-        "switch"
+        "switch",
+        "xbox-series",
+        "linux",
+        "pc",
+        "mac"
       ],
       "hypes": 4
     },
@@ -52646,15 +53160,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 157905,
-      "released_on": "2026-12-31",
+      "released_on": "2023-07-27",
       "platforms": [
         "ps4",
         "ps5",
         "xbox-series",
         "xbox-one",
-        "switch"
+        "switch",
+        "linux",
+        "pc"
       ],
       "hypes": 0
     },
@@ -52667,13 +53183,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 211088,
-      "released_on": "2026-12-31",
+      "released_on": "2024-07-25",
       "platforms": [
         "ps4",
         "ps5",
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 0
     },
@@ -52686,15 +53203,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 317158,
-      "released_on": "2026-12-31",
+      "released_on": "2024-09-18",
       "platforms": [
         "switch",
         "ps4",
         "ps5",
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -52707,13 +53225,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 293622,
-      "released_on": "2026-12-31",
+      "released_on": "2024-05-13",
       "platforms": [
         "switch",
         "ps5",
-        "ps4"
+        "ps4",
+        "pc"
       ],
       "hypes": 0
     },
@@ -52821,11 +53340,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 252830,
-      "released_on": "2026-12-31",
+      "released_on": "2024-11-19",
       "platforms": [
-        "playstation-vr2"
+        "playstation-vr2",
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 13
     },
@@ -53027,7 +53549,8 @@
         "switch",
         "pc",
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "ps4"
       ],
       "hypes": 11
     },
@@ -53128,9 +53651,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 362733,
-      "released_on": "2026-12-31",
+      "released_on": "2025-10-31",
       "platforms": [
         "pc",
         "mac",
@@ -53566,11 +54089,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 332675,
-      "released_on": "2026-12-31",
+      "released_on": "2025-10-23",
       "platforms": [
-        "switch"
+        "switch",
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -53654,13 +54179,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 157093,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-19",
       "platforms": [
         "switch",
         "ps4",
         "xbox-one",
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 3
     },
@@ -53759,9 +54285,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 369563,
-      "released_on": "2026-12-31",
+      "released_on": "2025-11-23",
       "platforms": [
         "pc",
         "linux"
@@ -53932,11 +54458,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 369957,
-      "released_on": "2026-12-31",
+      "released_on": "2025-08-30",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -54000,9 +54527,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 351268,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -54052,11 +54579,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 172140,
-      "released_on": "2026-12-31",
+      "released_on": "2024-04-25",
       "platforms": [
-        "steamvr"
+        "steamvr",
+        "meta-quest"
       ],
       "hypes": 0
     },
@@ -54398,7 +54926,8 @@
       "igdb_id": 374393,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "gb"
       ],
       "hypes": 0
     },
@@ -54756,11 +55285,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 368837,
-      "released_on": "2026-12-31",
+      "released_on": "2025-10-30",
       "platforms": [
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -54832,11 +55362,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 128474,
-      "released_on": "2026-12-31",
+      "released_on": "2026-01-30",
       "platforms": [
         "ps5",
         "switch",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -54992,11 +55523,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 375516,
-      "released_on": "2026-12-31",
+      "released_on": "2026-07-30",
       "platforms": [
         "xbox-series",
         "pc",
-        "ps5"
+        "ps5",
+        "android",
+        "ios"
       ],
       "hypes": 2
     },
@@ -55077,11 +55610,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 193851,
-      "released_on": "2026-12-31",
+      "released_on": "2022-05-13",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -55206,10 +55741,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 309667,
-      "released_on": "2026-12-31",
+      "released_on": "2026-06-09",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 1
     },
@@ -55222,11 +55758,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2021,
       "igdb_id": 160225,
-      "released_on": "2026-12-31",
+      "released_on": "2021-04-14",
       "platforms": [
-        "pc"
+        "pc",
+        "ios"
       ],
       "hypes": 0
     },
@@ -55283,16 +55820,18 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 307430,
-      "released_on": "2026-12-31",
+      "released_on": "2023-11-13",
       "platforms": [
         "pc",
         "ps4",
         "ps5",
         "xbox-one",
         "xbox-series",
-        "switch"
+        "switch",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -55305,15 +55844,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 337730,
-      "released_on": "2026-12-31",
+      "released_on": "2025-05-19",
       "platforms": [
         "xbox-one",
         "xbox-series",
         "ps4",
         "ps5",
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 0
     },
@@ -55895,9 +56435,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 295512,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-05",
       "platforms": [
-        "playstation-vr2"
+        "playstation-vr2",
+        "meta-quest",
+        "steamvr"
       ],
       "hypes": 1
     },
@@ -55978,9 +56520,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 377924,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -56031,11 +56573,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 295288,
-      "released_on": "2026-12-31",
+      "released_on": "2025-05-27",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 0
     },
@@ -56121,10 +56664,16 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 378229,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-21",
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "ps5",
+        "mac",
+        "switch"
       ],
       "hypes": 16
     },
@@ -56402,12 +56951,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 225776,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-12",
       "platforms": [
         "switch",
         "ps4",
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "switch-2",
+        "pc"
       ],
       "hypes": 0
     },
@@ -57406,9 +57957,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 310160,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc",
         "linux",
@@ -58001,7 +58552,11 @@
       "igdb_id": 304307,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 2
     },
@@ -58069,7 +58624,8 @@
       "igdb_id": 329884,
       "released_on": "2026-12-31",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -58193,7 +58749,8 @@
       "platforms": [
         "linux",
         "mac",
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -58297,7 +58854,9 @@
       "igdb_id": 265621,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "xbox-one"
       ],
       "hypes": 7
     },
@@ -58432,9 +58991,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 284115,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "mac",
         "pc"
@@ -58486,9 +59045,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 380581,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-16",
       "platforms": [
-        "meta-quest"
+        "meta-quest",
+        "steamvr"
       ],
       "hypes": 0
     },
@@ -58505,7 +59065,8 @@
       "igdb_id": 380582,
       "released_on": "2026-12-31",
       "platforms": [
-        "steamvr"
+        "steamvr",
+        "meta-quest"
       ],
       "hypes": 2
     },
@@ -58536,11 +59097,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2019,
       "igdb_id": 117526,
-      "released_on": "2026-12-31",
+      "released_on": "2019-04-19",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -58570,9 +59132,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 270069,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -58830,9 +59392,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 297042,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-09",
       "platforms": [
-        "ios"
+        "ios",
+        "android",
+        "pc"
       ],
       "hypes": 1
     },
@@ -59400,12 +59964,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 368692,
-      "released_on": "2026-12-31",
+      "released_on": "2025-10-28",
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "xbox-series",
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -59824,7 +60391,10 @@
       "igdb_id": 239125,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "linux",
+        "switch"
       ],
       "hypes": 2
     },
@@ -59895,7 +60465,9 @@
       "igdb_id": 270492,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -60083,9 +60655,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 257925,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -60377,11 +60949,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 286671,
-      "released_on": "2026-12-31",
+      "released_on": "2025-10-24",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc",
+        "switch"
       ],
       "hypes": 1
     },
@@ -60398,7 +60972,8 @@
       "igdb_id": 365827,
       "released_on": "2026-12-31",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -60735,11 +61310,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 287551,
-      "released_on": "2026-12-31",
+      "released_on": "2024-02-01",
       "platforms": [
-        "pc"
+        "pc",
+        "ios",
+        "mac",
+        "switch"
       ],
       "hypes": 0
     },
@@ -60889,9 +61467,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 275792,
-      "released_on": "2026-12-31",
+      "released_on": "2025-04-10",
       "platforms": [
         "linux",
         "mac",
@@ -60942,9 +61520,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 244399,
-      "released_on": "2026-12-31",
+      "released_on": "2027-03-31",
       "platforms": [
         "linux",
         "pc"
@@ -61096,9 +61674,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 283903,
-      "released_on": "2026-12-31",
+      "released_on": "2027-01-26",
       "platforms": [
         "pc"
       ],
@@ -61342,7 +61920,8 @@
       "igdb_id": 163133,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -61531,7 +62110,8 @@
       "platforms": [
         "pc",
         "ps4",
-        "xbox-one"
+        "xbox-one",
+        "mac"
       ],
       "hypes": 0
     },
@@ -61721,7 +62301,9 @@
       "igdb_id": 304540,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -61840,7 +62422,11 @@
       "igdb_id": 264802,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 2
     },
@@ -62115,10 +62701,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 319454,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-20",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 10
     },
@@ -62477,7 +63064,8 @@
       "igdb_id": 381107,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -62597,7 +63185,8 @@
       "igdb_id": 282693,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -62680,9 +63269,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 295531,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -62712,13 +63302,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 381608,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
-      "hypes": 1
+      "hypes": 2
     },
     "wiblu": {
       "slug": "wiblu",
@@ -62815,9 +63405,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 330896,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -63144,7 +63734,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 381635,
-      "released_on": "2026-12-31",
+      "released_on": "2026-09-15",
       "platforms": [
         "pc",
         "mac",
@@ -63335,7 +63925,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 307089,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-13",
       "platforms": [
         "switch",
         "pc",
@@ -63446,11 +64036,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 386102,
-      "released_on": "2026-12-31",
+      "released_on": "2026-01-19",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "pc"
+        "pc",
+        "ps4",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -63469,7 +64061,9 @@
       "platforms": [
         "mac",
         "linux",
-        "pc"
+        "pc",
+        "web-browser",
+        "android"
       ],
       "hypes": 0
     },
@@ -63482,9 +64076,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 213557,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -63675,7 +64269,8 @@
       "igdb_id": 386477,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 1
     },
@@ -63705,9 +64300,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 386505,
-      "released_on": "2026-12-31",
+      "released_on": "2027-01-20",
       "platforms": [
         "pc"
       ],
@@ -63988,9 +64583,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 387056,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-12",
       "platforms": [
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -64144,11 +64740,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 387593,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-11",
       "platforms": [
         "ps5",
         "xbox-series",
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 0
     },
@@ -64337,11 +64934,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 388286,
-      "released_on": "2026-12-31",
+      "released_on": "2026-02-09",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "pc"
+        "pc",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -64666,11 +65266,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 388986,
-      "released_on": "2026-12-31",
+      "released_on": "2024-12-31",
       "platforms": [
-        "ios"
+        "ios",
+        "web-browser",
+        "android"
       ],
       "hypes": 0
     },
@@ -64752,11 +65354,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 318362,
-      "released_on": "2026-12-31",
+      "released_on": "2024-10-24",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -64774,7 +65378,10 @@
       "released_on": "2026-12-31",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "xbox-series",
+        "ps5",
+        "switch"
       ],
       "hypes": 1
     },
@@ -64789,9 +65396,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 389170,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-06",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -65667,11 +66276,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 273641,
-      "released_on": "2026-12-31",
+      "released_on": "2025-03-21",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -66289,7 +66899,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 390902,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -66718,7 +67328,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 391632,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -67284,9 +67894,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 391939,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "switch",
         "ps5",
@@ -67389,9 +67999,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 392405,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -67441,11 +68051,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 314255,
-      "released_on": "2026-12-31",
+      "released_on": "2025-10-02",
       "platforms": [
-        "switch"
+        "switch",
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 9
     },
@@ -67548,7 +68161,8 @@
       "igdb_id": 392539,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series"
       ],
       "hypes": 0
     },
@@ -67839,10 +68453,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 372717,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-18",
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "pc",
+        "mac"
       ],
       "hypes": 1
     },
@@ -67874,11 +68490,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 393128,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-09",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "pc"
+        "pc",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -68029,11 +68648,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 130577,
-      "released_on": "2026-12-31",
+      "released_on": "2025-09-15",
       "platforms": [
-        "switch"
+        "switch",
+        "xbox-series",
+        "pc",
+        "mac",
+        "xbox-one"
       ],
       "hypes": 1
     },
@@ -68398,12 +69021,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 191808,
-      "released_on": "2026-12-31",
+      "released_on": "2023-05-17",
       "platforms": [
         "switch",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -68452,9 +69076,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 120434,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-14",
       "platforms": [
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 19
     },
@@ -68556,9 +69182,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 390340,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-16",
       "platforms": [
-        "meta-quest"
+        "meta-quest",
+        "steamvr"
       ],
       "hypes": 0
     },
@@ -68676,9 +69303,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 370694,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-17",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 0
     },
@@ -68712,7 +69340,12 @@
       "igdb_id": 152268,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps4",
+        "ps5",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 23
     },
@@ -68884,9 +69517,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 352757,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "linux",
         "mac",
@@ -69154,11 +69787,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 371210,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-28",
       "platforms": [
         "switch",
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "android",
+        "pc",
+        "ios"
       ],
       "hypes": 0
     },
@@ -69190,9 +69826,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 395812,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-10",
       "platforms": [
-        "meta-quest"
+        "meta-quest",
+        "oculus-vr",
+        "playstation-vr",
+        "steamvr"
       ],
       "hypes": 1
     },
@@ -69241,9 +69880,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 381087,
-      "released_on": "2026-12-31",
+      "released_on": "2026-06-11",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 3
     },
@@ -69417,11 +70058,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 396458,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-06",
       "platforms": [
         "pc",
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -69436,11 +70080,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 252870,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-31",
       "platforms": [
         "ps5",
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 15
     },
@@ -69493,7 +70138,8 @@
       "igdb_id": 385350,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 2
     },
@@ -69542,7 +70188,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 396902,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-04",
       "platforms": [
         "pc"
       ],
@@ -69574,9 +70220,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 396946,
-      "released_on": "2026-12-31",
+      "released_on": "2023-10-24",
       "platforms": [
         "pc",
         "mac",
@@ -69593,11 +70239,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2018,
       "igdb_id": 98085,
-      "released_on": "2026-12-31",
+      "released_on": "2018-08-23",
       "platforms": [
-        "pc"
+        "pc",
+        "ps4",
+        "android",
+        "ios",
+        "vita",
+        "switch"
       ],
       "hypes": 0
     },
@@ -69716,7 +70367,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 390115,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -70009,12 +70660,18 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 236664,
-      "released_on": "2026-12-31",
+      "released_on": "2025-05-21",
       "platforms": [
         "ios",
-        "android"
+        "android",
+        "xbox-series",
+        "ps4",
+        "switch-2",
+        "pc",
+        "ps5",
+        "switch"
       ],
       "hypes": 24
     },
@@ -70251,9 +70908,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 335125,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-23",
       "platforms": [
-        "playstation-vr2"
+        "playstation-vr2",
+        "meta-quest",
+        "steamvr"
       ],
       "hypes": 2
     },
@@ -70419,9 +71078,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 398522,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc",
         "ps5",
@@ -70549,11 +71208,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 398862,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-27",
       "platforms": [
         "xbox-one",
         "xbox-series",
-        "pc"
+        "pc",
+        "ps4",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -70787,7 +71449,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 338089,
-      "released_on": "2026-12-31",
+      "released_on": "2026-06-11",
       "platforms": [
         "switch",
         "pc",
@@ -70892,9 +71554,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 334862,
-      "released_on": "2026-12-31",
+      "released_on": "2027-02-22",
       "platforms": [
         "pc"
       ],
@@ -72020,7 +72682,8 @@
       "igdb_id": 395696,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 2
     },
@@ -72187,11 +72850,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2019,
       "igdb_id": 113107,
-      "released_on": "2026-12-31",
+      "released_on": "2019-09-19",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "ps4",
+        "pc",
+        "ios",
+        "mac",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 3
     },
@@ -72221,12 +72890,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 342117,
-      "released_on": "2026-12-31",
+      "released_on": "2024-07-14",
       "platforms": [
         "linux",
-        "pc"
+        "pc",
+        "web-browser",
+        "android"
       ],
       "hypes": 0
     },
@@ -72258,9 +72929,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 401680,
-      "released_on": "2026-12-31",
+      "released_on": "2026-05-08",
       "platforms": [
-        "pc"
+        "pc",
+        "android"
       ],
       "hypes": 0
     },
@@ -72358,9 +73030,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 402440,
-      "released_on": "2026-12-31",
+      "released_on": "2027-06-30",
       "platforms": [
         "pc"
       ],
@@ -72447,11 +73119,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 366620,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-21",
       "platforms": [
         "switch",
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "mac"
       ],
       "hypes": 3
     },
@@ -72606,7 +73280,8 @@
       "released_on": "2026-12-31",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "linux"
       ],
       "hypes": 0
     },
@@ -72687,9 +73362,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 292994,
-      "released_on": "2026-12-31",
+      "released_on": "2027-01-13",
       "platforms": [
         "pc"
       ],
@@ -72739,12 +73414,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 211497,
-      "released_on": "2026-12-31",
+      "released_on": "2025-08-14",
       "platforms": [
         "ps4",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 1
     },
@@ -72826,12 +73502,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 217815,
-      "released_on": "2026-12-31",
+      "released_on": "2022-11-16",
       "platforms": [
         "ps4",
-        "xbox-one"
+        "xbox-one",
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 2
     },
@@ -73095,7 +73774,8 @@
       "igdb_id": 403582,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -73113,7 +73793,8 @@
       "released_on": "2026-12-31",
       "platforms": [
         "xbox-series",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 4
     },
@@ -73504,9 +74185,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 404343,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-05",
       "platforms": [
-        "ps5"
+        "ps5",
+        "xbox-series",
+        "pc",
+        "xbox-one"
       ],
       "hypes": 0
     },
@@ -73713,10 +74397,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 358692,
-      "released_on": "2026-12-31",
+      "released_on": "2026-06-04",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -73851,9 +74537,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 366973,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -73868,9 +74554,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 404889,
-      "released_on": "2026-12-31",
+      "released_on": "2027-03-31",
       "platforms": [
         "pc"
       ],
@@ -73906,7 +74592,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 404900,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-05",
       "platforms": [
         "pc"
       ],
@@ -73957,9 +74643,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 253599,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-13",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 1
     },
@@ -74182,9 +74869,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 405152,
-      "released_on": "2026-12-31",
+      "released_on": "2027-01-12",
       "platforms": [
         "pc"
       ],
@@ -74199,12 +74886,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 307220,
-      "released_on": "2026-12-31",
+      "released_on": "2027-01-12",
       "platforms": [
         "linux",
-        "pc"
+        "pc",
+        "xbox-series"
       ],
       "hypes": 9
     },
@@ -74374,11 +75062,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 185252,
-      "released_on": "2026-12-31",
+      "released_on": "2024-09-09",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 63
     },
@@ -74391,11 +75082,16 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2018,
       "igdb_id": 2117,
-      "released_on": "2026-12-31",
+      "released_on": "2018-12-13",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5",
+        "xbox-one"
       ],
       "hypes": 41
     },
@@ -74413,7 +75109,8 @@
       "released_on": "2026-12-31",
       "platforms": [
         "linux",
-        "mac"
+        "mac",
+        "pc"
       ],
       "hypes": 0
     },
@@ -74511,11 +75208,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 137427,
-      "released_on": "2026-12-31",
+      "released_on": "2022-08-25",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "ps4",
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -74735,13 +75435,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 383733,
-      "released_on": "2026-12-31",
+      "released_on": "2025-12-27",
       "platforms": [
         "linux",
         "mac",
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -75119,7 +75820,8 @@
       "igdb_id": 406397,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -75222,7 +75924,8 @@
       "igdb_id": 406042,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -75271,9 +75974,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 406682,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -75338,11 +76042,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 205700,
-      "released_on": "2026-12-31",
+      "released_on": "2023-12-14",
       "platforms": [
-        "ps5"
+        "ps5",
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -75477,9 +76183,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 406940,
-      "released_on": "2026-12-31",
+      "released_on": "2026-07-23",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 0
     },
@@ -75653,7 +76360,8 @@
       "released_on": "2026-12-31",
       "platforms": [
         "mac",
-        "pc"
+        "pc",
+        "switch"
       ],
       "hypes": 4
     },
@@ -75704,7 +76412,9 @@
       "igdb_id": 390136,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -75773,7 +76483,8 @@
       "igdb_id": 327508,
       "released_on": "2026-12-31",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 2
     },
@@ -75790,7 +76501,11 @@
       "igdb_id": 407378,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "android",
+        "ios",
+        "mac"
       ],
       "hypes": 0
     },
@@ -75837,9 +76552,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 348268,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -75974,12 +76689,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 250163,
-      "released_on": "2026-12-31",
+      "released_on": "2025-09-17",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 6
     },
@@ -75992,9 +76708,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2020,
       "igdb_id": 407728,
-      "released_on": "2026-12-31",
+      "released_on": "2020-11-11",
       "platforms": [
         "pc",
         "linux",
@@ -76168,10 +76884,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 283577,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-12",
       "platforms": [
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -76427,9 +77146,15 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 140375,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-05",
       "platforms": [
-        "switch"
+        "switch",
+        "xbox-series",
+        "ps4",
+        "switch-2",
+        "pc",
+        "ps5",
+        "xbox-one"
       ],
       "hypes": 16
     },
@@ -76599,11 +77324,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2016,
       "igdb_id": 56884,
-      "released_on": "2026-12-31",
+      "released_on": "2016-11-10",
       "platforms": [
-        "pc"
+        "pc",
+        "ps4",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 0
     },
@@ -76623,7 +77351,10 @@
         "switch",
         "pc",
         "ps4",
-        "xbox-one"
+        "xbox-one",
+        "xbox-series",
+        "switch-2",
+        "ps5"
       ],
       "hypes": 3
     },
@@ -76672,9 +77403,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 384989,
-      "released_on": "2026-12-31",
+      "released_on": "2026-01-15",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -77040,7 +77772,8 @@
       "igdb_id": 360095,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "ps5"
       ],
       "hypes": 2
     },
@@ -77088,9 +77821,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 388921,
-      "released_on": "2026-12-31",
+      "released_on": "2027-01-29",
       "platforms": [
         "pc"
       ],
@@ -77105,11 +77838,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 203925,
-      "released_on": "2026-12-31",
+      "released_on": "2025-11-11",
       "platforms": [
-        "ps5"
+        "ps5",
+        "xbox-series",
+        "pc",
+        "switch"
       ],
       "hypes": 0
     },
@@ -77158,7 +77894,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 410974,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-07",
       "platforms": [
         "pc"
       ],
@@ -77210,10 +77946,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 342305,
-      "released_on": "2026-12-31",
+      "released_on": "2026-07-23",
       "platforms": [
         "ps5",
-        "switch"
+        "switch",
+        "xbox-series",
+        "linux",
+        "pc"
       ],
       "hypes": 3
     },
@@ -77419,9 +78158,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 310885,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-18",
       "platforms": [
-        "mac"
+        "mac",
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "ps5"
       ],
       "hypes": 11
     },
@@ -77537,9 +78280,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 412062,
-      "released_on": "2026-12-31",
+      "released_on": "2027-06-30",
       "platforms": [
         "pc"
       ],
@@ -77575,7 +78318,8 @@
       "igdb_id": 151294,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 1
     },
@@ -77811,7 +78555,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 412832,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-07",
       "platforms": [
         "pc"
       ],
@@ -77947,9 +78691,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 266293,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-12",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -77964,9 +78709,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 413113,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-28",
       "platforms": [
-        "ios"
+        "ios",
+        "android",
+        "pc"
       ],
       "hypes": 0
     },
@@ -78174,10 +78921,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 276631,
-      "released_on": "2026-12-31",
+      "released_on": "2026-09-16",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "mac",
+        "switch"
       ],
       "hypes": 0
     },
@@ -78194,7 +78944,8 @@
       "igdb_id": 413662,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -78245,7 +78996,8 @@
       "igdb_id": 413534,
       "released_on": "2026-12-31",
       "platforms": [
-        "steamvr"
+        "steamvr",
+        "meta-quest"
       ],
       "hypes": 1
     },
@@ -78328,7 +79080,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 408433,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-07",
       "platforms": [
         "mac",
         "pc"
@@ -78346,9 +79098,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 413825,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-21",
       "platforms": [
-        "web-browser"
+        "web-browser",
+        "pc"
       ],
       "hypes": 1
     },
@@ -78568,9 +79321,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414269,
-      "released_on": "2026-12-31",
+      "released_on": "2026-07-17",
       "platforms": [
-        "switch"
+        "switch",
+        "xbox-series",
+        "pc",
+        "xbox-one"
       ],
       "hypes": 0
     },
@@ -78671,10 +79427,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 231484,
-      "released_on": "2026-12-31",
+      "released_on": "2026-05-26",
       "platforms": [
         "ps5",
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "switch"
       ],
       "hypes": 6
     },
@@ -78710,7 +79468,8 @@
       "igdb_id": 414497,
       "released_on": "2026-12-31",
       "platforms": [
-        "mac"
+        "mac",
+        "pc"
       ],
       "hypes": 0
     },
@@ -78864,7 +79623,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414820,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-07",
       "platforms": [
         "pc"
       ],
@@ -78898,7 +79657,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414849,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-15",
       "platforms": [
         "pc",
         "xbox-series",
@@ -78934,12 +79693,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 273929,
-      "released_on": "2026-12-31",
+      "released_on": "2023-10-11",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -79110,7 +79871,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 267299,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -79144,9 +79905,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 411670,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-13",
       "platforms": [
-        "pc"
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -79248,9 +80010,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 408863,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-29",
       "platforms": [
-        "steamvr"
+        "steamvr",
+        "meta-quest"
       ],
       "hypes": 0
     },
@@ -79282,9 +80045,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 310336,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-10",
       "platforms": [
-        "switch"
+        "switch",
+        "switch-2",
+        "pc"
       ],
       "hypes": 10
     },
@@ -79841,9 +80606,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 412458,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-27",
       "platforms": [
-        "pc"
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -79996,9 +80762,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 345443,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-30",
       "platforms": [
-        "switch"
+        "switch",
+        "xbox-series",
+        "pc",
+        "ps5",
+        "mac"
       ],
       "hypes": 8
     },
@@ -80047,7 +80817,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 418300,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-17",
       "platforms": [
         "android",
         "ios"
@@ -80204,9 +80974,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 418803,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -80291,7 +81062,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 419149,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -80360,9 +81131,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 402990,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-04",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -80396,7 +81169,8 @@
       "igdb_id": 407727,
       "released_on": "2026-12-31",
       "platforms": [
-        "ps5"
+        "ps5",
+        "ps4"
       ],
       "hypes": 1
     },
@@ -80516,7 +81290,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 394072,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-07",
       "platforms": [
         "pc"
       ],
@@ -80620,9 +81394,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 420539,
-      "released_on": "2026-12-31",
+      "released_on": "2026-09-15",
       "platforms": [
-        "web-browser"
+        "web-browser",
+        "ios"
       ],
       "hypes": 0
     },
@@ -80703,9 +81478,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 386440,
-      "released_on": "2026-12-31",
+      "released_on": "2027-02-01",
       "platforms": [
         "linux",
         "mac",
@@ -80730,7 +81505,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 355028,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-04",
       "platforms": [
         "linux",
         "mac",
@@ -80785,7 +81560,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 397601,
-      "released_on": "2026-12-31",
+      "released_on": "2026-09-28",
       "platforms": [
         "android",
         "ios"
@@ -80975,7 +81750,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 421143,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -81044,7 +81819,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 421361,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-18",
       "platforms": [
         "pc"
       ],
@@ -81130,10 +81905,14 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 318505,
-      "released_on": "2026-12-31",
+      "released_on": "2026-01-05",
       "platforms": [
         "switch",
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "android",
+        "pc",
+        "ps5"
       ],
       "hypes": 1
     },
@@ -81164,9 +81943,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2028,
       "igdb_id": 217044,
-      "released_on": "2026-12-31",
+      "released_on": "2028-12-31",
       "platforms": [
         "pc"
       ],
@@ -81201,9 +81980,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 411584,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-24",
       "platforms": [
-        "ps5"
+        "ps5",
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -81221,7 +82002,8 @@
       "released_on": "2026-12-31",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -81234,11 +82016,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2021,
       "igdb_id": 145634,
-      "released_on": "2026-12-31",
+      "released_on": "2021-04-02",
       "platforms": [
-        "android"
+        "android",
+        "ios",
+        "mac"
       ],
       "hypes": 0
     },
@@ -81440,7 +82224,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 418544,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -81523,9 +82307,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 417025,
-      "released_on": "2026-12-31",
+      "released_on": "2027-12-31",
       "platforms": [
         "pc"
       ],
@@ -81835,10 +82619,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 413450,
-      "released_on": "2026-12-31",
+      "released_on": "2026-02-25",
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "pc"
       ],
       "hypes": 0
     },
@@ -81853,10 +82638,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 423682,
-      "released_on": "2026-12-31",
+      "released_on": "2026-04-22",
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "pc"
       ],
       "hypes": 0
     },
@@ -81871,10 +82657,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 406494,
-      "released_on": "2026-12-31",
+      "released_on": "2026-06-30",
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "pc"
       ],
       "hypes": 0
     },
@@ -81889,10 +82676,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 423618,
-      "released_on": "2026-12-31",
+      "released_on": "2026-08-05",
       "platforms": [
         "android",
-        "ios"
+        "ios",
+        "pc"
       ],
       "hypes": 0
     },
@@ -81924,9 +82712,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 346482,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-14",
       "platforms": [
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 3
     },
@@ -82028,7 +82817,9 @@
       "igdb_id": 423120,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -82700,11 +83491,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 424506,
-      "released_on": "2026-12-31",
+      "released_on": "2027-03-31",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -82772,7 +83565,9 @@
       "igdb_id": 412234,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps5"
       ],
       "hypes": 1
     },
@@ -82822,7 +83617,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 416015,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-04",
       "platforms": [
         "pc"
       ],
@@ -83030,7 +83825,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425172,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-04",
       "platforms": [
         "pc",
         "mac",
@@ -83363,7 +84158,9 @@
       "igdb_id": 426684,
       "released_on": "2026-12-31",
       "platforms": [
-        "android"
+        "android",
+        "linux",
+        "pc"
       ],
       "hypes": 0
     },
@@ -83498,7 +84295,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 423478,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-03",
       "platforms": [
         "pc"
       ],
@@ -83635,7 +84432,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424745,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-04",
       "platforms": [
         "pc",
         "mac",
@@ -83849,7 +84646,8 @@
       "released_on": "2026-12-31",
       "platforms": [
         "mac",
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -84261,9 +85059,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 204380,
-      "released_on": "2026-12-31",
+      "released_on": "2026-03-31",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 4
     },
@@ -84456,9 +85255,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 428836,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-06",
       "platforms": [
-        "web-browser"
+        "web-browser",
+        "ios"
       ],
       "hypes": 0
     },
@@ -84610,7 +85410,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 412002,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-04",
       "platforms": [
         "pc"
       ],
@@ -85115,9 +85915,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429058,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-04",
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -85250,12 +86051,17 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2022,
       "igdb_id": 116238,
-      "released_on": "2026-12-31",
+      "released_on": "2022-05-25",
       "platforms": [
         "ios",
-        "mac"
+        "mac",
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5",
+        "xbox-one"
       ],
       "hypes": 1
     },
@@ -85405,13 +86211,15 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 371548,
-      "released_on": "2026-12-31",
+      "released_on": "2025-09-16",
       "platforms": [
         "linux",
         "mac",
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -85443,9 +86251,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429190,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-05",
       "platforms": [
-        "web-browser"
+        "web-browser",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -85603,7 +86413,9 @@
       "igdb_id": 135987,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "xbox-one"
       ],
       "hypes": 4
     },
@@ -85865,7 +86677,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 389223,
-      "released_on": "2026-12-31",
+      "released_on": "2026-06-19",
       "platforms": [
         "pc",
         "ps5",
@@ -85918,10 +86730,12 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429338,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-13",
       "platforms": [
         "ios",
-        "android"
+        "android",
+        "xbox-series",
+        "xbox-one"
       ],
       "hypes": 0
     },
@@ -85953,9 +86767,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 336868,
-      "released_on": "2026-12-31",
+      "released_on": "2026-02-17",
       "platforms": [
-        "ps5"
+        "ps5",
+        "xbox-series",
+        "pc"
       ],
       "hypes": 8
     },
@@ -86143,9 +86959,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424105,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-09",
       "platforms": [
-        "web-browser"
+        "web-browser",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -86160,10 +86978,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424102,
-      "released_on": "2026-12-31",
+      "released_on": "2026-07-31",
       "platforms": [
         "android",
-        "web-browser"
+        "web-browser",
+        "ios"
       ],
       "hypes": 0
     },
@@ -86367,9 +87186,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 430064,
-      "released_on": "2026-12-31",
+      "released_on": "2026-11-04",
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -86384,9 +87204,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 430065,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-30",
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -86401,9 +87222,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 430067,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-31",
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -86536,9 +87358,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2019,
       "igdb_id": 374180,
-      "released_on": "2026-12-31",
+      "released_on": "2019-06-28",
       "platforms": [
         "linux",
         "mac",
@@ -86922,7 +87744,8 @@
       "igdb_id": 431454,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "android"
       ],
       "hypes": 2
     },
@@ -86973,9 +87796,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431907,
-      "released_on": "2026-12-31",
+      "released_on": "2026-10-28",
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "hypes": 0
     },
@@ -87161,11 +87985,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2012,
       "igdb_id": 239243,
-      "released_on": "2026-12-31",
+      "released_on": "2012-05-03",
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -87247,11 +88072,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 307779,
-      "released_on": "2026-12-31",
+      "released_on": "2024-06-28",
       "platforms": [
-        "switch"
+        "switch",
+        "ps4",
+        "pc",
+        "ios"
       ],
       "hypes": 0
     },
@@ -87857,7 +88685,8 @@
       "igdb_id": 432850,
       "released_on": "2026-11-26",
       "platforms": [
-        "android"
+        "android",
+        "pc"
       ],
       "hypes": 0
     },
@@ -88033,7 +88862,8 @@
       "released_on": "2026-12-01",
       "platforms": [
         "android",
-        "web-browser"
+        "web-browser",
+        "ios"
       ],
       "hypes": 0
     },
@@ -88137,7 +88967,8 @@
       "igdb_id": 432844,
       "released_on": "2026-12-03",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -88206,7 +89037,8 @@
       "igdb_id": 432998,
       "released_on": "2026-12-03",
       "platforms": [
-        "meta-quest"
+        "meta-quest",
+        "oculus-quest"
       ],
       "hypes": 0
     },
@@ -88221,11 +89053,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 428291,
-      "released_on": "2026-12-04",
+      "released_on": "2026-10-09",
       "platforms": [
         "pc",
         "xbox-one",
-        "xbox-series"
+        "xbox-series",
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -88259,7 +89093,9 @@
       "igdb_id": 432935,
       "released_on": "2026-12-04",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -88272,12 +89108,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2021,
       "igdb_id": 148982,
-      "released_on": "2026-12-04",
+      "released_on": "2021-05-06",
       "platforms": [
         "xbox-series",
-        "xbox-one"
+        "xbox-one",
+        "pc"
       ],
       "hypes": 0
     },
@@ -88328,15 +89165,18 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 378243,
-      "released_on": "2026-12-04",
+      "released_on": "2025-11-19",
       "platforms": [
         "xbox-one",
         "xbox-series",
         "ps4",
         "ps5",
-        "switch"
+        "switch",
+        "linux",
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -88385,7 +89225,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 433001,
-      "released_on": "2026-12-04",
+      "released_on": "2026-12-05",
       "platforms": [
         "pc"
       ],
@@ -88471,7 +89311,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432972,
-      "released_on": "2026-12-10",
+      "released_on": "2026-12-06",
       "platforms": [
         "pc"
       ],
@@ -88503,11 +89343,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2020,
       "igdb_id": 126512,
-      "released_on": "2026-12-17",
+      "released_on": "2020-12-17",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc"
       ],
       "hypes": 0
     },
@@ -88680,7 +89521,8 @@
       "igdb_id": 412367,
       "released_on": "2027-01-01",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -88699,7 +89541,8 @@
       "platforms": [
         "switch",
         "ps4",
-        "ps5"
+        "ps5",
+        "pc"
       ],
       "hypes": 0
     },
@@ -88751,7 +89594,8 @@
       "igdb_id": 366205,
       "released_on": "2027-01-01",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -88996,9 +89840,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2027,
+      "release_year": 2025,
       "igdb_id": 401711,
-      "released_on": "2027-01-01",
+      "released_on": "2025-01-31",
       "platforms": [
         "pc"
       ],
@@ -89081,11 +89925,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2027,
+      "release_year": 2025,
       "igdb_id": 152243,
-      "released_on": "2027-01-01",
+      "released_on": "2025-09-23",
       "platforms": [
-        "switch-2"
+        "switch-2",
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 3
     },
@@ -89138,7 +89985,9 @@
       "released_on": "2027-01-01",
       "platforms": [
         "steamvr",
-        "pc"
+        "pc",
+        "oculus-vr",
+        "meta-quest"
       ],
       "hypes": 2
     },
@@ -89453,7 +90302,9 @@
       "released_on": "2027-01-01",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -89932,9 +90783,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 141108,
-      "released_on": "2026-12-03",
+      "released_on": "2026-11-12",
       "platforms": [
-        "pc"
+        "pc",
+        "sega-mega-drive-genesis"
       ],
       "hypes": 0
     },
@@ -90056,7 +90908,10 @@
       "released_on": "2026-12-03",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "xbox",
+        "ps4",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -90069,11 +90924,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2021,
       "igdb_id": 173380,
-      "released_on": "2026-12-03",
+      "released_on": "2021-09-08",
       "platforms": [
-        "mac"
+        "mac",
+        "android",
+        "pc",
+        "ios"
       ],
       "hypes": 1
     },
@@ -90226,9 +91084,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 433195,
-      "released_on": "2026-12-04",
+      "released_on": "2026-07-29",
       "platforms": [
-        "ps4"
+        "ps4",
+        "pc",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -90398,7 +91258,8 @@
       "igdb_id": 25031,
       "released_on": "2026-12-31",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0
     },
@@ -90830,7 +91691,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 428457,
-      "released_on": "2026-12-01",
+      "released_on": "2026-12-06",
       "platforms": [
         "pc"
       ],
@@ -90896,11 +91757,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 303550,
-      "released_on": "2026-12-03",
+      "released_on": "2025-11-09",
       "platforms": [
-        "switch"
+        "switch",
+        "pc"
       ],
       "hypes": 1
     },
@@ -91008,7 +91870,12 @@
       "platforms": [
         "linux",
         "mac",
-        "pc"
+        "pc",
+        "ps4",
+        "android",
+        "ios",
+        "xbox-one",
+        "switch"
       ],
       "hypes": 6
     },
@@ -91043,7 +91910,8 @@
       "released_on": "2026-12-04",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "linux"
       ],
       "hypes": 0
     },
@@ -91128,11 +91996,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 382660,
-      "released_on": "2026-12-05",
+      "released_on": "2025-12-26",
       "platforms": [
-        "android"
+        "android",
+        "pc"
       ],
       "hypes": 0
     },
@@ -91529,7 +92398,9 @@
       "igdb_id": 399476,
       "released_on": "2026-12-15",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 7
     },
@@ -91542,11 +92413,13 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 283926,
-      "released_on": "2026-12-17",
+      "released_on": "2025-07-23",
       "platforms": [
-        "xbox-series"
+        "xbox-series",
+        "pc",
+        "ps5"
       ],
       "hypes": 1
     },
@@ -91599,7 +92472,7 @@
       "platforms": [
         "meta-quest"
       ],
-      "hypes": 1
+      "hypes": 2
     },
     "daisy-la-fleur": {
       "slug": "daisy-la-fleur",
@@ -91630,6 +92503,249 @@
       "release_year": 2027,
       "igdb_id": 433330,
       "released_on": "2027-01-01",
+      "platforms": [
+        "pc"
+      ],
+      "hypes": 0
+    },
+    "tehkan-world-cup": {
+      "slug": "tehkan-world-cup",
+      "title": "Tehkan World Cup",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1986,
+      "igdb_id": 39502,
+      "released_on": "1986-01-25",
+      "platforms": [
+        "xbox-series",
+        "pc",
+        "ps5",
+        "switch-2",
+        "arcade"
+      ],
+      "hypes": 0
+    },
+    "manic-miner": {
+      "slug": "manic-miner",
+      "title": "Manic Miner",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 415381,
+      "released_on": "2026-11-05",
+      "platforms": [
+        "mac",
+        "pc",
+        "xbox-series",
+        "ps4",
+        "ps5",
+        "switch"
+      ],
+      "hypes": 0
+    },
+    "hist-maker-remake": {
+      "slug": "hist-maker-remake",
+      "title": "Hist Maker: ReMake",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 423828,
+      "released_on": "2026-12-04",
+      "platforms": [
+        "pc"
+      ],
+      "hypes": 0
+    },
+    "sakura-no-uta-re-graphic-10th-anniversary-edition": {
+      "slug": "sakura-no-uta-re-graphic-10th-anniversary-edition",
+      "title": "Sakura no Uta Re:Graphic - 10th Anniversary Edition",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2025,
+      "igdb_id": 355959,
+      "released_on": "2025-12-26",
+      "platforms": [
+        "pc"
+      ],
+      "hypes": 0
+    },
+    "cookie-run": {
+      "slug": "cookie-run",
+      "title": "Cookie Run",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2013,
+      "igdb_id": 74416,
+      "released_on": "2013-04-02",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "hypes": 0
+    },
+    "tasogare-no-shape-shifter": {
+      "slug": "tasogare-no-shape-shifter",
+      "title": "Tasogare no Shape Shifter",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 382038,
+      "released_on": "2026-03-27",
+      "platforms": [
+        "pc"
+      ],
+      "hypes": 0
+    },
+    "dramatical-murder-re-code": {
+      "slug": "dramatical-murder-re-code",
+      "title": "Dramatical Murder Re:code",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2014,
+      "igdb_id": 22494,
+      "released_on": "2014-10-30",
+      "platforms": [
+        "pc",
+        "vita",
+        "switch"
+      ],
+      "hypes": 0
+    },
+    "slam-city-with-scottie-pippen": {
+      "slug": "slam-city-with-scottie-pippen",
+      "title": "Slam City with Scottie Pippen",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1994,
+      "igdb_id": 298559,
+      "released_on": "1994-12-31",
+      "platforms": [
+        "ps4",
+        "switch",
+        "xbox-series",
+        "ps5"
+      ],
+      "hypes": 0
+    },
+    "gothic": {
+      "slug": "gothic",
+      "title": "Gothic",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2001,
+      "igdb_id": 2261,
+      "released_on": "2001-10-30",
+      "platforms": [
+        "ios",
+        "pc",
+        "xbox-series",
+        "ps4",
+        "ps5",
+        "xbox-one",
+        "switch"
+      ],
+      "hypes": 0
+    },
+    "deja-vu-a-nightmare-comes-true": {
+      "slug": "deja-vu-a-nightmare-comes-true",
+      "title": "Déjà Vu: A Nightmare Comes True!!",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1985,
+      "igdb_id": 12043,
+      "released_on": "1985-09-01",
+      "platforms": [
+        "playdate",
+        "apple-iigs",
+        "pc-9800-series",
+        "pc-8800-series",
+        "commodore-c64-128-max",
+        "atari-st-ste",
+        "pc",
+        "mac",
+        "dos",
+        "amiga",
+        "family-computer",
+        "nes"
+      ],
+      "hypes": 0
+    },
+    "warhammer-40-000-boltgun": {
+      "slug": "warhammer-40-000-boltgun",
+      "title": "Warhammer 40,000: Boltgun",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2023,
+      "igdb_id": 203258,
+      "released_on": "2023-05-23",
+      "platforms": [
+        "ios",
+        "android",
+        "xbox-series",
+        "ps4",
+        "pc",
+        "ps5",
+        "xbox-one",
+        "switch"
+      ],
+      "hypes": 0
+    },
+    "dimension-totsu-lovers": {
+      "slug": "dimension-totsu-lovers",
+      "title": "Dimension Totsu Lovers!!",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 382042,
+      "released_on": "2026-04-24",
       "platforms": [
         "pc"
       ],
