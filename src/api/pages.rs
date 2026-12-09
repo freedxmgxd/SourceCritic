@@ -1537,160 +1537,6 @@ html.sc-consent-set .cookie-banner,
   .cover { width: 44px; height: 62px; }
 }
 
-.brand-board { display: grid; gap: 28px; }
-.brand-board section {
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface-muted);
-}
-.brand-board h2 {
-  margin: 0 0 14px;
-  font-family: var(--font-serif);
-  font-size: var(--fs-h2);
-}
-.brand-board .lockup-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px 36px;
-  align-items: center;
-}
-.brand-board .lockup-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
-}
-.brand-board .lockup-card.on-dark {
-  padding: 16px 18px;
-  border-radius: 12px;
-  background: var(--band);
-}
-.brand-board .lockup-card figcaption {
-  color: var(--muted);
-  font-size: var(--fs-small);
-}
-.brand-board .lockup-card.on-dark figcaption { color: var(--on-band-muted); }
-.brand-board img.logo {
-  display: block;
-  height: auto;
-}
-.brand-board .marks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 28px;
-  align-items: flex-end;
-}
-.brand-board .mark-size {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-.brand-board .swatches {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
-}
-.brand-board .swatch {
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--panel);
-}
-.brand-board .swatch .chip {
-  height: 64px;
-}
-.brand-board .swatch p {
-  margin: 0;
-  padding: 8px 10px 10px;
-  font-size: 0.82rem;
-  color: var(--text-body);
-}
-.brand-board .swatch code {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-.brand-board .type-samples {
-  display: grid;
-  gap: 12px;
-}
-.brand-board .type-samples .serif {
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.brand-board .type-samples .sans {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-}
-.brand-board .type-samples .score-demo {
-  font-family: var(--font-score);
-  font-size: 2.4rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.brand-board .badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 28px;
-  align-items: center;
-}
-.brand-board .badge-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
-}
-.brand-board .mock-header {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  background: var(--band);
-  color: var(--on-band);
-}
-.brand-board .mock-header nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.brand-board .mock-header a {
-  color: var(--on-band-muted);
-  text-decoration: none;
-  font-size: 0.92rem;
-}
-.brand-board .mock-header a[aria-current] {
-  color: var(--on-band);
-  box-shadow: inset 0 -2px 0 var(--on-band-accent);
-}
-.brand-board .mock-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-}
-.brand-board .mock-row strong { display: block; font-size: var(--fs-h3); }
-.brand-board .mock-row small { color: var(--muted); }
-.brand-board .poster {
-  width: min(100%, 960px);
-  border-radius: 14px;
-  border: 1px solid var(--line);
-}
-
 .crypto-list { display: grid; gap: 12px; margin: 16px 0 0; }
 .crypto-row {
   display: grid;
@@ -2863,11 +2709,6 @@ pub(super) async fn about(State(state): State<AppState>) -> impl IntoResponse {
     ok(Section::About, "About", &about_page())
 }
 
-pub(super) async fn brand(State(state): State<AppState>) -> impl IntoResponse {
-    publish_nav_from_state(&state);
-    ok(Section::Other, "Brand", &brand_page())
-}
-
 pub(super) async fn outlets(
     State(state): State<AppState>,
     Query(query): Query<SortQuery>,
@@ -3693,7 +3534,6 @@ fn site_footer() -> String {
          <a href=\"/privacy/\">Privacy</a>\
          <a href=\"/terms/\">Terms</a>\
          <a href=\"/about/\">About</a>\
-         <a href=\"/brand/\">Brand</a>\
          <a href=\"#cookie-banner\" id=\"cookie-settings\">Cookie settings</a>\
        </nav>\
        <p>Game metadata and cover art come from IGDB, powered by Twitch. Reviews remain the property of each publication: SourceCritic shows the score, a short excerpt, and a link.</p>\
@@ -5022,101 +4862,6 @@ fn step(n: u8, title: &str, prose: &str, math: &str, code: &str) -> String {
     )
 }
 
-fn brand_page() -> String {
-    String::from(
-        "<h1 class=\"page\">Brand</h1>\
-         <p class=\"lead\">Independent editorial critic scores — calibrated, not cheerled. \
-         The identity borrows from serious magazines: wine chrome, warm paper, a gauge mark for adjustment.</p>\
-         <div class=\"brand-board\">\
-           <section>\
-             <h2>Identity board</h2>\
-             <p class=\"muted\">Full sheet with lockups, palette, type, badges, and chrome mock.</p>\
-             <img class=\"poster\" src=\"/brand-kit/brand-board.jpg\" width=\"1600\" height=\"900\" alt=\"SourceCritic brand identity board\">\
-           </section>\
-           <section>\
-             <h2>Logo</h2>\
-             <div class=\"lockup-row\">\
-               <figure class=\"lockup-card\">\
-                 <img class=\"logo\" src=\"/brand-kit/lockup-on-light.svg\" width=\"236\" height=\"36\" alt=\"Horizontal lockup on light\">\
-                 <figcaption>Horizontal · light</figcaption>\
-               </figure>\
-               <figure class=\"lockup-card\">\
-                 <img class=\"logo\" src=\"/brand-kit/lockup-stacked.svg\" width=\"160\" height=\"88\" alt=\"Stacked lockup\" style=\"height:88px\">\
-                 <figcaption>Stacked</figcaption>\
-               </figure>\
-               <figure class=\"lockup-card on-dark\">\
-                 <img class=\"logo\" src=\"/brand-kit/lockup-on-dark.svg\" width=\"236\" height=\"36\" alt=\"Horizontal lockup on dark\">\
-                 <figcaption>Horizontal · dark</figcaption>\
-               </figure>\
-             </div>\
-           </section>\
-           <section>\
-             <h2>Symbol</h2>\
-             <p class=\"muted\">Open score ring with a 12 o’clock reference tick and a needle nudged to the calibrated value.</p>\
-             <div class=\"marks\">\
-               <div class=\"mark-size\"><img src=\"/brand-kit/mark.svg\" width=\"64\" height=\"64\" alt=\"\"><span>64</span></div>\
-               <div class=\"mark-size\"><img src=\"/brand-kit/mark.svg\" width=\"32\" height=\"32\" alt=\"\"><span>32</span></div>\
-               <div class=\"mark-size\"><img src=\"/brand-kit/mark.svg\" width=\"16\" height=\"16\" alt=\"\"><span>16</span></div>\
-               <div class=\"mark-size\" style=\"padding:12px;border-radius:12px;background:var(--band)\">\
-                 <img src=\"/brand-kit/mark-on-dark.svg\" width=\"48\" height=\"48\" alt=\"\">\
-                 <span style=\"color:var(--on-band-muted)\">on dark</span>\
-               </div>\
-             </div>\
-           </section>\
-           <section>\
-             <h2>Palette</h2>\
-             <div class=\"swatches\">\
-               <div class=\"swatch\"><div class=\"chip\" style=\"background:#782D4D\"></div><p>Burgundy<code>#782D4D</code></p></div>\
-               <div class=\"swatch\"><div class=\"chip\" style=\"background:#351F2B\"></div><p>Deep wine<code>#351F2B</code></p></div>\
-               <div class=\"swatch\"><div class=\"chip\" style=\"background:#F8F5F2;border-bottom:1px solid var(--line)\"></div><p>Warm white<code>#F8F5F2</code></p></div>\
-               <div class=\"swatch\"><div class=\"chip\" style=\"background:#D9CDD2\"></div><p>Muted rose<code>#D9CDD2</code></p></div>\
-               <div class=\"swatch\"><div class=\"chip\" style=\"background:#29252A\"></div><p>Charcoal<code>#29252A</code></p></div>\
-               <div class=\"swatch\"><div class=\"chip\" style=\"background:#FFFFFF;border-bottom:1px solid var(--line)\"></div><p>Panel<code>#FFFFFF</code></p></div>\
-             </div>\
-           </section>\
-           <section>\
-             <h2>Typography</h2>\
-             <div class=\"type-samples\">\
-               <div class=\"serif\">SourceCritic — editorial serif</div>\
-               <div class=\"sans\">UI, tables, and body copy in IBM Plex Sans.</div>\
-               <div class=\"score-demo\">94</div>\
-               <p class=\"muted\">Scores use bold tabular Mono numerals — the most recognizable mark in the product UI.</p>\
-             </div>\
-           </section>\
-           <section>\
-             <h2>Score badges</h2>\
-             <div class=\"badge-row\">\
-               <div class=\"badge-demo\">\
-                 <span class=\"score score-compact\"><span class=\"whole\">94</span></span>\
-                 <span class=\"muted\">Established — solid fill</span>\
-               </div>\
-               <div class=\"badge-demo\">\
-                 <span class=\"score score-compact\" style=\"background:transparent;color:var(--accent);font-weight:500;border-color:color-mix(in srgb, var(--accent) 50%, var(--line))\"><span class=\"whole\">88</span></span>\
-                 <span class=\"provisional\">provisional score</span>\
-                 <span class=\"muted\">Provisional — outline + label</span>\
-               </div>\
-             </div>\
-           </section>\
-           <section>\
-             <h2>Chrome mock</h2>\
-             <div class=\"mock-header\">\
-               <img src=\"/brand-kit/lockup-on-dark.svg\" width=\"200\" height=\"30\" alt=\"SourceCritic\">\
-               <nav aria-label=\"Mock site\">\
-                 <a href=\"/\" aria-current=\"page\">Games</a>\
-                 <a href=\"/releases/\">Releases</a>\
-                 <a href=\"/outlets/\">Outlets</a>\
-                 <a href=\"/about/\">About</a>\
-               </nav>\
-             </div>\
-             <div class=\"mock-row\" style=\"margin-top:14px\">\
-               <span><strong>Baldur’s Gate 3</strong><small>simple mean 96.4 · 85 reviews · 2023</small></span>\
-               <span class=\"score score-compact\"><span class=\"whole\">95</span><span class=\"frac\">.77</span></span>\
-             </div>\
-           </section>\
-         </div>"
-    )
-}
-
 fn about_page() -> String {
     let contact_faq = match CONTACT_EMAIL {
         Some(_) => {
@@ -5937,21 +5682,6 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
             Some("/about/"),
             &Seo {
                 description: "Where SourceCritic scores come from, how reviews are collected, and how to get in touch.".into(),
-                ..Seo::default()
-            },
-        )
-        .0,
-    ));
-    pages.push((
-        "brand/index.html".into(),
-        document(
-            Section::Other,
-            "SourceCritic brand identity",
-            &brand_page(),
-            Some("/brand/"),
-            &Seo {
-                description: "SourceCritic logo, palette, typography, and score badge system.".into(),
-                image: Some(format!("{SITE_URL}/brand-kit/brand-board.jpg")),
                 ..Seo::default()
             },
         )

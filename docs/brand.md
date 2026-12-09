@@ -1,6 +1,6 @@
 # SourceCritic brand
 
-Independent editorial critic scores — calibrated, not cheerled. Wine chrome, warm paper, gauge mark for adjustment. Live board: [/brand/](https://sourcecritic.com/brand/).
+Independent editorial critic scores — calibrated, not cheerled. Wine chrome, warm paper, gauge mark for adjustment.
 
 ## Mark
 
