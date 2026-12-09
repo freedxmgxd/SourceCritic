@@ -19,6 +19,7 @@
     {"key": "wii-u", "label": "Wii U", "aliases": ["wii u", "wiiu"]},
     {"key": "wii", "label": "Wii", "aliases": ["wii"]},
     {"key": "n64", "label": "Nintendo 64", "aliases": ["nintendo 64", "n64"]},
+    {"key": "64dd", "label": "64DD", "aliases": ["64dd", "nintendo 64dd", "n64 dd", "n64dd"]},
     {"key": "snes", "label": "SNES", "aliases": ["super nintendo entertainment system", "super nintendo", "super nes", "snes"]},
     {"key": "nes", "label": "NES", "aliases": ["nintendo entertainment system", "nes"]},
     {"key": "gba", "label": "Game Boy Advance", "aliases": ["game boy advance", "gba"]},

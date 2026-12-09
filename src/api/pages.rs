@@ -30,7 +30,7 @@ const CSS: &str = r#"
   --on-band-muted: color-mix(in srgb, var(--on-band) 80%, transparent);
   --on-band-accent: #D9CDD2;
   --danger: #c2410c;
-  --cmp-high: #7a3d96;
+  --cmp-high: #782D4D;
   --cmp-low: #c24747;
   --code-bg: #351F2B;
   --code-ink: #F8F5F2;
@@ -355,14 +355,55 @@ header .site-nav a[aria-current="page"] {
 }
 
 .row:first-of-type { border-top: 1px solid var(--line); }
-.row:hover { background: linear-gradient(90deg, transparent, var(--surface-hover) 40%, transparent); }
+.row:hover {
+  background: color-mix(in srgb, var(--rose) 42%, var(--panel));
+}
+.row:hover > .score:not(.score-meta-num) {
+  border-color: color-mix(in srgb, var(--brass) 55%, var(--ink));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brass) 70%, var(--ink));
+}
 .row .meta { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
 .row .title-block { flex: 1 1 auto; min-width: 0; }
 .row .meta > span { min-width: 0; }
 .row > span:first-child { min-width: 0; flex: 1 1 auto; }
+.row-rank {
+  position: relative;
+  flex: none;
+  min-width: 1.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-stretch: condensed;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--brass);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.row-top {
+  background: color-mix(in srgb, var(--rose) 55%, var(--panel));
+}
+.row-top:hover {
+  background: color-mix(in srgb, var(--rose) 72%, var(--panel));
+}
+.row-top .row-rank::after {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 9px;
+  margin: 5px 0 0 auto;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9' fill='none'%3E%3Cg stroke='%23B08D57' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M8 8 L8 1.5'/%3E%3Cpath d='M8 8 L4 2.5'/%3E%3Cpath d='M8 8 L12 2.5'/%3E%3Cpath d='M8 8 L2 5'/%3E%3Cpath d='M8 8 L14 5'/%3E%3Cpath d='M8 8 L5.5 1.8'/%3E%3Cpath d='M8 8 L10.5 1.8'/%3E%3Cpath d='M1.5 8 A6.5 6.5 0 0 1 14.5 8'/%3E%3C/g%3E%3C/svg%3E");
+}
+.row-top .cover {
+  width: 84px;
+  height: 117px;
+}
 .row strong {
   display: block;
-  font-size: var(--fs-h3);
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -541,10 +582,11 @@ header .site-nav a[aria-current="page"] {
   width: 56px;
   height: 78px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 2px;
   background: var(--accent-mid);
   flex: none;
-  box-shadow: 0 4px 12px rgba(26, 18, 24, 0.12);
+  box-shadow: none;
+  border: 1px solid var(--line);
 }
 
 .cover-lg {
@@ -868,7 +910,7 @@ a.row:has(.provisional) > .score:not(.score-meta-num)::after,
 
 /* Decision: discovery lists show the score and the simple mean together, both
    as headline figures, so the gap is visible without opening the game.
-   Red means the score is above the mean; purple means it is below. */
+   Red means the score is above the mean; burgundy marks the mean itself. */
 .score-pair {
   display: flex;
   gap: 16px;
@@ -1071,8 +1113,8 @@ a.row:has(.provisional) > .score:not(.score-meta-num)::after,
   letter-spacing: 0;
   color: var(--ink);
   width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--rose);
+  border-radius: 3px;
   background: white;
   padding: 10px 12px;
 }
@@ -1089,11 +1131,9 @@ a.row:has(.provisional) > .score:not(.score-meta-num)::after,
 .browse-controls {
   margin: 4px 0 14px;
   padding: 14px;
-  border: 1px solid var(--brass);
+  border: 1px solid var(--rose);
   border-radius: 3px;
-  background: var(--surface-muted);
-  outline: 1px solid var(--brass-soft);
-  outline-offset: 2px;
+  background: var(--bg);
 }
 
 .filters {
@@ -1126,8 +1166,8 @@ a.row:has(.provisional) > .score:not(.score-meta-num)::after,
   text-transform: none;
   letter-spacing: 0;
   color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--rose);
+  border-radius: 3px;
   background: white;
   padding: 8px 10px;
 }
@@ -1184,10 +1224,10 @@ nav.sort button[data-sort] {
   display: inline-flex;
   align-items: center;
   padding: 5px 11px;
-  border-radius: 999px;
+  border-radius: 3px;
   color: var(--muted);
   text-decoration: none;
-  border: 1px solid var(--line);
+  border: 1px solid var(--rose);
   background: white;
   font: inherit;
   cursor: pointer;
@@ -1202,10 +1242,17 @@ nav.sort button[data-sort]:hover {
 
 .sort a[aria-current="true"],
 nav.sort button[data-sort][aria-current="true"] {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 22%, white);
+  color: var(--on-band);
+  background: var(--accent);
+  border-color: var(--brass);
   font-weight: 600;
+}
+
+.sort a[aria-current="true"]:hover,
+nav.sort button[data-sort][aria-current="true"]:hover {
+  color: var(--on-band);
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  border-color: var(--brass);
 }
 
 .sort a:focus-visible,
@@ -1328,8 +1375,20 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   font-weight: 600;
 }
 
-.row small .cmp-high { color: var(--cmp-high); }
+.row small .cmp-high { color: var(--accent); }
 .row small .cmp-low { color: var(--cmp-low); }
+
+/* Simple mean in the list subtitle: burgundy, regular weight — not a cmp tone. */
+.row small .score-meta-num {
+  color: var(--accent);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.row small .cmp-high .score-meta-num,
+.row small .cmp-low .score-meta-num {
+  color: inherit;
+  font-weight: inherit;
+}
 
 .about-block {
   margin: 22px 0 0;
@@ -1678,10 +1737,12 @@ html.sc-consent-set .cookie-banner,
   .row { gap: 10px; }
   .row-secondary { display: none !important; }
   .row strong { white-space: normal; overflow-wrap: anywhere; }
+  .row-rank { min-width: 1.4rem; font-size: 1.05rem; }
   .score:not(.score-meta-num) { font-size: 1.35rem; margin-left: 6px; }
   .score-pair { gap: 10px; }
   .score-pair-item .score-compact { font-size: 1.35rem; }
   .cover { width: 44px; height: 62px; }
+  .row-top .cover { width: 66px; height: 93px; }
 }
 
 .crypto-list { display: grid; gap: 12px; margin: 16px 0 0; }
@@ -1797,7 +1858,8 @@ const SITE_JS: &str = r#"
         if (!scoreEl || !meanEl || !meta) return;
         // Decision: sort by score highlights the SourceCritic score and puts the
         // simple mean in the subtitle. Sort by simple mean does the opposite.
-        // Red still means score > mean, purple means score < mean.
+        // The simple mean stays burgundy at regular weight; score-vs-mean tones
+        // still apply when the score itself is the subtitle figure.
         var showMean = key === "mean";
         scoreEl.hidden = showMean;
         meanEl.hidden = !showMean;
@@ -1805,8 +1867,9 @@ const SITE_JS: &str = r#"
         var mean = num(row, "data-mean");
         meta.innerHTML = showMean
           ? ("score " + colorFigure(score, mean, score, "score-compact score-meta-num"))
-          : ("simple mean " + colorFigure(score, mean, mean, "score-compact score-meta-num"));
+          : ("simple mean " + figure(mean, "score-compact score-meta-num"));
       });
+      refreshRanks(list);
     }
     if (list.id === "game-reviews" || list.id === "outlet-reviews") {
       var showZ = key === "z";
@@ -1845,6 +1908,22 @@ const SITE_JS: &str = r#"
     if (!isFinite(score) || !isFinite(mean) || score === mean) return html;
     var cls = score > mean ? "cmp-low" : "cmp-high";
     return '<span class="' + cls + '">' + html + "</span>";
+  }
+  function refreshRanks(list) {
+    if (!list || list.id !== "game-list") return;
+    var start = Number(list.getAttribute("data-rank-start") || "1");
+    if (!(start >= 1)) start = 1;
+    var rank = start;
+    Array.prototype.forEach.call(list.children, function (row) {
+      if (!row.classList || !row.classList.contains("row")) return;
+      var el = row.querySelector(".row-rank");
+      if (el) {
+        el.textContent = String(rank);
+        el.setAttribute("data-rank", String(rank));
+      }
+      row.classList.toggle("row-top", rank <= 3);
+      rank += 1;
+    });
   }
   function fold(value) {
     return (value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -1966,11 +2045,14 @@ const SITE_JS: &str = r#"
       var headline = figure(showMean ? mean : score, "score score-compact") + provisional;
       var subtitle = showMean
         ? ("score " + colorFigure(score, mean, score, "score-compact score-meta-num"))
-        : ("simple mean " + colorFigure(score, mean, mean, "score-compact score-meta-num"));
+        : ("simple mean " + figure(mean, "score-compact score-meta-num"));
       var title = String(game.title || "").replace(/[&<>"]/g, function (ch) {
         return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch];
       });
-      html += '<a class="row" href="/game/' + game.slug + '/" data-score="' + score + '" data-mean="' + mean + '"><span class="meta">' +
+      var rank = (page - 1) * pageSize + index + 1;
+      var topClass = rank <= 3 ? " row-top" : "";
+      html += '<a class="row' + topClass + '" href="/game/' + game.slug + '/" data-score="' + score + '" data-mean="' + mean + '"><span class="meta">' +
+        '<span class="row-rank" data-rank="' + rank + '" aria-hidden="true">' + rank + '</span>' +
         (game.cover ? '<img class="cover" src="' + game.cover + '" alt="Cover of ' + title + '" width="112" height="157" loading="lazy">' : "") +
         '<span class="title-block"><strong>' + title + '</strong><small><span class="row-secondary" data-score-meta>' +
         subtitle + '</span><span class="row-dot row-secondary"> · </span><span class="row-count">' +
@@ -1985,6 +2067,7 @@ const SITE_JS: &str = r#"
     list.innerHTML = html;
     list.setAttribute("data-client", "1");
     list.setAttribute("data-total", String(matched.length));
+    list.setAttribute("data-rank-start", String(matched.length ? (page - 1) * pageSize + 1 : 1));
     if (meta) {
       var start = matched.length ? (page - 1) * pageSize + 1 : 0;
       var end = Math.min(page * pageSize, matched.length);
@@ -3897,12 +3980,19 @@ fn game_list(
         html.push_str("<p class=\"empty\">No games yet.</p>");
         return html;
     }
+    let rank_start = if filtered_total == 0 {
+        1
+    } else {
+        (page - 1) * PAGE_SIZE + 1
+    };
     let open = format!(
         "<p class=\"empty\" id=\"game-empty\" hidden>No games match these filters.</p>\
-         <div id=\"game-list\" data-total=\"{filtered_total}\">"
+         <div id=\"game-list\" data-total=\"{filtered_total}\" data-rank-start=\"{rank_start}\">"
     );
     html.push_str(&open);
     for (index, game) in games.iter().enumerate() {
+        let rank = rank_start + index;
+        let top_class = if rank <= 3 { " row-top" } else { "" };
         let count = if game.review_count == 1 {
             "1 review".to_string()
         } else {
@@ -3917,7 +4007,7 @@ fn game_list(
         let mean_sort = mean_value.unwrap_or(f64::NEG_INFINITY);
         // Decision: sort by score highlights the SourceCritic score and puts the
         // simple mean in the subtitle. Sort by simple mean does the opposite.
-        // Red still means score > mean; purple means score < mean.
+        // The simple mean stays burgundy at regular weight.
         let platform_keys: Vec<String> = game
             .platforms
             .iter()
@@ -3951,8 +4041,11 @@ fn game_list(
             (true, Some(score), Some(mean)) => {
                 format!("score {}", colored_figure(score, score, mean))
             }
-            (false, Some(score), Some(mean)) => {
-                format!("simple mean {}", colored_figure(mean, score, mean))
+            (false, Some(_score), Some(mean)) => {
+                format!(
+                    "simple mean {}",
+                    score_figure(mean, "score-compact score-meta-num", "")
+                )
             }
             (true, Some(score), None) => format!("score {}", score_figure(score, "score-compact score-meta-num", "")),
             (false, None, Some(mean)) => {
@@ -3997,14 +4090,15 @@ fn game_list(
             }
         };
         html.push_str(&format!(
-            "<a class=\"row\" href=\"/game/{slug}/\" \
+            "<a class=\"row{top_class}\" href=\"/game/{slug}/\" \
                 data-score=\"{score_n}\" data-mean=\"{mean_n}\" data-reviews=\"{reviews}\" \
                 data-title=\"{title_attr}\" data-year=\"{year}\" data-platforms=\"{plats}\" \
                 data-score-label=\"{score_label}\" data-mean-label=\"{mean_label}\">\
-               <span class=\"meta\">{cover}<span class=\"title-block\"><strong>{title}</strong>\
+               <span class=\"meta\"><span class=\"row-rank\" data-rank=\"{rank}\" aria-hidden=\"true\">{rank}</span>{cover}<span class=\"title-block\"><strong>{title}</strong>\
                  <small><span class=\"row-secondary\" data-score-meta>{meta_html}</span><span class=\"row-dot row-secondary\"> · </span><span class=\"row-count\">{count}</span>{secondary}</small></span></span>\
                {score_html}{mean_html}{provisional}\
              </a>",
+            top_class = top_class,
             slug = esc(&public_slug(&game.slug, &game.title)),
             secondary = secondary,
             title = esc(&game.title),
@@ -4022,6 +4116,7 @@ fn game_list(
             score_label = esc(&score_label),
             mean_label = esc(&mean_label),
             cover = cover,
+            rank = rank,
         ));
         if (index + 1) % 25 == 0 {
             html.push_str(&ad_unit("ad-inlist rect", "280px"));

@@ -74,7 +74,23 @@ def platform_key(raw: str) -> str:
 
 
 def platform_label(key: str) -> str:
-    return _table()[1].get(key) or key
+    known = _table()[1].get(key)
+    if known:
+        return known
+    parts = []
+    for part in (key or "").split("-"):
+        if not part:
+            continue
+        if part.lower() == "playstation":
+            parts.append("PlayStation")
+            continue
+        has_digit = any(ch.isdigit() for ch in part)
+        has_letter = any(ch.isalpha() for ch in part)
+        if has_digit and has_letter:
+            parts.append(part.upper())
+        else:
+            parts.append(part[:1].upper() + part[1:])
+    return " ".join(parts) or (key or "")
 
 
 def canon_platforms(names: list[str]) -> list[str]:

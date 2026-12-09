@@ -106,6 +106,12 @@ pub fn platform_label(key: &str) -> String {
             if part.eq_ignore_ascii_case("playstation") {
                 return "PlayStation".to_string();
             }
+            // Digit+letter tokens (64dd, 3ds) read as acronyms in the UI.
+            let has_digit = part.chars().any(|ch| ch.is_ascii_digit());
+            let has_letter = part.chars().any(|ch| ch.is_ascii_alphabetic());
+            if has_digit && has_letter {
+                return part.to_ascii_uppercase();
+            }
             let mut chars = part.chars();
             match chars.next() {
                 Some(first) => format!("{}{}", first.to_uppercase(), chars.as_str()),
@@ -243,6 +249,8 @@ mod tests {
         assert_eq!(platform_label("n64"), "Nintendo 64");
         assert_eq!(platform_label("pc"), "PC");
         assert_eq!(platform_label("xbox-series"), "Xbox Series X/S");
+        assert_eq!(platform_label("64dd"), "64DD");
+        assert_eq!(platform_key("Nintendo 64DD"), "64dd");
     }
 
     #[test]
