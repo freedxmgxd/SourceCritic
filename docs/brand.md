@@ -1,42 +1,46 @@
 # SourceCritic brand
 
-Independent editorial critic scores — calibrated, not cheerled. Wine chrome, warm paper, gauge mark for adjustment.
+Independent editorial critic scores — calibrated, not cheerled. Restrained art deco: stepped shield, brass gauge at center, warm paper, deep wine chrome.
 
 ## Mark
 
-Open **score ring** with a 12 o’clock reference tick and a needle nudged to the **adjusted** value.
+Stepped burgundy shield with warm-white **SC**, topped by a small semicircular brass gauge whose needle points to center (balanced / calibrated score). Thin brass outline and fine chevron lines.
 
 | Asset | Use |
 | --- | --- |
-| `assets/brand/mark.svg` | Burgundy mark |
+| `assets/brand/mark.svg` | Full-color burgundy + brass mark |
 | `assets/brand/mark-mono.svg` | `currentColor` / watermarks |
-| `assets/brand/mark-on-dark.svg` | Warm white on wine |
-| `assets/brand/lockup.svg` | Horizontal (inherits color) |
-| `assets/brand/lockup-on-light.svg` | Charcoal + burgundy Critic |
-| `assets/brand/lockup-on-dark.svg` | Warm white + muted-rose Critic |
+| `assets/brand/mark-on-dark.svg` | Shield on deep wine |
+| `assets/brand/lockup.svg` | Horizontal (wordmark inherits `currentColor`) |
+| `assets/brand/lockup-on-light.svg` | Burgundy wordmark on warm white |
+| `assets/brand/lockup-on-dark.svg` | Warm-white wordmark on wine |
 | `assets/brand/lockup-stacked.svg` | Mark above wordmark |
 | `assets/brand/brand-board.jpg` | Identity board poster |
+| `static/favicon.svg` | App icon / tab (shield + SC, legible at 16px) |
 
-**Minimum sizes:** mark 16×16 CSS px; lockup ~120×18; clear space ≈⅛ mark height.
+**Minimum sizes:** mark 16×16 CSS px; lockup ~140×28; clear space ≈⅛ mark height.
+
+**Favicon fallback:** gauge needle alone if SC becomes illegible.
 
 ## Wordmark
 
-IBM Plex Serif 600, slight negative tracking. **Source** = surface ink; **Critic** = accent (or `--on-band-accent` on wine).
+Libre Bodoni (condensed high-contrast deco serif). Single-color **SourceCritic** — burgundy `#782D4D` on light, warm white `#F8F5F2` on deep wine. Tagline when needed: *Calibrated criticism*.
 
 ## Palette
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| `--accent` | `#782D4D` | Logo, buttons, established scores |
-| `--band` | `#351F2B` | Header / footer |
+| `--accent` | `#782D4D` | Emblem, headings, buttons |
+| `--band` | `#351F2B` | Header / footer / dark sections |
 | `--bg` | `#F8F5F2` | Page |
-| `--panel` | `#FFFFFF` | Cards / main column |
-| `--line` | `#D9CDD2` | Rules / soft fills |
+| `--panel` | `#FFFFFF` | Content body / cards |
+| `--brass` | `#B08D57` | Thin lines, ornaments, score frames (accents only) |
+| `--line` | `#D9CDD2` | Soft rules / fills |
 | `--ink` | `#29252A` | Body text |
 | `--on-band` | `#F8F5F2` | Text on wine |
-| `--on-band-accent` | `#D9CDD2` | Critic / links on wine |
+| `--on-band-accent` | `#D9CDD2` | Secondary on wine |
 
-Layers: warm page → white panel → wine chrome.
+Layers: warm page → white panel → wine chrome. Depth from surfaces, not glow or shadow stacks.
 
 ## Contrast (WCAG)
 
@@ -47,17 +51,20 @@ Layers: warm page → white panel → wine chrome.
 | Muted `#6B5C64` on warm white | 5.8:1 |
 | Burgundy on warm white / panel | 8.5:1 / 9.2:1 |
 | Warm white on deep wine | 14.0:1 |
-| Muted rose on deep wine | 9.9:1 |
+| Brass on warm white | ~3.4:1 (ornament only — never body text) |
 
 ## Type
 
 | Token | Use |
 | --- | --- |
-| `--font-serif` / `--fs-h1…h3` | Headings, wordmark |
-| `--font-sans` / `--fs-body` / `--fs-small` | UI |
-| `--font-score` / `--fs-score` | Bold tabular score numerals |
+| `--font-serif` (Libre Bodoni) | Display, headings, wordmark |
+| `--font-sans` (IBM Plex Sans) | UI, tables, metadata |
+| `--font-score` (Libre Bodoni) | Large serif score numerals — brand signature |
+| `--font-mono` (IBM Plex Mono) | Code / technical |
 
 ## Score badges
 
-- **Established:** solid burgundy fill, warm-white Mono numerals, strong weight.
-- **Provisional:** outlined burgundy, lighter weight, small outlined `provisional` label; hero uses `:has([data-provisional="1"])`.
+- **Established:** large serif numeral inside a brass art-deco frame with small fan ornaments on the sides; cream fill, charcoal ink.
+- **Provisional:** same frame outlined only, lighter weight, small uppercase `PROVISIONAL` label.
+
+No neon, glow, grunge, controller icons, or dark cyberpunk fields.
