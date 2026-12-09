@@ -18,7 +18,7 @@ Stepped burgundy shield with warm-white **SC**, topped by a small semicircular b
 | `assets/brand/brand-board.jpg` | Identity board poster |
 | `static/favicon.svg` | App icon / tab (shield + SC, legible at 16px) |
 
-**Minimum sizes:** mark 16×16 CSS px; lockup ~140×28; clear space ≈⅛ mark height.
+**Minimum sizes:** mark 16×16 CSS px; header lockup ~40px tall (simplified shield, no fine lines); clear space ≈⅛ mark height.
 
 **Favicon fallback:** gauge needle alone if SC becomes illegible.
 

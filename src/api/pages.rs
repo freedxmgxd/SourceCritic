@@ -24,8 +24,10 @@ const CSS: &str = r#"
   --accent-mid: #E4D5DB;
   --band: #351F2B;
   --brass: #B08D57;
+  --brass-soft: color-mix(in srgb, var(--brass) 40%, transparent);
+  --rose: #D9CDD2;
   --on-band: #F8F5F2;
-  --on-band-muted: #C4B4BB;
+  --on-band-muted: color-mix(in srgb, var(--on-band) 80%, transparent);
   --on-band-accent: #D9CDD2;
   --danger: #c2410c;
   --cmp-high: #7a3d96;
@@ -94,8 +96,13 @@ header {
 
 .brand svg {
   display: block;
-  height: 1.85rem;
+  height: 40px;
   width: auto;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
 }
 
 header .brand { color: var(--on-band); }
@@ -131,8 +138,20 @@ nav a[aria-current="page"] {
 @media (min-width: 900px) {
   .nav-group + .nav-group {
     margin-left: 6px;
-    padding-left: 22px;
-    border-left: 1px solid color-mix(in srgb, var(--on-band) 22%, transparent);
+    padding-left: 26px;
+    border-left: 0;
+    position: relative;
+  }
+
+  .nav-group + .nav-group::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    background: var(--brass);
+    transform: translateY(-50%) rotate(45deg);
   }
 }
 
@@ -203,7 +222,7 @@ header .site-nav .nav-platform {
   flex: 0 0 11rem;
   padding: 2px 0;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
   box-shadow: none;
 }
 
@@ -253,11 +272,17 @@ header .site-nav a:hover {
   background: none;
 }
 
+header .site-nav a:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+  color: var(--on-band);
+}
+
 header .site-nav a[aria-current="page"] {
   color: var(--on-band);
   background: none;
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--on-band-accent);
+  font-weight: 500;
+  box-shadow: inset 0 -2px 0 var(--brass);
 }
 
 .page {
@@ -382,9 +407,11 @@ header .site-nav a[aria-current="page"] {
 .week-carousel {
   margin: 0 0 28px;
   padding: 16px 16px 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--brass);
+  border-radius: 3px;
   background: linear-gradient(180deg, var(--panel) 0%, var(--surface-muted) 100%);
+  outline: 1px solid var(--brass-soft);
+  outline-offset: 2px;
 }
 .week-carousel-head {
   display: flex;
@@ -404,6 +431,10 @@ header .site-nav a[aria-current="page"] {
   text-decoration: none;
 }
 .week-carousel-head a:hover { text-decoration: underline; }
+.week-carousel-head a:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
 .week-carousel-controls {
   display: flex;
   gap: 8px;
@@ -411,16 +442,39 @@ header .site-nav a[aria-current="page"] {
 }
 .week-carousel-controls button {
   appearance: none;
-  border: 1px solid var(--line);
-  background: var(--panel);
+  position: relative;
+  z-index: 0;
+  border: 0;
+  background: transparent;
   color: var(--ink);
-  border-radius: 999px;
-  width: 36px;
-  height: 36px;
-  font: 600 1rem/1 "IBM Plex Sans", sans-serif;
+  border-radius: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font: 600 0.95rem/1 "IBM Plex Sans", sans-serif;
   cursor: pointer;
 }
-.week-carousel-controls button:hover { background: var(--surface-hover); }
+.week-carousel-controls button::before,
+.week-carousel-controls button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  pointer-events: none;
+}
+.week-carousel-controls button::before {
+  background: var(--brass);
+}
+.week-carousel-controls button::after {
+  inset: 1px;
+  background: var(--panel);
+}
+.week-carousel-controls button:hover::after { background: var(--surface-hover); }
+.week-carousel-controls button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
 .week-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -432,7 +486,7 @@ header .site-nav a[aria-current="page"] {
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  border-radius: 10px;
+  border-radius: 3px;
   padding: 8px 4px;
   font: 500 0.78rem/1.2 "IBM Plex Sans", sans-serif;
   cursor: pointer;
@@ -446,17 +500,32 @@ header .site-nav a[aria-current="page"] {
   font-weight: 600;
 }
 .week-days button[aria-selected="true"] {
-  background: var(--accent-soft);
-  border-color: var(--accent-mid);
+  background: var(--rose);
+  border-color: var(--brass);
   color: var(--ink);
 }
 .week-days button:hover { background: var(--surface-hover); color: var(--ink); }
+.week-days button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
 .week-slide[hidden] { display: none !important; }
 .week-slide-empty {
   margin: 0;
+  padding: 20px 12px 16px;
   color: var(--muted);
-  font-size: 0.95rem;
-  padding: 8px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-style: italic;
+  text-align: center;
+}
+.week-slide-empty::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 20px;
+  margin: 0 auto 12px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 20' fill='none'%3E%3Cg stroke='%23B08D57' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M21 18 L21 3'/%3E%3Cpath d='M21 18 L10 5.5'/%3E%3Cpath d='M21 18 L32 5.5'/%3E%3Cpath d='M21 18 L5 11'/%3E%3Cpath d='M21 18 L37 11'/%3E%3Cpath d='M21 18 L14 3.8'/%3E%3Cpath d='M21 18 L28 3.8'/%3E%3Cpath d='M4 18 A17 17 0 0 1 38 18'/%3E%3C/g%3E%3C/svg%3E");
 }
 .week-slide .release-row { padding: 10px 0; }
 .week-slide .release-row:first-of-type { border-top: none; }
@@ -886,10 +955,12 @@ a.row:has(.provisional) > .score:not(.score-meta-num)::after,
 
 .panel {
   margin-top: 4px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--brass);
+  border-radius: 3px;
   overflow: hidden;
   background: var(--surface-muted);
+  outline: 1px solid var(--brass-soft);
+  outline-offset: 2px;
 }
 
 .panel .block {
@@ -1011,16 +1082,18 @@ a.row:has(.provisional) > .score:not(.score-meta-num)::after,
 }
 
 .outlet-search input[type="search"]:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 45%, white);
+  outline: 2px solid var(--brass);
   outline-offset: 2px;
 }
 
 .browse-controls {
   margin: 4px 0 14px;
   padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--brass);
+  border-radius: 3px;
   background: var(--surface-muted);
+  outline: 1px solid var(--brass-soft);
+  outline-offset: 2px;
 }
 
 .filters {
@@ -1071,7 +1144,7 @@ a.row:has(.provisional) > .score:not(.score-meta-num)::after,
 
 .filters select:focus-visible,
 .filters input[type="search"]:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 45%, white);
+  outline: 2px solid var(--brass);
   outline-offset: 2px;
 }
 
@@ -1137,7 +1210,7 @@ nav.sort button[data-sort][aria-current="true"] {
 
 .sort a:focus-visible,
 nav.sort button[data-sort]:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 45%, white);
+  outline: 2px solid var(--brass);
   outline-offset: 2px;
 }
 
@@ -5483,7 +5556,7 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
            {gtm_head}\
            <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\
            <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\
-           <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&family=Libre+Bodoni:wght@500;600;700&display=swap\" rel=\"stylesheet\">\
+           <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&family=Libre+Bodoni:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap\" rel=\"stylesheet\">\
            {katex}\
            <style>{CSS}</style>\
            <script>{SITE_JS}</script>\
