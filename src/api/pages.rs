@@ -1797,17 +1797,22 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 .about-actions a.secondary:hover { background: var(--accent-mid); }
 
 /*
-  Default: single column. From 1280px up: main (max 880) + 300px ad rail,
-  32px gap, centered (~1212px). Header/footer are full-bleed outside the shell.
+  Default: single centered column. From 1280px up, a visible ad rail adds
+  main (max 880) + 32px gap + 300px, centered (~1212px). Header/footer are
+  full-bleed outside the shell. An absent, hidden, or .is-empty rail stays
+  out of the grid so the content column remains centered.
 */
 .page-shell {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 880px);
+  justify-content: center;
   overflow: visible;
 }
 
 .page-shell > main {
   width: 100%;
   max-width: 880px;
+  min-width: 0;
   margin: 0 0 64px;
 }
 
@@ -2078,10 +2083,14 @@ html.sc-consent-set .cookie-banner,
 @media (min-width: 1280px) {
   .page-shell {
     display: grid;
+    grid-template-columns: minmax(0, 880px);
+    justify-content: center;
+    align-items: start;
+  }
+  .page-shell:has(> aside.site-ad-rail:not(.is-empty):not([hidden])) {
     grid-template-columns: minmax(0, 880px) 300px;
     column-gap: 32px;
-    justify-content: stretch;
-    align-items: start;
+    justify-content: center;
   }
   .page-shell > main {
     grid-column: 1;
@@ -2834,15 +2843,31 @@ const SITE_JS: &str = r#"
       unit.hidden = true;
     }
   }
+  function markUnfilledAds(units) {
+    Array.prototype.forEach.call(units, function (unit) {
+      var ins = unit.querySelector("ins.adsbygoogle");
+      var status = ins && ins.getAttribute("data-ad-status");
+      if (status === "filled") setAdLoaded(unit, true);
+      else if (status !== "filled") setAdLoaded(unit, false);
+    });
+  }
   function watchAdStatus(unit) {
     var ins = unit.querySelector("ins.adsbygoogle");
-    if (!ins) return;
-    var obs = new MutationObserver(function () {
+    if (!ins) {
+      setAdLoaded(unit, false);
+      return;
+    }
+    function applyStatus() {
       var status = ins.getAttribute("data-ad-status");
       if (status === "filled") setAdLoaded(unit, true);
       else if (status === "unfilled") setAdLoaded(unit, false);
-    });
+    }
+    var obs = new MutationObserver(applyStatus);
     obs.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+    applyStatus();
+    window.setTimeout(function () {
+      if (ins.getAttribute("data-ad-status") !== "filled") setAdLoaded(unit, false);
+    }, 4000);
   }
   function loadAds() {
     var mode = readConsent();
@@ -2861,7 +2886,9 @@ const SITE_JS: &str = r#"
           if (unit.querySelector(".adsbygoogle")) window.adsbygoogle.push({});
           watchAdStatus(unit);
         });
-      } catch (e) {}
+      } catch (e) {
+        markUnfilledAds(units);
+      }
     }
     var ga = document.body && document.body.getAttribute("data-ga");
     if (ga && !window.__scGaLoaded) {
@@ -2875,7 +2902,10 @@ const SITE_JS: &str = r#"
       gtag("js", new Date());
       gtag("config", ga, { anonymize_ip: true });
     }
-    if (!client) return;
+    if (!client) {
+      markUnfilledAds(units);
+      return;
+    }
     if (window.__scAdsScriptLoading) {
       window.__scAdsScriptLoading.then(fill);
       return;
@@ -2886,7 +2916,10 @@ const SITE_JS: &str = r#"
       s.crossOrigin = "anonymous";
       s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client);
       s.onload = function () { resolve(); };
-      s.onerror = function () { resolve(); };
+      s.onerror = function () {
+        markUnfilledAds(units);
+        resolve();
+      };
       document.head.appendChild(s);
     });
     window.__scAdsScriptLoading.then(fill);
