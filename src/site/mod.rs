@@ -95,7 +95,15 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
     if covers_src.is_dir() {
         cover_files = copy_dir_recursive(&covers_src, &covers_dst)?;
     }
-    for name in ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "og-default.png"] {
+    for name in [
+        "favicon.ico",
+        "favicon.svg",
+        "favicon-48.png",
+        "icon-192.png",
+        "apple-touch-icon.png",
+        "og-default.png",
+        "site.webmanifest",
+    ] {
         let src = PathBuf::from("static").join(name);
         if src.is_file() {
             fs::copy(&src, out_dir.join(name))?;

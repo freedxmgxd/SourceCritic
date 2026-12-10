@@ -15,8 +15,11 @@ Source files live in `assets/brand/sourcecritic-logo/` (generated wordmark). Dep
 | `assets/brand/lockup-stacked.svg` | Splash / print |
 | `assets/brand/sourcecritic-logo/` | Canonical generated pack (SVG + favicon rasters) |
 | `static/favicon.svg` | Tab icon (enlarged S + brass rule) |
-| `static/favicon.ico` | 16 + 32 fallback |
+| `static/favicon.ico` | 16 + 32 + 48 fallback |
+| `static/favicon-48.png` | 48×48 for search and bookmarks |
+| `static/icon-192.png` | 192×192 home-screen / manifest |
 | `static/apple-touch-icon.png` | 180×180 |
+| `static/og-default.png` | Share card with the S mark and wordmark |
 
 Legacy shield marks (`mark.svg`, `mark-mono.svg`, `mark-on-dark.svg`) remain for older references but are not used in the header.
 

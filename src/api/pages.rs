@@ -6111,9 +6111,12 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
            <title>{title_html}</title>\
            <meta name=\"description\" content=\"{description_html}\">\
            <link rel=\"canonical\" href=\"{canonical}\">\
-           <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\
-           <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\
-           <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\
+           <link rel=\"icon\" href=\"/favicon.ico?v=s2\" sizes=\"16x16 32x32 48x48\">\
+           <link rel=\"icon\" href=\"/favicon-48.png?v=s2\" type=\"image/png\" sizes=\"48x48\">\
+           <link rel=\"icon\" href=\"/icon-192.png?v=s2\" type=\"image/png\" sizes=\"192x192\">\
+           <link rel=\"icon\" href=\"/favicon.svg?v=s2\" type=\"image/svg+xml\">\
+           <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png?v=s2\">\
+           <link rel=\"manifest\" href=\"/site.webmanifest?v=s2\">\
            <meta name=\"theme-color\" content=\"#351F2B\">\
            <meta property=\"og:title\" content=\"{title_html}\">\
            <meta property=\"og:description\" content=\"{description_html}\">\

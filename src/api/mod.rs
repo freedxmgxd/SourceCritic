@@ -87,10 +87,17 @@ pub fn app(db: Database) -> Router {
         .nest_service("/covers", ServeDir::new("static/covers"))
         .route_service("/favicon.ico", ServeFile::new("static/favicon.ico"))
         .route_service("/favicon.svg", ServeFile::new("static/favicon.svg"))
+        .route_service("/favicon-48.png", ServeFile::new("static/favicon-48.png"))
+        .route_service("/icon-192.png", ServeFile::new("static/icon-192.png"))
         .route_service(
             "/apple-touch-icon.png",
             ServeFile::new("static/apple-touch-icon.png"),
         )
+        .route_service(
+            "/site.webmanifest",
+            ServeFile::new("static/site.webmanifest"),
+        )
+        .route_service("/og-default.png", ServeFile::new("static/og-default.png"))
         .with_state(state)
 }
 
