@@ -1604,6 +1604,17 @@
         "source": "cubed3",
         "excerpt": "There are certain moments here that are pure magic, moments that truly grab the player and make you show emotion and pride.",
         "url": "https://www.cubed3.com/games/reviews/nintendo-64/the-legend-of-zelda-ocarina-of-time"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 100.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/the-legend-of-zelda/the-legend-of-zelda-ocarina-of-time-remake-review/",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "Time after time",
+        "platforms": []
       }
     ],
     "metascore": 99,
@@ -3733,6 +3744,17 @@
         "source": "metacritic",
         "excerpt": "I’m glad that after 20 years, Nintendo can still make something old feel new again.",
         "url": "https://gamecritics.com/super-mario-galaxy-review"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 60.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/entertainment/animation-movies/super-mario-galaxy-movie-review/",
+        "raw_score": 3.0,
+        "scale_max": 5.0,
+        "excerpt": "A spoiler-free review of The Super Mario Galaxy Movie",
+        "platforms": []
       }
     ],
     "metascore": 97,
@@ -4933,9 +4955,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "The most freeform Zelda yet, without sacrificing the charm, fun or quality you expect from the series. Nintendo’s finest work since Super Mario Galaxy.",
-        "url": "https://gamesradar.com/zelda-breath-of-the-wild-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/zelda-breath-of-the-wild-review",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "Game Informer",
@@ -6444,11 +6469,15 @@
         "url": "https://gamepro.com/sony/ps2/games/reviews/17700.shtml"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "The introduction of the revert is a handy addition to you stunt arsenal, but it doesn't have the same game-changing effect that the manual had in number two. Which is good, as it adds an extra touch but doesn't meddle with a beautifully balanced control system."
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/sports/tony-hawks-pro-skater-3-4-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The cartoony skateboarding sim is good time, if a little lacking in meaningful changes",
+        "platforms": []
       },
       {
         "publication": "G4 TV",
@@ -7012,9 +7041,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "The Legend of Zelda: Ocarina of Time is a remake for the ages, blending the charm and whimsy of the original with more digestible gameplay and stunning visuals…",
-        "url": "https://gamesradar.com/games/the-legend-of-zelda/the-legend-of-zelda-ocarina-of-time-remake-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/the-legend-of-zelda/the-legend-of-zelda-ocarina-of-time-remake-review",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "Time after time",
+        "platforms": []
       },
       {
         "publication": "GAMINGbible",
@@ -19691,9 +19723,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Super Mario Odyssey successfully brings the series up to date and opens it up to a new audience, while still retaining every ounce of its nostalgia and retro charm.",
-        "url": "https://gamesradar.com/super-mario-odyssey-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/super-mario-odyssey-review",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "Super Mario Odyssey is a beautiful homage to Mario’s history, but also his future.",
+        "platforms": []
       },
       {
         "publication": "USgamer",
@@ -28579,10 +28614,17 @@
       {
         "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Skyrim is sprawling, generous, gorgeous and ambitious. It does what few games can: thoroughly follow through on its ambitions…",
-        "url": "https://gamesradar.com/elder-scrolls-v-skyrim-review"
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://gamesradar.com/elder-scrolls-v-skyrim-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Full review of Skyrim Special Edition. Does this remaster hold up on PS4, Xbox One, and PC?",
+        "platforms": [
+          "pc",
+          "ps4",
+          "xbox-one"
+        ]
       },
       {
         "publication": "GamePro",
@@ -30369,9 +30411,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Though almost intimidatingly big at times, Zelda: Tears of the Kingdom manages to keep focus and provide a rich, robust experience that builds on what came before.",
-        "url": "https://gamesradar.com/legend-of-zelda-tears-of-the-kingdom-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/legend-of-zelda-tears-of-the-kingdom-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "PlaySense",
@@ -36432,9 +36477,14 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Its storytelling is peerless, as affecting and multi-layered as it is grounded, underplayed and real. In terms of everything the modern action game has strived to be, The Last of Us is the full-stop at the end of the sentence, leaving no more to be said…",
-        "url": "https://gamesradar.com/the-last-of-us-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/the-last-of-us-review",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "New to The Last of Us? It remains a must-playe experience, and the PS4 version is the best way to go. Read our review right here.",
+        "platforms": [
+          "ps4"
+        ]
       },
       {
         "publication": "Gamereactor Sweden",
@@ -45780,11 +45830,15 @@
         "excerpt": "This game does retain its glory, but you actually have to work, and work hard, to find it. [Dec 2002, p.106]"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "Whether you're struggling to pop an ollie, or reverting your way to a 57-string combo - Tony Hawk's Pro Skater 4 will keep you enthralled long into the winter. [GamesMaster]"
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/sports/tony-hawks-pro-skater-3-4-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The cartoony skateboarding sim is good time, if a little lacking in meaningful changes",
+        "platforms": []
       },
       {
         "publication": "IGN",
@@ -60621,11 +60675,15 @@
         "url": "https://gamechronicles.com/reviews/xbox/kotor/kotor.htm"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "One of the most epic videogame experiences in recent years, and probably the second absolute killer Xbox title. And it's made me love Star Wars again…"
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/strategy/star-wars-zero-company-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Star Wars: Zero Company does exactly what it promises: XCOM, but in a galaxy far, far away",
+        "platforms": []
       },
       {
         "publication": "netjak",
@@ -63269,6 +63327,17 @@
         "source": "opencritic",
         "excerpt": "A second remake that surpasses the memories of the original has been introduced. Estelle's journey to thwart the Society's conspiracy and find Joshua is depicted in a manner befitting the year 2026, perfectly conveying the emotional resonance of the original game along the way…",
         "url": "https://gamemeca.com/en/view.php?gid=1780017"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/tabletop-gaming/marvel-legendary-2nd-edition-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Marvel Legendary 2nd Edition review",
+        "platforms": []
       }
     ],
     "metascore": 90,
@@ -78910,9 +78979,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Star Wars: Galactic Racer brings the carnage-filled arcade racing of the 2000s into the modern day, with slick and exhilarating high-speed racing that mixes perfectly with a run-based format and roguelike elements.",
-        "url": "https://gamesradar.com/games/racing/star-wars-galactic-racer-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/racing/star-wars-galactic-racer-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The most dangerous, satisfying, and immersive racing game I've played",
+        "platforms": []
       },
       {
         "publication": "TierraGamer",
@@ -88259,9 +88331,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Titanium Court is a jazzy, off-beat corpcore roguelike that blends match-three with RTS battles in a way that feels effortlessly simple rather than overwhelming complex…",
-        "url": "https://gamesradar.com/games/roguelike/titanium-court-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/roguelike/titanium-court-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "This is a jazzy, off-beat corpcore roguelike that I can't put down",
+        "platforms": []
       },
       {
         "publication": "Slant Magazine",
@@ -89537,6 +89612,17 @@
         "raw_score": 87.0,
         "scale_max": 100.0,
         "excerpt": "The streets come alive at night.",
+        "platforms": []
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/board-games/king-of-tokyo-godzilla-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "King of Tokyo: Godzilla review",
         "platforms": []
       }
     ],
@@ -101307,6 +101393,17 @@
         "scale_max": 100.0,
         "excerpt": "Pricey, but proficient.",
         "platforms": []
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/hardware/tvs-monitors/sony-inzone-m10s-ii-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Sony Inzone M10S II review",
+        "platforms": []
       }
     ],
     "metascore": 77,
@@ -102033,6 +102130,17 @@
         "source": "opencritic",
         "excerpt": "Seven years after its predecessor, Urban Games has delivered a big step forward with «Transport Fever 3». The switch from the old interface and rules takes some getting used to, but after a few hours I was back in tinkering mode…",
         "url": "https://digitec.ch/de/page/43919"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/sports/mario-tennis-fever-review/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "Great fun with friends, Mario's latest sports outing can't quite serve up the complete package",
+        "platforms": []
       }
     ],
     "metascore": 83,
@@ -104219,6 +104327,17 @@
         "source": "opencritic",
         "excerpt": "The Town of Zoz has been a story given magical life. Landscapes and crowded town streets are stuffed to the brim with cultural influence that almost makes you swear you can smell Ito's cooking…",
         "url": "https://analogstickgaming.com/game-reviews/town-of-zoz"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 60.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/entertainment/horror-shows/it-welcome-to-derry-review-a-supremely-confident-step-back-into-the-history-of-stephen-kings-cursed-town-and-killer-clown/",
+        "raw_score": 3.0,
+        "scale_max": 5.0,
+        "excerpt": "Our review of IT: Welcome to Derry's first five episodes",
+        "platforms": []
       }
     ],
     "metascore": 70,
@@ -104315,6 +104434,17 @@
         "source": "opencritic",
         "excerpt": "While it has the look and aesthetic, Teenage Mutant Ninja Turtles: Empire City lacks fun with static maps and lackluster mission/level design.",
         "url": "https://waytoomany.games/2026/04/30/review-teenage-mutant-ninja-turtles-empire-city"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/strategy/teenage-mutant-ninja-turtles-tmnt-tactical-takedown-review/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       }
     ],
     "metascore": 64,
@@ -121084,9 +121214,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 60.0,
-        "source": "opencritic",
-        "excerpt": "For an RPG that keeps telling me that it matters I've been cursed to be a vampire, it feels all too frictionless and forgiving.",
-        "url": "https://gamesradar.com/games/action-rpg/the-blood-of-dawnwalker-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/action-rpg/the-blood-of-dawnwalker-review",
+        "raw_score": 3.0,
+        "scale_max": 5.0,
+        "excerpt": "Lacks bite",
+        "platforms": []
       },
       {
         "publication": "Tom's Guide",
@@ -125158,9 +125291,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "If you've had a hankering for a solo twist on the loot shooter genre, you'll love this, as it does that extremely well. A successful non-PvP outing for the series, Splatoon Raiders has room for improvement, but nonetheless offers a fun adventure that's not quite like anything else.",
-        "url": "https://gamesradar.com/games/splatoon/splatoon-raiders-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/splatoon/splatoon-raiders-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "A fun adventure that's not quite like anything else",
+        "platforms": []
       },
       {
         "publication": "Screen Rant",
@@ -128814,9 +128950,14 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Star Fox soars on the Nintendo Switch 2, with the remake's complementary scope uplifting one of Nintendo's greatest action games…",
-        "url": "https://gamesradar.com/games/action/star-fox-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/action/star-fox-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "This stunning Switch 2-exclusive remake is now the definitive way to play Star Fox 64.",
+        "platforms": [
+          "switch-2"
+        ]
       },
       {
         "publication": "TheGamer",
@@ -135994,9 +136135,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Sloppy combat and ongoing optimisation can't quite spoil this dark fantasy adventure, set in a stunning world of blood and black magic.",
-        "url": "https://gamesradar.com/witcher-3-wild-hunt-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/witcher-3-wild-hunt-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "Playstation Official Magazine UK",
@@ -142086,9 +142230,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "opencritic",
+        "source": "outlet",
+        "url": "https://gamesradar.com/stellar-blade-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
         "excerpt": "Stellar Blade is more ambitious and varied than expected, but also about as clunky as expected, resulting in a stilted action RPG with a level of jank that you just have to accept. Meet it on its terms, and either tune out or embrace the odd sexual veneer, and it's a solid 20 to 30 hours of fun.",
-        "url": "https://gamesradar.com/stellar-blade-review"
+        "platforms": []
       },
       {
         "publication": "Game Informer",
@@ -150210,6 +150357,17 @@
         "score": 50.0,
         "source": "metacritic",
         "excerpt": "Extremely patient gamers with a soft spot for 19th Century strategies are welcome here to enjoy the Golden Age. No other human being should try this title – by no means…"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/hardware/tvs-monitors/sony-inzone-m10s-ii-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Sony Inzone M10S II review",
+        "platforms": []
       }
     ],
     "metascore": 75,
@@ -159164,10 +159322,13 @@
       {
         "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "With an arsenal of new gadgets and upgrades at your disposal, XCOM 2 feels like XCOM: Enemy Unknown with a million mods enabled, creating a deep and engrossing strategy game.",
-        "url": "https://gamesradar.com/xcom-2-review"
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://gamesradar.com/xcom-2-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "XCOM: Enemy Within plays like a finely-tuned board game. The complexities of running a multinational, anti-extraterrestrial peacekeeping force are boiled",
+        "platforms": []
       },
       {
         "publication": "GamingTrend",
@@ -163732,9 +163893,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
+        "source": "outlet",
+        "url": "https://gamesradar.com/we-happy-few-review-a-dystopian-nightmare-thats-basically-social-anxiety-the-game",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
         "excerpt": "I'll play more polished, bigger and more bombastic blockbuster games this year, but We Happy Few will stay with me long after its quests are over.",
-        "url": "https://gamesradar.com/we-happy-few-review-a-dystopian-nightmare-thats-basically-social-anxiety-the-game"
+        "platforms": []
       },
       {
         "publication": "Game Informer",
@@ -165678,7 +165842,10 @@
         "source": "outlet",
         "url": "https://es.ign.com/devil-may-cry-4-special-edition-xbox-one/94539/review/devil-may-cry-4-special-edition-analisis-para-ps4",
         "excerpt": "Los buenos viejos tiempos...",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "xbox-one"
+        ]
       },
       {
         "publication": "MondoXbox",
@@ -167157,9 +167324,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "A charismatic, challenging, intricate strategy game that brings the Warhammer world to life.",
-        "url": "https://gamesradar.com/total-war-warhammer-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/total-war-warhammer-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "CGMagazine",
@@ -175762,9 +175932,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "metacritic",
+        "source": "outlet",
+        "url": "https://gamesradar.com/vampyr-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
         "excerpt": "As much a detective story as a horror one, Vampyr rewards you for taking an interest in the people around you and tests your moral compass with a lack of black and white options.",
-        "url": "https://gamesradar.com/vampyr-review"
+        "platforms": []
       },
       {
         "publication": "GameSpot",
@@ -178027,9 +178200,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Watch Dogs 2 builds upon the strengths of the original game, whilst polishing up aspects that lacked depth to deliver a coherent, comprehensive experience…",
-        "url": "https://gamesradar.com/watch-dogs-2-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/watch-dogs-2-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "Everyeye.it",
@@ -179787,9 +179963,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "A stunning open world, brutal combat, and deep customization combine to bring Ghost Recon roaring back from the dead.",
-        "url": "https://gamesradar.com/ghost-recon-wildlands-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/ghost-recon-wildlands-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "God is a Geek",
@@ -183349,9 +183528,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 60.0,
-        "source": "metacritic",
-        "excerpt": "An oddly pitched remake that has its moments but adds very little to the original beyond a visual upgrade.",
-        "url": "https://gamesradar.com/system-shock-remake-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/system-shock-remake-review",
+        "raw_score": 3.0,
+        "scale_max": 5.0,
+        "excerpt": "An oddly pitched remake that has its moments but adds very little to the original beyond a visual upgrade",
+        "platforms": []
       },
       {
         "publication": "GameCritics",
@@ -184640,7 +184822,10 @@
         "url": "https://es.ign.com/railway-empire-pc/128554/review/railway-empire-analisis-para-pc",
         "raw_score": 7.7,
         "scale_max": 10.0,
-        "excerpt": "Billetes, por favor."
+        "excerpt": "Billetes, por favor.",
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "Game Over Online",
@@ -186982,7 +187167,10 @@
         "source": "outlet",
         "url": "https://es.ign.com/for-the-king-pc/132140/review/analisis-for-the-king-para-pc",
         "excerpt": "Roguelike y RPG por turnos a la antigua usanza.",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "PC Gamer",
@@ -187531,9 +187719,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 30.0,
-        "source": "opencritic",
-        "excerpt": "It's impossible to roleplay a narrative that's already set its course.",
-        "url": "https://gamesradar.com/games/rpg/vampire-the-masquerade-bloodlines-2-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/rpg/vampire-the-masquerade-bloodlines-2-review",
+        "raw_score": 1.5,
+        "scale_max": 5.0,
+        "excerpt": "Vampire: The Masquerade – Bloodlines 2 is the definition of a crying shame. Clumsy writing and flat, repetitive world design expose a handful of good ideas that never take root.",
+        "platforms": []
       },
       {
         "publication": "GameSpot",
@@ -192401,9 +192592,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "The Outer Worlds marks Obsidian operating at the top of its game, and a strong foundation for a new franchise that seems destined for greatness.",
-        "url": "https://gamesradar.com/the-outer-worlds-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/the-outer-worlds-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The Outer Worlds marks a strong foundation for a new franchise that seems destined for greatness",
+        "platforms": []
       },
       {
         "publication": "Hardcore Gamer",
@@ -199538,7 +199732,10 @@
         "source": "outlet",
         "url": "https://me.ign.com/ar/mrj-final-fantasy-xv-royal-edition-ps4/123067/review/mrj-final-fantasy-xv-royal-edition",
         "excerpt": "لوحة فنية مميزة",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "ps4"
+        ]
       },
       {
         "publication": "COGconnected",
@@ -200993,9 +201190,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "While a bit disappointing on the mini-game front, Yakuza 0 remains as strange and charming as ever, with the best story and combat the series has seen in years.",
-        "url": "https://gamesradar.com/yakuza-0-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/yakuza-0-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "IGN España",
@@ -206866,7 +207066,11 @@
         "source": "outlet",
         "url": "https://es.ign.com/black-clover-quartet-knights-ps4/139405/review/analisis-de-black-clover-quartet-knights-para-ps4-y-pc",
         "excerpt": "Magia, lucha y acción competitiva.",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "pc",
+          "ps4"
+        ]
       },
       {
         "publication": "Multiplayer.it",
@@ -207425,9 +207629,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
+        "source": "outlet",
+        "url": "https://gamesradar.com/wasteland-3-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
         "excerpt": "Wasteland 3 doesn’t bring much new to the table, both as a CRPG and as a piece of post-apocalyptic fiction. But, it’s a terrifically executed role-playing game that rewards player investment from beginning to end.",
-        "url": "https://gamesradar.com/wasteland-3-review"
+        "platforms": []
       },
       {
         "publication": "Trusted Reviews",
@@ -214578,7 +214785,11 @@
         "source": "outlet",
         "url": "https://es.ign.com/control-ultimate-edition-ps5/170508/review/analisis-de-control-ultimate-edition-para-ps5-y-xbox-series-xs-novedades-y-mejoras-suficientes",
         "excerpt": "El control definitivo.",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "ps5",
+          "xbox-series"
+        ]
       },
       {
         "publication": "CD-Action",
@@ -223707,7 +223918,10 @@
         "url": "https://pt.ign.com/timberborn/155953/review/timberborn-review-pc-portugal",
         "raw_score": 9.0,
         "scale_max": 10.0,
-        "excerpt": "Estes castores são castiços."
+        "excerpt": "Estes castores são castiços.",
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "Console Creatures",
@@ -224018,6 +224232,17 @@
         "raw_score": 76.0,
         "scale_max": 100.0,
         "excerpt": "Berate your friends in the vast nothingness of space in Void Crew.",
+        "platforms": []
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/hardware/headsets-headphones/corsair-void-wireless-v2-review-a-no-nonsense-budget-headset-that-sounds-as-good-as-it-looks/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Corsair's brand new Void Wireless V2 headset is a new budget-friendly pair of cups that doesn't cheap out on sound quality.",
         "platforms": []
       }
     ],
@@ -229842,7 +230067,10 @@
         "source": "outlet",
         "url": "https://es.ign.com/horizon-zero-dawn-pc/165798/review/analisis-de-horizon-zero-dawn-complete-edition-para-pc",
         "excerpt": "Aloy Master Race.",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "Areajugones",
@@ -232542,9 +232770,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
+        "source": "outlet",
+        "url": "https://gamesradar.com/star-wars-jedi-fallen-order-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
         "excerpt": "Star Wars Jedi: Fallen Order might take ideas liberally from others, but the result is an endearing adventure that ranks as EA's best Star Wars effort yet.",
-        "url": "https://gamesradar.com/star-wars-jedi-fallen-order-review"
+        "platforms": []
       },
       {
         "publication": "GameSpot",
@@ -237636,9 +237867,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Intelligent, creative, and never less than thrilling, Titanfall 2 finally realises the series' true potential with verve and polish.",
-        "url": "https://gamesradar.com/titanfall-2-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/titanfall-2-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "IGN",
@@ -241774,9 +242008,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "An entertaining and silly mix of fantasy and shooting, with a great cast making up for a slight lack of variety.",
-        "url": "https://gamesradar.com/tiny-tinas-wonderlands-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/tiny-tinas-wonderlands-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "Windows Central",
@@ -245374,9 +245611,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
+        "source": "outlet",
+        "url": "https://gamesradar.com/stray-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
         "excerpt": "Stray is a phenomenal, if compact, feline adventure that captures cats perfectly - even if they do find themselves in a bizarrely beautiful robotic world.",
-        "url": "https://gamesradar.com/stray-review"
+        "platforms": []
       },
       {
         "publication": "GAMINGbible",
@@ -248458,9 +248698,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 50.0,
-        "source": "metacritic",
-        "excerpt": "There's a half-decent time to be had bashing your way around Stranger of Paradise's dungeons, but routine level design, rough edges and messy narrative delivery stop the experience evolving into a compelling adventure. Despite its efforts to create ordered systems, chaos has the final word.",
-        "url": "https://gamesradar.com/stranger-of-paradise-final-fantasy-origin-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/stranger-of-paradise-final-fantasy-origin-review",
+        "raw_score": 2.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "IGN France",
@@ -256550,9 +256793,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "opencritic",
+        "source": "outlet",
+        "url": "https://gamesradar.com/the-pathless-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
         "excerpt": "The Pathless switches effortlessly between relaxing exploration and exhilarating story moments, and it's altogether incredible.",
-        "url": "https://gamesradar.com/the-pathless-review"
+        "platforms": []
       },
       {
         "publication": "Hardcore Gamer",
@@ -259759,7 +260005,11 @@
         "source": "outlet",
         "url": "https://es.ign.com/digimon-world-next-order-ps4/114005/review/digimon-world-next-order-analisis-para-playstation-4-y-ps-vi",
         "excerpt": "Digimon a lo Tamagotchi",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "ps4",
+          "vita"
+        ]
       },
       {
         "publication": "ZTGD",
@@ -267633,6 +267883,17 @@
         "score": 40.0,
         "source": "metacritic",
         "excerpt": "Tactical action with potential -or one great game mode- but at the cost of the full game these are the two faces of the new Rainbow Six. [Issue #259]"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/fps/tom-clancys-rainbow-six-siege-x-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       }
     ],
     "metascore": 73,
@@ -312288,7 +312549,10 @@
         "source": "outlet",
         "url": "https://it.ign.com/field-of-glory-ii-medieval-pc/178113/review/field-of-glory-ii-medieval-la-recensione",
         "excerpt": "Un'espansione stand-alone tutta dedicata al medioevo per l'apprezzato wargame di casa Slitherine.",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "SpazioGames",
@@ -329982,7 +330246,11 @@
         "source": "outlet",
         "url": "https://adria.ign.com/horizon-forbidden-west-pc-verzija/43234/review/horizon-forbidden-west-recenzija-pc-verzije",
         "excerpt": "Najlepša PS5 igra je upravo postala još bolja na PC-u",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "pc",
+          "ps5"
+        ]
       },
       {
         "publication": "Games.cz",
@@ -335985,7 +336253,10 @@
         "source": "outlet",
         "url": "https://es.ign.com/kingdom-hearts-15-25-remix-ps4/116486/review/kingdom-hearts-15-25-remix-analisis-para-ps4",
         "excerpt": "Reinos reunidos",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "ps4"
+        ]
       },
       {
         "publication": "DualShockers",
@@ -354230,7 +354501,12 @@
         "source": "outlet",
         "url": "https://es.ign.com/moonlighter-xbox-one/133824/review/analisis-de-moonlighter-para-ps4-xbox-one-y-pc",
         "excerpt": "Tendero de día, héroe de noche...",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "pc",
+          "ps4",
+          "xbox-one"
+        ]
       },
       {
         "publication": "Areajugones",
@@ -356990,7 +357266,11 @@
         "source": "outlet",
         "url": "https://es.ign.com/naruto-to-boruto-shinobi-striker-ps4/139329/review/analisis-de-naruto-to-boruto-shinobi-striker-para-ps4-y-xbox",
         "excerpt": "El nuevo videojuego de Naruto nos propone intensas batallas multijugador con hasta ocho jugadores, en un viaje para convertirnos en el mejor de los ninjas.",
-        "scale_max": 10.0
+        "scale_max": 10.0,
+        "platforms": [
+          "ps4",
+          "xbox-one"
+        ]
       },
       {
         "publication": "Push Square",
@@ -375987,7 +376267,10 @@
         "url": "https://es.ign.com/speedrunners-pc/103573/review/speedrunners-analisis-para-pc",
         "raw_score": 7.5,
         "scale_max": 10.0,
-        "excerpt": "Party game a toda velocidad."
+        "excerpt": "Party game a toda velocidad.",
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "Nintendo Life",
@@ -377099,9 +377382,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Split Fiction is another expertly crafted cooperative game from Hazelight that perfectly straddles two genres simultaneously and consistently introduces one good idea after another.",
-        "url": "https://gamesradar.com/games/co-op/split-fiction-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/co-op/split-fiction-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "Games.cz",
@@ -378498,6 +378784,17 @@
         "raw_score": 60.0,
         "scale_max": 100.0,
         "excerpt": "It doesn't make FPS great again.",
+        "platforms": []
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/fps/splitgate-2-review/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
         "platforms": []
       }
     ],
@@ -380122,9 +380419,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "\"You really do feel a part of a wider world, rather than a function of it\"",
-        "url": "https://gamesradar.com/games/open-world/star-wars-outlaws-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/open-world/star-wars-outlaws-review",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "If you've ever dreamed of becoming a scoundrel in a galaxy far, far away then you'll find a lot to like in Star Wars Outlaws, and a lot more crawling through cramped ventilation systems than expected.",
+        "platforms": []
       },
       {
         "publication": "Game Informer",
@@ -383225,9 +383525,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "While a murder mystery drives the story forward in Stray Gods, Grace, and the role you have in shaping her, is at the heart of the experience.",
-        "url": "https://gamesradar.com/stray-gods-the-roleplaying-musical-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/stray-gods-the-roleplaying-musical-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Stray Gods: The Roleplaying Musical puts on a memorable performance with a star-studded cast that demands to be experienced more than once. With novel branching musical numbers and a diverse cast of characters, Summerfall Studios lives up to its roleplaying name.",
+        "platforms": []
       },
       {
         "publication": "God is a Geek",
@@ -384663,9 +384966,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "3D World sees the plumber at the top of his game, and it’s finally as fun to play with friends as it is solo. It doesn’t redefine the franchise like previous entries have, but when the total package is as fun as 3D World, that’s hardly a complaint.",
-        "url": "https://gamesradar.com/super-mario-3d-world-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/super-mario-3d-world-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "fdgfsdgfdsgf",
+        "platforms": []
       },
       {
         "publication": "3DJuegos",
@@ -385612,9 +385918,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Super Smash Bros. Ultimate takes characters we’ve played for decades and remasters them into a robust, fantastically enjoyable package.",
-        "url": "https://gamesradar.com/super-smash-bros-ultimate-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/super-smash-bros-ultimate-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Super Smash Bros. Ultimate takes characters we’ve played for decades and remasters them into a robust, fantastically enjoyable package",
+        "platforms": []
       },
       {
         "publication": "USgamer",
@@ -388352,6 +388661,17 @@
         "source": "opencritic",
         "excerpt": "Teenage Mutant Ninja Turtles: Splintered Fate comes to us from Super Evil Megacorp after its time at Apple Arcade and presents us with an action game with isometric views and roguelike mechanics that is undoubtedly \"inspired\" by the magnificent Hades…",
         "url": "https://portal.33bits.net/analisis-teenage-mutant-ninja-turtles-splintered-fate"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/strategy/teenage-mutant-ninja-turtles-tmnt-tactical-takedown-review/",
+        "raw_score": 3.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       }
     ],
     "metascore": 73,
@@ -388489,10 +388809,13 @@
       {
         "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "It's a masterpiece, if not of technique, then of soul, story and heart.",
-        "url": "https://gamesradar.com/tell-me-why-review"
+        "score": 100.0,
+        "source": "outlet",
+        "url": "https://gamesradar.com/tell-me-why-review",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "Trusted Reviews",
@@ -389269,9 +389592,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "An excellent, painfully brief piece of storytelling, with some decent characters and a lot of heart.",
-        "url": "https://gamesradar.com/the-awesome-adventures-of-captain-spirit-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/the-awesome-adventures-of-captain-spirit-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The Awesome Adventures of Captain Spirit review: \"Completely free to download, and a wonderful couple of hours of gaming\"",
+        "platforms": []
       },
       {
         "publication": "GameCrate",
@@ -389939,6 +390265,17 @@
         "raw_score": 75.0,
         "scale_max": 100.0,
         "excerpt": "1v1000 battles get a serious shot in the arm.",
+        "platforms": []
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/action-rpg/dynasty-warriors-origins-review-a-stripped-back-approach-champions-the-explosive-combats-focus-on-visceral-clashes-and-tactile-battlefields/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
         "platforms": []
       }
     ],
@@ -391150,6 +391487,17 @@
         "source": "opencritic",
         "excerpt": "The Forest is an excellent survival game that bridges the gap on the PS4. With the genre's popularity on the PC, it's always good to see titles like this one finally coming to the consoles and giving gamers an experience unlike anything else…",
         "url": "https://echoboomer.pt/analise-the-forest"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 60.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/tabletop-gaming/fox-in-the-forest-review/",
+        "raw_score": 3.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       }
     ],
     "metascore": 83,
@@ -391300,9 +391648,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 100.0,
-        "source": "metacritic",
-        "excerpt": "Naughty Dog's PS4 swansong is an astonishing, absurdly ambitious epic that goes far and beyond what we could have imagined for a sequel to an all-time classic.",
-        "url": "https://gamesradar.com/last-of-us-part-2-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/last-of-us-part-2-review",
+        "raw_score": 5.0,
+        "scale_max": 5.0,
+        "excerpt": "Our spoiler-free verdict on The Last of Us Part 2",
+        "platforms": []
       },
       {
         "publication": "GamingTrend",
@@ -393573,9 +393924,14 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "A perfectly balanced mix of innovation and classic Zelda gameplay, Skyward Sword truly lives up to the Zelda legacy of excellence and offers the most variety of any Zelda game to date…",
-        "url": "https://gamesradar.com/legend-zelda-skyward-sword-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/legend-zelda-skyward-sword-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The first and last Wii exclusive Zelda strikes the perfect balance of nostalgia and novelty",
+        "platforms": [
+          "wii"
+        ]
       },
       {
         "publication": "Gamereactor Sweden",
@@ -395107,9 +395463,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Tides of Tomorrow is a narrative adventure set in a gorgeous but deadly ocean beset by a plastic apocalypse. Filled with episodic adventures across each island, weighty story decisions are placed within those made by a community of players…",
-        "url": "https://gamesradar.com/games/adventure/tides-of-tomorrow-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/games/adventure/tides-of-tomorrow-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Tides of Tomorrow is a narrative adventure set in a gorgeous but deadly ocean",
+        "platforms": []
       },
       {
         "publication": "The Games Machine",
@@ -395841,9 +396200,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
+        "source": "outlet",
+        "url": "https://gamesradar.com/the-division-2-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
         "excerpt": "The Division 2 is a seriously accomplished looter shooter, with a gameplay loop that keeps on giving, and an endgame that will keep you playing for months (or years) to come.",
-        "url": "https://gamesradar.com/the-division-2-review"
+        "platforms": []
       },
       {
         "publication": "Digital Trends",
@@ -396497,11 +396859,15 @@
         "url": "https://eurogamer.net/content/r_splintercell_x"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "To its very core, the game always goes for realism in a way that leaves \"Metal Gear Solid\" feeling extremely arcade like in comparison. [XGamer]"
+        "score": 50.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/entertainment/animation-shows/splinter-cell-deathwatch-review/",
+        "raw_score": 2.5,
+        "scale_max": 5.0,
+        "excerpt": "A spoiler-free review of Splinter Cell: Deathwatch on Netflix",
+        "platforms": []
       },
       {
         "publication": "Electronic Gaming Monthly",
@@ -398781,9 +399147,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "While it never quite reaches the highs of Uncharted 2, Uncharted 3's slick, relentless action, beautiful visuals and beefed-up multiplayer ensure that it stands well enough on its own.",
-        "url": "https://gamesradar.com/uncharted-3-drakes-deception-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/uncharted-3-drakes-deception-review",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Can Nathan Drake's third adventure recapture Uncharted 2's magic?",
+        "platforms": []
       },
       {
         "publication": "VideoGamer",
@@ -399946,9 +400315,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "It’s a good conclusion for the series overall. Sure, it’s a little loose at the start, and tonally it tries hard to be so serious and grown up, but once it gets all that out of its system the Uncharted-ness comes through and we get to take Nate for one last spin, ‘Oh Craps’ and all.",
-        "url": "https://gamesradar.com/uncharted-4-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/uncharted-4-review",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "Kill Screen",
@@ -401193,6 +401565,17 @@
         "scale_max": 100.0,
         "excerpt": "You get an identity crisis, you get an identity crisis, we all get an identity crisis!",
         "platforms": []
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 30.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/rpg/vampire-the-masquerade-bloodlines-2-review/",
+        "raw_score": 1.5,
+        "scale_max": 5.0,
+        "excerpt": "Vampire: The Masquerade – Bloodlines 2 is the definition of a crying shame. Clumsy writing and flat, repetitive world design expose a handful of good ideas that never take root.",
+        "platforms": []
       }
     ],
     "metascore": 77,
@@ -401474,11 +401857,15 @@
         "excerpt": "One of the very few games to masterfully merge artistic style with compelling substance in the wonderful visuals, brilliant combat system and great game concepts."
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "It's a ridiculous name, of course, but it manages to sum up how absurdly joyful the game is, a riot of technicolour chopsocky fun that'll immediately have you punching the air in glee. [GamesMaster]"
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/tabletop-gaming/g-i-joe-heroscape-rumble-at-the-rift-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at GamesRadar+",
+        "platforms": []
       },
       {
         "publication": "Armchair Empire",
@@ -402055,9 +402442,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 60.0,
-        "source": "metacritic",
-        "excerpt": "Warframe brings solid gunplay and a rich infrastructure to the PlayStation 4 in a rare free-to-play model. It's a missed opportunity on some levels, but if you're itching to get more use out of your new console, give it a whirl.",
-        "url": "https://gamesradar.com/warframe-review"
+        "source": "outlet",
+        "url": "https://gamesradar.com/warframe-review",
+        "raw_score": 3.0,
+        "scale_max": 5.0,
+        "excerpt": "Digital Extremes wants you to know right out of the gate that the soldiers in supersuits at the heart of Warframe are not actually soldiers. Rather",
+        "platforms": []
       },
       {
         "publication": "Gamer.nl",
@@ -402947,6 +403337,17 @@
         "source": "opencritic",
         "excerpt": "Warhammer 40K: Rogue Trader is an astoundingly complex game that perfectly conveys the feeling of living in the 41st millennium. Its story is entrancing from the get-go, the characters are diverse and memorable and the gameplay will keep you hooked to your screen for hours on end…",
         "url": "https://whatifgaming.com/warhammer-40k-rogue-trader-review"
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/tabletop-gaming/warhammer-40-000-introductory-set-review/",
+        "raw_score": 4.5,
+        "scale_max": 5.0,
+        "excerpt": "Warhammer 40,000 Introductory Set review",
+        "platforms": []
       }
     ],
     "metascore": 78,
@@ -404833,11 +405234,15 @@
         "url": "https://jolt.co.uk/index.php?articleid=3391"
       },
       {
-        "publication": "Games Radar",
+        "publication": "GamesRadar+",
         "slug": "gamesradar",
-        "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "There's an unbelievable amount of variety to be discovered, from dusty deserts to lush grassland and spooky forests. The cartoon-like presentation ties everything together nicely - you'll never look at something and think it looks stupid…"
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/games/world-of-warcraft/world-of-warcraft-midnight-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "World of Warcraft: Midnight is a smart expansion that builds upon The War Within and improves on strong MMORPG foundations",
+        "platforms": []
       },
       {
         "publication": "eToychest",
@@ -405709,9 +406114,12 @@
         "publication": "GamesRadar+",
         "slug": "gamesradar",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Enjoyable in almost every department, WWE 2K23 serves up joy for wrestling fans young and old, dedicated or casual. There really is so much to love here.",
-        "url": "https://gamesradar.com/wwe-2k23-review-the-series-is-finally-back-on-top-form"
+        "source": "outlet",
+        "url": "https://gamesradar.com/wwe-2k23-review-the-series-is-finally-back-on-top-form",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "Enjoyable in almost every department, WWE 2K23 serves up joy for wrestling fans young and old, dedicated or casual.",
+        "platforms": []
       },
       {
         "publication": "Game Rant",
@@ -408983,16 +409391,6 @@
     "cover": "/covers/bloodborne.jpg",
     "reviews": [
       {
-        "publication": "IGN",
-        "slug": "ign",
-        "score": 80.0,
-        "source": "outlet",
-        "url": "https://www.ign.com/articles/2015/11/23/bloodborne-the-old-hunters-review",
-        "raw_score": 8.0,
-        "scale_max": 10.0,
-        "excerpt": "From Software's long-awaited expansion is a bloody new chunk of the same great experience."
-      },
-      {
         "publication": "Eurogamer",
         "slug": "eurogamer",
         "score": 100.0,
@@ -409001,6 +409399,27 @@
         "raw_score": 5.0,
         "scale_max": 5.0,
         "excerpt": "Coherent, imaginative and powerful, Bloodborne is genius."
+      },
+      {
+        "publication": "GamesRadar+",
+        "slug": "gamesradar",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.gamesradar.com/bloodborne-review/",
+        "raw_score": 4.0,
+        "scale_max": 5.0,
+        "excerpt": "We named Dark Souls on Xbox 360, PS3 and PC the Best Game Of All Time. Bloodborne on PS4 shares that game's DNA, even if it isn't technically part of the same series. No pressure, then..."
+      },
+      {
+        "publication": "IGN",
+        "slug": "ign",
+        "score": 90.99999999999999,
+        "source": "outlet",
+        "url": "https://www.ign.com/articles/2015/03/24/bloodborne-review",
+        "raw_score": 9.1,
+        "scale_max": 10.0,
+        "excerpt": "Bloodborne delivers an exhausting and exhilarating journey into the depths of madness.",
+        "platforms": []
       }
     ]
   },

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09T20:56:57Z",
+  "generated_at": "2026-12-10T04:13:35Z",
   "tolerance": 5.0,
-  "mismatch_count": 5482,
-  "unchecked_count": 13735,
+  "mismatch_count": 5153,
+  "unchecked_count": 14020,
   "totals_per_outlet": {
-    "ign": 567,
+    "ign": 238,
     "gaming-nexus": 210,
     "eurogamer": 193,
     "gamersky": 142,
@@ -30301,116 +30301,6 @@
       "page_title": "We're getting things ready"
     },
     {
-      "review_id": 8026,
-      "game_slug": "007-first-light",
-      "game_title": "007 First Light",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/007-first-light-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 9971,
-      "game_slug": "1348-ex-voto",
-      "game_title": "1348 Ex Voto",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/1348-ex-voto-review",
-      "our_score": 40.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19241,
-      "game_slug": "a-plague-tale-innocence",
-      "game_title": "A Plague Tale: Innocence",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/05/13/a-plague-tale-innocence-review?sf102673646=1",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 23185,
-      "game_slug": "absolver",
-      "game_title": "Absolver",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/08/29/absolver-review",
-      "our_score": 76.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 7901,
-      "game_slug": "ace-combat-8-wings-of-theve",
-      "game_title": "Ace Combat 8: Wings of Theve",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/ace-combat-8-wings-of-theve-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 23397,
-      "game_slug": "ai-limit",
-      "game_title": "AI LIMIT",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/ai-limit-review",
-      "our_score": 50.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 10692,
-      "game_slug": "aliens-fireteam-elite-2",
-      "game_title": "Aliens: Fireteam Elite 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/aliens-fireteam-elite-2-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20038,
-      "game_slug": "among-us",
-      "game_title": "Among Us",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/among-us-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17907,
-      "game_slug": "ancestors-the-humankind-odyssey",
-      "game_title": "Ancestors: The Humankind Odyssey",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/08/26/ancestors-the-humankind-odyssey-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56122,
-      "game_slug": "animal-crossing-new-horizons",
-      "game_title": "Animal Crossing: New Horizons",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/animal-crossing-new-horizons-review-for-switch",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 23143,
       "game_slug": "another-crab-s-treasure",
       "game_title": "Another Crab's Treasure",
@@ -30419,29 +30309,7 @@
       "our_score": 80.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 23505,
-      "game_slug": "apex-legends",
-      "game_title": "Apex Legends",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/02/12/apex-legends-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 23594,
-      "game_slug": "arc-raiders",
-      "game_title": "ARC Raiders",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/arc-raiders-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Another Crab\u2019s Treasure Review - IGN"
     },
     {
       "review_id": 55390,
@@ -30452,51 +30320,7 @@
       "our_score": 80.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 23719,
-      "game_slug": "ark-survival-evolved",
-      "game_title": "ARK: Survival Evolved",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/09/01/ark-survival-evolved-review",
-      "our_score": 77.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15063,
-      "game_slug": "arma-3",
-      "game_title": "Arma 3",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/09/19/arma-3-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16103,
-      "game_slug": "armello",
-      "game_title": "Armello",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/09/09/armello-review",
-      "our_score": 56.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 23832,
-      "game_slug": "armored-core-vi-fires-of-rubicon",
-      "game_title": "Armored Core VI: Fires of Rubicon",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/armored-core-6-fires-of-rubicon-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Batman: The Telltale Series Episode 2: Children of Arkham Review - IGN"
     },
     {
       "review_id": 56113,
@@ -30521,72 +30345,6 @@
       "page_title": "PS5\u3092\u6301\u3063\u3066\u3044\u308b\u306a\u3089\u3070\u3001\u305c\u3072\u30d7\u30ec\u30a4\u30ea\u30b9\u30c8\u306b\u52a0\u3048\u308b\u3079\u304d\u79c0\u4f5c\u300e\u30a2\u30b9\u30c8\u30ed\u30dc\u30c3\u30c8\u300f\u30ec\u30d3\u30e5\u30fc"
     },
     {
-      "review_id": 4546,
-      "game_slug": "astro-bot",
-      "game_title": "Astro Bot",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/astro-bot-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 30305,
-      "game_slug": "atomic-heart",
-      "game_title": "Atomic Heart",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/atomic-heart-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56947,
-      "game_slug": "attack-on-titan-3",
-      "game_title": "Attack on Titan 3",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/attack-on-titan-3-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 10312,
-      "game_slug": "backyard-baseball",
-      "game_title": "Backyard Baseball",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/backyard-baseball-review-2026",
-      "our_score": 50.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 24049,
-      "game_slug": "balatro",
-      "game_title": "Balatro",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/balatro-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 2615,
-      "game_slug": "baldurs-gate-3",
-      "game_title": "Baldur's Gate 3",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/baldurs-gate-3-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 3507,
       "game_slug": "baldurs-gate-ii-shadows-of-amn",
       "game_title": "Baldur's Gate II: Shadows of Amn",
@@ -30595,18 +30353,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 30974,
-      "game_slug": "banishers-ghosts-of-new-eden",
-      "game_title": "Banishers: Ghosts of New Eden",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/banishers-ghosts-of-new-eden-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 4907,
@@ -30617,84 +30364,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 24308,
-      "game_slug": "battlestar-galactica-deadlock",
-      "game_title": "Battlestar Galactica Deadlock",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/12/13/battlestar-galactica-deadlock-review-2",
-      "our_score": 78.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56917,
-      "game_slug": "bayonetta",
-      "game_title": "Bayonetta",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2009/12/22/bayonetta-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56117,
-      "game_slug": "bayonetta-2",
-      "game_title": "Bayonetta 2",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2014/10/13/bayonetta-2-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56918,
-      "game_slug": "bayonetta-3",
-      "game_title": "Bayonetta 3",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/bayonetta-3-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56919,
-      "game_slug": "bayonetta-origins-cereza-and-the-lost-demon",
-      "game_title": "Bayonetta Origins: Cereza and the Lost Demon",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/bayonetta-origins-cereza-and-the-lost-demon-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17645,
-      "game_slug": "berserk-and-the-band-of-the-hawk",
-      "game_title": "Berserk and the Band of the Hawk",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/02/21/berserk-and-the-band-of-the-hawk-review",
-      "our_score": 63.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 7525,
-      "game_slug": "big-walk",
-      "game_title": "Big Walk",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/big-walk-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 2329,
@@ -30716,7 +30386,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 24403,
@@ -30749,40 +30419,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 5427,
-      "game_slug": "bioshock-infinite",
-      "game_title": "BioShock Infinite",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/03/22/bioshock-infinite-pc-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 54522,
-      "game_slug": "black-desert",
-      "game_title": "Black Desert",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/03/17/black-desert-online-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16414,
-      "game_slug": "black-mesa",
-      "game_title": "Black Mesa",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/black-mesa-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 24562,
@@ -30796,17 +30433,6 @@
       "page_title": "\u300e\u9ed2\u795e\u8a71\uff1a\u609f\u7a7a\u300f\u30ec\u30d3\u30e5\u30fc \u30a2\u30af\u30b7\u30e7\u30f3RPG\u3068\u3057\u3066\u306e\u5358\u8abf\u3055\u306f\u5426\u5b9a\u3067\u304d\u306a\u3044\u304c\u3001\u4f5c\u308a\u3053\u307e\u308c\u305f\u7121\u6570\u306e\u30dc\u30b9\u6575\u305f\u3061\u304c\u5f85\u3064\u3001\u3069\u3053\u307e\u3067\u3082\u7f8e\u3057\u3044\u4e16\u754c\u306b\u4e00\u898b\u306e\u4fa1\u5024\u3042\u308a"
     },
     {
-      "review_id": 24527,
-      "game_slug": "black-myth-wukong",
-      "game_title": "Black Myth: Wukong",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/black-myth-wukong-review-pc",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 55391,
       "game_slug": "blood-of-steel",
       "game_title": "Blood Arena Path of Steel",
@@ -30815,7 +30441,7 @@
       "our_score": 80.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "The Venture Bros.: \"Blood of the Father, Heart of Steel\" Review - IGN"
     },
     {
       "review_id": 56118,
@@ -30829,50 +30455,6 @@
       "page_title": "Client Challenge"
     },
     {
-      "review_id": 19058,
-      "game_slug": "bloodstained-ritual-of-the-night",
-      "game_title": "Bloodstained: Ritual of the Night",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/06/25/bloodstained-ritual-of-the-night-review",
-      "our_score": 88.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 24689,
-      "game_slug": "blue-prince",
-      "game_title": "Blue Prince",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/blue-prince-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 14893,
-      "game_slug": "borderlands-2",
-      "game_title": "Borderlands 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2012/09/14/borderlands-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 24843,
-      "game_slug": "breathedge",
-      "game_title": "Breathedge",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/breathedge-review",
-      "our_score": 50.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 5926,
       "game_slug": "burnout-3-takedown",
       "game_title": "Burnout 3: Takedown",
@@ -30881,18 +30463,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 9013,
-      "game_slug": "cairn",
-      "game_title": "Cairn",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/cairn-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5366,
@@ -30914,7 +30485,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 6071,
@@ -30947,29 +30518,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 1102,
-      "game_slug": "call-of-duty-modern-warfare-4",
-      "game_title": "Call of Duty: Modern Warfare 4",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/call-of-duty-modern-warfare-4-dmz-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 24940,
-      "game_slug": "castlevania-anniversary-collection",
-      "game_title": "Castlevania Anniversary Collection",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/05/24/castlevania-anniversary-collection-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 1489,
@@ -30980,51 +30529,7 @@
       "our_score": 80.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15565,
-      "game_slug": "castlevania-lords-of-shadow-2",
-      "game_title": "Castlevania: Lords of Shadow 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2014/02/25/castlevania-lords-of-shadow-2-review",
-      "our_score": 65.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16025,
-      "game_slug": "castlevania-lords-of-shadow-mirror-of-fate",
-      "game_title": "Castlevania: Lords of Shadow - Mirror of Fate",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/03/05/castlevania-lords-of-shadow-mirror-of-fate-review",
-      "our_score": 47.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56119,
-      "game_slug": "celeste",
-      "game_title": "Celeste",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2018/01/25/celeste-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19965,
-      "game_slug": "century-age-of-ashes",
-      "game_title": "Century: Age of Ashes",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/century-age-of-ashes-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Castlevania: Belmont\u2019s Curse Brings Konami\u2019s Beloved Series Into the Modern Era With a Fast-paced Focus on Action First - Review"
     },
     {
       "review_id": 25105,
@@ -31035,29 +30540,7 @@
       "our_score": 76.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 25256,
-      "game_slug": "chivalry-2",
-      "game_title": "Chivalry 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/chivalry-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 25372,
-      "game_slug": "chivalry-medieval-warfare",
-      "game_title": "Chivalry: Medieval Warfare",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2012/10/29/chivalry-medieval-warfare-review",
-      "our_score": 79.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5053,
@@ -31068,7 +30551,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 18520,
@@ -31079,7 +30562,7 @@
       "our_score": 88.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 53227,
@@ -31093,17 +30576,6 @@
       "page_title": "\uc2dc\ud2f0\ud5cc\ud130 \ub9ac\ubdf0"
     },
     {
-      "review_id": 25485,
-      "game_slug": "clair-obscur-expedition-33",
-      "game_title": "Clair Obscur: Expedition 33",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/clair-obscur-expedition-33-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 1679,
       "game_slug": "clive-barkers-hellraiser-revival",
       "game_title": "Clive Barker's Hellraiser: Revival",
@@ -31112,18 +30584,7 @@
       "our_score": 60.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19005,
-      "game_slug": "code-vein",
-      "game_title": "Code Vein",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/09/26/code-vein-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Hellraiser: Revival Review"
     },
     {
       "review_id": 19950,
@@ -31156,29 +30617,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 25735,
-      "game_slug": "company-of-heroes-2",
-      "game_title": "Company of Heroes 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/06/26/company-of-heroes-2-review",
-      "our_score": 84.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 13027,
-      "game_slug": "control-resonant",
-      "game_title": "CONTROL Resonant",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/control-resonant-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 13968,
@@ -31192,61 +30631,6 @@
       "page_title": "\u300e\u7d05\u306e\u7802\u6f20\u300f\u30ec\u30d3\u30e5\u30fc \u8352\u524a\u308a\u3060\u304c\u3001200\u6642\u9593\u30d7\u30ec\u30a4\u3057\u3066\u3082\u5e95\u306e\u898b\u3048\u306a\u3044\u5727\u5012\u7684\u30dc\u30ea\u30e5\u30fc\u30e0\u306e\u5192\u967a\u3068\u30b9\u30ed\u30fc\u30e9\u30a4\u30d5\u304c\u5f85\u3064\u6b32\u5f35\u308a\u306a\u30aa\u30fc\u30d7\u30f3\u30ef\u30fc\u30eb\u30c9"
     },
     {
-      "review_id": 13997,
-      "game_slug": "crimson-desert",
-      "game_title": "Crimson Desert",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/crimson-desert-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56941,
-      "game_slug": "cronos-lazarus",
-      "game_title": "Cronos: Lazarus",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/cronos-lazarus-dlc-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20786,
-      "game_slug": "crusader-kings-iii",
-      "game_title": "Crusader Kings III",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/crusader-kings-3-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 25839,
-      "game_slug": "cuphead",
-      "game_title": "Cuphead",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/10/02/cuphead-review",
-      "our_score": 88.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20577,
-      "game_slug": "curse-of-the-dead-gods",
-      "game_title": "Curse of the Dead Gods",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/curse-of-the-dead-gods-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 23040,
       "game_slug": "cyberpunk-2077",
       "game_title": "Cyberpunk 2077",
@@ -31258,17 +30642,6 @@
       "page_title": "\u3064\u3044\u306b\u30ea\u30ea\u30fc\u30b9\u3055\u308c\u308b2020\u5e74\u6700\u5927\u306e\u671f\u5f85\u4f5c\u300e\u30b5\u30a4\u30d0\u30fc\u30d1\u30f3\u30af2077\u300f\u30ec\u30d3\u30e5\u30fc"
     },
     {
-      "review_id": 23070,
-      "game_slug": "cyberpunk-2077",
-      "game_title": "Cyberpunk 2077",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/cyberpunk-2077-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 26057,
       "game_slug": "dark-sector",
       "game_title": "Dark Sector",
@@ -31277,7 +30650,7 @@
       "our_score": 77.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 19424,
@@ -31302,50 +30675,6 @@
       "page_title": "An\u00e1lisis de Dark Souls Remastered para PS4, One y PC"
     },
     {
-      "review_id": 16645,
-      "game_slug": "dark-souls-iii",
-      "game_title": "Dark Souls III",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/04/04/dark-souls-3-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15647,
-      "game_slug": "darkest-dungeon",
-      "game_title": "Darkest Dungeon",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/01/27/darkest-dungeon-review",
-      "our_score": 91.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56948,
-      "game_slug": "dawn-of-war-iv",
-      "game_title": "Warhammer 40,000: Dawn of War IV",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/warhammer-40000-dawn-of-war-4-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56937,
-      "game_slug": "dawn-of-war-iv",
-      "game_title": "Warhammer 40,000: Dawn of War IV",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/warhammer-40000-dawn-of-war-iv-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 26128,
       "game_slug": "dc-universe-online",
       "game_title": "DC Universe Online",
@@ -31354,7 +30683,7 @@
       "our_score": 70.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 26189,
@@ -31379,50 +30708,6 @@
       "page_title": "Dead by Daylight. An\u00e1lisis multiplataforma"
     },
     {
-      "review_id": 26182,
-      "game_slug": "dead-by-daylight",
-      "game_title": "Dead by Daylight",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/dead-by-daylight-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 18322,
-      "game_slug": "dead-cells",
-      "game_title": "Dead Cells",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/08/11/dead-cells-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 11083,
-      "game_slug": "dead-or-alive-6-last-round",
-      "game_title": "Dead or Alive 6: Last Round",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/dead-or-alive-6-last-round-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 55397,
-      "game_slug": "deadlock",
-      "game_title": "Deadlock",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/12/13/battlestar-galactica-deadlock-review-2",
-      "our_score": 78.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 26286,
       "game_slug": "death-stranding",
       "game_title": "Death Stranding",
@@ -31443,39 +30728,6 @@
       "page_score": 68.0,
       "reason": "score_mismatch",
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
-    },
-    {
-      "review_id": 26253,
-      "game_slug": "death-stranding",
-      "game_title": "Death Stranding",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 26529,
-      "game_slug": "death-stranding-2-on-the-beach",
-      "game_title": "Death Stranding 2: On The Beach",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/death-stranding-2-on-the-beach-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 8281,
-      "game_slug": "denshattack",
-      "game_title": "Denshattack!",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/denshattack-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
     },
     {
       "review_id": 26849,
@@ -31500,28 +30752,6 @@
       "page_title": "Destiny 2. An\u00e1lisis para PC"
     },
     {
-      "review_id": 26799,
-      "game_slug": "destiny-2",
-      "game_title": "Destiny 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/09/15/destiny-2-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21155,
-      "game_slug": "detroit-become-human",
-      "game_title": "Detroit: Become Human",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/05/24/detroit-become-human-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 4828,
       "game_slug": "devil-may-cry",
       "game_title": "Devil May Cry",
@@ -31530,18 +30760,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 53504,
-      "game_slug": "devil-may-cry-5",
-      "game_title": "Devil May Cry 5",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/03/06/devil-may-cry-5-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 18578,
@@ -31552,172 +30771,7 @@
       "our_score": 75.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 53045,
-      "game_slug": "diablo",
-      "game_title": "Diablo",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/diablo-review-scott-adkins",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 27041,
-      "game_slug": "diablo-iv",
-      "game_title": "Diablo IV",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/diablo-4-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 27191,
-      "game_slug": "digimon-story-time-stranger",
-      "game_title": "Digimon Story Time Stranger",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/digimon-story-time-stranger-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19898,
-      "game_slug": "digimon-survive",
-      "game_title": "Digimon Survive",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/digimon-survive-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 27340,
-      "game_slug": "disco-elysium",
-      "game_title": "Disco Elysium",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/10/16/disco-elysium-review",
-      "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15146,
-      "game_slug": "dishonored",
-      "game_title": "Dishonored",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2012/10/08/dishonored-review",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16827,
-      "game_slug": "dishonored-2",
-      "game_title": "Dishonored 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/11/14/dishonored-2-review",
-      "our_score": 93.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 27450,
-      "game_slug": "dispatch",
-      "game_title": "Dispatch",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/dispatch-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19481,
-      "game_slug": "divinity-original-sin-ii",
-      "game_title": "Divinity: Original Sin II",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/09/21/divinity-original-sin-2-review",
-      "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15338,
-      "game_slug": "dmc-devil-may-cry",
-      "game_title": "DmC: Devil May Cry",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/01/14/dmc-devil-may-cry-review-360",
-      "our_score": 89.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 55398,
-      "game_slug": "do-no-harm",
-      "game_title": "Do No Harm",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/01/31/do-no-harm-pilot-review",
-      "our_score": 40.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15275,
-      "game_slug": "dont-starve",
-      "game_title": "Don't Starve",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2014/01/14/dont-starve-ps4-review-2",
-      "our_score": 75.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 7140,
-      "game_slug": "doom-the-dark-ages-revelations",
-      "game_title": "DOOM: The Dark Ages | Revelations",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/doom-the-dark-ages-revelations-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22676,
-      "game_slug": "dota-2",
-      "game_title": "Dota 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/07/24/dota-2-review",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 53521,
-      "game_slug": "dragon-age-origins-awakening",
-      "game_title": "Dragon Age: Origins - Awakening",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2010/03/17/dragon-age-origins-awakening-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 18939,
@@ -31729,39 +30783,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "\u30c9\u30e9\u30b4\u30f3\u30dc\u30fc\u30eb\u3078\u306e\u611b\u3068\u30ef\u30af\u30ef\u30af\u304c\u6ea2\u308c\u305f\u683c\u95d8\u30b2\u30fc\u30e0\u300c\u30c9\u30e9\u30b4\u30f3\u30dc\u30fc\u30eb \u30d5\u30a1\u30a4\u30bf\u30fc\u30ba\u300d\u30ec\u30d3\u30e5\u30fc"
-    },
-    {
-      "review_id": 18945,
-      "game_slug": "dragon-ball-fighterz",
-      "game_title": "Dragon Ball FighterZ",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/01/22/dragon-ball-fighterz-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 27798,
-      "game_slug": "dragon-ball-sparking-zero",
-      "game_title": "Dragon Ball: Sparking! Zero",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/dragon-ball-sparking-zero-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17242,
-      "game_slug": "dragon-ball-xenoverse-2",
-      "game_title": "Dragon Ball: Xenoverse 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/10/28/dragon-ball-xenoverse-2-review?watch=",
-      "our_score": 75.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
     },
     {
       "review_id": 21578,
@@ -31786,28 +30807,6 @@
       "page_title": "\u3088\u308a\u4fbf\u5229\u3067\u30ea\u30c3\u30c1\u3001\u3060\u304c\u30d9\u30b9\u30c8\u30d0\u30fc\u30b8\u30e7\u30f3\u3068\u306f\u8a00\u3044\u5207\u308c\u306a\u3044\u300e\u30c9\u30e9\u30b4\u30f3\u30af\u30a8\u30b9\u30c8XI \u904e\u304e\u53bb\u308a\u3057\u6642\u3092\u6c42\u3081\u3066 S\u300f\u30ec\u30d3\u30e5\u30fc"
     },
     {
-      "review_id": 12955,
-      "game_slug": "dragons-dogma-2-dark-arisen",
-      "game_title": "Dragon's Dogma 2: Dark Arisen",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/dragons-dogma-2-dark-arisen-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 27950,
-      "game_slug": "dredge",
-      "game_title": "DREDGE",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/dredge-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 55399,
       "game_slug": "due-process",
       "game_title": "Due Process",
@@ -31816,40 +30815,7 @@
       "our_score": 87.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20997,
-      "game_slug": "dune-awakening",
-      "game_title": "Dune: Awakening",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/dune-awakening-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 28032,
-      "game_slug": "dune-spice-wars",
-      "game_title": "Dune: Spice Wars",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/dune-spice-wars-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 28064,
-      "game_slug": "dynasty-warriors-origins",
-      "game_title": "Dynasty Warriors: Origins",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/dynasty-warriors-origins-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Arrow Season 7, Episode 6: \"Due Process\" Review - IGN"
     },
     {
       "review_id": 28277,
@@ -31860,73 +30826,7 @@
       "our_score": 77.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 10772,
-      "game_slug": "echoes-of-aincrad",
-      "game_title": "Echoes of Aincrad",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/echoes-of-aincrad-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 28497,
-      "game_slug": "elden-ring-nightreign",
-      "game_title": "Elden Ring Nightreign",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/elden-ring-nightreign-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 43091,
-      "game_slug": "elden-ring-shadow-of-the-erdtree",
-      "game_title": "Elden Ring: Shadow of the Erdtree",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/elden-ring-shadow-of-the-erdtree-dlc-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16806,
-      "game_slug": "endless-space-2",
-      "game_title": "Endless Space 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/05/24/endless-space-2-review",
-      "our_score": 79.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 43323,
-      "game_slug": "enshrouded",
-      "game_title": "Enshrouded",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/enshrouded-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 44513,
-      "game_slug": "eternal-strands",
-      "game_title": "Eternal Strands",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/eternal-strands-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 28664,
@@ -31937,73 +30837,7 @@
       "our_score": 80.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20632,
-      "game_slug": "everspace-2",
-      "game_title": "EVERSPACE 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/everspace-2-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 28722,
-      "game_slug": "f1-25",
-      "game_title": "F1 25",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/f1-25-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 28776,
-      "game_slug": "f1-manager-2022",
-      "game_title": "F1 Manager 2022",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/f1-manager-2022-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19570,
-      "game_slug": "fable",
-      "game_title": "Fable",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2014/02/03/fable-anniversary-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17104,
-      "game_slug": "factorio",
-      "game_title": "Factorio",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/factorio-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20469,
-      "game_slug": "fall-guys",
-      "game_title": "Fall Guys",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/fall-guys-ultimate-knockout-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 14756,
@@ -32036,51 +30870,7 @@
       "our_score": 88.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16714,
-      "game_slug": "fallout-4",
-      "game_title": "Fallout 4",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/11/09/fallout-4-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17975,
-      "game_slug": "far-cry-5",
-      "game_title": "Far Cry 5",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/03/28/far-cry-5-review",
-      "our_score": 89.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 44261,
-      "game_slug": "farthest-frontier",
-      "game_title": "Farthest Frontier",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/farthest-frontier-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 43316,
-      "game_slug": "fields-of-mistria",
-      "game_title": "Fields of Mistria",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/fields-of-mistria-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 4595,
@@ -32091,29 +30881,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 42853,
-      "game_slug": "final-fantasy-resonance",
-      "game_title": "Final Fantasy Resonance",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/final-fantasy-resonance-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20092,
-      "game_slug": "final-fantasy-tactics-the-ivalice-chronicles",
-      "game_title": "FINAL FANTASY TACTICS - The Ivalice Chronicles",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/final-fantasy-tactics-the-ivalice-chronicles-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 43201,
@@ -32124,7 +30892,7 @@
       "our_score": 80.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Final Fantasy 7 Remake: Intergrade - Episode: INTERmission Review - IGN"
     },
     {
       "review_id": 28844,
@@ -32135,18 +30903,7 @@
       "our_score": 55.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 28917,
-      "game_slug": "final-fantasy-xv-windows-edition",
-      "game_title": "Final Fantasy XV",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/11/28/final-fantasy-xv-review",
-      "our_score": 82.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 29044,
@@ -32157,7 +30914,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Final Fantasy 16 Review - IGN"
     },
     {
       "review_id": 29106,
@@ -32182,17 +30939,6 @@
       "page_title": "\u300e\u30d5\u30a1\u30a4\u30a2\u30fc\u30a8\u30e0\u30d6\u30ec\u30e0 \u4e07\u7d2b\u5343\u7d05\u300f\u30ec\u30d3\u30e5\u30fc\u3001\u3053\u308c\u306f\u300c\u30d5\u30a1\u30a4\u30a2\u30fc\u30a8\u30e0\u30d6\u30ec\u30e0\u300d\u306e\u6e80\u6f22\u5168\u5e2d\uff01"
     },
     {
-      "review_id": 12385,
-      "game_slug": "fire-emblem-fortunes-weave",
-      "game_title": "Fire Emblem: Fortune's Weave",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/fire-emblem-fortunes-weave-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 29149,
       "game_slug": "flipnote-studio",
       "game_title": "Flipnote Studio",
@@ -32201,40 +30947,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 29168,
-      "game_slug": "for-honor",
-      "game_title": "For Honor",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/02/18/for-honor-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 31282,
-      "game_slug": "forza-horizon-4",
-      "game_title": "Forza Horizon 4",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/09/25/forza-horizon-4-review",
-      "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 6856,
-      "game_slug": "forza-horizon-6",
-      "game_title": "Forza Horizon 6",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/forza-horizon-6-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 31439,
@@ -32245,7 +30958,7 @@
       "our_score": 93.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 31468,
@@ -32256,40 +30969,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16206,
-      "game_slug": "frostpunk",
-      "game_title": "Frostpunk",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/04/25/frostpunk-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 31564,
-      "game_slug": "frostpunk-2",
-      "game_title": "Frostpunk 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/frostpunk-2-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 43799,
-      "game_slug": "furi",
-      "game_title": "Furi",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/07/13/furi-review",
-      "our_score": 68.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5139,
@@ -32300,7 +30980,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 31680,
@@ -32333,51 +31013,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 1412,
-      "game_slug": "gears-of-war-e-day",
-      "game_title": "Gears of War: E-Day",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/gears-of-war-e-day-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 31785,
-      "game_slug": "ghost-of-tsushima",
-      "game_title": "Ghost of Tsushima",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/ghost-of-tsushima-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 14291,
-      "game_slug": "ghost-of-yotei",
-      "game_title": "Ghost of Yotei",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/ghost-of-yotei-dlc-review-echoes-of-sekigahara-and-most-wanted",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 4610,
-      "game_slug": "god-of-war",
-      "game_title": "God of War",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/04/12/god-of-war-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 52515,
@@ -32388,7 +31024,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 32009,
@@ -32399,7 +31035,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 32107,
@@ -32432,7 +31068,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5785,
@@ -32446,28 +31082,6 @@
       "page_title": "\u300e\u30b4\u30c3\u30c9\u30fb\u30aa\u30d6\u30fb\u30a6\u30a9\u30fc \u30e9\u30b0\u30ca\u30ed\u30af\u300f\u30ec\u30d3\u30e5\u30fc \u30b2\u30fc\u30e0\u306b\u6163\u308c\u89aa\u3057\u3093\u3060\u4eba\u3082\u305d\u3046\u3067\u306a\u3044\u4eba\u3082\u305c\u3072\u89e6\u308c\u308b\u3079\u304d\u4e00\u672c"
     },
     {
-      "review_id": 5767,
-      "game_slug": "god-of-war-ragnarok",
-      "game_title": "God of War: Ragnarok",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/god-of-war-ragnarok-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 11158,
-      "game_slug": "god-of-war-sons-of-sparta",
-      "game_title": "God of War: Sons of Sparta",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/god-of-war-sons-of-sparta-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 2387,
       "game_slug": "goldeneye-007",
       "game_title": "GoldenEye 007",
@@ -32476,18 +31090,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 14091,
-      "game_slug": "gothic-1-remake",
-      "game_title": "Gothic 1 Remake",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/gothic-1-remake-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 3397,
@@ -32498,7 +31101,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 32173,
@@ -32509,7 +31112,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 3866,
@@ -32520,7 +31123,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 32214,
@@ -32553,7 +31156,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 3466,
@@ -32564,7 +31167,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 1980,
@@ -32575,7 +31178,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 323,
@@ -32608,7 +31211,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 56924,
@@ -32619,7 +31222,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 3545,
@@ -32630,18 +31233,7 @@
       "our_score": 99.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 485,
-      "game_slug": "grand-theft-auto-v",
-      "game_title": "Grand Theft Auto V",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/09/16/grand-theft-auto-v-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 143,
@@ -32655,17 +31247,6 @@
       "page_title": "\u300e\u30b0\u30e9\u30f3\u30c9\u30fb\u30bb\u30d5\u30c8\u30fb\u30aa\u30fc\u30c8VI\u300f\u30ec\u30d3\u30e5\u30fc \u985e\u3092\u898b\u306a\u3044\u30ea\u30a2\u30ea\u30c6\u30a3\u306b\u5727\u5012\u3055\u308c\u308b\u3001\u73fe\u4ee3\u306e\u30a2\u30e1\u30ea\u30ab\u30f3\u30fb\u30cb\u30e5\u30fc\u30b7\u30cd\u30de"
     },
     {
-      "review_id": 84,
-      "game_slug": "grand-theft-auto-vi",
-      "game_title": "Grand Theft Auto VI",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/grand-theft-auto-vi-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 3623,
       "game_slug": "grand-theft-auto-vice-city",
       "game_title": "Grand Theft Auto: Vice City",
@@ -32674,7 +31255,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5636,
@@ -32685,51 +31266,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21424,
-      "game_slug": "guild-wars-2",
-      "game_title": "Guild Wars 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2012/09/12/guild-wars-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15190,
-      "game_slug": "guns-of-icarus-online",
-      "game_title": "Guns of Icarus Online",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2012/11/16/guns-of-icarus-online-review",
-      "our_score": 73.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 32304,
-      "game_slug": "hades",
-      "game_title": "Hades",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/hades-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 4164,
-      "game_slug": "hades-ii",
-      "game_title": "Hades II",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/hades-2-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 3145,
@@ -32740,7 +31277,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 2246,
@@ -32751,7 +31288,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 55440,
@@ -32762,29 +31299,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 32546,
-      "game_slug": "half-life-alyx",
-      "game_title": "Half-Life: Alyx",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/half-life-alyx-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 45809,
-      "game_slug": "halloween",
-      "game_title": "Halloween",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/halloween-the-game-review",
-      "our_score": 50.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 3787,
@@ -32795,7 +31310,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5506,
@@ -32828,7 +31343,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 2157,
@@ -32839,106 +31354,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 32667,
-      "game_slug": "haven",
-      "game_title": "Haven",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/haven-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 32790,
-      "game_slug": "hell-is-us",
-      "game_title": "Hell is Us",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/hell-is-us-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16887,
-      "game_slug": "hellblade-senuas-sacrifice",
-      "game_title": "Hellblade: Senua's Sacrifice",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/08/08/hellblade-senuas-sacrifice-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 18044,
-      "game_slug": "helldivers-2",
-      "game_title": "Helldivers 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/helldivers-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 32933,
-      "game_slug": "hello-kitty-island-adventure",
-      "game_title": "Hello Kitty Island Adventure",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/hello-kitty-island-adventure-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 32973,
-      "game_slug": "high-on-life",
-      "game_title": "High on Life",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/high-on-life-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 10928,
-      "game_slug": "highguard",
-      "game_title": "Highguard",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/highguard-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22957,
-      "game_slug": "hollow-knight",
-      "game_title": "Hollow Knight",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/06/22/hollow-knight-review",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20171,
-      "game_slug": "hollow-knight-silksong",
-      "game_title": "Hollow Knight: Silksong",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/hollow-knight-silksong-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 33083,
@@ -32949,62 +31365,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 33207,
-      "game_slug": "injustice-2",
-      "game_title": "Injustice 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/05/16/injustice-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 33389,
-      "game_slug": "injustice-gods-among-us-ultimate-edition",
-      "game_title": "Injustice: Gods Among Us - Ultimate Edition",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/11/22/injustice-gods-among-us-ultimate-edition-review",
-      "our_score": 82.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 33409,
-      "game_slug": "inside",
-      "game_title": "INSIDE",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/06/28/inside-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 54867,
-      "game_slug": "inzoi",
-      "game_title": "inZOI",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/inzoi-review-early-access",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22157,
-      "game_slug": "it-takes-two",
-      "game_title": "It Takes Two",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/it-takes-two-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5616,
@@ -33015,18 +31376,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22015,
-      "game_slug": "jojos-bizarre-adventure-all-star-battle-r",
-      "game_title": "JoJo's Bizarre Adventure: All-Star Battle R",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/jojos-bizarre-adventure-all-star-battle-r-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 18675,
@@ -33037,7 +31387,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 55484,
@@ -33048,29 +31398,7 @@
       "our_score": 86.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17360,
-      "game_slug": "katana-zero",
-      "game_title": "Katana ZERO",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/04/18/katana-zero-review",
-      "our_score": 87.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15300,
-      "game_slug": "kerbal-space-program",
-      "game_title": "Kerbal Space Program",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/05/15/kerbal-space-program-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Marvel's The Punisher: \"The Judas Goat\" Review - IGN"
     },
     {
       "review_id": 33626,
@@ -33081,62 +31409,7 @@
       "our_score": 70.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 52213,
-      "game_slug": "kingdom-come-deliverance",
-      "game_title": "Kingdom Come: Deliverance",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/02/17/kingdom-come-deliverance-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 33687,
-      "game_slug": "kingdom-come-deliverance-ii",
-      "game_title": "Kingdom Come: Deliverance II",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/kingdom-come-deliverance-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 33959,
-      "game_slug": "kingdom-hearts-hd-2-8-final-chapter-prologue",
-      "game_title": "Kingdom Hearts HD 2.8 Final Chapter Prologue",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/01/26/kingdom-hearts-hd-28-final-chapter-prologue-review",
-      "our_score": 75.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 34048,
-      "game_slug": "kingdom-hearts-iii-re-mind-dlc",
-      "game_title": "Kingdom Hearts III - Re Mind",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/kingdom-hearts-3-re-mind-dlc-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 51225,
-      "game_slug": "knockout-city",
-      "game_title": "Knockout City",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/knockout-city-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Killer Klowns from Outer Space: The Game Review - IGN"
     },
     {
       "review_id": 34108,
@@ -33147,7 +31420,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 13249,
@@ -33159,28 +31432,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Test Lego Batman : l'h\u00e9ritage du Chevalier Noir, une brique de plus dans la l\u00e9gende"
-    },
-    {
-      "review_id": 13218,
-      "game_slug": "lego-batman-legacy-of-the-dark-knight",
-      "game_title": "LEGO Batman: Legacy of the Dark Knight",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/lego-batman-legacy-of-the-dark-knight-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 47535,
-      "game_slug": "lies-of-p",
-      "game_title": "Lies of P",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/lies-of-p-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
     },
     {
       "review_id": 34175,
@@ -33216,28 +31467,6 @@
       "page_title": "\u300e\u30e9\u30a4\u30d5 \u30a4\u30ba \u30b9\u30c8\u30ec\u30f3\u30b8 2\u300f\u30ec\u30d3\u30e5\u30fc\u3001\u5927\u30d2\u30c3\u30c8\u3057\u305f\u30a2\u30c9\u30d9\u30f3\u30c1\u30e3\u30fc\u30b2\u30fc\u30e0\u306e\u7d9a\u7de8\u306f\u5144\u5f1f\u306e\u30ed\u30fc\u30c9\u30e0\u30fc\u30d3\u30fc"
     },
     {
-      "review_id": 34271,
-      "game_slug": "life-is-strange-double-exposure",
-      "game_title": "Life is Strange: Double Exposure",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/life-is-strange-double-exposure-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19981,
-      "game_slug": "life-is-strange-true-colors",
-      "game_title": "Life is Strange: True Colors",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/life-is-strange-true-colors-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 34428,
       "game_slug": "like-a-dragon-pirate-yakuza-in-hawaii",
       "game_title": "Like a Dragon: Pirate Yakuza in Hawaii",
@@ -33247,39 +31476,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "\u300e\u9f8d\u304c\u5982\u304f8\u5916\u4f1d Pirates in Hawaii\u300f\u30ec\u30d3\u30e5\u30fc\uff01\u8a18\u61b6\u3092\u306a\u304f\u3057\u3066\u6d77\u8cca\u306b\u306a\u3063\u3066\u3082\u771f\u5cf6\u3068\u3044\u3046\u7537\u306e\u672c\u8cea\u306f\u5909\u308f\u3089\u306a\u3044"
-    },
-    {
-      "review_id": 34402,
-      "game_slug": "like-a-dragon-pirate-yakuza-in-hawaii",
-      "game_title": "Like a Dragon: Pirate Yakuza in Hawaii",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/like-a-dragon-pirate-yakuza-in-hawaii-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21043,
-      "game_slug": "little-kitty-big-city",
-      "game_title": "Little Kitty, Big City",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/little-kitty-big-city-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 34590,
-      "game_slug": "little-nightmares",
-      "game_title": "Little Nightmares",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/04/26/little-nightmares-review",
-      "our_score": 88.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
     },
     {
       "review_id": 3688,
@@ -33312,18 +31508,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 34766,
-      "game_slug": "lost-ark",
-      "game_title": "Lost Ark",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/lost-ark-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 4862,
@@ -33334,7 +31519,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 4149,
@@ -33345,7 +31530,7 @@
       "our_score": 91.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5074,
@@ -33356,7 +31541,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 34857,
@@ -33367,7 +31552,7 @@
       "our_score": 68.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 11971,
@@ -33381,17 +31566,6 @@
       "page_title": "An\u00e1lisis de Mafia: El viejo continente - Hombre de honor: una historia interesante que podr\u00eda haber dado m\u00e1s de s\u00ed"
     },
     {
-      "review_id": 34907,
-      "game_slug": "manor-lords",
-      "game_title": "Manor Lords",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/manor-lords-review-early-access",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 34924,
       "game_slug": "mario-kart-super-circuit",
       "game_title": "Mario Kart: Super Circuit",
@@ -33400,29 +31574,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 11621,
-      "game_slug": "marvel-tokon-fighting-souls",
-      "game_title": "Marvel Tokon: Fighting Souls",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/marvel-tokon-fighting-souls-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16604,
-      "game_slug": "marvels-midnight-suns",
-      "game_title": "Marvel's Midnight Suns",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/marvels-midnight-suns-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 2807,
@@ -33455,7 +31607,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 34966,
@@ -33466,29 +31618,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 35026,
-      "game_slug": "mecha-break",
-      "game_title": "Mecha BREAK",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/mecha-break-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 50965,
-      "game_slug": "meet-your-maker",
-      "game_title": "Meet Your Maker",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/meet-your-maker-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 35094,
@@ -33499,18 +31629,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15478,
-      "game_slug": "metal-gear-rising-revengeance",
-      "game_title": "Metal Gear Rising: Revengeance",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/02/19/metal-gear-rising-revengeance-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5598,
@@ -33521,7 +31640,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 3422,
@@ -33532,7 +31651,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 6005,
@@ -33543,7 +31662,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 6145,
@@ -33576,51 +31695,7 @@
       "our_score": 99.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 35253,
-      "game_slug": "metal-gear-solid-v-ground-zeroes",
-      "game_title": "Metal Gear Solid V: Ground Zeroes",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2014/03/18/metal-gear-solid-5-ground-zeroes-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22864,
-      "game_slug": "metal-gear-solid-v-the-phantom-pain",
-      "game_title": "Metal Gear Solid V: The Phantom Pain",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/08/24/metal-gear-solid-5-the-phantom-pain-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 35366,
-      "game_slug": "metal-slug-tactics",
-      "game_title": "Metal Slug Tactics",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/metal-slug-tactics-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 45614,
-      "game_slug": "metaphor-refantazio",
-      "game_title": "Metaphor: ReFantazio",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/metaphor-refantazio-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 1817,
@@ -33631,29 +31706,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 7588,
-      "game_slug": "mewgenics",
-      "game_title": "Mewgenics",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/mewgenics-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 35534,
-      "game_slug": "middle-earth-shadow-of-mordor",
-      "game_title": "Middle-earth: Shadow of Mordor",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2014/09/26/middle-earth-shadow-of-mordor-review",
-      "our_score": 93.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 35761,
@@ -33678,28 +31731,6 @@
       "page_title": "La Tierra Media: Sombras de Guerra. An\u00e1lisis para PS4, Xbox One y PC"
     },
     {
-      "review_id": 35691,
-      "game_slug": "middle-earth-shadow-of-war",
-      "game_title": "Middle-earth: Shadow of War",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/10/05/middle-earth-shadow-of-war-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 6689,
-      "game_slug": "mina-the-hollower",
-      "game_title": "Mina the Hollower",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/mina-the-hollower-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 35887,
       "game_slug": "minecraft",
       "game_title": "Minecraft",
@@ -33708,18 +31739,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 12671,
-      "game_slug": "mixtape",
-      "game_title": "Mixtape",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/mixtape-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 22192,
@@ -33733,39 +31753,6 @@
       "page_title": "\u300e\u30e2\u30f3\u30b9\u30bf\u30fc\u30cf\u30f3\u30bf\u30fc\u30e9\u30a4\u30ba\u300f\u30ec\u30d3\u30e5\u30fc \u500b\u6027\u304c\u5f37\u3044\u304c\u3001\u65b0\u8981\u7d20\u3068\u5909\u5316\u304c\u3046\u307e\u304f\u878d\u5408\u3057\u305f\u6700\u65b0\u4f5c"
     },
     {
-      "review_id": 22296,
-      "game_slug": "monster-hunter-rise",
-      "game_title": "Monster Hunter Rise",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/monster-hunter-rise-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 36100,
-      "game_slug": "monster-hunter-stories",
-      "game_title": "Monster Hunter Stories",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/09/08/monster-hunter-stories-review",
-      "our_score": 89.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 12723,
-      "game_slug": "monster-hunter-stories-3-twisted-reflection",
-      "game_title": "Monster Hunter Stories 3: Twisted Reflection",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/monster-hunter-stories-3-twisted-reflection-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 18231,
       "game_slug": "monster-hunter-world",
       "game_title": "Monster Hunter: World",
@@ -33777,72 +31764,6 @@
       "page_title": "\u30ca\u30f3\u30d0\u30ea\u30f3\u30b0\u306f\u4f3c\u5408\u308f\u306a\u3044\u300c\u30e2\u30f3\u30b9\u30bf\u30fc\u30cf\u30f3\u30bf\u30fc\uff1a\u30ef\u30fc\u30eb\u30c9\u300d\u30ec\u30d3\u30e5\u30fc"
     },
     {
-      "review_id": 18234,
-      "game_slug": "monster-hunter-world",
-      "game_title": "Monster Hunter: World",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/01/25/monster-hunter-world-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 18541,
-      "game_slug": "mordhau",
-      "game_title": "MORDHAU",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/05/24/mordhau-review",
-      "our_score": 82.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15642,
-      "game_slug": "mount-and-blade-ii-bannerlord",
-      "game_title": "Mount & Blade II: Bannerlord",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/mount-blade-2-bannerlord-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 36348,
-      "game_slug": "mouse-p-i-for-hire",
-      "game_title": "MOUSE: P.I. For Hire",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/mouse-pi-for-hire-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 36514,
-      "game_slug": "multiversus",
-      "game_title": "MultiVersus",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/multiversus-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 50988,
-      "game_slug": "naraka-bladepoint",
-      "game_title": "Naraka: Bladepoint",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/naraka-bladepoint-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 36628,
       "game_slug": "nba-2k1",
       "game_title": "NBA 2K1",
@@ -33851,18 +31772,7 @@
       "our_score": 88.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 36659,
-      "game_slug": "neverwinter",
-      "game_title": "Neverwinter",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/06/26/neverwinter-review",
-      "our_score": 68.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 52353,
@@ -33873,7 +31783,7 @@
       "our_score": 60.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "New World Review - IGN"
     },
     {
       "review_id": 2201,
@@ -33884,7 +31794,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 36694,
@@ -33895,7 +31805,7 @@
       "our_score": 91.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 36715,
@@ -33906,18 +31816,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17785,
-      "game_slug": "nier-automata",
-      "game_title": "NieR: Automata",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/03/06/nier-automata-review",
-      "our_score": 89.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5573,
@@ -33928,51 +31827,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 1358,
-      "game_slug": "nintendo-switch-sports-resort",
-      "game_title": "Nintendo Switch Sports Resort",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/nintendo-switch-sports-resort-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 9765,
-      "game_slug": "nioh-3",
-      "game_title": "Nioh 3",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/nioh-3-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 36858,
-      "game_slug": "no-man-s-sky",
-      "game_title": "No Man's Sky",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/08/16/no-mans-sky-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 36882,
-      "game_slug": "no-rest-for-the-wicked",
-      "game_title": "No Rest for the Wicked",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/no-rest-for-the-wicked-review-early-access",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 19527,
@@ -33983,62 +31838,7 @@
       "our_score": 91.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 18469,
-      "game_slug": "old-world",
-      "game_title": "Old World",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/old-world-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17009,
-      "game_slug": "one-piece-burning-blood",
-      "game_title": "One Piece: Burning Blood",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/05/31/one-piece-burning-blood-review",
-      "our_score": 65.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16322,
-      "game_slug": "one-piece-pirate-warriors-3",
-      "game_title": "One Piece: Pirate Warriors 3",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/09/11/one-piece-pirate-warriors-3-review",
-      "our_score": 69.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20365,
-      "game_slug": "one-piece-pirate-warriors-4",
-      "game_title": "One Piece: Pirate Warriors 4",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/one-piece-pirate-warriors-4-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19315,
-      "game_slug": "one-piece-world-seeker",
-      "game_title": "One Piece: World Seeker",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/03/13/one-piece-world-seeker-review",
-      "our_score": 48.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 12911,
@@ -34050,83 +31850,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "\u300e\u9b3c\u6b66\u8005 Way of the Sword\u300f\u30ec\u30d3\u30e5\u30fc \u591a\u304f\u306e\u3053\u3068\u306b\u76ee\u3092\u3064\u3080\u308b\u5fc5\u8981\u306f\u3042\u308b\u304c\u3001\u30d1\u30ea\u30a3\u30a2\u30af\u30b7\u30e7\u30f3\u3068\u3057\u3066\u306f\u53f2\u4e0a\u6700\u9ad8\u30af\u30e9\u30b9\u306e\u723d\u5feb\u611f"
-    },
-    {
-      "review_id": 12813,
-      "game_slug": "onimusha-way-of-the-sword",
-      "game_title": "Onimusha: Way of the Sword",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/onimusha-way-of-the-sword-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 13794,
-      "game_slug": "orbitals",
-      "game_title": "Orbitals",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/orbitals-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 36950,
-      "game_slug": "ori-and-the-blind-forest",
-      "game_title": "Ori and the Blind Forest",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/03/10/ori-and-the-blind-forest-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 50325,
-      "game_slug": "ori-and-the-will-of-the-wisps",
-      "game_title": "Ori and the Will of the Wisps",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/ori-and-the-will-of-the-wisps-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19728,
-      "game_slug": "othercide",
-      "game_title": "Othercide",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/othercide-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19264,
-      "game_slug": "outer-wilds",
-      "game_title": "Outer Wilds",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/05/30/outer-wilds-review",
-      "our_score": 84.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37038,
-      "game_slug": "outward",
-      "game_title": "Outward",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/04/11/outward-review",
-      "our_score": 50.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
     },
     {
       "review_id": 37133,
@@ -34151,50 +31874,6 @@
       "page_title": "Overwatch. An\u00e1lisis para PS4, One y PC"
     },
     {
-      "review_id": 37090,
-      "game_slug": "overwatch",
-      "game_title": "Overwatch",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/overwatch-2-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37289,
-      "game_slug": "paladins",
-      "game_title": "Paladins: Champions of the Realm",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/05/15/paladins-champions-of-the-realm-review",
-      "our_score": 84.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37301,
-      "game_slug": "palia",
-      "game_title": "Palia",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/palia-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37323,
-      "game_slug": "palworld",
-      "game_title": "Palworld",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/palworld-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 37379,
       "game_slug": "paper-mario",
       "game_title": "Paper Mario",
@@ -34203,29 +31882,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37393,
-      "game_slug": "path-of-exile",
-      "game_title": "Path of Exile",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/11/09/path-of-exile-review",
-      "our_score": 88.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37410,
-      "game_slug": "path-of-exile-2",
-      "game_title": "Path of Exile 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/path-of-exile-2-review-early-access",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 705,
@@ -34236,29 +31893,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20547,
-      "game_slug": "persona-4-golden",
-      "game_title": "Persona 4 Golden",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2012/11/21/persona-4-golden-review",
-      "our_score": 93.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37456,
-      "game_slug": "persona-5",
-      "game_title": "Persona 5",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/03/29/persona-5-review",
-      "our_score": 97.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 4275,
@@ -34272,39 +31907,6 @@
       "page_title": "\u300e\u30da\u30eb\u30bd\u30ca5 \u30b6\u30fb\u30ed\u30a4\u30e4\u30eb\u300f\u30ec\u30d3\u30e5\u30fc"
     },
     {
-      "review_id": 4233,
-      "game_slug": "persona-5-royal",
-      "game_title": "Persona 5 Royal",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/persona-5-royal-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22099,
-      "game_slug": "persona-5-strikers",
-      "game_title": "Persona 5 Strikers",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/persona-5-strikers-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 944,
-      "game_slug": "phantom-blade-zero",
-      "game_title": "Phantom Blade Zero",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/phantom-blade-zero-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 37626,
       "game_slug": "pirates-of-black-cove-gold",
       "game_title": "Pirates of Black Cove",
@@ -34313,29 +31915,7 @@
       "our_score": 55.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37644,
-      "game_slug": "planetside-2",
-      "game_title": "PlanetSide 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2012/12/01/planetside-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37718,
-      "game_slug": "plants-vs-zombies-garden-warfare-2-deluxe-edition",
-      "game_title": "Plants vs Zombies: Garden Warfare 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/02/24/plants-vs-zombies-garden-warfare-2-review",
-      "our_score": 82.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 14621,
@@ -34349,17 +31929,6 @@
       "page_title": "\u6587\u53e5\u306a\u3057\u306e\u6e80\u70b9\uff01\u300e\u307d\u3053 \u3042 \u30dd\u30b1\u30e2\u30f3\u300f\u30ec\u30d3\u30e5\u30fc"
     },
     {
-      "review_id": 14485,
-      "game_slug": "pokemon-pokopia",
-      "game_title": "Pok\u00e9mon Pokopia",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/pokemon-pokopia-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 37834,
       "game_slug": "portal",
       "game_title": "Portal",
@@ -34368,7 +31937,7 @@
       "our_score": 82.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 4407,
@@ -34379,7 +31948,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 9252,
@@ -34393,28 +31962,6 @@
       "page_title": "\u300e\u30d7\u30e9\u30b0\u30de\u30bf\u300f\u30ec\u30d3\u30e5\u30fc \u7d30\u90e8\u307e\u3067\u8a08\u7b97\u3055\u308c\u305f\u7dfb\u5bc6\u3055\u3086\u3048\u306b\u6c17\u306b\u306a\u308b\u3068\u3053\u308d\u3082\u3042\u308b\u5b8c\u5168\u65b0\u4f5cTPS"
     },
     {
-      "review_id": 9164,
-      "game_slug": "pragmata",
-      "game_title": "Pragmata",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/pragmata-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 37922,
-      "game_slug": "prince-of-persia-the-lost-crown",
-      "game_title": "Prince of Persia: The Lost Crown",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/prince-of-persia-the-lost-crown-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 38082,
       "game_slug": "prince-of-persia-the-sands-of-time",
       "game_title": "Prince of Persia: The Sands of Time",
@@ -34423,7 +31970,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 38129,
@@ -34434,7 +31981,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 38165,
@@ -34445,51 +31992,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17449,
-      "game_slug": "quantum-break",
-      "game_title": "Quantum Break",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/04/01/quantum-break-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16125,
-      "game_slug": "rain-world",
-      "game_title": "Rain World",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/03/27/rain-world-review",
-      "our_score": 63.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 56139,
-      "game_slug": "rayman-legends-retold",
-      "game_title": "Rayman Legends Retold",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/rayman-legends-retold-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22124,
-      "game_slug": "red-dead-online",
-      "game_title": "Red Dead Online",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/06/07/red-dead-online-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 4313,
@@ -34522,7 +32025,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 1772,
@@ -34536,39 +32039,6 @@
       "page_title": "\u81a8\u5927\u306a\u4f5c\u308a\u3053\u307f\u306e\u679c\u3066\u306b\u30ed\u30c3\u30af\u30b9\u30bf\u30fc\u304c\u76ee\u6307\u3057\u305f\u3082\u306e\u306f\uff1f\u300e\u30ec\u30c3\u30c9\u30fb\u30c7\u30c3\u30c9\u30fb\u30ea\u30c7\u30f3\u30d7\u30b7\u30e7\u30f32\u300f\u30ec\u30d3\u30e5\u30fc"
     },
     {
-      "review_id": 1699,
-      "game_slug": "red-dead-redemption-2",
-      "game_title": "Red Dead Redemption 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/10/24/red-dead-redemption-2-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15417,
-      "game_slug": "remember-me-2013",
-      "game_title": "Remember Me (2013)",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/06/02/remember-me-review",
-      "our_score": 59.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 47844,
-      "game_slug": "resident-evil-2",
-      "game_title": "Resident Evil 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/01/22/resident-evil-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 2532,
       "game_slug": "resident-evil-4-2005",
       "game_title": "Resident Evil 4 (2005)",
@@ -34577,7 +32047,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 45163,
@@ -34602,17 +32072,6 @@
       "page_title": "Resident Evil 4 - An\u00e1lisis para PS4 y Xbox One"
     },
     {
-      "review_id": 48037,
-      "game_slug": "resident-evil-7",
-      "game_title": "Resident Evil 7: biohazard",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/01/23/resident-evil-7-biohazard-review",
-      "our_score": 77.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 7305,
       "game_slug": "resident-evil-requiem",
       "game_title": "Resident Evil Requiem",
@@ -34622,28 +32081,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "\u300e\u30d0\u30a4\u30aa\u30cf\u30b6\u30fc\u30c9 \u30ec\u30af\u30a4\u30a8\u30e0\u300f\u30ec\u30d3\u30e5\u30fc RE:2\u3068RE:4\u3092\u878d\u5408\u3055\u305b\u305f\u3001\u30ca\u30f3\u30d0\u30ea\u30f3\u30b0\u6700\u9ad8\u5091\u4f5c"
-    },
-    {
-      "review_id": 7214,
-      "game_slug": "resident-evil-requiem",
-      "game_title": "Resident Evil Requiem",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/resident-evil-requiem-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 13891,
-      "game_slug": "resonance-a-plague-tale-legacy",
-      "game_title": "Resonance: A Plague Tale Legacy",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/resonance-a-plague-tale-legacy-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
     },
     {
       "review_id": 13572,
@@ -34668,28 +32105,6 @@
       "page_title": "Test : Rhythm Paradise Groove, le tube de l'\u00e9t\u00e9 ?"
     },
     {
-      "review_id": 13518,
-      "game_slug": "rhythm-heaven-groove",
-      "game_title": "Rhythm Heaven Groove",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/rhythm-heaven-groove-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 49507,
-      "game_slug": "risk-of-rain-2",
-      "game_title": "Risk of Rain 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/04/26/risk-of-rain-2-early-access-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 38238,
       "game_slug": "rock-band-3",
       "game_title": "Rock Band 3",
@@ -34698,139 +32113,7 @@
       "our_score": 85.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19908,
-      "game_slug": "rogue-company",
-      "game_title": "Rogue Company",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/rogue-company-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21277,
-      "game_slug": "rogue-legacy-2",
-      "game_title": "Rogue Legacy 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/rogue-legacy-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15607,
-      "game_slug": "rust",
-      "game_title": "Rust",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/02/24/rust-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19363,
-      "game_slug": "sable",
-      "game_title": "Sable",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/sable-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 10126,
-      "game_slug": "samson",
-      "game_title": "Samson",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/samson-review",
-      "our_score": 40.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15198,
-      "game_slug": "sanctum-2",
-      "game_title": "Sanctum 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/05/15/sanctum-2-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 8765,
-      "game_slug": "saros",
-      "game_title": "Saros",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/saros-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 38280,
-      "game_slug": "satisfactory",
-      "game_title": "Satisfactory",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/satisfactory-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 38330,
-      "game_slug": "sea-of-thieves",
-      "game_title": "Sea of Thieves",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/03/28/sea-of-thieves-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19759,
-      "game_slug": "sekiro-shadows-die-twice",
-      "game_title": "Sekiro: Shadows Die Twice",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/03/21/sekiro-shadows-die-twice-review",
-      "our_score": 95.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22619,
-      "game_slug": "shadow-gambit-the-cursed-crew",
-      "game_title": "Shadow Gambit: The Cursed Crew",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/shadow-gambit-the-cursed-crew-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 50585,
-      "game_slug": "sherlock-holmes-chapter-one",
-      "game_title": "Sherlock Holmes: Chapter One",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/sherlock-holmes-chapter-one-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 38496,
@@ -34841,18 +32124,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 38546,
-      "game_slug": "sid-meier-s-civilization-vi",
-      "game_title": "Sid Meier's Civilization VI",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/10/26/sid-meiers-civilization-vi-review",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 38623,
@@ -34863,18 +32135,7 @@
       "our_score": 80.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 14995,
-      "game_slug": "sid-meiers-civilization-beyond-earth",
-      "game_title": "Sid Meier's Civilization: Beyond Earth",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2014/10/23/civilization-beyond-earth-review",
-      "our_score": 79.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 6390,
@@ -34885,40 +32146,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21687,
-      "game_slug": "sid-meiers-civilization-vii",
-      "game_title": "Sid Meier's Civilization VII",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/civilization-7-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 18833,
-      "game_slug": "slay-the-spire",
-      "game_title": "Slay the Spire",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/01/25/slay-the-spire-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15927,
-      "game_slug": "soma",
-      "game_title": "SOMA",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/09/21/soma-review",
-      "our_score": 81.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 15241,
@@ -34929,18 +32157,7 @@
       "our_score": 69.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 38679,
-      "game_slug": "sonic-x-shadow-generations",
-      "game_title": "Sonic x Shadow Generations",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/sonic-x-shadow-generations-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 217,
@@ -34951,7 +32168,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 38844,
@@ -34962,51 +32179,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 38911,
-      "game_slug": "spellbreak",
-      "game_title": "Spellbreak",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/spellbreak-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 13368,
-      "game_slug": "splatoon-raiders",
-      "game_title": "Splatoon Raiders",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/splatoon-raiders-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 39016,
-      "game_slug": "split-fiction",
-      "game_title": "Split Fiction",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/split-fiction-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 39205,
-      "game_slug": "splitgate",
-      "game_title": "Splitgate",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/06/07/splitgate-arena-warfare-review",
-      "our_score": 71.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 39227,
@@ -35017,7 +32190,7 @@
       "our_score": 93.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 39263,
@@ -35028,7 +32201,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 39298,
@@ -35039,29 +32212,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 13677,
-      "game_slug": "star-fox",
-      "game_title": "Star Fox",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/star-fox-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 8684,
-      "game_slug": "star-wars-galactic-racer",
-      "game_title": "Star Wars: Galactic Racer",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/star-wars-galactic-racer-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 20957,
@@ -35097,17 +32248,6 @@
       "page_title": "An\u00e1lisis de Star Wars Jedi: Fallen Order para PS4, Xbox One y PC"
     },
     {
-      "review_id": 20902,
-      "game_slug": "star-wars-jedi-fallen-order",
-      "game_title": "Star Wars Jedi: Fallen Order",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/11/15/star-wars-jedi-fallen-order-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 6328,
       "game_slug": "star-wars-knights-of-the-old-republic",
       "game_title": "Star Wars: Knights of the Old Republic",
@@ -35116,18 +32256,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 39382,
-      "game_slug": "star-wars-outlaws",
-      "game_title": "Star Wars Outlaws",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/star-wars-outlaws-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 39619,
@@ -35138,84 +32267,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 39661,
-      "game_slug": "stardew-valley",
-      "game_title": "Stardew Valley",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/03/25/stardew-valley-review",
-      "our_score": 88.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 51154,
-      "game_slug": "steelrising",
-      "game_title": "Steelrising",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/steelrising-review",
-      "our_score": 60.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 47690,
-      "game_slug": "stellar-blade",
-      "game_title": "Stellar Blade",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/stellar-blade-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15888,
-      "game_slug": "stellaris",
-      "game_title": "Stellaris",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/05/09/stellaris-review",
-      "our_score": 63.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21919,
-      "game_slug": "stranger-of-paradise-final-fantasy-origin",
-      "game_title": "Stranger of Paradise: Final Fantasy Origin",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/stranger-of-paradise-final-fantasy-origin-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21825,
-      "game_slug": "stray",
-      "game_title": "Stray",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/stray-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 39787,
-      "game_slug": "stray-gods-the-roleplaying-musical",
-      "game_title": "Stray Gods: The Roleplaying Musical",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/stray-gods-the-roleplaying-musical-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 39861,
@@ -35248,18 +32300,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 39954,
-      "game_slug": "super-mario-3d-world",
-      "game_title": "Super Mario 3D World",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/11/19/super-mario-3d-world-review",
-      "our_score": 96.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 6459,
@@ -35270,7 +32311,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 5654,
@@ -35281,7 +32322,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 47360,
@@ -35293,17 +32334,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "2D\u30de\u30ea\u30aa\u304c\u9042\u3052\u305f\u9a5a\u304f\u3079\u304d\u300c\u9032\u5316\u300d\u3068\u5909\u5316\u3078\u306e\u308f\u305a\u304b\u306a\u8e8a\u8e87\u300e\u30b9\u30fc\u30d1\u30fc\u30de\u30ea\u30aa\u30d6\u30e9\u30b6\u30fc\u30ba \u30ef\u30f3\u30c0\u30fc\u300f\u30ec\u30d3\u30e5\u30fc"
-    },
-    {
-      "review_id": 14150,
-      "game_slug": "super-mario-bros-wonder",
-      "game_title": "Super Mario Bros. Wonder",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/super-mario-bros-wonder-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
     },
     {
       "review_id": 452,
@@ -35325,7 +32355,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 56925,
@@ -35336,7 +32366,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 237,
@@ -35369,7 +32399,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 56923,
@@ -35380,7 +32410,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 2056,
@@ -35392,17 +32422,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "\u300c\u30b9\u30fc\u30d1\u30fc\u30de\u30ea\u30aa \u30aa\u30c7\u30c3\u30bb\u30a4\u300d\u30ec\u30d3\u30e5\u30fc"
-    },
-    {
-      "review_id": 2024,
-      "game_slug": "super-mario-odyssey",
-      "game_title": "Super Mario Odyssey",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/10/26/super-mario-odyssey-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
     },
     {
       "review_id": 6506,
@@ -35435,29 +32454,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 40086,
-      "game_slug": "super-smash-bros-ultimate",
-      "game_title": "Super Smash Bros. Ultimate",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/12/06/super-smash-bros-ultimate-review",
-      "our_score": 94.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 40237,
-      "game_slug": "surviving-mars",
-      "game_title": "Surviving Mars",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/03/15/surviving-mars-review",
-      "our_score": 78.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 40327,
@@ -35468,18 +32465,7 @@
       "our_score": 71.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17516,
-      "game_slug": "system-shock",
-      "game_title": "System Shock",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/system-shock-remake-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 15529,
@@ -35490,29 +32476,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20237,
-      "game_slug": "tactical-breach-wizards",
-      "game_title": "Tactical Breach Wizards",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/tactical-breach-wizards-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 11855,
-      "game_slug": "teenage-mutant-ninja-turtles-empire-city",
-      "game_title": "Teenage Mutant Ninja Turtles: Empire City",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/teenage-mutant-ninja-turtles-empire-city-review",
-      "our_score": 50.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 40412,
@@ -35534,40 +32498,7 @@
       "our_score": 93.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 40505,
-      "game_slug": "tell-me-why",
-      "game_title": "Tell Me Why",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/tell-me-why-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 40610,
-      "game_slug": "the-awesome-adventures-of-captain-spirit",
-      "game_title": "The Awesome Adventures of Captain Spirit",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/06/26/the-awesome-adventures-of-captain-spirit-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 13101,
-      "game_slug": "the-blood-of-dawnwalker",
-      "game_title": "The Blood of Dawnwalker",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-blood-of-dawnwalker-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5234,
@@ -35578,18 +32509,7 @@
       "our_score": 93.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22726,
-      "game_slug": "the-elder-scrolls-online",
-      "game_title": "The Elder Scrolls Online",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2014/03/31/the-elder-scrolls-online-review",
-      "our_score": 78.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 3094,
@@ -35600,51 +32520,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 40714,
-      "game_slug": "the-first-berserker-khazan",
-      "game_title": "The First Berserker: Khazan",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-first-berserker-khazan-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 40795,
-      "game_slug": "the-forest",
-      "game_title": "The Forest (2014)",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/05/10/the-forest-review-2",
-      "our_score": 84.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22523,
-      "game_slug": "the-king-of-fighters-xv",
-      "game_title": "The King of Fighters XV",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-king-of-fighters-xv-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 3964,
-      "game_slug": "the-last-of-us",
-      "game_title": "The Last of Us",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/06/05/the-last-of-us-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 40916,
@@ -35658,17 +32534,6 @@
       "page_title": "An\u00e1lisis de The Last of Us - Parte 2 para PS4"
     },
     {
-      "review_id": 40850,
-      "game_slug": "the-last-of-us-part-ii",
-      "game_title": "The Last of Us Part II",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-last-of-us-part-2-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 3908,
       "game_slug": "the-legend-of-zelda-a-link-to-the-past-four-swords",
       "game_title": "The Legend of Zelda: A Link to the Past / Four Swords",
@@ -35677,7 +32542,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 615,
@@ -35702,17 +32567,6 @@
       "page_title": "The Legend of Zelda: Breath of the Wild. An\u00e1lisis para Nintendo Switch"
     },
     {
-      "review_id": 546,
-      "game_slug": "the-legend-of-zelda-breath-of-the-wild",
-      "game_title": "The Legend of Zelda: Breath of the Wild",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/03/02/the-legend-of-zelda-breath-of-the-wild-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 3938,
       "game_slug": "the-legend-of-zelda-majoras-mask",
       "game_title": "The Legend of Zelda: Majora's Mask",
@@ -35721,18 +32575,7 @@
       "our_score": 99.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 189,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time",
-      "game_title": "The Legend of Zelda: Ocarina of Time (1998)",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/1998/11/26/the-legend-of-zelda-ocarina-of-time-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 775,
@@ -35746,17 +32589,6 @@
       "page_title": "\u300e\u30bc\u30eb\u30c0\u306e\u4f1d\u8aac \u6642\u306e\u30aa\u30ab\u30ea\u30ca\u300f\u30ec\u30d3\u30e5\u30fc \u50d5\u306f\u3053\u306e\u30b2\u30fc\u30e0\u3092\u30af\u30ea\u30a2\u3057\u305f\u304f\u306a\u304b\u3063\u305f"
     },
     {
-      "review_id": 822,
-      "game_slug": "the-legend-of-zelda-ocarina-of-time-2026",
-      "game_title": "The Legend of Zelda: Ocarina of Time (2026)",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-legend-of-zelda-ocarina-of-time-review-remake",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 4995,
       "game_slug": "the-legend-of-zelda-ocarina-of-time-3d",
       "game_title": "The Legend of Zelda: Ocarina of Time 3D",
@@ -35765,7 +32597,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 41075,
@@ -35776,7 +32608,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 3220,
@@ -35790,17 +32622,6 @@
       "page_title": "\u300e\u30bc\u30eb\u30c0\u306e\u4f1d\u8aac \u30c6\u30a3\u30a2\u30fc\u30ba \u30aa\u30d6 \u30b6 \u30ad\u30f3\u30b0\u30c0\u30e0\u300f\u30ec\u30d3\u30e5\u30fc\uff1a\u30cf\u30a4\u30e9\u30eb\u5168\u571f\u3092\u8986\u3044\u5c3d\u304f\u3059\u3001\u9014\u65b9\u3082\u306a\u3044\u91cf\u306e\u904a\u3073"
     },
     {
-      "review_id": 3186,
-      "game_slug": "the-legend-of-zelda-tears-of-the-kingdom",
-      "game_title": "The Legend of Zelda: Tears of the Kingdom",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-legend-of-zelda-tears-of-the-kingdom-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 3348,
       "game_slug": "the-legend-of-zelda-the-wind-waker",
       "game_title": "The Legend of Zelda: The Wind Waker",
@@ -35809,7 +32630,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 4097,
@@ -35820,29 +32641,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 51894,
-      "game_slug": "the-mageseeker-a-league-of-legends-story",
-      "game_title": "The Mageseeker: A League of Legends Story",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-mageseeker-a-league-of-legends-story-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 12125,
-      "game_slug": "the-mound-omen-of-cthulhu",
-      "game_title": "The Mound: Omen of Cthulhu",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-mound-omen-of-cthulhu-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 2726,
@@ -35853,7 +32652,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 49237,
@@ -35878,127 +32677,6 @@
       "page_title": "An\u00e1lisis de The Outer Worlds para PS4, Xbox One y PC"
     },
     {
-      "review_id": 49229,
-      "game_slug": "the-outer-worlds",
-      "game_title": "The Outer Worlds",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/10/22/the-outer-worlds-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22403,
-      "game_slug": "the-pathless",
-      "game_title": "The Pathless",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-pathless-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 10203,
-      "game_slug": "the-relic-first-guardian",
-      "game_title": "The Relic: First Guardian",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-relic-first-guardian-review",
-      "our_score": 40.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 41170,
-      "game_slug": "the-thaumaturge",
-      "game_title": "The Thaumaturge",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/the-thaumaturge-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 47243,
-      "game_slug": "the-witcher-3-wild-hunt",
-      "game_title": "The Witcher 3: Wild Hunt",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/05/12/the-witcher-3-the-wild-hunt-review",
-      "our_score": 93.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 41268,
-      "game_slug": "thick-as-thieves",
-      "game_title": "Thick as Thieves",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/thick-as-thieves-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 41334,
-      "game_slug": "tides-of-tomorrow",
-      "game_title": "Tides of Tomorrow",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/tides-of-tomorrow-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21504,
-      "game_slug": "tiny-tinas-wonderlands",
-      "game_title": "Tiny Tina's Wonderlands",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/tiny-tinas-wonderlands-review-pc-xbox-playstation",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21217,
-      "game_slug": "titanfall-2",
-      "game_title": "Titanfall 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/10/28/titanfall-2-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17315,
-      "game_slug": "tom-clancys-ghost-recon-wildlands",
-      "game_title": "Tom Clancy's Ghost Recon: Wildlands",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/03/09/ghost-recon-wildlands-review",
-      "our_score": 79.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 22840,
-      "game_slug": "tom-clancys-rainbow-six-siege",
-      "game_title": "Tom Clancy's Rainbow Six Siege",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2015/11/30/rainbow-six-siege-review",
-      "our_score": 79.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 41517,
       "game_slug": "tom-clancys-splinter-cell",
       "game_title": "Tom Clancy's Splinter Cell",
@@ -36007,7 +32685,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 5698,
@@ -36018,7 +32696,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 41575,
@@ -36029,7 +32707,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 674,
@@ -36040,7 +32718,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 4737,
@@ -36051,7 +32729,7 @@
       "our_score": 93.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 41640,
@@ -36062,84 +32740,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 54074,
-      "game_slug": "total-war-rome-remastered",
-      "game_title": "Total War: Rome Remastered",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/total-war-rome-remastered-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19664,
-      "game_slug": "total-war-three-kingdoms",
-      "game_title": "Total War: Three Kingdoms",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2019/05/16/total-war-three-kingdoms-review",
-      "our_score": 93.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16464,
-      "game_slug": "total-war-warhammer",
-      "game_title": "Total War: WARHAMMER",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/05/19/total-war-warhammer-review",
-      "our_score": 86.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 18405,
-      "game_slug": "total-war-warhammer-ii",
-      "game_title": "Total War: WARHAMMER II",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/09/25/total-war-warhammer-2-review",
-      "our_score": 91.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 20683,
-      "game_slug": "total-war-warhammer-iii",
-      "game_title": "Total War: WARHAMMER III",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/total-war-warhammer-3-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 6559,
-      "game_slug": "trails-in-the-sky-2nd-chapter",
-      "game_title": "Trails in the Sky 2nd Chapter",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/trails-in-the-sky-2nd-chapter-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 41730,
-      "game_slug": "tribes-of-midgard",
-      "game_title": "Tribes of Midgard",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/tribes-of-midgard-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 2459,
@@ -36172,7 +32773,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 41758,
@@ -36183,7 +32784,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 41900,
@@ -36208,17 +32809,6 @@
       "page_title": "Uncharted 4: El Desenlace del Ladr\u00f3n. An\u00e1lisis para PS4"
     },
     {
-      "review_id": 41927,
-      "game_slug": "uncharted-4-a-thiefs-end",
-      "game_title": "Uncharted 4: A Thief's End",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/05/11/uncharted-4-a-thiefs-end-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 41993,
       "game_slug": "unreal-tournament-2004",
       "game_title": "Unreal Tournament 2004",
@@ -36227,29 +32817,7 @@
       "our_score": 94.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 42018,
-      "game_slug": "v-rising",
-      "game_title": "V Rising",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/v-rising-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 7085,
-      "game_slug": "valheim",
-      "game_title": "Valheim",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/valheim-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 42097,
@@ -36263,28 +32831,6 @@
       "page_title": "Test Vampire The Masquerade Blood Hunt"
     },
     {
-      "review_id": 17843,
-      "game_slug": "vampire-the-masquerade-bloodlines-2",
-      "game_title": "Vampire: The Masquerade - Bloodlines 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/vampire-the-masquerade-bloodlines-2-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17071,
-      "game_slug": "vampyr",
-      "game_title": "Vampyr",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/06/04/vampyr-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
       "review_id": 42132,
       "game_slug": "viewtiful-joe",
       "game_title": "Viewtiful Joe",
@@ -36293,7 +32839,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "IGN Brasil"
     },
     {
       "review_id": 6439,
@@ -36304,7 +32850,7 @@
       "our_score": 93.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 42182,
@@ -36315,29 +32861,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 42206,
-      "game_slug": "warframe",
-      "game_title": "Warframe",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2013/12/05/warframe-review-2",
-      "our_score": 75.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 42268,
-      "game_slug": "warhammer-40-000-rogue-trader",
-      "game_title": "Warhammer 40,000: Rogue Trader",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/warhammer-40000-rogue-trader-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 42367,
@@ -36348,84 +32872,7 @@
       "our_score": 75.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 42438,
-      "game_slug": "warhammer-vermintide-2",
-      "game_title": "Warhammer: Vermintide 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/03/16/warhammer-vermintide-2-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 19152,
-      "game_slug": "wasteland-3",
-      "game_title": "Wasteland 3",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/wasteland-3-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 17153,
-      "game_slug": "watch-dogs-2",
-      "game_title": "Watch Dogs 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/11/23/watch-dogs-2-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 16145,
-      "game_slug": "we-happy-few",
-      "game_title": "We Happy Few",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2018/08/10/we-happy-few-review",
-      "our_score": 73.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 21869,
-      "game_slug": "we-were-here-forever",
-      "game_title": "We Were Here Forever",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/we-were-here-forever-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 12016,
-      "game_slug": "wild-blue-skies",
-      "game_title": "Wild Blue Skies",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/wild-blue-skies-review",
-      "our_score": 50.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 42503,
-      "game_slug": "wildgate",
-      "game_title": "Wildgate",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/wildgate-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 42529,
@@ -36436,7 +32883,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 42566,
@@ -36447,7 +32894,7 @@
       "our_score": 91.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 42607,
@@ -36458,51 +32905,7 @@
       "our_score": 91.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 42625,
-      "game_slug": "wuthering-waves",
-      "game_title": "Wuthering Waves",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/wuthering-waves-review",
-      "our_score": 70.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 42674,
-      "game_slug": "wwe-2k23",
-      "game_title": "WWE 2K23",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/wwe-2k23-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15720,
-      "game_slug": "xcom-2",
-      "game_title": "XCOM 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2016/02/01/xcom-2-review",
-      "our_score": 93.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 15125,
-      "game_slug": "xcom-enemy-unknown",
-      "game_title": "XCOM: Enemy Unknown",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2012/10/08/xcom-enemy-unknown-review",
-      "our_score": 82.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
+      "page_title": "PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
       "review_id": 47393,
@@ -36514,28 +32917,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "\u300c\u30bc\u30ce\u30d6\u30ec\u30a4\u30c92\u300d\u30ec\u30d3\u30e5\u30fc"
-    },
-    {
-      "review_id": 47428,
-      "game_slug": "xenoblade-chronicles-2",
-      "game_title": "Xenoblade Chronicles 2",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/11/30/xenoblade-chronicles-2-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
-    },
-    {
-      "review_id": 18758,
-      "game_slug": "yakuza-0",
-      "game_title": "Yakuza 0",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/2017/01/19/yakuza-0-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Client Challenge"
     },
     {
       "review_id": 38729,

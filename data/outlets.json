@@ -3559,7 +3559,7 @@
       "domain": "gamespot.com",
       "homepage": "https://www.gamespot.com/",
       "feed": "https://www.gamespot.com/feeds/reviews/",
-      "sitemap": null,
+      "sitemap": "https://gamespot.com/sitemap_index.xml",
       "scale_max": 10.0,
       "language": "en"
     },

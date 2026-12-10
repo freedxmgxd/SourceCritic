@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T02:36:14Z",
+  "updated_at": "2026-12-10T04:05:31Z",
   "outlets": {
     "but-why-tho": {
       "slug": "but-why-tho",
@@ -374,7 +374,9 @@
       "slug": "gamespot",
       "name": "GameSpot",
       "homepage": "https://www.gamespot.com/",
-      "review_index_urls": [],
+      "review_index_urls": [
+        "https://gamespot.com/sitemap_index.xml"
+      ],
       "scrape_adapter": "custom:gamespot",
       "scale": "0-100",
       "discovered_via": [
