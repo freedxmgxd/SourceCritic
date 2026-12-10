@@ -1,6 +1,7 @@
 //! HTML pages. Each URL returns a finished document.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path as FsPath;
 
 use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
@@ -62,50 +63,122 @@ body {
   background: var(--bg);
 }
 
+/* Shared centered width for header/footer inners and the page shell. */
+.band-inner,
+.page-shell {
+  width: min(880px, calc(100% - 64px));
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
 main {
-  width: min(860px, calc(100% - 32px));
-  margin: 28px auto 64px;
-  padding: 28px 32px 40px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  width: 100%;
+  margin: 28px 0 64px;
+  padding: 28px 0 40px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   box-shadow: none;
 }
 
 header {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 14px;
-  margin: -28px -32px 16px;
-  padding: 18px 32px 16px;
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  margin: 0;
+  padding: 14px 0 12px;
   background: var(--band);
   color: var(--on-band);
   border-bottom: 2px solid var(--brass);
   box-shadow: 0 1px 0 var(--brass);
-  border-radius: 1px 1px 0 0;
+  overflow: visible;
+}
+
+header .band-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--on-band);
+  line-height: 0;
+}
+
+.brand-full {
+  display: none;
+  line-height: 0;
+}
+.brand-compact {
+  display: inline-flex;
   line-height: 0;
 }
 
 .brand svg {
   display: block;
-  height: 40px;
   width: auto;
 }
+
+.brand-full svg { height: 56px; }
+.brand-compact svg { height: 40px; }
 
 .brand:focus-visible {
   outline: 2px solid var(--brass);
   outline-offset: 3px;
 }
 
-header .brand { color: var(--on-band); }
+.nav-toggle {
+  display: none;
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brass);
+  cursor: pointer;
+}
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--brass);
+  content: "";
+}
+.nav-toggle-bars {
+  position: relative;
+}
+.nav-toggle-bars::before {
+  position: absolute;
+  top: -7px;
+  left: 0;
+}
+.nav-toggle-bars::after {
+  position: absolute;
+  top: 7px;
+  left: 0;
+}
 
 nav {
   display: flex;
@@ -130,39 +203,41 @@ nav a[aria-current="page"] {
 }
 
 .site-nav {
+  display: flex;
   align-items: center;
-  column-gap: 18px;
+  column-gap: 24px;
   row-gap: 8px;
-}
-
-@media (min-width: 900px) {
-  .nav-group + .nav-group {
-    margin-left: 6px;
-    padding-left: 26px;
-    border-left: 0;
-    position: relative;
-  }
-
-  .nav-group + .nav-group::before {
-    content: "";
-    position: absolute;
-    left: 8px;
-    top: 50%;
-    width: 6px;
-    height: 6px;
-    background: var(--brass);
-    transform: translateY(-50%) rotate(45deg);
-  }
+  min-width: 0;
+  overflow: visible;
 }
 
 .nav-group {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 16px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 24px;
+  min-width: 0;
+  overflow: visible;
 }
 
-.nav-drop { position: relative; }
+.nav-group + .nav-group {
+  margin-left: 0;
+  padding-left: 26px;
+  position: relative;
+}
+
+.nav-group + .nav-group::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--brass);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.nav-drop { position: relative; overflow: visible; }
 
 .nav-drop-toggle::after {
   content: "";
@@ -177,7 +252,7 @@ nav a[aria-current="page"] {
 .nav-drop::before {
   content: "";
   position: absolute;
-  z-index: 29;
+  z-index: 49;
   left: 0;
   right: 0;
   top: 100%;
@@ -187,7 +262,7 @@ nav a[aria-current="page"] {
 .nav-menu {
   display: none;
   position: absolute;
-  z-index: 30;
+  z-index: 50;
   top: calc(100% + 8px);
   left: 0;
   width: max-content;
@@ -252,11 +327,6 @@ header .site-nav .nav-menu a[aria-current="page"] {
   box-shadow: none;
 }
 
-@media (max-width: 900px) {
-  .nav-menu { left: auto; right: 0; }
-  header .site-nav .nav-platform { flex-basis: 100%; }
-}
-
 header .site-nav a {
   padding: 0 0 2px;
   border-radius: 0;
@@ -265,6 +335,7 @@ header .site-nav a {
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.3;
+  white-space: nowrap;
 }
 
 header .site-nav a:hover {
@@ -283,6 +354,137 @@ header .site-nav a[aria-current="page"] {
   background: none;
   font-weight: 500;
   box-shadow: inset 0 -2px 0 var(--brass);
+}
+
+/* ≥1280: single row, full logo, nav on the right */
+@media (min-width: 1280px) {
+  .band-inner,
+  .page-shell {
+    width: min(1212px, calc(100% - 64px));
+  }
+  header {
+    min-height: 88px;
+    padding: 0;
+  }
+  header .band-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 88px;
+  }
+  .header-bar { flex: none; }
+  .brand-full { display: inline-flex; }
+  .brand-compact { display: none !important; }
+  .nav-toggle { display: none !important; }
+  .site-nav {
+    flex: 1 1 auto;
+    align-self: stretch;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+  .nav-group { align-self: stretch; }
+  /* Stretch so the absolute menu's top:100% clears the header band. */
+  .nav-drop {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+  }
+  .nav-menu {
+    top: 100%;
+    margin-top: 2px;
+  }
+}
+
+/* 768–1279: two-row, compact logo, horizontal scroll nav */
+@media (min-width: 768px) and (max-width: 1279px) {
+  header {
+    padding: 14px 0 12px;
+  }
+  header .band-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .brand-full { display: none !important; }
+  .brand-compact { display: inline-flex; }
+  .brand-compact svg { height: 40px; }
+  .nav-toggle { display: none !important; }
+  .site-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: visible;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  /* Anchor the menu to header (not the diamond group's relative box). */
+  .nav-group + .nav-group { position: static; }
+  .nav-drop { position: static; }
+  .nav-drop::before { display: none; }
+  .nav-menu {
+    left: auto;
+    right: 0;
+    top: 100%;
+    margin-top: 2px;
+  }
+}
+
+/* <768: compact logo + hamburger drawer */
+@media (max-width: 767px) {
+  header {
+    padding: 10px 0 0;
+  }
+  header .band-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .header-bar {
+    padding-bottom: 10px;
+  }
+  .brand-full { display: none !important; }
+  .brand-compact { display: inline-flex; }
+  .brand-compact svg { height: 32px; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .site-nav {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0 14px;
+    background: var(--band);
+    overflow: visible;
+  }
+  header.is-nav-open .site-nav {
+    display: flex;
+  }
+  .nav-group {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 8px 0;
+  }
+  .nav-group + .nav-group {
+    margin-left: 0;
+    padding-left: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--brass);
+  }
+  .nav-group + .nav-group::before { display: none; }
+  header .site-nav a {
+    white-space: normal;
+    padding: 4px 0;
+  }
+  .nav-drop { width: 100%; }
+  .nav-menu {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+  }
+  header .site-nav .nav-platform { flex-basis: 100%; }
 }
 
 .page {
@@ -369,9 +571,11 @@ header .site-nav a[aria-current="page"] {
 .row-rank {
   position: relative;
   flex: none;
-  min-width: 1.75rem;
+  box-sizing: border-box;
+  width: 40px;
+  min-width: 40px;
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 28px;
   font-weight: 600;
   font-stretch: condensed;
   letter-spacing: -0.05em;
@@ -394,9 +598,10 @@ header .site-nav a[aria-current="page"] {
   margin: 5px 0 0 auto;
   background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9' fill='none'%3E%3Cg stroke='%23B08D57' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M8 8 L8 1.5'/%3E%3Cpath d='M8 8 L4 2.5'/%3E%3Cpath d='M8 8 L12 2.5'/%3E%3Cpath d='M8 8 L2 5'/%3E%3Cpath d='M8 8 L14 5'/%3E%3Cpath d='M8 8 L5.5 1.8'/%3E%3Cpath d='M8 8 L10.5 1.8'/%3E%3Cpath d='M1.5 8 A6.5 6.5 0 0 1 14.5 8'/%3E%3C/g%3E%3C/svg%3E");
 }
-.row-top .cover {
+.row-top .cover,
+.row-top .cover-frame {
   width: 84px;
-  height: 117px;
+  height: 112px;
 }
 .row strong {
   display: block;
@@ -419,10 +624,10 @@ header .site-nav a[aria-current="page"] {
 }
 
 .release-row {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 72px 140px;
+  column-gap: 12px;
   align-items: center;
-  gap: 20px;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
@@ -433,17 +638,35 @@ header .site-nav a[aria-current="page"] {
 
 .release-row:hover { background: linear-gradient(90deg, transparent, var(--surface-hover) 40%, transparent); }
 
-.release-row .meta { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
-
+.release-info { min-width: 0; }
 .release-row strong { display: block; font-size: 1.05rem; }
-
 .release-row small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.9rem; }
-
-.release-row .score-pending { color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
+.release-score {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  min-width: 72px;
+}
+.release-score .score { margin-left: 0; }
+.release-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 140px;
+  min-width: 0;
+}
+.release-status:empty { visibility: hidden; }
+.release-row .provisional,
+.release-row .release-label {
+  margin-left: 0;
+}
 
 .release-coming { margin-top: 28px; }
-
-.release-coming .release-row { gap: 12px; }
+.release-coming .release-row {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
 
 .week-carousel {
   margin: 0 0 28px;
@@ -578,15 +801,63 @@ header .site-nav a[aria-current="page"] {
   .week-days button small { font-size: 0.85rem; }
 }
 
+.cover-frame {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 75px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: var(--rose);
+}
+.cover-frame picture,
+.cover-frame .cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .cover {
   width: 56px;
-  height: 78px;
+  height: 75px;
   object-fit: cover;
   border-radius: 2px;
-  background: var(--accent-mid);
+  background: var(--rose);
   flex: none;
   box-shadow: none;
   border: 1px solid var(--line);
+}
+.cover-ph {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 75px;
+  flex: none;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: var(--rose);
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+.cover-ph::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 14px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14' fill='none'%3E%3Cg stroke='%23B08D57' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M14 12.5 L14 2.2'/%3E%3Cpath d='M14 12.5 L7.2 4'/%3E%3Cpath d='M14 12.5 L20.8 4'/%3E%3Cpath d='M14 12.5 L3.5 7.8'/%3E%3Cpath d='M14 12.5 L24.5 7.8'/%3E%3Cpath d='M14 12.5 L9.5 2.8'/%3E%3Cpath d='M14 12.5 L18.5 2.8'/%3E%3Cpath d='M2.8 12.5 A11.2 11.2 0 0 1 25.2 12.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+.cover-frame .cover { border: 0; border-radius: 0; }
+.cover-frame--lg,
+.cover-ph-lg {
+  width: 140px;
+  height: 198px;
+}
+.cover-ph-lg::before {
+  width: 42px;
+  height: 20px;
 }
 
 .cover-lg {
@@ -858,17 +1129,32 @@ a.row:has(.provisional) > .score:not(.score-meta-num)::after,
 
 .score-pending {
   background: transparent !important;
-  border-color: var(--line) !important;
+  border: 1px dashed var(--rose) !important;
   color: var(--muted) !important;
   font-weight: 500 !important;
-  font-family: var(--font-sans) !important;
-  font-size: 0.95rem !important;
+  font-family: var(--font-serif) !important;
+  font-size: 1.35rem !important;
   box-shadow: none !important;
+  min-width: 3.4rem;
 }
 
 .score-pending::before,
 .score-pending::after {
   display: none !important;
+}
+
+.release-label {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 1px;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--brass) 55%, var(--line));
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* Decision: only the sorted figure is the headline. Sort by score shows the
@@ -1340,8 +1626,11 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   gap: 8px;
 }
 .port-card .score-pending {
-  color: var(--muted);
-  font-size: 0.95rem;
+  border: 0 !important;
+  color: var(--muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.95rem !important;
+  min-width: 0;
   white-space: nowrap;
 }
 
@@ -1479,62 +1768,59 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 .about-actions a.secondary:hover { background: var(--accent-mid); }
 
 /*
-  Main column keeps a fixed max width. The ad uses leftover space on the right
-  only — it never overlays main and never shrinks it.
+  Default: single column. From 1280px up: main (max 880) + 300px ad rail,
+  32px gap, centered (~1212px). Header/footer are full-bleed outside the shell.
 */
 .page-shell {
-  display: grid;
-  grid-template-columns: 1fr min(860px, 100%) minmax(120px, 300px);
-  column-gap: 20px;
-  align-items: start;
-  width: min(1180px, calc(100% - 32px));
-  margin: 0 auto;
+  display: block;
+  overflow: visible;
 }
 
 .page-shell > main {
-  grid-column: 2;
   width: 100%;
-  max-width: 860px;
-  margin: 28px 0 64px;
+  max-width: 880px;
+  margin: 0 0 64px;
 }
 
 .site-ad-rail {
-  grid-column: 3;
+  display: none;
   position: sticky;
-  top: 96px;
+  top: 104px;
   width: 100%;
   max-width: 300px;
-  margin: 96px 0 48px;
+  margin: 24px 0 48px;
   padding: 0;
   align-self: start;
-  /* Stay in its own column — never cover main. */
   z-index: 0;
 }
 
 .site-ad-label {
   display: block;
   margin: 0 0 6px;
-  color: #3a3340;
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .site-ad-slot {
   display: block;
   width: 100%;
-  min-height: 600px;
+  min-height: 0;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 0;
   background: transparent;
   border: 0;
 }
 
-.ad-home-end { display: none; }
+.ad-home-end { display: block; margin: 20px 0; }
 .ad-unit { margin: 16px 0; }
-.ad-unit.rect .site-ad-slot { min-height: 280px; }
+.ad-unit.rect .site-ad-slot { min-height: 0; }
+.ad-unit.is-loaded .site-ad-slot { min-height: 250px; }
+.ad-unit.site-ad-rail.is-loaded .site-ad-slot { min-height: 600px; }
 .ad-unit.is-empty,
+.ad-unit:not(.is-loaded),
 .ad-unit[hidden] { display: none !important; }
 
 .pager {
@@ -1627,18 +1913,75 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 }
 
 .site-footer {
-  margin: 28px -32px -40px;
-  padding: 16px 32px 24px;
+  width: 100%;
+  margin: 0;
+  padding: 28px 0 32px;
   border-top: 2px solid var(--brass);
   box-shadow: 0 -1px 0 var(--brass);
   background: var(--band);
   color: var(--on-band-muted);
   font-size: 0.9rem;
-  border-radius: 0 0 1px 1px;
 }
-.site-footer nav { margin-bottom: 8px; }
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px 40px;
+  align-items: start;
+}
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.footer-brand .brand { align-self: flex-start; }
+.footer-brand .brand svg { height: 36px; width: auto; }
+.footer-brand p {
+  margin: 0;
+  max-width: 60ch;
+  line-height: 1.45;
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: flex-end;
+  margin: 0;
+}
 .site-footer a { color: var(--on-band-accent); }
 .site-footer a:hover { color: var(--on-band); }
+.footer-end {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  text-align: center;
+}
+.footer-fan {
+  display: block;
+  line-height: 0;
+}
+.footer-fan svg {
+  display: block;
+  width: 72px;
+  height: auto;
+}
+.footer-copy {
+  margin: 0;
+  color: var(--on-band-muted);
+  font-size: 0.84rem;
+}
+@media (max-width: 767px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .site-footer nav {
+    justify-content: flex-start;
+  }
+}
 
 .cookie-banner {
   position: fixed;
@@ -1695,54 +2038,85 @@ html.sc-consent-set .cookie-banner,
   max-width: 100%;
 }
 
-/* Not enough room for main + side → hide the ad, keep main centered. */
-@media (max-width: 1099px) {
+@media (min-width: 1280px) {
   .page-shell {
-    display: block;
-    width: min(860px, calc(100% - 32px));
+    display: grid;
+    grid-template-columns: minmax(0, 880px) 300px;
+    column-gap: 32px;
+    justify-content: stretch;
+    align-items: start;
   }
   .page-shell > main {
-    margin: 28px auto 64px;
+    grid-column: 1;
+    margin: 24px 0 64px;
   }
+  .site-ad-rail.is-loaded {
+    display: block !important;
+    grid-column: 2;
+  }
+  .ad-home-end { display: none !important; }
+}
+
+@media (max-width: 1279px) {
   .site-ad-rail,
   .ad-inlist {
     display: none !important;
   }
-  .ad-home-end { display: block !important; }
+  .ad-home-end.is-loaded { display: block !important; }
 }
 
 @media (max-width: 720px) {
-  main { padding: 22px 18px 32px; }
-  header {
-    margin: -22px -18px 14px;
-    padding: 16px 18px 14px;
-  }
-  .site-footer {
-    margin: 24px -18px -32px;
-    padding: 14px 18px 20px;
-  }
-  .nav-group { column-gap: 14px; }
+  main { padding: 22px 0 32px; }
+  .site-footer { padding: 22px 0 28px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .filters { grid-template-columns: 1fr; }
   .browse-toolbar { align-items: flex-start; }
   .ad-inlist { display: none !important; }
-  .ad-home-end { display: block !important; }
-}
-
-@media (min-width: 1100px) {
-  .ad-home-end { display: none !important; }
 }
 
 @media (max-width: 600px) {
   .row { gap: 10px; }
   .row-secondary { display: none !important; }
   .row strong { white-space: normal; overflow-wrap: anywhere; }
-  .row-rank { min-width: 1.4rem; font-size: 1.05rem; }
+  .row-rank { width: 32px; min-width: 32px; font-size: 22px; }
   .score:not(.score-meta-num) { font-size: 1.35rem; margin-left: 6px; }
   .score-pair { gap: 10px; }
   .score-pair-item .score-compact { font-size: 1.35rem; }
-  .cover { width: 44px; height: 62px; }
-  .row-top .cover { width: 66px; height: 93px; }
+  .cover,
+  .cover-frame,
+  .cover-ph { width: 44px; height: 59px; }
+  .row-top .cover,
+  .row-top .cover-frame { width: 66px; height: 88px; }
+  .release-row {
+    grid-template-columns: 44px minmax(0, 1fr) 64px;
+    column-gap: 8px;
+    row-gap: 4px;
+    align-items: start;
+  }
+  .release-row > .cover-frame,
+  .release-row > .cover-ph {
+    grid-row: 1 / span 2;
+  }
+  .release-info { grid-column: 2; grid-row: 1; }
+  .release-score {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    width: 64px;
+    min-width: 64px;
+    align-self: center;
+  }
+  .release-status {
+    grid-column: 2;
+    grid-row: 2;
+    width: auto;
+  }
+  .release-row strong { white-space: normal; overflow-wrap: anywhere; }
+  .release-row .release-label,
+  .release-row .provisional {
+    font-size: 0.64rem;
+    padding: 2px 6px;
+    letter-spacing: 0.06em;
+  }
 }
 
 .crypto-list { display: grid; gap: 12px; margin: 16px 0 0; }
@@ -1807,6 +2181,19 @@ const AD_HTML: Option<&str> = Some(
 );
 const SITE_JS: &str = r#"
 (function () {
+  window.__scCoverFallback = function (img) {
+    if (!img) return;
+    var large = img.classList && img.classList.contains("cover-lg");
+    var ph = document.createElement("span");
+    ph.className = large ? "cover-ph cover-ph-lg" : "cover-ph";
+    ph.setAttribute("aria-hidden", "true");
+    var node = img.parentNode && img.parentNode.tagName === "PICTURE" ? img.parentNode : img;
+    var frame = node && node.parentNode && node.parentNode.classList && node.parentNode.classList.contains("cover-frame")
+      ? node.parentNode
+      : null;
+    if (frame) frame.replaceWith(ph);
+    else if (node && node.parentNode) node.replaceWith(ph);
+  };
   function num(el, key) {
     var v = el.getAttribute(key);
     return v == null || v === "" ? 0 : Number(v);
@@ -2051,9 +2438,12 @@ const SITE_JS: &str = r#"
       });
       var rank = (page - 1) * pageSize + index + 1;
       var topClass = rank <= 3 ? " row-top" : "";
+      var cover = game.cover
+        ? '<span class="cover-frame"><img class="cover" src="' + game.cover + '" alt="" width="56" height="75" loading="lazy" onerror="window.__scCoverFallback&&window.__scCoverFallback(this)"></span>'
+        : '<span class="cover-ph" aria-hidden="true"></span>';
       html += '<a class="row' + topClass + '" href="/game/' + game.slug + '/" data-score="' + score + '" data-mean="' + mean + '"><span class="meta">' +
         '<span class="row-rank" data-rank="' + rank + '" aria-hidden="true">' + rank + '</span>' +
-        (game.cover ? '<img class="cover" src="' + game.cover + '" alt="Cover of ' + title + '" width="112" height="157" loading="lazy">' : "") +
+        cover +
         '<span class="title-block"><strong>' + title + '</strong><small><span class="row-secondary" data-score-meta>' +
         subtitle + '</span><span class="row-dot row-secondary"> · </span><span class="row-count">' +
         game.reviews + ' reviews</span>' + (bits ? '<span class="row-secondary"> · ' + bits + '</span>' : '') +
@@ -2221,6 +2611,35 @@ const SITE_JS: &str = r#"
       if (!drop.contains(ev.target)) drop.classList.remove("open");
     });
   }
+  function bindNavToggle() {
+    var header = document.querySelector("header");
+    var btn = document.querySelector(".nav-toggle");
+    var nav = document.getElementById("site-nav");
+    if (!header || !btn || !nav) return;
+    function setOpen(open) {
+      header.classList.toggle("is-nav-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open) {
+        var drop = header.querySelector(".nav-drop");
+        if (drop) drop.classList.remove("open");
+      }
+    }
+    btn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      setOpen(!header.classList.contains("is-nav-open"));
+    });
+    document.addEventListener("click", function (ev) {
+      if (!header.classList.contains("is-nav-open")) return;
+      if (header.contains(ev.target)) return;
+      setOpen(false);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") setOpen(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.matchMedia("(min-width: 768px)").matches) setOpen(false);
+    });
+  }
   function bindPortFilter() {
     var list = document.getElementById("game-reviews");
     var bar = document.getElementById("port-filter");
@@ -2281,6 +2700,7 @@ const SITE_JS: &str = r#"
     bindSort("outlet-reviews", "name");
     bindPortFilter();
     bindBestMenu();
+    bindNavToggle();
     if (form && !stateIsDefault(formState(form))) syncBrowse(currentPage());
     document.querySelectorAll("[data-copy]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -2341,7 +2761,11 @@ const SITE_JS: &str = r#"
     }
   }
   function hideAds() {
-    document.querySelectorAll(".ad-unit").forEach(function (unit) { unit.hidden = true; });
+    document.querySelectorAll(".ad-unit").forEach(function (unit) {
+      unit.hidden = true;
+      unit.classList.add("is-empty");
+      unit.classList.remove("is-loaded");
+    });
   }
   function setBannerVisible(banner, visible) {
     if (!banner) return;
@@ -2353,14 +2777,25 @@ const SITE_JS: &str = r#"
       banner.hidden = true;
     }
   }
-  function watchUnfilled(unit) {
+  function setAdLoaded(unit, loaded) {
+    if (!unit) return;
+    if (loaded) {
+      unit.classList.add("is-loaded");
+      unit.classList.remove("is-empty");
+      unit.hidden = false;
+    } else {
+      unit.classList.remove("is-loaded");
+      unit.classList.add("is-empty");
+      unit.hidden = true;
+    }
+  }
+  function watchAdStatus(unit) {
     var ins = unit.querySelector("ins.adsbygoogle");
     if (!ins) return;
     var obs = new MutationObserver(function () {
-      if (ins.getAttribute("data-ad-status") === "unfilled") {
-        unit.classList.add("is-empty");
-        unit.hidden = true;
-      }
+      var status = ins.getAttribute("data-ad-status");
+      if (status === "filled") setAdLoaded(unit, true);
+      else if (status === "unfilled") setAdLoaded(unit, false);
     });
     obs.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
   }
@@ -2379,7 +2814,7 @@ const SITE_JS: &str = r#"
         });
         Array.prototype.forEach.call(units, function (unit) {
           if (unit.querySelector(".adsbygoogle")) window.adsbygoogle.push({});
-          watchUnfilled(unit);
+          watchAdStatus(unit);
         });
       } catch (e) {}
     }
@@ -3708,15 +4143,19 @@ fn best_menu_markup(items: &[BestNavItem], path: &str) -> String {
     html
 }
 
-const BRAND_LOCKUP: &str = include_str!("../../assets/brand/lockup.svg");
+const BRAND_LOCKUP_FULL: &str =
+    include_str!("../../assets/brand/sourcecritic-logo/sourcecritic-logo-dark.svg");
+const BRAND_LOCKUP_COMPACT: &str =
+    include_str!("../../assets/brand/sourcecritic-logo/sourcecritic-logo-compact-dark.svg");
+const BRAND_FAN: &str = include_str!("../../assets/brand/sourcecritic-logo/brass-fan.svg");
 
-fn brand_lockup_markup() -> String {
-    BRAND_LOCKUP
-        .replace(
-            "role=\"img\" aria-label=\"SourceCritic\"",
-            "aria-hidden=\"true\" focusable=\"false\"",
-        )
-        .replace('\n', "")
+fn brand_svg_markup(raw: &str) -> String {
+    // Inline SVG already has aria-label; strip XML decl / newlines for the header.
+    raw.lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && !line.starts_with("<?xml"))
+        .collect::<Vec<_>>()
+        .join("")
 }
 
 fn site_header(section: Section, path: Option<&str>) -> String {
@@ -3727,26 +4166,39 @@ fn site_header(section: Section, path: Option<&str>) -> String {
         Err(poisoned) => poisoned.into_inner().clone(),
     };
     let best = best_menu_markup(&items, path);
-    let lockup = brand_lockup_markup();
+    let lockup_full = brand_svg_markup(BRAND_LOCKUP_FULL);
+    let lockup_compact = brand_svg_markup(BRAND_LOCKUP_COMPACT);
     format!(
         "<header>\
-           <a class=\"brand\" href=\"/\" aria-label=\"SourceCritic\">{lockup}</a>\
-           <nav class=\"site-nav\" aria-label=\"Site\">\
-             <div class=\"nav-group\">\
-               <a href=\"/\"{games}>Games</a>\
-               <a href=\"/releases/\"{releases}>Releases</a>\
-               <a href=\"/outlets/\"{outlets}>Outlets</a>\
-               <a href=\"/score/\"{score}>The score</a>\
-               <a href=\"/about/\"{about}>About</a>\
+           <div class=\"band-inner\">\
+             <div class=\"header-bar\">\
+               <a class=\"brand\" href=\"/\">\
+                 <span class=\"brand-full\">{lockup_full}</span>\
+                 <span class=\"brand-compact\">{lockup_compact}</span>\
+               </a>\
+               <button type=\"button\" class=\"nav-toggle\" aria-expanded=\"false\" aria-controls=\"site-nav\" aria-label=\"Menu\">\
+                 <span class=\"nav-toggle-bars\" aria-hidden=\"true\"></span>\
+               </button>\
              </div>\
-             <div class=\"nav-group\">\
-               {best}\
-               <a href=\"/most-divisive/\"{divisive}>Most divisive</a>\
-               <a href=\"/disagreements/\"{disagreements}>Disagreements</a>\
-               <a href=\"/outlets/ranking/\"{habits}>Outlet habits</a>\
-             </div>\
-           </nav>\
+             <nav class=\"site-nav\" id=\"site-nav\" aria-label=\"Site\">\
+               <div class=\"nav-group\">\
+                 <a href=\"/\"{games}>Games</a>\
+                 <a href=\"/releases/\"{releases}>Releases</a>\
+                 <a href=\"/outlets/\"{outlets}>Outlets</a>\
+                 <a href=\"/score/\"{score}>The score</a>\
+                 <a href=\"/about/\"{about}>About</a>\
+               </div>\
+               <div class=\"nav-group\">\
+                 {best}\
+                 <a href=\"/most-divisive/\"{divisive}>Most divisive</a>\
+                 <a href=\"/disagreements/\"{disagreements}>Disagreements</a>\
+                 <a href=\"/outlets/ranking/\"{habits}>Outlet habits</a>\
+               </div>\
+             </nav>\
+           </div>\
          </header>",
+        lockup_full = lockup_full,
+        lockup_compact = lockup_compact,
         games = aria_current(matches!(section, Section::Games)),
         releases = aria_current(path.starts_with("/releases")),
         outlets = aria_current(matches!(section, Section::Outlets) && !on_ranking),
@@ -3759,16 +4211,30 @@ fn site_header(section: Section, path: Option<&str>) -> String {
 }
 
 fn site_footer() -> String {
-    "<footer class=\"site-footer\">\
-       <nav aria-label=\"Footer\">\
-         <a href=\"/privacy/\">Privacy</a>\
-         <a href=\"/terms/\">Terms</a>\
-         <a href=\"/about/\">About</a>\
-         <a href=\"#cookie-banner\" id=\"cookie-settings\">Cookie settings</a>\
-       </nav>\
-       <p>Game metadata and cover art come from IGDB, powered by Twitch. Reviews remain the property of each publication: SourceCritic shows the score, a short excerpt, and a link.</p>\
-     </footer>"
-        .to_string()
+    let lockup_compact = brand_svg_markup(BRAND_LOCKUP_COMPACT);
+    let fan = brand_svg_markup(BRAND_FAN);
+    format!(
+        "<footer class=\"site-footer\">\
+           <div class=\"band-inner footer-inner\">\
+             <div class=\"footer-brand\">\
+               <a class=\"brand\" href=\"/\" aria-label=\"SourceCritic home\">{lockup_compact}</a>\
+               <p>Game metadata and cover art come from IGDB, powered by Twitch. Reviews remain the property of each publication: SourceCritic shows the score, a short excerpt, and a link.</p>\
+             </div>\
+             <nav aria-label=\"Footer\">\
+               <a href=\"/privacy/\">Privacy</a>\
+               <a href=\"/terms/\">Terms</a>\
+               <a href=\"/about/\">About</a>\
+               <a href=\"#cookie-banner\" id=\"cookie-settings\">Cookie settings</a>\
+             </nav>\
+             <div class=\"footer-end\">\
+               <span class=\"footer-fan\">{fan}</span>\
+               <p class=\"footer-copy\">© 2026 SourceCritic</p>\
+             </div>\
+           </div>\
+         </footer>",
+        lockup_compact = lockup_compact,
+        fan = fan,
+    )
 }
 
 fn cookie_banner() -> String {
@@ -3966,6 +4432,7 @@ fn game_list(
             html.push_str(&week_carousel(week));
         }
     }
+    html.push_str(&ad_unit("ad-home-end rect", "280px"));
     html.push_str(&browse_controls(filters, platforms, years, sort));
     let start = if filtered_total == 0 {
         0
@@ -4124,7 +4591,6 @@ fn game_list(
     }
     html.push_str("</div>");
     html.push_str(&pager_nav(page, page_count));
-    html.push_str(&ad_unit("ad-home-end rect", "280px"));
     html
 }
 
@@ -4504,10 +4970,26 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
     )
 }
 
+fn cover_ph(large: bool) -> String {
+    if large {
+        "<span class=\"cover-ph cover-ph-lg\" aria-hidden=\"true\"></span>".to_string()
+    } else {
+        "<span class=\"cover-ph\" aria-hidden=\"true\"></span>".to_string()
+    }
+}
+
+fn static_cover_exists(url_path: &str) -> bool {
+    let trimmed = url_path.trim_start_matches('/');
+    FsPath::new("static").join(trimmed).is_file()
+}
+
 fn cover_img(path: Option<&str>, large: bool, title: &str) -> String {
     let Some(path) = path.filter(|p| p.starts_with("/covers/") && !p.contains("..")) else {
-        return String::new();
+        return cover_ph(large);
     };
+    if !static_cover_exists(path) {
+        return cover_ph(large);
+    }
     let stem = path
         .rsplit('/')
         .next()
@@ -4516,24 +4998,48 @@ fn cover_img(path: Option<&str>, large: bool, title: &str) -> String {
         .map(|(name, _)| name)
         .unwrap_or(path);
     let width = if large { 400 } else { 112 };
-    let height = if large { 560 } else { 157 };
+    let display_w = if large { 140 } else { 56 };
+    let display_h = if large { 198 } else { 75 };
     let webp = format!("/covers/{stem}-{width}.webp");
     let avif = format!("/covers/{stem}-{width}.avif");
-    // img falls back to the stored original (usually .jpg) when sized webp/avif
-    // derivatives are missing; supporting browsers still prefer the <source>s.
+    // Only advertise derivatives that exist. Browsers pick <source> by type
+    // support, not by successful load, so a missing webp/avif breaks the image.
+    let mut sources = String::new();
+    if static_cover_exists(&avif) {
+        sources.push_str(&format!(
+            "<source type=\"image/avif\" srcset=\"{avif}\">",
+            avif = esc(&avif)
+        ));
+    }
+    if static_cover_exists(&webp) {
+        sources.push_str(&format!(
+            "<source type=\"image/webp\" srcset=\"{webp}\">",
+            webp = esc(&webp)
+        ));
+    }
     let alt = format!("Cover of {title}");
     let loading = if large { "eager" } else { "lazy" };
+    let frame_class = if large {
+        "cover-frame cover-frame--lg"
+    } else {
+        "cover-frame"
+    };
+    let img_class = if large { "cover cover-lg" } else { "cover" };
     format!(
-        "<picture>\
-           <source type=\"image/avif\" srcset=\"{avif}\">\
-           <source type=\"image/webp\" srcset=\"{webp}\">\
-           <img class=\"{class}\" src=\"{img}\" alt=\"{alt}\" width=\"{width}\" height=\"{height}\" loading=\"{loading}\">\
-         </picture>",
-        class = if large { "cover-lg" } else { "cover" },
-        avif = esc(&avif),
-        webp = esc(&webp),
+        "<span class=\"{frame_class}\">\
+           <picture>\
+             {sources}\
+             <img class=\"{img_class}\" src=\"{img}\" alt=\"{alt}\" width=\"{display_w}\" height=\"{display_h}\" loading=\"{loading}\" onerror=\"window.__scCoverFallback&&window.__scCoverFallback(this)\">\
+           </picture>\
+         </span>",
+        frame_class = frame_class,
+        sources = sources,
+        img_class = img_class,
         img = esc(path),
         alt = esc(&alt),
+        display_w = display_w,
+        display_h = display_h,
+        loading = loading,
     )
 }
 
@@ -5525,9 +6031,9 @@ fn ad_unit(class: &str, min_height: &str) -> String {
         return String::new();
     };
     format!(
-        "<aside class=\"{class} ad-unit\" data-ad-client=\"{client}\" aria-label=\"Advertisement\">\
-           <span class=\"site-ad-label\">Ad</span>\
-           <div class=\"site-ad-slot\" style=\"min-height:{min_height}\">\
+        "<aside class=\"{class} ad-unit is-empty\" hidden data-ad-client=\"{client}\" aria-label=\"Advertisement\">\
+           <span class=\"site-ad-label\">Advertisement</span>\
+           <div class=\"site-ad-slot\">\
              <ins class=\"adsbygoogle\" style=\"display:block;min-height:{min_height}\" \
                data-ad-client=\"{client}\" data-ad-slot=\"8380670310\" \
                data-ad-format=\"rectangle\" data-full-width-responsive=\"false\"></ins>\
@@ -5658,14 +6164,14 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
          </head>\
          <body data-ga=\"{ga}\">\
            {gtm_body}\
+           {header}\
            <div class=\"page-shell\">\
              <main>\
-               {header}\
                {body}\
-               {footer}\
              </main>\
              {ad}\
            </div>\
+           {footer}\
            {cookie}\
            <noscript><style>.cookie-banner{{display:none!important}}</style></noscript>\
          </body>\
@@ -5992,12 +6498,23 @@ pub fn games_index_json(games: &[GameView]) -> String {
             .map(|key| platform_label(key))
             .collect::<Vec<_>>()
             .join(", ");
-        let stem = game
-            .cover_path
-            .as_deref()
-            .and_then(|path| path.rsplit('/').next())
-            .and_then(|file| file.rsplit_once('.').map(|(name, _)| name.to_string()));
-        let cover = stem.map(|stem| format!("/covers/{stem}-112.webp"));
+        let cover = game.cover_path.as_deref().and_then(|path| {
+            if !path.starts_with("/covers/") || path.contains("..") {
+                return None;
+            }
+            let stem = path
+                .rsplit('/')
+                .next()
+                .and_then(|file| file.rsplit_once('.').map(|(name, _)| name))?;
+            let webp = format!("/covers/{stem}-112.webp");
+            if static_cover_exists(&webp) {
+                Some(webp)
+            } else if static_cover_exists(path) {
+                Some(path.to_string())
+            } else {
+                None
+            }
+        });
         if withhold_page(game).is_some() {
             continue;
         }
@@ -6657,20 +7174,37 @@ fn habit_row(outlet: &crate::db::OutletView) -> String {
     )
 }
 
-fn release_score_cell(game: &GameView) -> String {
+fn release_score_and_status(game: &GameView) -> (String, String) {
     if game.review_count < 1 {
-        return "<span class=\"score-pending\">No score yet</span>".to_string();
+        return (
+            "<span class=\"score score-compact score-pending\" aria-hidden=\"true\">—</span>"
+                .to_string(),
+            "<span class=\"release-label\">No score yet</span>".to_string(),
+        );
     }
-    let recent = is_recent(game);
     if let Some(score) = adjusted_score(game) {
-        format!(
-            "{score}{badge}",
-            score = score_figure(score, "score score-compact", ""),
-            badge = early_badge(game.review_count, recent),
+        let status = if game.review_count > 0 && game.review_count < 10 {
+            "<span class=\"provisional\">provisional score</span>".to_string()
+        } else {
+            String::new()
+        };
+        (
+            score_figure(score, "score score-compact", ""),
+            status,
         )
     } else {
-        "<span class=\"score-pending\">No score yet</span>".to_string()
+        (
+            "<span class=\"score score-compact score-pending\" aria-hidden=\"true\">—</span>"
+                .to_string(),
+            "<span class=\"release-label\">No score yet</span>".to_string(),
+        )
     }
+}
+
+#[cfg(test)]
+fn release_score_cell(game: &GameView) -> String {
+    let (score, status) = release_score_and_status(game);
+    format!("{score}{status}")
 }
 
 fn release_out_row(game: &GameView) -> String {
@@ -6692,16 +7226,20 @@ fn release_out_row(game: &GameView) -> String {
     } else {
         format!("{date} · {platforms}")
     };
+    let (score, status) = release_score_and_status(game);
     format!(
         "<a class=\"release-row\" href=\"/game/{slug}/\">\
-           <span class=\"meta\">{cover}<span><strong>{title}</strong><small>{date_line}</small></span></span>\
-           {score}\
+           {cover}\
+           <span class=\"release-info\"><strong>{title}</strong><small>{date_line}</small></span>\
+           <span class=\"release-score\">{score}</span>\
+           <span class=\"release-status\">{status}</span>\
          </a>",
         slug = esc(&slug),
         title = esc(&game.title),
         date_line = esc(&date_line),
         cover = cover,
-        score = release_score_cell(game),
+        score = score,
+        status = status,
     )
 }
 

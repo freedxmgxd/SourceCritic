@@ -8736,9 +8736,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Feel gud, not git gud; Phantom Blade Zero's action stands out for the ways it sheds the Souls and Sekiro formulas.",
-        "url": "https://pcgamer.com/games/action/phantom-blade-zero-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/action/phantom-blade-zero-review",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "A martial arts action epic with just a dash of Souls and Sekiro.",
+        "platforms": []
       },
       {
         "publication": "Gaming Boulevard",
@@ -13052,6 +13055,19 @@
         "raw_score": 4.0,
         "scale_max": 5.0,
         "excerpt": "The iMP Gaming DLX2 Nintendo Switch 2 Charging Stand came to the rescue of my gaming clutter"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 78.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/hardware/nintendo-switch-2-review/",
+        "raw_score": 78.0,
+        "scale_max": 100.0,
+        "excerpt": "The Nintendo Switch 2 is in a league of its own, and that's both a good and bad thing.",
+        "platforms": [
+          "switch-2"
+        ]
       }
     ],
     "metascore": 79,
@@ -17228,9 +17244,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 88.0,
-        "source": "opencritic",
-        "excerpt": "Red Dead Redemption 2's stark, slow depiction of America's fading frontier is a monumental work straining against stubborn mission design and stability problems.",
-        "url": "https://pcgamer.com/red-dead-redemption-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/red-dead-redemption-2-review",
+        "raw_score": 88.0,
+        "scale_max": 100.0,
+        "excerpt": "The old west feels brand new again.",
+        "platforms": []
       },
       {
         "publication": "Fextralife",
@@ -19006,6 +19025,17 @@
         "score": 75.0,
         "excerpt": "Metroid Prime Remastered is a faithful beat-for-beat recreation of the GameCube classic with a comprehensively polished visual makeover. It remains a solid adventure shooter, even if its straightforward approach to player progress is a little unexciting these days…",
         "url": "https://thejimquisition.com/post/metroid-prime-remastered-where-credit-s-due-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 79.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/hardware/gaming-pcs/nzxt-player-three-prime-review/",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "It's still a very capable performer, but if you were hoping for the best of everything keeping looking.",
+        "platforms": []
       }
     ],
     "metascore": 97,
@@ -22345,6 +22375,17 @@
         "source": "metacritic",
         "excerpt": "I think this is probably the worst teammate AI I've seen in an FPS since \"Daikatana.\" It's like every one of your followers are the Redshirt sidekicks from \"Star Munchkin.\"",
         "url": "https://netjak.com/review.php/780"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 75.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/fps/high-on-life-2-review/",
+        "raw_score": 75.0,
+        "scale_max": 100.0,
+        "excerpt": "A creative, funny, and surprisingly chill adventure with nagging problems.",
+        "platforms": []
       }
     ],
     "metascore": 96,
@@ -24944,6 +24985,17 @@
         "source": "opencritic",
         "excerpt": "Should you buy Resident Evil 4 again? If portable Resident Evil 4 is something you are even mildly wanting, then yes…",
         "url": "https://gamepitt.co.uk/resident-evil-4-switch-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 92.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/resident-evil/resident-evil-requiem-review/",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "In with the new and the old.",
+        "platforms": []
       }
     ],
     "metascore": 96,
@@ -29119,6 +29171,17 @@
         "score": 75.0,
         "source": "metacritic",
         "excerpt": "Oblivion is good, but it's a flawed good. It's a different experience in many ways to previous Elder Scrolls games, but, at the same time, it's still the familiar world Elder Scrolls fans know and love…"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 94.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/the-elder-scrolls-v-skyrim-review/",
+        "raw_score": 94.0,
+        "scale_max": 100.0,
+        "excerpt": "A vast and gorgeous world of exciting possibilities, fascinating places, engrossing adventures and flying lizards.",
+        "platforms": []
       }
     ],
     "metascore": 96,
@@ -29315,6 +29378,17 @@
         "source": "metacritic",
         "excerpt": "Unfortunately, Half-Life’s puzzle-oriented play leads to some problems. On several occasions, you’ll be forced to make almost impossible jumps…",
         "url": "https://cincinnati.com/freetime/games/reviews/halflife.html"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 75.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/fps/high-on-life-2-review/",
+        "raw_score": 75.0,
+        "scale_max": 100.0,
+        "excerpt": "A creative, funny, and surprisingly chill adventure with nagging problems.",
+        "platforms": []
       }
     ],
     "metascore": 96,
@@ -37057,6 +37131,17 @@
         "score": 80.0,
         "excerpt": "A next-gen playthrough, with the graphical beauty cranked to its highest, and divorced of all other critical noise reveals a game that doesn't break new ground, but very much tries to reach perfection with the tools Naughty Dog and the industry as a whole, really, are all very well aware of.",
         "url": "https://slantmagazine.com/games/review/the-last-of-us-remastered"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 60.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/action/the-last-of-us-part-2-remastered-review/",
+        "raw_score": 60.0,
+        "scale_max": 100.0,
+        "excerpt": "Performance hitches aside, The Last of Us Part 2 Remastered is a feature-rich iteration on a deeply imperfect game.",
+        "platforms": []
       }
     ],
     "metascore": 95,
@@ -38940,9 +39025,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 94.0,
-        "source": "opencritic",
-        "excerpt": "Endlessly slick, the battles and story are a joy to play through. No turn-based JRPG feels as good as this.",
-        "url": "https://pcgamer.com/persona-5-royal-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/persona-5-royal-review",
+        "raw_score": 94.0,
+        "scale_max": 100.0,
+        "excerpt": "Turn-based RPGs take a knee, here's your new king.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -41362,6 +41450,17 @@
         "source": "metacritic",
         "excerpt": "Emancipation complete for Portal, which gets rid of his \"bonus game\" condition with a second episode that is certainly no revolution but still manages to justify its new status.",
         "url": "https://gamekult.com/jeux/test-portal-2-SU00007798t.html?pf=xbox-360-160031"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 94.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/portal-2-review/",
+        "raw_score": 94.0,
+        "scale_max": 100.0,
+        "excerpt": "I may be the dumbest genius ever. At least, that’s how I feel after playing Portal 2’s fantastic single-player campaign.",
+        "platforms": []
       }
     ],
     "metascore": 95,
@@ -50728,6 +50827,17 @@
         "score": 80.0,
         "source": "metacritic",
         "excerpt": "It’s debatable whether Oblivion is a great adventure, but it’s certainly one of the broadest around and one that’s a willing canvas for a variety of approaches from its players. [May 2006, p.84]"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 93.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/the-elder-scrolls/the-elder-scrolls-iv-oblivion-review/",
+        "raw_score": 93.0,
+        "scale_max": 100.0,
+        "excerpt": "Choose your own adventure.",
+        "platforms": []
       }
     ],
     "metascore": 94,
@@ -54652,6 +54762,17 @@
         "raw_score": 5.0,
         "scale_max": 5.0,
         "excerpt": "Ninja Gaiden 4 takes the torch from the second game, runs with it, and impales the nearest hulking demon."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 85.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/action/ninja-gaiden-2-black-review/",
+        "raw_score": 85.0,
+        "scale_max": 100.0,
+        "excerpt": "Not the exact remaster some were hoping for, but Ninja Gaiden Black 2 is still an action game with few equals.",
+        "platforms": []
       }
     ],
     "metascore": 94,
@@ -57215,6 +57336,17 @@
         "score": 80.0,
         "source": "metacritic",
         "excerpt": "Quotation unavailable."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 92.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/resident-evil/resident-evil-requiem-review/",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "In with the new and the old.",
+        "platforms": []
       }
     ],
     "metascore": 94,
@@ -60964,6 +61096,17 @@
         "source": "opencritic",
         "excerpt": "Despite some dated design elements that could have used a few modern adjustments, Star Wars: Knights of the Old Republic is as playable and engaging today as it was when it was released in 2003…",
         "url": "https://thethirstymage.com/2021/11/16/star-wars-knights-of-the-old-republic-on-nintendo-switch"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/strategy/star-wars-zero-company-review/",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Getting tactical with the boys.",
+        "platforms": []
       }
     ],
     "metascore": 94,
@@ -61156,9 +61299,13 @@
       {
         "publication": "PC Gamer",
         "slug": "pc-gamer",
-        "score": 94.0,
-        "source": "metacritic",
-        "excerpt": "One of the most compulsively playable strategy games of all time. [Jan 2005, p.72]"
+        "score": 76.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/strategy/civilization-7-review/",
+        "raw_score": 76.0,
+        "scale_max": 100.0,
+        "excerpt": "Lighter and leaner, Civilization 7 sets its sights on assimilating a new audience.",
+        "platforms": []
       },
       {
         "publication": "ActionTrip",
@@ -66609,9 +66756,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "One of the best survival games around is finally complete.",
-        "url": "https://pcgamer.com/games/survival-crafting/valheim-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/survival-crafting/valheim-review",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Your long journey is at an end, Viking.",
+        "platforms": []
       },
       {
         "publication": "MMORPG.com",
@@ -68650,9 +68800,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 92.0,
-        "source": "opencritic",
-        "excerpt": "Resident Evil Requiem sets itself out with a hard task: wrapping all the best elements of previous Resident Evil games into one. Miraculously it succeeds, with very few moments which left me wanting more.",
-        "url": "https://pcgamer.com/games/resident-evil/resident-evil-requiem-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/resident-evil/resident-evil-requiem-review",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "In with the new and the old.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -71242,9 +71395,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 91.0,
-        "source": "metacritic",
-        "excerpt": "One of the best management games around, featuring gaming's best implementation of time travel.",
-        "url": "https://pcgamer.com/games/rpg/sovereign-tower-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/rpg/sovereign-tower-review",
+        "raw_score": 91.0,
+        "scale_max": 100.0,
+        "excerpt": "Judiciously rule a fantasy kingdom, or just use time travel to fix all of your terrible mistakes.",
+        "platforms": []
       },
       {
         "publication": "Gamer Social Club",
@@ -78885,9 +79041,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 76.0,
-        "source": "opencritic",
-        "excerpt": "As a way of shaking up the racing game format, the run-based structure of Galactic Racer is more successful than the open world of Burnout Paradise.",
-        "url": "https://pcgamer.com/games/racing/star-wars-galactic-racer-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/racing/star-wars-galactic-racer-review",
+        "raw_score": 76.0,
+        "scale_max": 100.0,
+        "excerpt": "F-Zero Company.",
+        "platforms": []
       },
       {
         "publication": "DualShockers",
@@ -83340,9 +83499,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 87.0,
-        "source": "opencritic",
-        "excerpt": "Pragmata's confidence in its punchy shootouts and old-school cool pays off, and the two leads roved their way into my heart despite a predictable plot.",
-        "url": "https://pcgamer.com/games/third-person-shooter/pragmata-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/third-person-shooter/pragmata-review",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
+        "excerpt": "Short and sweet, Pragmata is a snazzy late aughts throwback elevated by a terrific sense of feedback and momentum.",
+        "platforms": []
       },
       {
         "publication": "Giant Bomb",
@@ -87256,9 +87418,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "Nioh 3 is everything I wanted from a sequel to Nioh 2, and yet, somehow so much more. One of the best soulslikes yet.",
-        "url": "https://pcgamer.com/games/action/nioh-3-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/action/nioh-3-review",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Nioh 3 is a perfect sequel, with even deeper combat and an enormous open world.",
+        "platforms": []
       },
       {
         "publication": "VG247",
@@ -88151,9 +88316,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 74.0,
-        "source": "metacritic",
-        "excerpt": "Titanium Court is a brilliantly singular roguelite with a surplus of style, but you're going to need to love match-three to want to stick around.",
-        "url": "https://pcgamer.com/games/roguelike/titanium-court-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/roguelike/titanium-court-review",
+        "raw_score": 74.0,
+        "scale_max": 100.0,
+        "excerpt": "A clever commingling of match-three and autobattler that's smarter and funnier than it is fun.",
+        "platforms": []
       },
       {
         "publication": "KonsoliFIN",
@@ -89359,6 +89527,17 @@
         "source": "opencritic",
         "excerpt": "Tokyo Scramble is worthwhile for those seeking a survival experience focused on tension and style, but less so for those expecting a stealth thriller with deep strategic construction.",
         "url": "https://pizzafria.ig.com.br/analises/tokyo-scramble-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 87.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/racing/tokyo-xtreme-racer-review/",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
+        "excerpt": "The streets come alive at night.",
+        "platforms": []
       }
     ],
     "metascore": 43,
@@ -97006,6 +97185,17 @@
         "source": "opencritic",
         "excerpt": "Qliphah in Providence’s Shadow is an action RPG that dares to be different: intriguing and fun, with polished art direction and a combat system that offers a breath of fresh air.",
         "url": "https://crazygamecommunity.it/cgcreviews-qliphah-in-providences-shadow"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 73.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/adventure/shadow-labyrinth-review/",
+        "raw_score": 73.0,
+        "scale_max": 100.0,
+        "excerpt": "An enjoyable adventure with a serious identity crisis.",
+        "platforms": []
       }
     ],
     "metascore": 61,
@@ -101106,6 +101296,17 @@
         "source": "opencritic",
         "excerpt": "Tormentum II establishes itself as a twisted, polished point-and-click adventure, capable of captivating those seeking an escape from the mundane into the unsettling realm of bio-mechanical surrealism.",
         "url": "https://crazygamecommunity.it/cgcreviews-tormentum-ii"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 79.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/hardware/gaming-headsets/sony-inzone-h9-ii-review/",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "Pricey, but proficient.",
+        "platforms": []
       }
     ],
     "metascore": 77,
@@ -101437,6 +101638,17 @@
         "raw_score": 4.5,
         "scale_max": 5.0,
         "excerpt": "Maingear Zero Mk.2 review: \"An absolute showstopper of a PC\""
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/action/phantom-blade-zero-review/",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "A martial arts action epic with just a dash of Souls and Sekiro.",
+        "platforms": []
       }
     ],
     "metascore": 80,
@@ -111925,6 +112137,17 @@
         "raw_score": 3.0,
         "scale_max": 5.0,
         "excerpt": "We break down exactly what the Darrington Press game Queen by Midnight gets right and wrong."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 93.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/rpg/queens-domain-review/",
+        "raw_score": 93.0,
+        "scale_max": 100.0,
+        "excerpt": "It's really that good.",
+        "platforms": []
       }
     ],
     "metascore": 87,
@@ -116316,9 +116539,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 83.0,
-        "source": "opencritic",
-        "excerpt": "A sublime mix of classic Capcom action and weighty physical swordfighting. The only enemy it can't overcome is its own pacing.",
-        "url": "https://pcgamer.com/games/action/onimusha-way-of-the-sword-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/action/onimusha-way-of-the-sword-review",
+        "raw_score": 83.0,
+        "scale_max": 100.0,
+        "excerpt": "Ferociously good combat brings this long-dormant series back from the afterlife.",
+        "platforms": []
       },
       {
         "publication": "GameSpot",
@@ -120847,9 +121073,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 83.0,
-        "source": "opencritic",
-        "excerpt": "The Blood of Dawnwalker is a resolutely miserable horror RPG with some great ideas of its own, though it doesn't always have the courage to follow them through.",
-        "url": "https://pcgamer.com/games/rpg/the-blood-of-dawnwalker-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/rpg/the-blood-of-dawnwalker-review",
+        "raw_score": 83.0,
+        "scale_max": 100.0,
+        "excerpt": "A horror RPG with novel ideas of its own, even if it doesn’t always have the courage to follow them through.",
+        "platforms": []
       },
       {
         "publication": "GamesRadar+",
@@ -125911,6 +126140,17 @@
         "source": "opencritic",
         "excerpt": "Deep Cut finally has their own game, delivering an entertaining, quintessentially Splatoon take on a loot-level-optimize gameplay loop that should hit the spot for many — and might even convince newcomers to check out the main games.",
         "url": "https://nintendo-connect.de/review/splatoon-raiders-im-test-fuer-nintendo-switch-2-288406"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 86.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/third-person-shooter/arc-raiders-review/",
+        "raw_score": 86.0,
+        "scale_max": 100.0,
+        "excerpt": "Finally, a less stressful extraction shooter.",
+        "platforms": []
       }
     ],
     "metascore": 82,
@@ -129643,6 +129883,17 @@
         "source": "opencritic",
         "excerpt": "Visually and acoustically, Star Fox impressed us across the board. The overall atmosphere is more intense, more immersive, and still retains that essential sense of nostalgia for longtime veterans…",
         "url": "https://cerealkillerz.org/review-star-fox-ein-remake-das-lust-auf-mehr-macht"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 76.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/racing/star-wars-galactic-racer-review/",
+        "raw_score": 76.0,
+        "scale_max": 100.0,
+        "excerpt": "F-Zero Company.",
+        "platforms": []
       }
     ],
     "metascore": 81,
@@ -131223,9 +131474,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 76.0,
-        "source": "opencritic",
-        "excerpt": "On the Tomb Raider reboot scale this is better than Shadow, not quite as good as Rise.",
-        "url": "https://pcgamer.com/games/action/resonance-a-plague-tale-legacy-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/action/resonance-a-plague-tale-legacy-review",
+        "raw_score": 76.0,
+        "scale_max": 100.0,
+        "excerpt": "Rat's all, folks.",
+        "platforms": []
       },
       {
         "publication": "GamesRadar+",
@@ -138579,6 +138833,19 @@
         "source": "opencritic",
         "excerpt": "If I had to describe Xenoblade Chronicles 2 in a nutshell, it would be \"A flawed diamond\", beautiful by nature and at it's core, but extremely flawed on the offset, which makes criticizing this title all the more painful; I want the Xenoblade franchise to succeed and improve, and to swell into a…",
         "url": "https://respawning.co.uk/games/joe-reviews-xenoblade-chronicles-2"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 91.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/strategy/final-fantasy-tactics-the-ivalice-chronicles-review/",
+        "raw_score": 91.0,
+        "scale_max": 100.0,
+        "excerpt": "By remake attested, by port revealed, their tale can now be told (on PC).",
+        "platforms": [
+          "pc"
+        ]
       }
     ],
     "metascore": 83,
@@ -141766,9 +142033,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 68.0,
-        "source": "opencritic",
-        "excerpt": "Exciting combat and a plethora of sexy costumes can't totally save Stellar Blade's middling story and occasionally questionable level design.",
-        "url": "https://pcgamer.com/games/action/stellar-blade-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/action/stellar-blade-review",
+        "raw_score": 68.0,
+        "scale_max": 100.0,
+        "excerpt": "Not my favourite rendition of 'sexy souped-up soldier saving humankind.'",
+        "platforms": []
       },
       {
         "publication": "Fextralife",
@@ -143153,6 +143423,17 @@
         "raw_score": 4.0,
         "scale_max": 5.0,
         "excerpt": "Sonic Racing Crossworlds is a slick, ambitious racer with loads of tracks, primed and ready for future, licensed crossovers. At first too slow and then suddenly extremely fast, the racing lacks finesse, but it gets better as you play."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 67.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/sonic-frontiers-review/",
+        "raw_score": 67.0,
+        "scale_max": 100.0,
+        "excerpt": "There's something to love here, despite the messy open world.",
+        "platforms": []
       }
     ],
     "metascore": 56,
@@ -143347,9 +143628,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 89.0,
-        "source": "opencritic",
-        "excerpt": "A tense, challenging, and beautiful remake of a classic survival horror game, and with enough fresh ideas to make it feel excitingly new.",
-        "url": "https://pcgamer.com/resident-evil-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/resident-evil-2-review",
+        "raw_score": 89.0,
+        "scale_max": 100.0,
+        "excerpt": "A superb reimagining of a survival horror classic.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -145025,9 +145309,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "Not the dramatic reinvention I expected, but this is tense and refined survival horror with a brilliantly bleak, grimy atmosphere.",
-        "url": "https://pcgamer.com/resident-evil-7-biohazard-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/resident-evil-7-biohazard-review",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "The best Resident Evil in years.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -146490,6 +146777,17 @@
         "source": "opencritic",
         "excerpt": "Resident Evil Village’s Gold Edition is a solid way to experience the full campaign and all its extra content for newcomers. It’s $50 for the whole thing, or $20 if you already own Village and want the new expansions…",
         "url": "https://xboxera.com/2022/10/27/review-resident-evil-village-gold-edition"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 92.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/resident-evil/resident-evil-requiem-review/",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "In with the new and the old.",
+        "platforms": []
       }
     ],
     "metascore": 79,
@@ -146661,6 +146959,17 @@
         "source": "metacritic",
         "excerpt": "Overall, Resident Evil 4 Gold Edition is a phenomenal game. For the most part, I love the mechanical changes to the main game, and I far prefer Ada's story in Remake than the one in the original PS2 version…",
         "url": "https://worthplaying.com/article/2026/11/6/reviews/151377-nintendo-switch-2-review-resident-evil-4-gold-edition"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 92.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/resident-evil/resident-evil-requiem-review/",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "In with the new and the old.",
+        "platforms": []
       }
     ],
     "metascore": 89,
@@ -149832,9 +150141,13 @@
       {
         "publication": "PC Gamer",
         "slug": "pc-gamer",
-        "score": 76.0,
-        "source": "metacritic",
-        "excerpt": "A few too many minor annoyances gang up to keep Paradox's most polished release from reaching greatness. [Nov 2010, p.76]"
+        "score": 79.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/hardware/gaming-headsets/sony-inzone-h9-ii-review/",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "Pricey, but proficient.",
+        "platforms": []
       },
       {
         "publication": "GameSpot",
@@ -151005,9 +151318,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 87.0,
-        "source": "metacritic",
-        "excerpt": "Although its foundation in Civ 5 makes it familiar, Beyond Earth is full of interesting surprises that are pleasantly difficult to master.",
-        "url": "https://pcgamer.com/civilization-beyond-earth-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/civilization-beyond-earth-review",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
+        "excerpt": "Although its foundation in Civ 5 makes it familiar, Beyond Earth is full of interesting surprises.",
+        "platforms": []
       },
       {
         "publication": "PC Games",
@@ -152067,9 +152383,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 87.0,
-        "source": "metacritic",
-        "excerpt": "Brutal, beautiful, emotion-wringing turn-based storytelling muffled by flat base design.",
-        "url": "https://pcgamer.com/review/xcom-enemy-unknown-review-2"
+        "source": "outlet",
+        "url": "https://pcgamer.com/review/xcom-enemy-unknown-review-2",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
+        "excerpt": "“‘Tis a vile thing to die,” Shakespeare wrote, “when men are unprepared and look not for it.” This is precisely XCOM’s favorite way to kill you. Enemy Unknown has just unexpectedly murdered my best soldier. Not with a jetpacking alien-cyborg. Not with a lucky grenade. Not with a plasma gun.An exploding forklift has just eaten the life of my most decorated alien-killer.",
+        "platforms": []
       },
       {
         "publication": "3DJuegos",
@@ -153222,6 +153541,17 @@
         "score": 40.0,
         "source": "metacritic",
         "excerpt": "Although the two-player mode is entertaining, there's not enough variety to keep you going for long, and the quibbles with the camera and the music are the icing on an unsatisfying cake. Avoid."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 79.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/racing/sonic-racing-crossworlds-review/",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "A robust kart racer to rival Nintendo's own, though one which comes with plenty of similar baggage.",
+        "platforms": []
       }
     ],
     "metascore": 73,
@@ -153254,6 +153584,17 @@
         "source": "metacritic",
         "excerpt": "The technical part remains somewhat problematic, but the rest of the game is of outstanding quality. In terms of grand strategy, it's one of the best games and it can deservedly stand next to its ancestors in the same series…",
         "url": "https://ragequit.gr/reviews/item/total-war-rome-ii-emperor-edition-pc-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 79.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/hardware/gaming-headsets/sony-inzone-h9-ii-review/",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "Pricey, but proficient.",
+        "platforms": []
       }
     ],
     "mc_slug": "total-war-rome-ii-emperor-edition",
@@ -154858,9 +155199,13 @@
       {
         "publication": "PC Gamer",
         "slug": "pc-gamer",
-        "score": 87.0,
-        "source": "metacritic",
-        "excerpt": "This is where universe sandbox succeeds brilliantly: players experience godly power to create or destroy, while almost unavoidably learning something about the physical properties or our universe. [Sept 2011, p.69]"
+        "score": 84.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/universe-sandbox-review/",
+        "raw_score": 84.0,
+        "scale_max": 100.0,
+        "excerpt": "Judging Universe Sandbox as a game seems a little unfair. There are no bosses, no buffs or power-ups, no levelling-up system, and no objective. It’s simply a physics sandbox that focuses on doing one thing right: gravity.The premise is simple. You put rocks in space, set various physical properties such as velocity, mass and density, then watch them whizz about while cackling with glee at",
+        "platforms": []
       },
       {
         "publication": "PC Gamer UK",
@@ -155849,9 +156194,13 @@
       {
         "publication": "PC Gamer",
         "slug": "pc-gamer",
-        "score": 95.0,
-        "source": "metacritic",
-        "excerpt": "One of the most immersive, emotive, addictive, and just plain fun computer games we've ever played. [Oct 1999, p.122]"
+        "score": 85.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/rpg/system-shock-2-25th-anniversary-remastered-review/",
+        "raw_score": 85.0,
+        "scale_max": 100.0,
+        "excerpt": "The way you should play System Shock 2.",
+        "platforms": []
       },
       {
         "publication": "PC Gameworld",
@@ -156803,9 +157152,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Rust is a malicious experience rife with betrayal, cruelty and greed. That can make it both frustrating and sublime in equal doses.",
-        "url": "https://pcgamer.com/rust-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/rust-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "Rust is one of the cruelest games on Steam, and that's what makes it so compelling.",
+        "platforms": []
       },
       {
         "publication": "Vandal",
@@ -158570,9 +158922,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 94.0,
-        "source": "metacritic",
-        "excerpt": "Exceptionally tough, rewarding strategy and a masterful reworking of the XCOM formula. We’ll play this forever.",
-        "url": "https://pcgamer.com/xcom-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/xcom-2-review",
+        "raw_score": 94.0,
+        "scale_max": 100.0,
+        "excerpt": "The aliens strike back in this exceptional strategy sequel.",
+        "platforms": []
       },
       {
         "publication": "IGN",
@@ -160455,9 +160810,14 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "The early game promises an instant strategy classic, but Stellaris is unable to maintain that pace.",
-        "url": "https://pcgamer.com/stellaris-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/stellaris-review",
+        "raw_score": 70.0,
+        "scale_max": 100.0,
+        "excerpt": "The latest Review,,,reviews, breaking news, comment, reviews and features from the experts at PC Gamer",
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "GameSpot",
@@ -160958,9 +161318,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "A masterpiece of audio and visual design, SOMA is atmospheric, cerebral, and occasionally frustrating.",
-        "url": "https://pcgamer.com/soma-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/soma-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "A new horror game from the creators of Amnesia.",
+        "platforms": []
       },
       {
         "publication": "We Got This Covered",
@@ -162918,9 +163281,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "Few will see the more remote corners of Rain World’s relentlessly dire stretch, but those who do are unlikely to forget the experience.",
-        "url": "https://pcgamer.com/rain-world-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/rain-world-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "You'd be forgiven for giving up after an hour, but for those who persist, Rain World is a singular experience.",
+        "platforms": []
       },
       {
         "publication": "Polygon",
@@ -163714,10 +164080,13 @@
       {
         "publication": "PC Gamer",
         "slug": "pc-gamer",
-        "score": 56.0,
-        "source": "metacritic",
-        "excerpt": "A jog-fest with sluggish combat and inconsistent stealth, but a story that will pull you toward the end anyway.",
-        "url": "https://pcgamer.com/we-happy-few-review"
+        "score": 56.00000000000001,
+        "source": "outlet",
+        "url": "https://pcgamer.com/we-happy-few-review",
+        "raw_score": 56.0,
+        "scale_max": 100.0,
+        "excerpt": "A mess of crafting, jogging, and disagreeable stealth frames a good script and fantastic acting.",
+        "platforms": []
       },
       {
         "publication": "Destructoid",
@@ -167026,9 +167395,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 86.0,
-        "source": "metacritic",
-        "excerpt": "If you find real history a bit bland compared to glorious nonsense made up by strange British people then Warhammer is the Total War for you.",
-        "url": "https://pcgamer.com/total-war-warhammer-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/total-war-warhammer-review",
+        "raw_score": 86.0,
+        "scale_max": 100.0,
+        "excerpt": "Two great tastes that taste great together.",
+        "platforms": []
       },
       {
         "publication": "IGN",
@@ -171923,9 +172295,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 75.0,
-        "source": "metacritic",
-        "excerpt": "A hardcore team game that's fun when you work together, despite some unfriendly systems.",
-        "url": "https://pcgamer.com/squad-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/squad-review",
+        "raw_score": 75.0,
+        "scale_max": 100.0,
+        "excerpt": "A game for soldiers who actually want to work as a team.",
+        "platforms": []
       },
       {
         "publication": "IGN",
@@ -175050,6 +175425,17 @@
         "raw_score": 4.5,
         "scale_max": 5.0,
         "excerpt": "Our spoiler-free review of the live-action anime adaptation One Piece: Into the Grand Line on Netflix"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 54.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/third-person-shooter/james-bond-007-blood-stone-review-2011/",
+        "raw_score": 54.0,
+        "scale_max": 100.0,
+        "excerpt": "Bond deserved better.",
+        "platforms": []
       }
     ],
     "metascore": 66,
@@ -175629,9 +176015,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 68.0,
-        "source": "opencritic",
-        "excerpt": "There are some brilliant, original ideas in here, but Vampyr tries to do too much at once and suffers for it.",
-        "url": "https://pcgamer.com/vampyr-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/vampyr-review",
+        "raw_score": 68.0,
+        "scale_max": 100.0,
+        "excerpt": "Get a taste of life as a vampire.",
+        "platforms": []
       },
       {
         "publication": "Hardcore Gamer",
@@ -177969,9 +178358,14 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 68.0,
-        "source": "opencritic",
-        "excerpt": "A great PC port and lovely open world don’t give depth to Watch Dogs 2’s shallow combat and stealth design.",
-        "url": "https://pcgamer.com/watch-dogs-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/watch-dogs-2-review",
+        "raw_score": 68.0,
+        "scale_max": 100.0,
+        "excerpt": "Despite a smooth transition to the PC, the stealth and combat can’t quite hack it.",
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "Eurogamer",
@@ -181887,9 +182281,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "An average shooter tied to a compelling, confident story, but the TV show is ultimately an expensive, if entertaining, gimmick.",
-        "url": "https://pcgamer.com/quantum-break-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/quantum-break-review",
+        "raw_score": 70.0,
+        "scale_max": 100.0,
+        "excerpt": "Part shooter, part live-action TV show.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -182526,9 +182923,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "It might be a little conservative, but this is a smart, faithful remake and easily the de facto way to play System Shock in the modern era.",
-        "url": "https://pcgamer.com/system-shock-remake-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/system-shock-remake-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "Nightdive has done an excellent job modernising the original game, although it might have stuck a little too faithfully to its formula.",
+        "platforms": []
       },
       {
         "publication": "TheGamer",
@@ -185912,9 +186312,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 79.0,
-        "source": "opencritic",
-        "excerpt": "A beautiful, melancholy action RPG that’s effortlessly stylish and utterly unpredictable.",
-        "url": "https://pcgamer.com/nier-automata-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/nier-automata-review",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "An action RPG that takes you to a ruined Earth ruled by robots, then asks you to fight them all.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -186795,9 +187198,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 78.0,
-        "source": "metacritic",
-        "excerpt": "A gripping story full of intrigue and murder that struggles to find its footing as an RPG sequel.",
-        "url": "https://pcgamer.com/games/rpg/vampire-the-masquerade-bloodlines-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/rpg/vampire-the-masquerade-bloodlines-2-review",
+        "raw_score": 78.0,
+        "scale_max": 100.0,
+        "excerpt": "You get an identity crisis, you get an identity crisis, we all get an identity crisis!",
+        "platforms": []
       },
       {
         "publication": "MGG",
@@ -192175,9 +192581,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 79.0,
-        "source": "opencritic",
-        "excerpt": "There's a category of games I think of as Saturday morning cartoon games. They lack depth, but they are fluffy and easy to enjoy…",
-        "url": "https://pcgamer.com/the-outer-worlds-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/the-outer-worlds-review",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "A bold, colourful solar system full of jokes.",
+        "platforms": []
       },
       {
         "publication": "IGN",
@@ -195936,9 +196345,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 73.0,
-        "source": "metacritic",
-        "excerpt": "An atmospheric, imaginative cyberpunk adventure with a human heart beating beneath its metal exoskeleton.",
-        "url": "https://pcgamer.com/the-red-strings-club-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/the-red-strings-club-review",
+        "raw_score": 73.0,
+        "scale_max": 100.0,
+        "excerpt": "Drown your cyber-sorrows.",
+        "platforms": []
       },
       {
         "publication": "PlayGround.ru",
@@ -196235,9 +196647,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 92.0,
-        "source": "metacritic",
-        "excerpt": "A maximalist sequel that improves on almost every aspect of the first game.",
-        "url": "https://pcgamer.com/total-war-warhammer-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/total-war-warhammer-2-review",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "It's like somebody fed the first game glowing green magic rocks and it grew into a monster.",
+        "platforms": []
       },
       {
         "publication": "IGN Italia",
@@ -196926,9 +197341,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 87.0,
-        "source": "metacritic",
-        "excerpt": "A clever spiritual successor to Civilization full of both novelties and big ideas.",
-        "url": "https://pcgamer.com/old-world-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/old-world-review",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
+        "excerpt": "Mohawk Games has made a historical 4X that feels like the future.",
+        "platforms": []
       },
       {
         "publication": "Multiplayer.it",
@@ -198662,9 +199080,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 84.0,
-        "source": "metacritic",
-        "excerpt": "The quest for outrageous items makes Risk of Rain 2 a strong action roguelike, but its unlockable secrets give it that little something extra.",
-        "url": "https://pcgamer.com/risk-of-rain-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/risk-of-rain-2-review",
+        "raw_score": 84.0,
+        "scale_max": 100.0,
+        "excerpt": "An endlessly repeatable action roguelike that understands the joy of wildly broken item combinations.",
+        "platforms": []
       },
       {
         "publication": "Vandal",
@@ -200776,9 +201197,14 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 90.0,
-        "source": "opencritic",
-        "excerpt": "Comfortably the best, funniest and most heartwarming game about a desperate battle over real estate, now available on PC as a good port at a generous price.",
-        "url": "https://pcgamer.com/yakuza-0-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/yakuza-0-review",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "The weird and wonderful Japanese action game series finally arrives on PC.",
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "Fextralife",
@@ -201662,9 +202088,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 48.0,
-        "source": "metacritic",
-        "excerpt": "Scarf is a nice if not particularly original idea, disappointingly executed on almost all fronts.",
-        "url": "https://pcgamer.com/scarf-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/scarf-review",
+        "raw_score": 48.0,
+        "scale_max": 100.0,
+        "excerpt": "Devoid of clear creative direction, Scarf starts unravelling.",
+        "platforms": []
       },
       {
         "publication": "GameGrin",
@@ -201879,9 +202308,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 92.0,
-        "source": "metacritic",
-        "excerpt": "A strategically deep deckbuilder that, with any luck, has spawned a brilliant new subgenre.",
-        "url": "https://pcgamer.com/slay-the-spire-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/slay-the-spire-review",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "One of the most elegantly designed games in recent memory.",
+        "platforms": []
       },
       {
         "publication": "Slant Magazine",
@@ -206957,9 +207389,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 84.0,
-        "source": "metacritic",
-        "excerpt": "A wilfully strange setting explored through a predictable but enjoyable old school RPG that's been streamlined just enough.",
-        "url": "https://pcgamer.com/wasteland-3-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/wasteland-3-review",
+        "raw_score": 84.0,
+        "scale_max": 100.0,
+        "excerpt": "Make friends with weirdos in snowy Colorado.",
+        "platforms": []
       },
       {
         "publication": "SpazioGames",
@@ -209047,9 +209482,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 89.0,
-        "source": "metacritic",
-        "excerpt": "Beneath its charming and inventive worlds, Outer Wilds hides a cleverly unfolding mystery.",
-        "url": "https://pcgamer.com/outer-wilds-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/outer-wilds-review",
+        "raw_score": 89.0,
+        "scale_max": 100.0,
+        "excerpt": "Explore an exploding solar system in the next great mystery game.",
+        "platforms": []
       },
       {
         "publication": "Merlin'in Kazanı",
@@ -210313,9 +210751,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "Sable's lonely, heartfelt journey of self-discovery will sit with me for a lifetime.",
-        "url": "https://pcgamer.com/sable-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/sable-review",
+        "raw_score": 93.0,
+        "scale_max": 100.0,
+        "excerpt": "An intimate and introspective open world odyssey, with jetbikes.",
+        "platforms": []
       },
       {
         "publication": "Checkpoint Gaming",
@@ -211314,9 +211755,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 78.0,
-        "source": "metacritic",
-        "excerpt": "Not the best Total War game but not the worst by a long shot.",
-        "url": "https://pcgamer.com/total-war-three-kingdoms-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/total-war-three-kingdoms-review",
+        "raw_score": 78.0,
+        "scale_max": 100.0,
+        "excerpt": "Three Kingdoms' diplomacy system is a real step forward for the series, but what about the rest of the game?",
+        "platforms": []
       },
       {
         "publication": "SpazioGames",
@@ -211800,9 +212244,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 76.0,
-        "source": "metacritic",
-        "excerpt": "Owns its bleak theming completely, even if it can get a little repetitive.",
-        "url": "https://pcgamer.com/othercide-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/othercide-review",
+        "raw_score": 76.0,
+        "scale_max": 100.0,
+        "excerpt": "Bleak and hopeless, but that’s the point.",
+        "platforms": []
       },
       {
         "publication": "Worth Playing",
@@ -212864,9 +213311,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 92.0,
-        "source": "opencritic",
-        "excerpt": "A brutal, uncompromising action game with sensational sword combat. From Software has done it again.",
-        "url": "https://pcgamer.com/sekiro-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/sekiro-review",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "Swords clash in outstanding high-stakes combat.",
+        "platforms": []
       },
       {
         "publication": "Fextralife",
@@ -213895,9 +214345,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 85.0,
-        "source": "metacritic",
-        "excerpt": "This light touch remaster makes a perfect pairing with Nightdive's far-reaching System Shock 1 remake.",
-        "url": "https://pcgamer.com/games/rpg/system-shock-2-25th-anniversary-remastered-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/rpg/system-shock-2-25th-anniversary-remastered-review",
+        "raw_score": 85.0,
+        "scale_max": 100.0,
+        "excerpt": "The way you should play System Shock 2.",
+        "platforms": []
       },
       {
         "publication": "The Games Machine",
@@ -218062,9 +218515,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 83.0,
-        "source": "metacritic",
-        "excerpt": "One part detective sim and one part chaos generator, Shadows of Doubt lives up to its influences as an immersive sim that actually makes good on its ambitions.",
-        "url": "https://pcgamer.com/games/sim/shadows-of-doubt-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/sim/shadows-of-doubt-review",
+        "raw_score": 83.0,
+        "scale_max": 100.0,
+        "excerpt": "Clue in.",
+        "platforms": []
       },
       {
         "publication": "GamesHub",
@@ -221427,9 +221883,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 88.0,
-        "source": "metacritic",
-        "excerpt": "Tactical Breach Wizards review: Excellent turn-based tactical combat wrapped up in a joyful, tightly-written story.",
-        "url": "https://pcgamer.com/games/strategy/tactical-breach-wizards-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/strategy/tactical-breach-wizards-review",
+        "raw_score": 88.0,
+        "scale_max": 100.0,
+        "excerpt": "I cast gun.",
+        "platforms": []
       },
       {
         "publication": "God is a Geek",
@@ -222343,9 +222802,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 81.0,
-        "source": "opencritic",
-        "excerpt": "It's inconsistent and sometimes annoying, but ultimately a charming, challenging, heart-string-pulling fable.",
-        "url": "https://pcgamer.com/ori-and-the-will-of-the-wisps-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/ori-and-the-will-of-the-wisps-review",
+        "raw_score": 81.0,
+        "scale_max": 100.0,
+        "excerpt": "More great, challenging platforming and gorgeous 2D artwork, this time with bigger bosses.",
+        "platforms": []
       },
       {
         "publication": "TheGamer",
@@ -223551,9 +224013,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 76.0,
-        "source": "metacritic",
-        "excerpt": "Void Crew lacks long-term depth, but it's already the best misfits-in-space game in the whole universe.",
-        "url": "https://pcgamer.com/games/action/void-crew-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/action/void-crew-review",
+        "raw_score": 76.0,
+        "scale_max": 100.0,
+        "excerpt": "Berate your friends in the vast nothingness of space in Void Crew.",
+        "platforms": []
       }
     ],
     "metascore": 80,
@@ -224902,9 +225367,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Solasta's storytelling may not be up to much, but its tactical combat and accessible approach to D&D rules make it worth considering for CRPG fans.",
-        "url": "https://pcgamer.com/solasta-crown-of-the-magister-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/solasta-crown-of-the-magister-review",
+        "raw_score": 70.0,
+        "scale_max": 100.0,
+        "excerpt": "Get tactical in this authentic D&D roll-player.",
+        "platforms": []
       },
       {
         "publication": "GamingTrend",
@@ -226237,9 +226705,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 87.0,
-        "source": "opencritic",
-        "excerpt": "A bare-bones refit, but this remains a captivating JRPG, marrying slice-of-life drama with stylish demon battling.",
-        "url": "https://pcgamer.com/persona-4-golden-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/persona-4-golden-review",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
+        "excerpt": "This JRPG favourite has aged like a fine malt.",
+        "platforms": []
       },
       {
         "publication": "TheGamer",
@@ -228055,9 +228526,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "An island full of riveting mysteries, stuck with some truly awful and jarring combat.",
-        "url": "https://pcgamer.com/sherlock-holmes-chapter-one-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/sherlock-holmes-chapter-one-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "An ambitious detective sandbox with a younger, hotter Sherlock.",
+        "platforms": []
       },
       {
         "publication": "IGN",
@@ -228687,9 +229161,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "A brilliant final act with the series' most inventive and unusual factions yet.",
-        "url": "https://pcgamer.com/total-war-warhammer-3-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/total-war-warhammer-3-review",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "A bold, experimental final act.",
+        "platforms": []
       },
       {
         "publication": "TheSixthAxis",
@@ -231113,9 +231590,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 73.0,
-        "source": "opencritic",
-        "excerpt": "The Great Ace Attorney Chronicles has the rush of excitement of the courtroom but chooses melodrama over mystery.",
-        "url": "https://pcgamer.com/the-great-ace-attorney-chronicles-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/the-great-ace-attorney-chronicles-review",
+        "raw_score": 73.0,
+        "scale_max": 100.0,
+        "excerpt": "A courtroom visual novel with a flair for the dramatic.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -232386,9 +232866,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 73.0,
-        "source": "opencritic",
-        "excerpt": "Technical issues marr an otherwise slick adventure. A must for Star Wars fans.",
-        "url": "https://pcgamer.com/star-wars-jedi-fallen-order-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/star-wars-jedi-fallen-order-review",
+        "raw_score": 73.0,
+        "scale_max": 100.0,
+        "excerpt": "Decimate legions of poor, innocent Stormtroopers in Respawn's Star Wars adventure.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -237531,9 +238014,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 91.0,
-        "source": "opencritic",
-        "excerpt": "A brilliant singleplayer campaign married to inventive, skill-intensive multiplayer that calls back to FPS classics of old.",
-        "url": "https://pcgamer.com/titanfall-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/titanfall-2-review",
+        "raw_score": 91.0,
+        "scale_max": 100.0,
+        "excerpt": "The second time's the charm as Respawn perfect their mech combat and parkour formula.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -238534,9 +239020,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 88.0,
-        "source": "metacritic",
-        "excerpt": "A sublime addition to the Rogue Legacy family and one of the best roguelites yet.",
-        "url": "https://pcgamer.com/rogue-legacy-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/rogue-legacy-2-review",
+        "raw_score": 88.0,
+        "scale_max": 100.0,
+        "excerpt": "Rogue Legacy 2 joins its forebear in the roguelite hall of fame.",
+        "platforms": []
       },
       {
         "publication": "INVEN",
@@ -241499,9 +241988,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 70.0,
-        "source": "metacritic",
-        "excerpt": "Better than Borderlands 3, but not quite reaching the heights of Borderlands 2 at its best.",
-        "url": "https://pcgamer.com/tiny-tinas-wonderlands-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/tiny-tinas-wonderlands-review",
+        "raw_score": 70.0,
+        "scale_max": 100.0,
+        "excerpt": "After stripping the fantasy out of Diablo to combine it with an FPS, creating the looter-shooter on the way, Borderlands adds the fantasy back in.",
+        "platforms": []
       },
       {
         "publication": "Gameblog.fr",
@@ -241699,9 +242191,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "opencritic",
+        "source": "outlet",
+        "url": "https://pcgamer.com/townscaper-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
         "excerpt": "A pleasant toy for building your own idyllic seaside getaways.",
-        "url": "https://pcgamer.com/townscaper-review"
+        "platforms": []
       },
       {
         "publication": "JVL",
@@ -243260,9 +243755,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 76.0,
-        "source": "metacritic",
-        "excerpt": "Still a compelling sprint through human history, Civilization 7 sheds a little too much weight to match its excellent predecessors.",
-        "url": "https://pcgamer.com/games/strategy/civilization-7-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/strategy/civilization-7-review",
+        "raw_score": 76.0,
+        "scale_max": 100.0,
+        "excerpt": "Lighter and leaner, Civilization 7 sets its sights on assimilating a new audience.",
+        "platforms": []
       },
       {
         "publication": "4P.de",
@@ -245502,9 +246000,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 82.0,
-        "source": "opencritic",
-        "excerpt": "Simple, polished systems allow Stray's rich fiction and charismatic star to shine.",
-        "url": "https://pcgamer.com/stray-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/stray-review",
+        "raw_score": 82.0,
+        "scale_max": 100.0,
+        "excerpt": "A sparkling feline adventure that always lands on its feet.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -247982,9 +248483,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 72.0,
-        "source": "opencritic",
-        "excerpt": "Team Ninja serves up some solid Soulslike combat with a generous helping of cheese.",
-        "url": "https://pcgamer.com/stranger-of-paradise-final-fantasy-origin-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/stranger-of-paradise-final-fantasy-origin-review",
+        "raw_score": 72.0,
+        "scale_max": 100.0,
+        "excerpt": "Oddity ensues in Team Ninja's take on the original Final Fantasy.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -249979,9 +250483,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 63.0,
-        "source": "opencritic",
-        "excerpt": "Strikers walks and talks like Persona 5, but no social game and bland combat make it one strictly for gigafans.",
-        "url": "https://pcgamer.com/persona-5-strikers-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/persona-5-strikers-review",
+        "raw_score": 63.0,
+        "scale_max": 100.0,
+        "excerpt": "The gang gets back together for a much less interesting adventure.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -254164,9 +254671,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 89.0,
-        "source": "metacritic",
-        "excerpt": "A revolutionary tale told with memorable characters, excellent combat, and surprisingly forthright politics.",
-        "url": "https://pcgamer.com/the-mageseeker-a-league-of-legends-story-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/the-mageseeker-a-league-of-legends-story-review",
+        "raw_score": 89.0,
+        "scale_max": 100.0,
+        "excerpt": "The wizards are revolting!",
+        "platforms": []
       },
       {
         "publication": "God is a Geek",
@@ -254638,9 +255148,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 45.0,
-        "source": "metacritic",
-        "excerpt": "I like Ultimate Epic Battle Simulator's conceit—I used to love creating AI skirmishes in Garry's Mod—but here any potential drama is squandered by the poor execution…",
-        "url": "https://pcgamer.com/ultimate-epic-battle-simulator-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/ultimate-epic-battle-simulator-review",
+        "raw_score": 45.0,
+        "scale_max": 100.0,
+        "excerpt": "One out of four is pretty bad.",
+        "platforms": []
       },
       {
         "publication": "Multiplayer.it",
@@ -256018,9 +256531,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 85.0,
-        "source": "opencritic",
-        "excerpt": "A smooth and mesmerising experience that includes nothing it doesn't need.",
-        "url": "https://pcgamer.com/the-pathless-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/the-pathless-review",
+        "raw_score": 85.0,
+        "scale_max": 100.0,
+        "excerpt": "It turns out that The Pathless goes in the right direction.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -258867,9 +259383,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 83.0,
-        "source": "metacritic",
-        "excerpt": "Don't be fooled by its drab exterior, Wartales is a deep and richly rewarding exercise in party creation.",
-        "url": "https://pcgamer.com/wartales-review-the-mercenary-life-isnt-flashy-but-it-is-rewarding"
+        "source": "outlet",
+        "url": "https://pcgamer.com/wartales-review-the-mercenary-life-isnt-flashy-but-it-is-rewarding",
+        "raw_score": 83.0,
+        "scale_max": 100.0,
+        "excerpt": "Turn a bunch of generic mercenaries into your absolute best buds.",
+        "platforms": []
       },
       {
         "publication": "MGG",
@@ -259791,9 +260310,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 87.0,
-        "source": "metacritic",
-        "excerpt": "On par with its (excellent) predecessors, Shadow Gambit trades some focused design for deeply compelling piratical freedom.",
-        "url": "https://pcgamer.com/shadow-gambit-the-cursed-crew-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/shadow-gambit-the-cursed-crew-review",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
+        "excerpt": "Superb squad-based stealth strategy that embraces the magic of save-scumming.",
+        "platforms": []
       },
       {
         "publication": "IGN Italia",
@@ -262479,9 +263001,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 84.0,
-        "source": "metacritic",
-        "excerpt": "Northgard is a surprising, elegant RTS that's laden with a very dull story.",
-        "url": "https://pcgamer.com/northgard-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/northgard-review",
+        "raw_score": 84.0,
+        "scale_max": 100.0,
+        "excerpt": "Looks like a Viking-themed Age of Empires but is much more.",
+        "platforms": []
       },
       {
         "publication": "SpazioGames",
@@ -263903,6 +264428,17 @@
         "source": "metacritic",
         "excerpt": "In short, I would not recommend Sonic Adventure to any of my friends, acquaintances, co-workers, enemies or anyone else.",
         "url": "https://gaming-age.com/review/xbox360_xbla/sonic_adventure"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 79.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/racing/sonic-racing-crossworlds-review/",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "A robust kart racer to rival Nintendo's own, though one which comes with plenty of similar baggage.",
+        "platforms": []
       }
     ],
     "metascore": 48,
@@ -265834,9 +266370,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 68.0,
-        "source": "metacritic",
+        "source": "outlet",
+        "url": "https://pcgamer.com/review/the-elder-scrolls-online-review",
+        "raw_score": 68.0,
+        "scale_max": 100.0,
         "excerpt": "A few well-designed systems struggle to overcome lifeless presentation. Capable, but ultimately hard to recommend.",
-        "url": "https://pcgamer.com/review/the-elder-scrolls-online-review"
+        "platforms": []
       },
       {
         "publication": "COGconnected",
@@ -266427,9 +266966,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 60.0,
-        "source": "opencritic",
-        "excerpt": "New World's engaging crafting and faction rivalries are held back by abysmal PvE and a boring world.",
-        "url": "https://pcgamer.com/new-world-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/new-world-review",
+        "raw_score": 60.0,
+        "scale_max": 100.0,
+        "excerpt": "Amazon's MMO tries to do a lot of things, but stumbles frequently.",
+        "platforms": []
       },
       {
         "publication": "GameSpot",
@@ -337767,6 +338309,17 @@
         "source": "opencritic",
         "excerpt": "I struggled to get this article finished because I just wanted to get back to playing it. The mix of horror and comedy made the game accessible for me, a self-proclaimed scaredy cat…",
         "url": "https://thumbculture.co.uk/lethal-company-pc-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/strategy/star-wars-zero-company-review/",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Getting tactical with the boys.",
+        "platforms": []
       }
     ],
     "mc_slug": "lethal-company",
@@ -357372,9 +357925,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 62.0,
-        "source": "metacritic",
-        "excerpt": "This is yesterday’s MMO by the merits of its own content, but compensates by potentially ushering in a DIY revolution.",
-        "url": "https://pcgamer.com/review/neverwinter-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/review/neverwinter-review",
+        "raw_score": 62.0,
+        "scale_max": 100.0,
+        "excerpt": "Somehow, I suspect that if you sneaked into the office where Neverwinter was developed, you’d be less likely to find a design document than a very, very big roll of free bubblewrap. Neverwinter is a free-to-play RPG that somehow nails that sense of second-by-second popping satisfaction, often despite itself. Pop, a monster goes down. Pop, a sparkling light trail to get you straight to the next",
+        "platforms": []
       },
       {
         "publication": "Gameblog.fr",
@@ -357940,9 +358496,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 92.0,
-        "source": "metacritic",
-        "excerpt": "A masterful metroidvania that builds on Sekiro-style combat and tells a great sci-fi story too. Unmissable.",
-        "url": "https://pcgamer.com/games/adventure/nine-sols-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/adventure/nine-sols-review",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "I've got a feline Sekiro fans just met their new favorite game.",
+        "platforms": []
       },
       {
         "publication": "GameSkinny",
@@ -359915,9 +360474,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 87.0,
-        "source": "opencritic",
+        "source": "outlet",
+        "url": "https://pcgamer.com/ori-and-the-blind-forest-review",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
         "excerpt": "Challenging and gorgeous, Ori is a classic platforming genre modernized and done strikingly well. Use a controller and save often.",
-        "url": "https://pcgamer.com/ori-and-the-blind-forest-review"
+        "platforms": []
       },
       {
         "publication": "Kotaku",
@@ -360314,9 +360876,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 89.0,
-        "source": "metacritic",
-        "excerpt": "Outward is harsh and occasionally frustrating, but it does what so few games do. It requires you to put real thought into the choices you make, and it makes those choices feel like they really matter…",
-        "url": "https://pcgamer.com/outward-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/outward-review",
+        "raw_score": 89.0,
+        "scale_max": 100.0,
+        "excerpt": "A few rough edges don't stop this gem of an RPG from shining.",
+        "platforms": []
       },
       {
         "publication": "GameSpace",
@@ -361033,9 +361598,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 74.0,
-        "source": "metacritic",
-        "excerpt": "Overwatch 2 revitalizes the stagnant hero shooter, but misunderstands what made it great.",
-        "url": "https://pcgamer.com/overwatch-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/overwatch-2-review",
+        "raw_score": 74.0,
+        "scale_max": 100.0,
+        "excerpt": "A mutated sequel that succeeds in spite of itself.",
+        "platforms": []
       },
       {
         "publication": "SomosXbox",
@@ -362813,9 +363381,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 70.0,
-        "source": "opencritic",
-        "excerpt": "With all of its success, I hope Palworld uses future updates to establish a more confident identity that relies less on being the most audacious person in the room. It's full of enough thoughtful systems and entertaining loops worth embracing—no need to dress it down in callow internet humor.",
-        "url": "https://pcgamer.com/games/survival-crafting/palworld-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/survival-crafting/palworld-review",
+        "raw_score": 70.0,
+        "scale_max": 100.0,
+        "excerpt": "A squirrel with a rifle is the least interesting thing about Palworld.",
+        "platforms": []
       },
       {
         "publication": "VideoGamer",
@@ -363412,10 +363983,13 @@
       {
         "publication": "PC Gamer",
         "slug": "pc-gamer",
-        "score": 84.0,
-        "source": "metacritic",
-        "excerpt": "An exceptionally generous free-to-play action-rPG. What it lacks in punch it makes up for in depth and value for money.",
-        "url": "https://pcgamer.com/review/path-of-exile-review"
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://pcgamer.com/review/path-of-exile-review",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Path of Exile has grown into a brilliant, sprawling action-RPG that keeps on changing.",
+        "platforms": []
       },
       {
         "publication": "MMORPG.com",
@@ -363631,9 +364205,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 86.0,
-        "source": "metacritic",
-        "excerpt": "Peak is everything I'd want from a co-op game. It promotes creative collaboration, is cheap as chips, and with the map resetting every 24 hours there's the possibility of endless fun.",
-        "url": "https://pcgamer.com/games/adventure/peak-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/adventure/peak-review",
+        "raw_score": 86.0,
+        "scale_max": 100.0,
+        "excerpt": "Ain't no mountain high enough.",
+        "platforms": []
       },
       {
         "publication": "ElDesmarque",
@@ -365013,6 +365590,17 @@
         "source": "opencritic",
         "excerpt": "Persona 5 is just brilliant. Not only is it the best exclusive on the PS4…",
         "url": "https://digitalcentralmedia.net/2017/03/27/persona-5-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 78.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/rpg/persona-5-the-phantom-x-review/",
+        "raw_score": 78.0,
+        "scale_max": 100.0,
+        "excerpt": "Persona 5 surprisingly lends itself to gachafication.",
+        "platforms": []
       }
     ],
     "metascore": 93,
@@ -365341,9 +365929,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "For those with the machine to handle it, PlanetSide 2 is never anything less than staggering. On your own, it's a spectacle…",
-        "url": "https://pcgamer.com/review/planetside-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/review/planetside-2-review",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Technically astounding mass-scale warfare that spews out gaming fantasy fulfilment. Bring a friend, or you’ll get lonely.",
+        "platforms": []
       },
       {
         "publication": "GameSpy",
@@ -366461,6 +367052,17 @@
         "source": "opencritic",
         "excerpt": "Plants vs. Zombies Garden Warfare 2 verbessert sich deutlich gegenüber den ersten Teil des Taktik-Shooters und bietet bis auf leichte balancing Probleme im Multiplayer eigentlich nur durchgehend gute Neuerungen…",
         "url": "https://cerealkillerz.org/plants-vs-zombies-garden-warfare-2-ps4-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/strategy/plants-vs-zombies-review-2009/",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "When there’s no more room in hell, the dead will stroll the lawn.",
+        "platforms": []
       }
     ],
     "metascore": 80,
@@ -367603,9 +368205,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 72.0,
-        "source": "opencritic",
-        "excerpt": "A palatable metroidvania with a mediocre story, my biggest frustration with The Lost Crown is how long it takes to get to the good stuff.",
-        "url": "https://pcgamer.com/prince-of-persia-the-lost-crown-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/prince-of-persia-the-lost-crown-review",
+        "raw_score": 72.0,
+        "scale_max": 100.0,
+        "excerpt": "Ubisoft's attempt at a metroidvania is often unremarkable, and by the time it isn't it's almost over.",
+        "platforms": []
       },
       {
         "publication": "IGN",
@@ -369095,6 +369700,17 @@
         "raw_score": 3.5,
         "scale_max": 5.0,
         "excerpt": "The latest from the Prince can be a bit too conventional for its own good, lacking any real unique qualities to stand out from the crowd."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 79.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/roguelike/the-rogue-prince-of-persia-review/",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "The Rogue Prince of Persia shows there's life in the Prince yet, by killing him repeatedly.",
+        "platforms": []
       }
     ],
     "metascore": 92,
@@ -369412,6 +370028,17 @@
         "source": "opencritic",
         "excerpt": "Project Winter looks and plays really well. The in-game comms system has a quite different sound design than we are used to these days, and hearing your companions voices fade out as the distance between you grows can induce some mild panic…",
         "url": "https://xboxera.com/2021/02/04/review-project-winter"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 92.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/third-person-shooter/thief-the-dark-project-remastered-review/",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "Nightdive's finest work to date.",
+        "platforms": []
       }
     ],
     "metascore": 75,
@@ -370219,6 +370846,17 @@
         "source": "metacritic",
         "excerpt": "There's a lot to love about Rock Band 3 and there's been some awesome DLC already released…it's just that to get the full experience, you're going to need to drop some major dollars.",
         "url": "https://mygamer.com/index.php?page=gameportal&mode=reviews&id=555854"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/roguelike/deep-rock-galactic-survivor-review/",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "DRG's survivors-like spin-off has dug its way out of early access, and it rocks.",
+        "platforms": []
       }
     ],
     "metascore": 93,
@@ -370436,9 +371074,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 90.0,
-        "source": "metacritic",
-        "excerpt": "Satisfactory is a masterfully made game for crafters, builders, and factory managers of all kinds.",
-        "url": "https://pcgamer.com/games/sim/satisfactory-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/sim/satisfactory-review",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Satisfactory is the new titan in building and crafting games.",
+        "platforms": []
       },
       {
         "publication": "Areajugones",
@@ -371231,9 +371872,14 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 72.0,
-        "source": "opencritic",
-        "excerpt": "A superb water park for four friends to splash around in, but progression is sluggish and there are too few surprises beneath the waves.",
-        "url": "https://pcgamer.com/sea-of-thieves-pc-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/sea-of-thieves-pc-review",
+        "raw_score": 72.0,
+        "scale_max": 100.0,
+        "excerpt": "A brilliant way to goof off with friends, but climbing the pirate ranks is a slog.",
+        "platforms": [
+          "pc"
+        ]
       },
       {
         "publication": "Easy Allies",
@@ -372417,6 +373063,17 @@
         "source": "metacritic",
         "excerpt": "A triumphant game. It's wonderfully complex and detailed, and vibrantly decorated with historical trappings that will satisfy anyone with a passing interest in military strategy…",
         "url": "https://thunderboltgames.com/reviews/article/shogun-2-total-war-review-for-pc.html"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 92.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/total-war-shogun-2-review-224/",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "I had to rub my eyes. How could this have happened? Scant turns into Shogun 2’s campaign on the Hard setting, and I’d conquered my first city. My early-game army was already marching toward the next. Then one of the other clans landed a naval transport next to my home city and walked a small army right in. Total War’s AI, it seems, doesn’t have trouble with ships any more.Thus began my army’s",
+        "platforms": []
       }
     ],
     "metascore": 90,
@@ -372594,9 +373251,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "Sight, sound, and systems harmonize to make Civilization 6 the liveliest, most engrossing, most rewarding, most challenging 4X in any corner of the earth.",
-        "url": "https://pcgamer.com/civilization-6-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/civilization-6-review",
+        "raw_score": 93.0,
+        "scale_max": 100.0,
+        "excerpt": "Discovering, decoding, and developing a living world in the best Civilization yet.",
+        "platforms": []
       },
       {
         "publication": "Hobby Consolas",
@@ -373588,6 +374248,17 @@
         "score": 80.0,
         "source": "metacritic",
         "excerpt": "This game is excellent, although its predictable and simple story combined with average character designs and dialogue prevent if from becoming an instant classic."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 87.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/adventure/old-skies-review/",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
+        "excerpt": "Love and loss in NYC.",
+        "platforms": []
       }
     ],
     "metascore": 93,
@@ -375204,6 +375875,17 @@
         "score": 75.0,
         "source": "metacritic",
         "excerpt": "Unfortunately, Soul Calibur 2 doesn't include an option to download content from the Net, nor is there a component for online play, so all fashion critiques are confined to your living room. [Aug 2003, p.32]"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 79.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/hardware/gaming-headsets/sony-inzone-h9-ii-review/",
+        "raw_score": 79.0,
+        "scale_max": 100.0,
+        "excerpt": "Pricey, but proficient.",
+        "platforms": []
       }
     ],
     "metascore": 93,
@@ -376753,9 +377435,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 87.0,
-        "source": "opencritic",
-        "excerpt": "An incredibly inventive, rapid-fire co-op adventure that never breaks its stride, despite its dull protagonists.",
-        "url": "https://pcgamer.com/games/adventure/split-fiction-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/adventure/split-fiction-review",
+        "raw_score": 87.0,
+        "scale_max": 100.0,
+        "excerpt": "A boring odd couple go on an incredible adventure.",
+        "platforms": []
       },
       {
         "publication": "Game Rant",
@@ -377803,6 +378488,17 @@
         "source": "metacritic",
         "excerpt": "Although there are a variety of game modes, the variety only puts a dent in the flawed game design.",
         "url": "https://gamespace.com/reviews/splitgate-arena-warfare-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 60.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/fps/splitgate-2-review/",
+        "raw_score": 60.0,
+        "scale_max": 100.0,
+        "excerpt": "It doesn't make FPS great again.",
+        "platforms": []
       }
     ],
     "metascore": 71,
@@ -379415,9 +380111,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 73.0,
-        "source": "opencritic",
-        "excerpt": "Star Wars Outlaws is Ubisoft's most ambitious game in years, but it plays the basics way too safe.",
-        "url": "https://pcgamer.com/games/action/star-wars-outlaws-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/action/star-wars-outlaws-review",
+        "raw_score": 73.0,
+        "scale_max": 100.0,
+        "excerpt": "Ubisoft's open world Star Wars adventure succeeds at the little things, but not much else shines.",
+        "platforms": []
       },
       {
         "publication": "GamesRadar+",
@@ -380932,9 +381631,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 93.0,
-        "source": "metacritic",
-        "excerpt": "A gloriously well crafted campaign welded to a near Olympic competitive experience. StarCraft II is practically essential.",
-        "url": "https://pcgamer.com/2010/08/11/starcraft-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/2010/08/11/starcraft-2-review",
+        "raw_score": 93.0,
+        "scale_max": 100.0,
+        "excerpt": "This is Blizzard’s most polished game to date.Forget StarCraft's reputation as a punishing, multiplayer click-fest played only by rocket-powered Korean pro-gamers. StarCraft II: Wings of Liberty includes a lengthy and compelling singleplayer campaign, alongside some of the best multiplayer and co-op functionality I’ve seen. It offers a kind of baffling but welcome nostalgia. It looks, sounds,",
+        "platforms": []
       },
       {
         "publication": "PC Format",
@@ -381442,9 +382144,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Stardew Valley’s blend of pixel charm and gentle pacing makes for an excellent little escape.",
-        "url": "https://pcgamer.com/stardew-valley-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/stardew-valley-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "Escape to the countryside in Stardew Valley.",
+        "platforms": []
       },
       {
         "publication": "God is a Geek",
@@ -381960,9 +382665,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 76.0,
-        "source": "metacritic",
-        "excerpt": "A uniquely inventive and chucklesome puzzle game that could do with a little more substance.",
-        "url": "https://pcgamer.com/storyteller-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/storyteller-review",
+        "raw_score": 76.0,
+        "scale_max": 100.0,
+        "excerpt": "A short but sweet puzzle game about building tall tales.",
+        "platforms": []
       },
       {
         "publication": "Meristation",
@@ -382320,9 +383028,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 81.0,
-        "source": "metacritic",
-        "excerpt": "A genuinely thrilling, occasionally heartbreaking tale that shines a new light on well-known Greek gods. The musical aspect makes it one of the most unique visual novels you'll play, but its inconsistency in quality lets it down.",
-        "url": "https://pcgamer.com/stray-gods-the-roleplaying-musical-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/stray-gods-the-roleplaying-musical-review",
+        "raw_score": 81.0,
+        "scale_max": 100.0,
+        "excerpt": "Visual novels and stage musicals come together in almost harmony.",
+        "platforms": []
       },
       {
         "publication": "Digital Spy",
@@ -385829,9 +386540,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Surviving Mars is a lot of hard work, but managing a burgeoning colony never stops being compelling.",
-        "url": "https://pcgamer.com/surviving-mars-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/surviving-mars-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "A city-builder with a killer streak.",
+        "platforms": []
       },
       {
         "publication": "GameWatcher",
@@ -387304,9 +388018,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 73.0,
-        "source": "opencritic",
-        "excerpt": "Personality, creativity, and co-op multiplayer elevate this Hades-like beyond its rough edges.",
-        "url": "https://pcgamer.com/games/roguelike/teenage-mutant-ninja-turtles-splintered-fate-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/roguelike/teenage-mutant-ninja-turtles-splintered-fate-review",
+        "raw_score": 73.0,
+        "scale_max": 100.0,
+        "excerpt": "A charmingly energetic mutation of the action roguelike formula.",
+        "platforms": []
       },
       {
         "publication": "Game Rant",
@@ -388022,9 +388739,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 69.0,
-        "source": "opencritic",
-        "excerpt": "Despite the craft and heart, Tell Me Why feels like a game at odds with itself.",
-        "url": "https://pcgamer.com/tell-me-why-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/tell-me-why-review",
+        "raw_score": 69.0,
+        "scale_max": 100.0,
+        "excerpt": "Dontnod's adventure fails to live up to its grounded premise.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -389209,6 +389929,17 @@
         "source": "metacritic",
         "excerpt": "Ultimately, its value depends on your patience and capacity for high repetition. For me, I wasn’t terribly keen on The Deed: Dynasty, but I can see these developers heading in a promising direction, and I hope to see more of what they have to offer in the future.",
         "url": "https://gamespew.com/2016/07/deed-dynasty-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 75.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/action/dynasty-warriors-origins-review/",
+        "raw_score": 75.0,
+        "scale_max": 100.0,
+        "excerpt": "1v1000 battles get a serious shot in the arm.",
+        "platforms": []
       }
     ],
     "mc_slug": "the-deed-dynasty",
@@ -389622,9 +390353,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "opencritic",
-        "excerpt": "Despite somewhat samey missions and a flat protagonist, Khazan's combat and boss design are some of the best I've seen in a soulslike.",
-        "url": "https://pcgamer.com/games/action/the-first-berserker-khazan-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/action/the-first-berserker-khazan-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "Did someone say Berserk?",
+        "platforms": []
       },
       {
         "publication": "Fextralife",
@@ -390455,6 +391189,17 @@
         "source": "opencritic",
         "excerpt": "The Killing Stone from developer Question is a spectacular card-battling experience that has a solid narrative wrapper that hits all the right notes…",
         "url": "https://digitalchumps.com/the-killing-stone-review-pc"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 74.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/fps/killing-floor-3-review/",
+        "raw_score": 74.0,
+        "scale_max": 100.0,
+        "excerpt": "Killing Floor 3 is good old-fashioned, bloody entertainment—but that's it.",
+        "platforms": []
       }
     ],
     "mc_slug": "the-killing-stone",
@@ -392350,6 +393095,17 @@
         "source": "opencritic",
         "excerpt": "It’s violent, it’s raw, it’s shocking, but also sweet and full of love. It will break you and it will surprise you…",
         "url": "https://echoboomer.pt/analise-the-last-of-us-part-ii"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 60.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/action/the-last-of-us-part-2-remastered-review/",
+        "raw_score": 60.0,
+        "scale_max": 100.0,
+        "excerpt": "Performance hitches aside, The Last of Us Part 2 Remastered is a feature-rich iteration on a deeply imperfect game.",
+        "platforms": []
       }
     ],
     "metascore": 93,
@@ -393098,9 +393854,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 82.0,
-        "source": "metacritic",
-        "excerpt": "The Thaumaturge might be a bit light for RPG lovers, but it’s a gorgeous, incisive look at a world long past.",
-        "url": "https://pcgamer.com/games/rpg/the-thaumaturge-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/rpg/the-thaumaturge-review",
+        "raw_score": 82.0,
+        "scale_max": 100.0,
+        "excerpt": "A gripping version of early 1900s Poland forms the heart of this alt-history RPG.",
+        "platforms": []
       },
       {
         "publication": "RPG Fan",
@@ -395850,6 +396609,17 @@
         "source": "metacritic",
         "excerpt": "This is a very linear game, and... one can't but feel it's a wasted opportunity to limit the player's freedom in choosing how to approach a situation.",
         "url": "https://gamecritics.com/review/splintercell/main.php"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 70.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/movies-tv/splinter-cell-deathwatch-review/",
+        "raw_score": 70.0,
+        "scale_max": 100.0,
+        "excerpt": "Expect more action than stealth in Netflix's new animated series.",
+        "platforms": []
       }
     ],
     "metascore": 93,
@@ -397231,6 +398001,17 @@
         "source": "metacritic",
         "excerpt": "Quotation forthcoming.",
         "url": "https://multiplayer.it/recensioni/tribe-nine-recensione.html"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 92.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/adventure/nine-sols-review/",
+        "raw_score": 92.0,
+        "scale_max": 100.0,
+        "excerpt": "I've got a feline Sekiro fans just met their new favorite game.",
+        "platforms": []
       }
     ],
     "mc_slug": "tribe-nine",
@@ -399740,9 +400521,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 89.0,
-        "source": "metacritic",
-        "excerpt": "An even better version of one of the best Early Access survival games.",
-        "url": "https://pcgamer.com/games/survival-crafting/v-rising-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/survival-crafting/v-rising-review",
+        "raw_score": 89.0,
+        "scale_max": 100.0,
+        "excerpt": "A confident 1.0 release for an action-RPG/survival game hybrid that was already excellent in Early Access.",
+        "platforms": []
       },
       {
         "publication": "GameStar",
@@ -400398,6 +401182,17 @@
         "source": "opencritic",
         "excerpt": "Vampire: The Masquerade - Bloodhunt has a unique selling point in its presentation and universe that can, and should, carry it forward…",
         "url": "https://ggrecon.com/articles/vampire-the-masquerade-bloodhunt-review"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 78.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/rpg/vampire-the-masquerade-bloodlines-2-review/",
+        "raw_score": 78.0,
+        "scale_max": 100.0,
+        "excerpt": "You get an identity crisis, you get an identity crisis, we all get an identity crisis!",
+        "platforms": []
       }
     ],
     "metascore": 77,
@@ -401331,9 +402126,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 86.0,
-        "source": "opencritic",
-        "excerpt": "Warframe's daunting complexity doesn't detract from its delicious combat and flexible progression.",
-        "url": "https://pcgamer.com/warframe-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/warframe-review",
+        "raw_score": 86.0,
+        "scale_max": 100.0,
+        "excerpt": "Warframe's stellar third-person action makes it easy to look past its hefty grind and incoherent design.",
+        "platforms": []
       },
       {
         "publication": "GameSpot",
@@ -401824,9 +402622,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 59.0,
-        "source": "metacritic",
-        "excerpt": "Rogue Trader gets 40K's atmosphere right, but it's buggy and the rules are a mess.",
-        "url": "https://pcgamer.com/warhammer-40000-rogue-trader-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/warhammer-40000-rogue-trader-review",
+        "raw_score": 59.0,
+        "scale_max": 100.0,
+        "excerpt": "The first CRPG in the Warhammer 40,000 universe gets the tone right, but the combat's a drag.",
+        "platforms": []
       },
       {
         "publication": "Eurogamer",
@@ -402624,9 +403425,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 60.0,
-        "source": "opencritic",
-        "excerpt": "Fans of Warhammer 40,000 will be delighted by the spectacle and authenticity-but ultimately disappointed by messy action and unengaging multiplayer.",
-        "url": "https://pcgamer.com/games/action/warhammer-40-000-space-marine-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/action/warhammer-40-000-space-marine-2-review",
+        "raw_score": 60.0,
+        "scale_max": 100.0,
+        "excerpt": "After a rip-roaring first impression, the long-awaited sequel quickly runs out of steam.",
+        "platforms": []
       },
       {
         "publication": "Game Rant",
@@ -402954,9 +403758,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 80.0,
-        "source": "metacritic",
-        "excerpt": "Vermintide 2's combat and level design are so feverishly fun that I'll put up with its bad matchmaking and RPG progression if it means chopping more ratmen in half.",
-        "url": "https://pcgamer.com/warhammer-vermintide-2-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/warhammer-vermintide-2-review",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "Matchmaking woes and annoyingly obtuse stats don't rob the fun out of Vermintide 2's gleefully gory combat.",
+        "platforms": []
       },
       {
         "publication": "USgamer",
@@ -403576,9 +404383,12 @@
         "publication": "PC Gamer",
         "slug": "pc-gamer",
         "score": 60.0,
-        "source": "metacritic",
-        "excerpt": "Wildgate is a fresh combination of a ship battler and an FPS that is a better concept than it is a game.",
-        "url": "https://pcgamer.com/games/fps/wildgate-review"
+        "source": "outlet",
+        "url": "https://pcgamer.com/games/fps/wildgate-review",
+        "raw_score": 60.0,
+        "scale_max": 100.0,
+        "excerpt": "A spaceship battler disguised as an FPS that's dragged down by its complexity.",
+        "platforms": []
       },
       {
         "publication": "Omelete",
@@ -403779,6 +404589,17 @@
         "source": "metacritic",
         "excerpt": "Features even more unique and detailed texture maps as well as dashingly gorgeous course design with tons of trackside stuff to distract you as you blaze around the tracks.",
         "url": "https://allgame.com/cg/agg.dll?p=agg&SQL=GRH|||||2360"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 82.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/hardware/gaming-chairs/dxracer-martian-xl-review/",
+        "raw_score": 82.0,
+        "scale_max": 100.0,
+        "excerpt": "It's giving Alien: Romulus.",
+        "platforms": []
       }
     ],
     "metascore": 93,
@@ -404093,9 +404914,13 @@
       {
         "publication": "PC Gamer",
         "slug": "pc-gamer",
-        "score": 91.0,
-        "source": "metacritic",
-        "excerpt": "By merging some of the genre's best ideas with the appealing Warcraft mythos, the game could well become the first \"mainstream\" MMO. [Feb 2005, p.44]"
+        "score": 84.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/world-of-warcraft/world-of-warcraft-midnight-review/",
+        "raw_score": 84.0,
+        "scale_max": 100.0,
+        "excerpt": "Gorgeous, ambitious, and messy—but far from a dark night of the soul.",
+        "platforms": []
       },
       {
         "publication": "PC Gameworld",
@@ -407873,6 +408698,17 @@
         "raw_score": 4.0,
         "scale_max": 5.0,
         "excerpt": "Star Wars: Zero Company does exactly what it promises: XCOM, but in a galaxy far, far away"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 90.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/strategy/star-wars-zero-company-review/",
+        "raw_score": 90.0,
+        "scale_max": 100.0,
+        "excerpt": "Getting tactical with the boys.",
+        "platforms": []
       }
     ]
   },
@@ -407915,6 +408751,17 @@
         "raw_score": 4.0,
         "scale_max": 5.0,
         "excerpt": "Assassin's Creed Shadows is a bold exploration of Japan, though its dual protagonists are let down by a vague story"
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 80.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/assassins-creed/assassins-creed-shadows-review/",
+        "raw_score": 80.0,
+        "scale_max": 100.0,
+        "excerpt": "Excellent stealth and combat prevail against Shadows' dull story and forgettable cast.",
+        "platforms": []
       }
     ]
   },
@@ -408044,6 +408891,17 @@
         "raw_score": 9.5,
         "scale_max": 10.0,
         "excerpt": "Somehow, while pumping out a steady stream of free content updates to Bad Company 2 proper, developing a co-operative add-on for the game, and creating the multiplayer component for Medal of Honor from scratch for EA studio mates Danger Close, DICE has found the time to deliver Battlefield: Bad Company 2 - Vietnam, and with it, what might be their best multiplayer experience this year."
+      },
+      {
+        "publication": "PC Gamer",
+        "slug": "pc-gamer",
+        "score": 82.0,
+        "source": "outlet",
+        "url": "https://www.pcgamer.com/games/fps/battlefield-6-review/",
+        "raw_score": 82.0,
+        "scale_max": 100.0,
+        "excerpt": "The series that once languished in Call of Duty's shadow now has all the juice.",
+        "platforms": []
       }
     ],
     "release_year": 2005,

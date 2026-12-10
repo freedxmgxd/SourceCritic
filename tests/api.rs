@@ -46,8 +46,9 @@ async fn home_page_is_html() {
     assert!(html.contains("href=\"/about/\""));
     assert!(!html.contains("href=\"/submit\""));
     assert!(html.contains("lang=\"en\""));
-    assert!(!html.contains("role=\"tab\""));
-    assert!(html.contains("class=\"site-ad-rail ad-unit\""));
+    assert!(html.contains("id=\"week-carousel\""));
+    assert!(html.contains("class=\"site-ad-rail ad-unit"));
+    assert!(html.contains("Advertisement"));
     assert!(html.contains("ca-pub-5490722539415533"));
     assert!(html.contains("data-ad-slot=\"8380670310\""));
     // Loader is injected by the rail gate (once/hour), not as an eager <head> tag.
