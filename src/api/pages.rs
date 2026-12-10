@@ -568,6 +568,30 @@ header .site-nav a[aria-current="page"] {
 .row .title-block { flex: 1 1 auto; min-width: 0; }
 .row .meta > span { min-width: 0; }
 .row > span:first-child { min-width: 0; flex: 1 1 auto; }
+#game-list .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  align-items: center;
+  column-gap: 16px;
+}
+#game-list .row > .meta { min-width: 0; max-width: 100%; }
+#game-list .row > .score {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  margin-left: 0;
+}
+#game-list .row > [data-score-display],
+#game-list .row > [data-mean-display] {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  justify-self: stretch;
+  min-width: 0;
+}
+#game-list .row .score:not(.score-meta-num) { margin-left: 0; }
 .row-rank {
   position: relative;
   flex: none;
@@ -655,11 +679,13 @@ header .site-nav a[aria-current="page"] {
   justify-content: flex-start;
   width: 140px;
   min-width: 0;
+  max-width: 100%;
 }
 .release-status:empty { visibility: hidden; }
 .release-row .provisional,
 .release-row .release-label {
   margin-left: 0;
+  max-width: 100%;
 }
 
 .release-coming { margin-top: 28px; }
@@ -1596,9 +1622,10 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   margin: 8px 0 22px;
 }
 .ports .port-card {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
   align-items: center;
-  gap: 12px;
+  column-gap: 16px;
   border-top: 1px solid var(--line);
   padding: 10px 0;
 }
@@ -1607,7 +1634,6 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 }
 .port-card .port-copy {
   min-width: 0;
-  flex: 1;
 }
 .port-card h3 {
   margin: 0;
@@ -1620,11 +1646,14 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   font-size: 0.9rem;
 }
 .port-card .port-score {
-  margin-left: auto;
-  display: inline-flex;
+  margin-left: 0;
+  display: flex;
+  justify-content: flex-end;
   align-items: center;
-  gap: 8px;
+  width: 72px;
+  min-width: 0;
 }
+.port-card .port-score .score:not(.score-meta-num) { margin-left: 0; }
 .port-card .score-pending {
   border: 0 !important;
   color: var(--muted) !important;
@@ -1848,11 +1877,19 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
   background: transparent;
   border: 1px solid color-mix(in srgb, var(--brass) 55%, var(--line));
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: .06em;
   text-transform: uppercase;
   white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.title-block .provisional,
+.port-copy .provisional {
+  display: inline-block;
+  margin-top: 6px;
+  margin-left: 0;
 }
 
 .buy-block {
@@ -2109,14 +2146,22 @@ html.sc-consent-set .cookie-banner,
     grid-column: 2;
     grid-row: 2;
     width: auto;
+    max-width: 100%;
   }
   .release-row strong { white-space: normal; overflow-wrap: anywhere; }
-  .release-row .release-label,
-  .release-row .provisional {
+  .release-row .release-label {
     font-size: 0.64rem;
     padding: 2px 6px;
     letter-spacing: 0.06em;
   }
+  .release-row .provisional {
+    font-size: 10px;
+    padding: 2px 6px;
+    letter-spacing: .06em;
+  }
+  #game-list .row { column-gap: 16px; }
+  #game-list .row > .score,
+  #game-list .row .score:not(.score-meta-num) { margin-left: 0; }
 }
 
 .crypto-list { display: grid; gap: 12px; margin: 16px 0 0; }
@@ -2424,12 +2469,12 @@ const SITE_JS: &str = r#"
       var showMean = sort === "mean";
       var nReviews = Number(game.reviews) || 0;
       var provisional = nReviews > 0 && nReviews < 10
-        ? " <span class=\"provisional\">provisional score</span>"
+        ? "<span class=\"provisional\">provisional score</span>"
         : "";
       var bits = "";
       if (game.year) bits += game.year;
       if (game.platform_labels) bits += (bits ? " · " : "") + game.platform_labels;
-      var headline = figure(showMean ? mean : score, "score score-compact") + provisional;
+      var headline = figure(showMean ? mean : score, "score score-compact");
       var subtitle = showMean
         ? ("score " + colorFigure(score, mean, score, "score-compact score-meta-num"))
         : ("simple mean " + figure(mean, "score-compact score-meta-num"));
@@ -2447,7 +2492,7 @@ const SITE_JS: &str = r#"
         '<span class="title-block"><strong>' + title + '</strong><small><span class="row-secondary" data-score-meta>' +
         subtitle + '</span><span class="row-dot row-secondary"> · </span><span class="row-count">' +
         game.reviews + ' reviews</span>' + (bits ? '<span class="row-secondary"> · ' + bits + '</span>' : '') +
-        '</small></span></span>' +
+        '</small>' + provisional + '</span></span>' +
         (showMean
           ? '<span data-score-display hidden></span><span data-mean-display>' + headline + '</span>'
           : '<span data-score-display>' + headline + '</span><span data-mean-display hidden></span>') +
@@ -3572,16 +3617,11 @@ fn port_stat(
     }
 }
 
-fn port_score_html(score: Option<f64>, count: usize) -> String {
+fn port_score_html(score: Option<f64>, _count: usize) -> String {
     let Some(score) = score else {
         return "<span class=\"score-pending\">No score yet</span>".to_string();
     };
-    let figure = score_figure(score, "score score-compact", "");
-    if count > 0 && count < 10 {
-        format!("{figure}{}", early_badge(count as i64, false))
-    } else {
-        figure
-    }
+    score_figure(score, "score score-compact", "")
 }
 
 fn port_chip_score(score: Option<f64>) -> String {
@@ -3642,17 +3682,24 @@ fn ports_section(game: &GameView, tagged: &[(&ReviewView, Vec<String>)]) -> Stri
             meta.push_str(" · Released ");
             meta.push_str(&date);
         }
+        let provisional = if score.is_some() {
+            early_badge(count as i64, false).trim_start().to_string()
+        } else {
+            String::new()
+        };
         html.push_str(&format!(
             "<article class=\"port-card\" data-port=\"{key}\">\
                <div class=\"port-copy\">\
                  <h3>{label}</h3>\
                  <p class=\"port-meta\">{meta}</p>\
+                 {provisional}\
                </div>\
                <div class=\"port-score\">{score}</div>\
              </article>",
             key = esc(&key),
             label = esc(&label),
             meta = esc(&meta),
+            provisional = provisional,
             score = port_score_html(score, count),
         ));
     }
@@ -4521,6 +4568,7 @@ fn game_list(
             _ => String::new(),
         };
         let provisional = early_badge(game.review_count, is_recent(game));
+        let provisional = provisional.trim_start().to_string();
         let secondary = if bits_tail.is_empty() {
             String::new()
         } else {
@@ -4562,8 +4610,8 @@ fn game_list(
                 data-title=\"{title_attr}\" data-year=\"{year}\" data-platforms=\"{plats}\" \
                 data-score-label=\"{score_label}\" data-mean-label=\"{mean_label}\">\
                <span class=\"meta\"><span class=\"row-rank\" data-rank=\"{rank}\" aria-hidden=\"true\">{rank}</span>{cover}<span class=\"title-block\"><strong>{title}</strong>\
-                 <small><span class=\"row-secondary\" data-score-meta>{meta_html}</span><span class=\"row-dot row-secondary\"> · </span><span class=\"row-count\">{count}</span>{secondary}</small></span></span>\
-               {score_html}{mean_html}{provisional}\
+                 <small><span class=\"row-secondary\" data-score-meta>{meta_html}</span><span class=\"row-dot row-secondary\"> · </span><span class=\"row-count\">{count}</span>{secondary}</small>{provisional}</span></span>\
+               {score_html}{mean_html}\
              </a>",
             top_class = top_class,
             slug = esc(&public_slug(&game.slug, &game.title)),
@@ -8687,6 +8735,14 @@ mod tests {
         };
         let html = game_list(&[game], "score", &filters, &[], &[], 1, 1, 1, 1, None);
         assert_eq!(html.matches("provisional score").count(), 1, "{html}");
+        assert!(
+            html.contains("</small><span class=\"provisional\">provisional score</span>"),
+            "{html}"
+        );
+        assert!(
+            !html.contains("</span> <span class=\"provisional\">"),
+            "{html}"
+        );
     }
 
     #[test]
