@@ -49,6 +49,7 @@ from discover_recent import (  # noqa: E402
     ensure_column,
     fetch_igdb_window,
     verified_igdb_release,
+    _month_end_iso,
     igdb_token,
     mentions,
     reviewed_title,
@@ -212,12 +213,12 @@ def _catalog_apply_release_fields(entry: dict, game: dict) -> bool:
         stored = str(entry.get("released_on") or "")[:10]
         placeholders = {str(day)[:10] for day in (game.get("placeholder_days") or [])}
         precise = {str(day)[:10] for day in (game.get("precise_days") or [])}
-        if stored and (not placeholders or stored in placeholders) and stored not in precise:
-            # Without placeholder days, clear only a Dec 31 / month-end value is unsafe.
-            # Clear when the stored day is one of this game's imprecise placeholder days.
-            if stored in placeholders and stored not in precise:
-                entry["released_on"] = None
-                changed = True
+        if stored and stored not in precise and (
+            stored in placeholders
+            or (game.get("precise_days") is not None and _month_end_iso(stored))
+        ):
+            entry["released_on"] = None
+            changed = True
         if game.get("release_approx") and entry.get("release_approx") != game.get("release_approx"):
             entry["release_approx"] = game.get("release_approx")
             changed = True

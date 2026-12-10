@@ -322,12 +322,56 @@ def release_date_format_name(row: dict) -> str | None:
     return None
 
 
+def _human_is_imprecise(human: object) -> bool:
+    """True when IGDB human text names a year, quarter, month, or TBD window."""
+    if not isinstance(human, str) or not human.strip():
+        return False
+    text = human.strip()
+    if _FULL_DAY_HUMAN.match(text):
+        return False
+    if re.fullmatch(r"\d{4}", text):
+        return True
+    if re.search(r"\bQ[1-4]\b", text, re.I):
+        return True
+    if re.fullmatch(r"TBD|TBA", text, re.I):
+        return True
+    if re.fullmatch(
+        r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+\d{4}",
+        text,
+        re.I,
+    ):
+        return True
+    if re.fullmatch(
+        r"\d{4}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)",
+        text,
+        re.I,
+    ):
+        return True
+    return False
+
+
 def release_date_is_day_precision(row: dict) -> bool:
     """True only for full-day IGDB dates (YYYYMMMMDD / category 0)."""
     if not isinstance(row, dict):
         return False
+    if _human_is_imprecise(row.get("human")):
+        return False
     name = release_date_format_name(row)
     return name in _DAY_FORMATS
+
+
+def _month_end_iso(value: str) -> bool:
+    """IGDB stores year, quarter, and month windows on the last day of the period."""
+    try:
+        year_s, month_s, day_s = str(value)[:10].split("-")
+        year, month, day = int(year_s), int(month_s), int(day_s)
+        if month == 12:
+            last = 31
+        else:
+            last = (date(year, month + 1, 1) - timedelta(days=1)).day
+    except (TypeError, ValueError):
+        return False
+    return day == last
 
 
 def _synthesized_approx_label(row: dict) -> str | None:
@@ -1011,7 +1055,13 @@ def backfill_released_on_from_igdb(
                 entry = catalog_games.get(item["slug"])
                 if isinstance(entry, dict) and not entry.get("merged_into"):
                     stored = str(entry.get("released_on") or "")[:10]
-                    if stored and stored in placeholder_days(rows) and stored not in precise_days(rows):
+                    precise = precise_days(rows)
+                    placeholders = placeholder_days(rows)
+                    if (
+                        stored
+                        and stored not in precise
+                        and (stored in placeholders or _month_end_iso(stored))
+                    ):
                         entry["released_on"] = None
                         catalog_changed = True
                     if entry.get("release_approx") != approx:
@@ -1382,7 +1432,7 @@ def sync_platform_releases(
             "released_on_original": bool(original),
             "released_on_imprecise": not original,
             "release_dates_refreshed": True,
-            "replace_platform_releases": bool(slug_rows),
+            "replace_platform_releases": True,
             "precise_days": sorted(precise),
             "placeholder_days": sorted(placeholders),
         }
@@ -1417,7 +1467,11 @@ def sync_platform_releases(
                     catalog_changed = True
             else:
                 stored = str(entry.get("released_on") or "")[:10]
-                if stored and stored in placeholders and stored not in precise:
+                if (
+                    stored
+                    and stored not in precise
+                    and (stored in placeholders or _month_end_iso(stored))
+                ):
                     entry["released_on"] = None
                     catalog_changed = True
                 if approx_label and entry.get("release_approx") != approx_label:
@@ -1837,8 +1891,9 @@ def release_columns(con: sqlite3.Connection, slug: str, game: dict) -> tuple[str
         elif existing_iso and existing_iso in placeholders and existing_iso not in precise:
             released = None
         elif existing_iso and game.get("release_dates_refreshed") and existing_iso not in precise:
-            # Keep a stored day that is not the placeholder for this game.
-            if existing_iso in placeholders:
+            # Keep a stored day that is not a placeholder. A stale month-end
+            # window (including Dec 31) is cleared once IGDB no longer names it.
+            if existing_iso in placeholders or _month_end_iso(existing_iso):
                 released = None
             else:
                 released = existing_iso
@@ -1958,7 +2013,11 @@ def remember_catalog(games: list[dict]) -> None:
                 stored = str(entry.get("released_on") or "")[:10]
                 placeholders = {str(day)[:10] for day in (game.get("placeholder_days") or [])}
                 precise = {str(day)[:10] for day in (game.get("precise_days") or [])}
-                if stored and stored in placeholders and stored not in precise:
+                if (
+                    stored
+                    and stored not in precise
+                    and (stored in placeholders or _month_end_iso(stored))
+                ):
                     entry["released_on"] = None
                     changed = True
             elif game.get("released_on") and not entry.get("released_on") and game.get("released_on_original"):
@@ -2163,6 +2222,11 @@ def self_check() -> None:
     assert approximate_release_label({"category": 1, "y": 2026, "m": 3}) == "Mar 2026"
     assert approximate_release_label({"category": 2, "human": "Dec 31, 2026", "y": 2026}) == "2026"
     assert approximate_release_label({"category": 0, "human": "Dec 31, 2026"}) is None
+    assert not release_date_is_day_precision({"category": 0, "human": "2026"})
+    assert not release_date_is_day_precision({"category": 0, "human": "Q1 2027"})
+    assert release_date_is_day_precision({"category": 0, "human": "Dec 31, 2026"})
+    assert _month_end_iso("2026-12-31")
+    assert not _month_end_iso("2026-12-14")
     day = 1_798_675_200  # 2026-12-31 00:00 UTC
     assert _iso_from_unix(day) == "2026-12-31", _iso_from_unix(day)
     assert first_release_matches_day(day, [{"category": 0, "date": day}]) == "2026-12-31"
@@ -2201,6 +2265,39 @@ def self_check() -> None:
         },
     )
     assert released == "2026-12-14", released
+    con.execute(
+        "INSERT INTO games (slug, platforms, released_on, release_year, platform_releases) VALUES ('stale-window', ?, '2026-12-31', 2026, NULL)",
+        ('["pc"]',),
+    )
+    _, released, _, _ = release_columns(
+        con,
+        "stale-window",
+        {
+            "released_on": None,
+            "released_on_imprecise": True,
+            "release_dates_refreshed": True,
+            "precise_days": [],
+            "placeholder_days": ["2027-12-31"],
+        },
+    )
+    assert released is None, released
+    con.execute(
+        "INSERT INTO games (slug, platforms, released_on, release_year, platform_releases) VALUES ('real-month-end', ?, '2026-12-31', 2026, NULL)",
+        ('["pc"]',),
+    )
+    _, released, _, _ = release_columns(
+        con,
+        "real-month-end",
+        {
+            "released_on": "2026-12-31",
+            "released_on_original": True,
+            "released_on_imprecise": False,
+            "release_dates_refreshed": True,
+            "precise_days": ["2026-12-31"],
+            "placeholder_days": [],
+        },
+    )
+    assert released == "2026-12-31", released
     print("discover self-check ok")
 
 
