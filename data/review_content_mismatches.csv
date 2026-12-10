@@ -1068,7 +1068,10 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 4968,the-legend-of-zelda-ocarina-of-time-3d,The Legend of Zelda: Ocarina of Time 3D,eurogamer,https://eurogamer.it/articles/2011-06-17-the-legend-of-zelda-ocarina-of-time-3ds-recensione,100.0,,game_mismatch,Eurogamer.net
 41087,the-legend-of-zelda-skyward-sword,The Legend of Zelda: Skyward Sword,eurogamer,https://eurogamer.it/articles/2011-11-18-the-legend-of-zelda-skyward-sword-recensione,100.0,,game_mismatch,Eurogamer.net
 18361,the-red-strings-club,The Red Strings Club,eurogamer,https://eurogamer.it/articles/2018-02-12-the-red-strings-club-recensione,90.0,,game_mismatch,Eurogamer.net
+41205,the-thaumaturge,The Thaumaturge,eurogamer,https://eurogamer.de/the-thaumaturge-im-test-ein-polnisches-persona-mit-charme-und-herz,60.0,50.0,score_mismatch,The Thaumaturge im Test: Ein polnisches Persona mit Charme und Herz
+41206,the-thaumaturge,The Thaumaturge,eurogamer,https://eurogamer.net/the-thaumaturge-review-a-refreshingly-different-polish-rpg,60.0,50.0,score_mismatch,The Thaumaturge review - a refreshingly different Polish RPG
 47247,the-witcher-3-wild-hunt,The Witcher 3: Wild Hunt,eurogamer,https://eurogamer.it/articles/2015-05-12-the-witcher-3-wild-hunt-finalmente-recensione,90.0,,game_mismatch,Eurogamer.net
+41288,thick-as-thieves,Thick as Thieves,eurogamer,https://eurogamer.de/thick-as-thieves-test,40.0,25.0,score_mismatch,Thick as Thieves im Test: Warren Spectors Stealth-Hoffnung ist eine herbe Enttäuschung
 21497,tiny-tinas-wonderlands,Tiny Tina's Wonderlands,eurogamer,https://eurogamer.it/articles/tiny-tina-wonderlands-recensione,80.0,,game_mismatch,Eurogamer.net
 41455,tom-clancy-s-the-division-2,Tom Clancy's The Division 2,eurogamer,https://eurogamer.it/articles/2019-03-14-the-division-2-recensione,90.0,,game_mismatch,Eurogamer.net
 17303,tom-clancys-ghost-recon-wildlands,Tom Clancy's Ghost Recon: Wildlands,eurogamer,https://eurogamer.it/articles/2017-03-07-ghost-recon-wildlands-recensione,80.0,,game_mismatch,Eurogamer.net
@@ -1088,6 +1091,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 17171,watch-dogs-2,Watch Dogs 2,eurogamer,https://eurogamer.it/articles/2016-11-14-watch-dogs-2-recensione,80.0,,game_mismatch,Eurogamer.net
 16152,we-happy-few,We Happy Few,eurogamer,https://eurogamer.it/articles/2018-08-10-we-happy-few-recensione,70.0,,game_mismatch,Eurogamer.net
 21884,we-were-here-forever,We Were Here Forever,eurogamer,https://eurogamer.it/we-were-here-forever-recensione,70.0,,game_mismatch,Eurogamer.net
+42614,world-soccer-winning-eleven-7-international,World Soccer Winning Eleven 7 International,eurogamer,https://eurogamer.net/article.php?article_id=55024,90.0,,game_mismatch,Winning Eleven 7 International
 15742,xcom-2,XCOM 2,eurogamer,https://eurogamer.it/articles/2016-02-01-xcom-2-recensione,90.0,,game_mismatch,Eurogamer.net
 15127,xcom-enemy-unknown,XCOM: Enemy Unknown,eurogamer,https://eurogamer.it/articles/2012-10-08-videogiochi-xcom-enemy-unknown-review-recensione,80.0,,game_mismatch,Eurogamer.net
 47400,xenoblade-chronicles-2,Xenoblade Chronicles 2,eurogamer,https://eurogamer.it/articles/2017-11-30-xenoblade-chronicles-2-recensione,90.0,,game_mismatch,Eurogamer.net
@@ -1993,6 +1997,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 48632,vampyr,Vampyr,gamespace,https://gamespace.com/featured/vampyr-review-for-switch-porting-can-be-such-sweet-sorrow,50.0,44.44,score_mismatch,Vampyr Review for Switch: Porting Can Be Such Sweet Sorrow
 49587,yakuza-0,Yakuza 0,gamespace,https://gamespace.com/yakuza-0/review,85.0,,game_mismatch,Mystik Belle Review
 54097,among-us,Among Us,gamesradar,https://gamesradar.com/entertainment/animation-shows/among-us-tv-show-review,60.0,,game_mismatch,"Among Us season 1 review: ""Flashes of creative brilliance, but not as addictive as the game it's based on"""
+56995,assassins-creed-ii,Assassin's Creed II,gamesradar,https://www.gamesradar.com/games/assassin-s-creed/assassins-creed-shadows-review/,80.0,,game_mismatch,"Assassin's Creed Shadows review: ""More confidence, texture, and purpose than we've seen since Assassin's Creed pivoted into RPG territory"""
 53677,black-mesa,Black Mesa,gamesradar,https://gamesradar.com/hardware/ssd-hard-drives/wd-black-sn7100-review,90.0,,game_mismatch,WD Black SN7100 SSD review
 53228,city-hunter,City Hunter,gamesradar,https://gamesradar.com/hardware/retro/retro-fighters-hunter-review,90.0,,game_mismatch,"The Retro Fighters Hunter is a fierce wireless OG Xbox controller, but I'm torn on whether its too much like Microsoft's modern gamepad"
 55394,clockwork-revolution,Clockwork Revolution,gamesradar,https://gamesradar.com/hardware/gaming-controllers/nacon-revolution-5-unlimited-review,100.0,,game_mismatch,"We're going to be recommending the Nacon Revolution 5 Unlimited a lot from now on, here's why"
@@ -2008,6 +2013,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 54658,dragon-ball-gekishin-squadra,Dragon Ball: Gekishin Squadra,gamesradar,https://gamesradar.com/toys-collectibles/lego-dragon-ball-shenron-and-goku-11390-review,80.0,,game_mismatch,"Lego Dragon Ball: Shenron & Goku is the perfect start to a new range, living in the Goldilocks zone of ""just right"""
 53775,dragon-ball-xenoverse-2,Dragon Ball: Xenoverse 2,gamesradar,https://gamesradar.com/toys-collectibles/lego-dragon-ball-shenron-and-goku-11390-review,80.0,,game_mismatch,"Lego Dragon Ball: Shenron & Goku is the perfect start to a new range, living in the Goldilocks zone of ""just right"""
 53461,dreamworks-shrek-2,DreamWorks Shrek 2,gamesradar,https://gamesradar.com/toys-collectibles/lego-shrek-donkey-and-puss-in-boots-72423-review,70.0,,game_mismatch,"'It's an onion!' I shouted, as I built the Lego Shrek, Donkey & Puss in Boots set"
+57010,emperor-battle-for-dune,Emperor: Battle for Dune,gamesradar,https://www.gamesradar.com/entertainment/sci-fi-movies/dune-3-review/,100.0,,game_mismatch,"Dune 3 review: ""A radical, rewarding conclusion to the greatest trilogy this side of The Lord of the Rings"""
 54705,f1-25,F1 25,gamesradar,https://gamesradar.com/hardware/chairs/playseat-formula-instinct-f1-edition-review,90.0,,game_mismatch,"Playseat Formula Instinct F1 Edition review: ""A sign you’re taking sim racing seriously"""
 53935,final-fantasy-xv-royal-edition,Final Fantasy XV: Royal Edition,gamesradar,https://gamesradar.com/games/final-fantasy/final-fantasy-tactics-the-ivalice-chronicles-review,90.0,,game_mismatch,"I've played 100s of hours of Final Fantasy, and this stunning FF Tactics update is so good it feels like playing it for the first time again"
 29128,final-fantasy-xvi,Final Fantasy XVI,gamesradar,https://gamesradar.com/final-fantasy-16-review,90.0,,game_mismatch,"Final Fantasy 16 review: ""Stands alongside the series' greats"""
@@ -2019,6 +2025,8 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 1956,grand-theft-auto-iii,Grand Theft Auto III,gamesradar,https://gamesradar.com/published/reviews/game_review_477.html,100.0,,game_mismatch,Platform Reviews | GamesRadar+
 52642,grand-theft-auto-iv,Grand Theft Auto IV,gamesradar,https://gamesradar.com/games/grand-theft-auto/gta-6-review,100.0,,game_mismatch,"GTA 6 review: A spoiler-free verdict on Rockstar's new game, an ""essential purchase"" for all PS5 and Xbox owners"
 52474,half-life-2,Half-Life 2,gamesradar,https://www.gamesradar.com/games/fps/high-on-life-2-review/,83.0,,game_mismatch,"High on Life 2 review: ""I smiled, I laughed, I sorely wished the combat was a lot better"""
+56965,halo-2,Halo 2,gamesradar,https://www.gamesradar.com/games/halo/halo-campaign-evolved-review/,70.0,,game_mismatch,"Halo: Campaign Evolved review: ""I'm not sure this can be called an evolution when it's so afraid to add much of substance to the iconic FPS"""
+56963,halo-combat-evolved,Halo: Combat Evolved,gamesradar,https://www.gamesradar.com/games/halo/halo-campaign-evolved-review/,70.0,,game_mismatch,"Halo: Campaign Evolved review: ""I'm not sure this can be called an evolution when it's so afraid to add much of substance to the iconic FPS"""
 54858,injustice-gods-among-us-ultimate-edition,Injustice: Gods Among Us - Ultimate Edition,gamesradar,https://gamesradar.com/entertainment/animation-shows/among-us-tv-show-review,60.0,,game_mismatch,"Among Us season 1 review: ""Flashes of creative brilliance, but not as addictive as the game it's based on"""
 53786,katana-zero,Katana ZERO,gamesradar,https://gamesradar.com/hardware/laptops/msi-katana-15-hx-b14w-review,90.0,,game_mismatch,MSI Katana 15 HX B14W review: shows just how far budget gaming laptops have come
 54869,kill-the-shadow,Kill The Shadow,gamesradar,https://gamesradar.com/tabletop-gaming/kill-team-terror-on-devlan-review,80.0,,game_mismatch,"If you think you're good at Warhammer, Kill Team Terror on Devlan will truly test your mettle"
@@ -2031,9 +2039,29 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 55488,metal-gear-solid-3-snake-eater-master-collection-version,Metal Gear Solid 3 Snake Eater Master Collection Version,gamesradar,https://gamesradar.com/games/metal-gear/metal-gear-solid-delta-snake-eater-review,80.0,,game_mismatch,"Metal Gear Solid Delta: Snake Eater review: ""Little surprised me in this rigid remake, but it's still one of my favorite games of all time"""
 52398,metal-gear-solid-v-the-phantom-pain,Metal Gear Solid V: The Phantom Pain,gamesradar,https://gamesradar.com/metal-gear-solid-5-phantom-pain-review,100.0,,game_mismatch,"Grab MGS5 for £10 on Xbox One, and a SEGA Mega Drive Portable for £50"
 55013,minion-masters,Minion Masters,gamesradar,https://gamesradar.com/entertainment/sci-fi-movies/masters-of-the-universe-review,60.0,,game_mismatch,"Masters of the Universe review: ""An enjoyable and self-consciously silly take on outdated source material"""
+56978,monster-prom,Monster Prom,gamesradar,https://www.gamesradar.com/games/dragon-quest/dragon-quest-monsters-the-withered-world-review/,60.0,,game_mismatch,"Dragon Quest Monsters: The Withered World review: ""This Pokemon-like rival charms me with hundreds of monsters to collect, but it's quite a grind"""
+56967,ninja-gaiden-black,Ninja Gaiden Black,gamesradar,https://www.gamesradar.com/games/action/ninja-gaiden-4-review/,100.0,,game_mismatch,"I've waited 17 years for a true followup to NG2, and Ninja Gaiden 4 finally picks up the bloody crown"
+56961,nintendo-switch-sports-resort,Nintendo Switch Sports Resort,gamesradar,https://www.gamesradar.com/hardware/accessories/imp-gaming-dlx2-nintendo-switch-2-charging-stand-review/,80.0,,game_mismatch,iMP Gaming DLX2 Nintendo Switch 2 Charging Stand review
+56975,nitro-gen-omega,NITRO GEN OMEGA,gamesradar,https://www.gamesradar.com/hardware/chairs/gt-omega-pro-series-gen-2-review/,80.0,,game_mismatch,"GT Omega Pro Series Gen 2 review: ""Enough squish to satisfy, while also staying firm to provide you with support"""
+56979,outer-wilds,Outer Wilds,gamesradar,https://www.gamesradar.com/games/rpg/the-outer-worlds-2-review/,90.0,,game_mismatch,"After 60 hours, The Outer Worlds 2 is easily my RPG of the year thanks to how willing it is to react and adapt to different playstyles while still feeling curated"
+56983,pico-park,Sonic Pico Park,gamesradar,https://www.gamesradar.com/hardware/vr/pico-4-ultra-review/,80.0,,game_mismatch,Pico 4 Ultra review: “The Quest 3 competitor the industry needs”
 37679,planetside-2,PlanetSide 2,gamesradar,https://gamesradar.com/planetside-2-review,90.0,70.0,score_mismatch,Planetside 2 (PS4) review
+56984,pokemon-pokopia-bubbly-basin,Pokemon Pokopia: Bubbly Basin,gamesradar,https://www.gamesradar.com/games/pokemon/pokemon-pokopia-review/,90.0,,game_mismatch,I'm in danger: Pokemon nails this cozy life-sim so well that I'm already Animal Crossing-level obsessed
+56985,prince-of-persia-the-sands-of-time,Prince of Persia: The Sands of Time,gamesradar,https://www.gamesradar.com/games/roguelike/the-rogue-prince-of-persia-review-2025/,70.0,,game_mismatch,"The Rogue Prince of Persia's full release is fun enough, but I'm inevitably just going to return to Hades and other roguelike loves instead"
+56964,resident-evil-4-2005,Resident Evil 4 (2005),gamesradar,https://www.gamesradar.com/games/resident-evil/resident-evil-requiem-review/,90.0,,game_mismatch,"Resident Evil Requiem has brought me pure terror, chaotic zombie slaying, and, yes, some weeping"
+56971,revolgear-zero,Revolgear Zero,gamesradar,https://www.gamesradar.com/hardware/desktop-pc/maingear-zero-mk-2-review/,90.0,,game_mismatch,"Gaming PC sales are down for obvious reasons, but Maingear's revamped Zero range is already selling out, and I can see why"
+56981,rogue-legacy-2,Rogue Legacy 2,gamesradar,https://www.gamesradar.com/games/roguelike/hades-2-review-2025/,90.0,,game_mismatch,"After 65 hours playing Hades 2, I'm finally convinced it's superior to its roguelike predecessor thanks to the sheer scope of its Sisyphean challenge and impeccable worldbuilding"
+56969,servant-of-the-lake,Servant of the Lake,gamesradar,https://www.gamesradar.com/entertainment/horror-shows/crystal-lake-review/,40.0,,game_mismatch,"Crystal Lake review: ""Meandering and mostly scare-free Friday the 13th prequel"""
+56976,sonic-frontiers,Sonic Frontiers,gamesradar,https://www.gamesradar.com/games/racing/sonic-racing-crossworlds-review/,80.0,,game_mismatch,"Sonic's latest racer is frantic fun, but I'm disappointed Mario Kart leaves it in the dust as a fuller feeling experience – even if there's more to come in future updates"
+56968,star-wars-knights-of-the-old-republic,Star Wars: Knights of the Old Republic,gamesradar,https://www.gamesradar.com/games/strategy/star-wars-zero-company-review/,80.0,,game_mismatch,"Star Wars Zero Company review: ""XCOM with lightsabers is a sweet deal for a tactics diehard like me"""
 40516,tell-me-why,Tell Me Why,gamesradar,https://gamesradar.com/tell-me-why-review,80.0,100.0,score_mismatch,"Tell Me Why review: ""The new gold standard for trans characters in games"""
+56989,the-deed-dynasty,The Deed: Dynasty,gamesradar,https://www.gamesradar.com/games/action-rpg/dynasty-warriors-origins-review-a-stripped-back-approach-champions-the-explosive-combats-focus-on-visceral-clashes-and-tactile-battlefields/,80.0,,game_mismatch,"Dynasty Warriors: Origins review: ""A stripped back approach champions the explosive combat's focus on visceral clashes and tactile battlefields"""
 3054,the-elder-scrolls-v-skyrim,The Elder Scrolls V: Skyrim,gamesradar,https://gamesradar.com/elder-scrolls-v-skyrim-review,100.0,90.0,score_mismatch,"Skyrim Special Edition review: ""Retains the magic that made players fall in love five years ago"""
+56970,tokyo-scramble,Tokyo Scramble,gamesradar,https://www.gamesradar.com/games/board-games/king-of-tokyo-godzilla-review/,80.0,,game_mismatch,"My family loves board games and kaiju, so King of Tokyo: Godzilla was a day one purchase for me"
+56973,town-of-zoz,Town of Zoz,gamesradar,https://www.gamesradar.com/entertainment/horror-shows/it-welcome-to-derry-review-a-supremely-confident-step-back-into-the-history-of-stephen-kings-cursed-town-and-killer-clown/,60.0,,game_mismatch,"IT: Welcome to Derry review: ""A supremely confident step back into the history of Stephen King's cursed town and killer clown"""
+56972,transport-fever-3,Transport Fever 3,gamesradar,https://www.gamesradar.com/games/sports/mario-tennis-fever-review/,70.0,,game_mismatch,"Mario Tennis Fever is riotous, hilarious, and chaotic"
+56992,vampire-the-masquerade-bloodhunt,Vampire: The Masquerade - Bloodhunt,gamesradar,https://www.gamesradar.com/games/rpg/vampire-the-masquerade-bloodlines-2-review/,30.0,,game_mismatch,"I waited over 20 years for this Vampire RPG sequel, and it sucked the life out of me – Bloodlines 2 is a bitter disappointment"
+56980,void-crew,Void Crew,gamesradar,https://www.gamesradar.com/hardware/headsets-headphones/corsair-void-wireless-v2-review-a-no-nonsense-budget-headset-that-sounds-as-good-as-it-looks/,90.0,,game_mismatch,Corsair Void Wireless V2 review - a no nonsense budget headset that sounds as good as it looks
 48315,xcom-2,XCOM 2,gamesradar,https://gamesradar.com/xcom-2-review,80.0,90.0,score_mismatch,XCOM 2 review
 1687,clive-barkers-hellraiser-revival,Clive Barker's Hellraiser: Revival,gamesurf,https://gamesurf.it/recensioni/gioco/clive-barker-s-hellraiser-revival-recensione,50.0,44.44,score_mismatch,Clive Barker's Hellraiser: Revival - Recensione
 26590,death-stranding-2-on-the-beach,Death Stranding 2: On The Beach,gamesurf,https://gamesurf.it/recensioni/gioco/death-stranding-2-recensione,75.0,,game_mismatch,"Death Stranding 2, la recensione"
@@ -2709,6 +2737,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 23143,another-crab-s-treasure,Another Crab's Treasure,ign,https://ign.com/articles/another-crabs-treasure-review,80.0,,game_mismatch,Another Crab’s Treasure Review - IGN
 55390,ark-2,ARK 2,ign,https://ign.com/articles/2016/09/20/batman-the-telltale-seres-episode-2-children-of-arkham-review,80.0,,game_mismatch,Batman: The Telltale Series Episode 2: Children of Arkham Review - IGN
 56113,assassins-creed-ii,Assassin's Creed II,ign,https://www.ign.com/articles/2019/05/24/assassins-creed-iii-remastered-for-switch-review,50.0,,game_mismatch,Assassin's Creed III Remastered for Switch Review - IGN
+57004,assassins-creed-ii,Assassin's Creed II,ign,https://www.ign.com/articles/2019/05/24/assassins-creed-iii-remastered-for-switch-review,50.0,,game_mismatch,Assassin's Creed III Remastered for Switch Review - IGN
 4564,astro-bot,Astro Bot,ign,https://jp.ign.com/astro-bot/76400/review/ps5,90.0,,game_mismatch,PS5を持っているならば、ぜひプレイリストに加えるべき秀作『アストロボット』レビュー
 3507,baldurs-gate-ii-shadows-of-amn,Baldur's Gate II: Shadows of Amn,ign,https://pc.ign.com/reviews/13437.html,94.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 4907,batman-arkham-city,Batman: Arkham City,ign,https://xbox360.ign.com/articles/119/1199706p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2729,7 +2758,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 1489,castlevania-belmonts-curse,Castlevania: Belmont's Curse,ign,https://ign.com/articles/castlevania-belmonts-curse-review,80.0,,game_mismatch,Castlevania: Belmont’s Curse Brings Konami’s Beloved Series Into the Modern Era With a Fast-paced Focus on Action First - Review
 25105,champions-online,Champions Online,ign,https://pc.ign.com/articles/102/1025378p1.html,76.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 5053,chrono-cross,Chrono Cross,ign,https://psx.ign.com/reviews/12503.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-18520,chrono-trigger,Chrono Trigger,ign,https://ds.ign.com/articles/932/932438p1.html,88.0,,game_mismatch,IGN Brasil
+18520,chrono-trigger,Chrono Trigger,ign,https://ds.ign.com/articles/932/932438p1.html,88.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 53227,city-hunter,City Hunter,ign,https://kr.ign.com/city-hunter/14385/review/sitiheonteo-ribyu,80.0,,game_mismatch,시티헌터 리뷰
 1679,clive-barkers-hellraiser-revival,Clive Barker's Hellraiser: Revival,ign,https://ign.com/articles/hellraiser-revival-review,60.0,,game_mismatch,Hellraiser: Revival Review
 19950,coffee-talk,Coffee Talk,ign,https://jp.ign.com/coffee-talk/41212/review/va-11-hall-a,74.0,,game_mismatch,『コーヒートーク』レビュー、『VA-11 Hall-A』に大きく影響を受けたアドベンチャーゲーム
@@ -2745,6 +2774,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 54603,dead-by-daylight,Dead by Daylight,ign,https://es.ign.com/dead-by-daylight-xbox-one/120268/review/dead-by-daylight-analisis-multiplataforma,60.0,90.0,score_mismatch,Dead by Daylight. Análisis multiplataforma
 26286,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding/157191/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
 54610,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding-ps4/157191/review/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
+26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,68.0,score_mismatch,Death Stranding Review - IGN
 26849,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-1/124789/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 54631,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-pc/124789/review/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 4828,devil-may-cry,Devil May Cry,ign,https://ps2.ign.com/reviews/15620.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2764,7 +2794,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 29044,final-fantasy-xvi,Final Fantasy XVI,ign,https://ign.com/articles/final-fantasy-16-review,90.0,,game_mismatch,Final Fantasy 16 Review - IGN
 29106,final-fantasy-xvi,Final Fantasy XVI,ign,https://jp.ign.com/final-fantasy-xvi/68878/review/xvi,80.0,,game_mismatch,『ファイナルファンタジーXVI』レビュー ファイナルファンタジーとは何かを探る旅路
 12397,fire-emblem-fortunes-weave,Fire Emblem: Fortune's Weave,ign,https://jp.ign.com/fire-emblem-fortunes-weave/84535,100.0,,game_mismatch,『ファイアーエムブレム 万紫千紅』レビュー、これは「ファイアーエムブレム」の満漢全席！
-29149,flipnote-studio,Flipnote Studio,ign,https://ds.ign.com/articles/101/1013689p1.html,90.0,,game_mismatch,IGN Brasil
+29149,flipnote-studio,Flipnote Studio,ign,https://ds.ign.com/articles/101/1013689p1.html,90.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 31439,freedom-force,Freedom Force,ign,https://pc.ign.com/articles/356/356162p1.html,93.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 31468,freedom-force-vs-the-3rd-reich,Freedom Force vs The 3rd Reich,ign,https://pc.ign.com/articles/593/593194p1.html,90.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 5139,gears-of-war,Gears of War,ign,https://xbox360.ign.com/articles/744/744356p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2777,13 +2807,13 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 32112,god-of-war-iii,God of War III,ign,https://ps3.ign.com/articles/107/1075014p1.html,93.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 56636,god-of-war-iii,God of War III,ign,https://ps3.ign.com/articles/107/1075153p1.html,94.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 5785,god-of-war-ragnarok,God of War: Ragnarok,ign,https://jp.ign.com/god-of-war-ragnarok/63640/review,100.0,,game_mismatch,『ゴッド・オブ・ウォー ラグナロク』レビュー ゲームに慣れ親しんだ人もそうでない人もぜひ触れるべき一本
-2387,goldeneye-007,GoldenEye 007,ign,https://ign64.ign.com/reviews/1991.html,97.0,,game_mismatch,IGN Brasil
+2387,goldeneye-007,GoldenEye 007,ign,https://ign64.ign.com/reviews/1991.html,97.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 3397,gran-turismo,Gran Turismo,ign,https://psx.ign.com/articles/152/152226p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 32173,gran-turismo-2,Gran Turismo 2,ign,https://psx.ign.com/reviews/11426.html,98.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 3866,gran-turismo-3-a-spec,Gran Turismo 3: A-Spec,ign,https://ps2.ign.com/reviews/13846.html,98.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 32214,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962778p1.html,95.0,,game_mismatch,IGN Brasil
 32236,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,IGN Brasil
-56640,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,IGN Brasil
+56640,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 3466,grand-theft-auto-double-pack,Grand Theft Auto Double Pack,ign,https://xbox.ign.com/articles/457/457994p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 1980,grand-theft-auto-iii,Grand Theft Auto III,ign,https://ps2.ign.com/reviews/15548.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 323,grand-theft-auto-iv,Grand Theft Auto IV,ign,https://xbox360.ign.com/articles/869/869381p1.html,100.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2803,7 +2833,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 55700,halo-3,Halo 3,ign,https://xbox360.ign.com/articles/822/822427p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 2157,halo-combat-evolved,Halo: Combat Evolved,ign,https://xbox.ign.com/reviews/15922.html,97.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 33083,homeworld,Homeworld,ign,https://pc.ign.com/articles/153/153786p1.html,95.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-5616,jet-set-radio-2000,Jet Set Radio (2000),ign,https://dreamcast.ign.com/reviews/13512.html,96.0,,game_mismatch,IGN Brasil
+5616,jet-set-radio-2000,Jet Set Radio (2000),ign,https://dreamcast.ign.com/reviews/13512.html,96.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 18675,journey,Journey,ign,https://ps3.ign.com/articles/121/1219641p1.html,90.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 55484,judas,Judas,ign,https://ign.com/articles/2017/11/17/marvels-the-punisher-the-judas-goat-review,86.0,,game_mismatch,"Marvel's The Punisher: ""The Judas Goat"" Review - IGN"
 33626,killer-klowns-from-outer-space-the-game,Transport Manager: The Game,ign,https://ign.com/articles/killer-klowns-from-outer-space-the-game-review,70.0,,game_mismatch,Killer Klowns from Outer Space: The Game Review - IGN
@@ -2821,7 +2851,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 5074,madden-nfl-2004,Madden NFL 2004,ign,https://ps2.ign.com/articles/433/433098p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 34857,mafia,Mafia,ign,https://xbox.ign.com/articles/503/503115p1.html,68.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 11971,mafia-the-old-country-man-of-honor,Mafia: The Old Country - Man of Honor,ign,https://es.ign.com/mafia-el-viejo-continente-hombre-de-honor/232834/analisis-de-mafia-el-viejo-continente-hombre-de-honor-una-historia-interesante-que-podria-haber-dado,70.0,,game_mismatch,Análisis de Mafia: El viejo continente - Hombre de honor: una historia interesante que podría haber dado más de sí
-34924,mario-kart-super-circuit,Mario Kart: Super Circuit,ign,https://pocket.ign.com/articles/165/165249p1.html,95.0,,game_mismatch,IGN Brasil
+34924,mario-kart-super-circuit,Mario Kart: Super Circuit,ign,https://pocket.ign.com/articles/165/165249p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 2807,mass-effect-2,Mass Effect 2,ign,https://xbox360.ign.com/articles/106/1062898p1.html,96.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 2843,mass-effect-2,Mass Effect 2,ign,https://xbox360.ign.com/articles/106/1063192p1.html,92.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 55598,mass-effect-2,Mass Effect 2,ign,https://xbox360.ign.com/articles/106/1063192p1.html,92.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2833,15 +2863,15 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 6145,metal-gear-solid-4-guns-of-the-patriots,Metal Gear Solid 4: Guns of the Patriots,ign,https://ps3.ign.com/articles/881/881472p1.html,100.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 6172,metal-gear-solid-4-guns-of-the-patriots,Metal Gear Solid 4: Guns of the Patriots,ign,https://ps3.ign.com/articles/877/877611p1.html,99.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 55720,metal-gear-solid-4-guns-of-the-patriots,Metal Gear Solid 4: Guns of the Patriots,ign,https://ps3.ign.com/articles/877/877611p1.html,99.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-1817,metroid-prime,Metroid Prime,ign,https://cube.ign.com/articles/376/376866p1.html,98.0,,game_mismatch,IGN Brasil
+1817,metroid-prime,Metroid Prime,ign,https://cube.ign.com/articles/376/376866p1.html,98.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 35761,middle-earth-shadow-of-war,Middle-earth: Shadow of War,ign,https://es.ign.com/la-tierra-media-sombras-de-guerra/124160/la-tierra-media-sombras-de-guerra-analisis-para-ps4-xbox-one-y-pc,89.0,,game_mismatch,"La Tierra Media: Sombras de Guerra. Análisis para PS4, Xbox One y PC"
 55003,middle-earth-shadow-of-war,Middle-earth: Shadow of War,ign,https://es.ign.com/la-tierra-media-sombras-de-guerra-xbox-one/124160/review/la-tierra-media-sombras-de-guerra-analisis-para-ps4-xbox-one,89.0,,game_mismatch,"La Tierra Media: Sombras de Guerra. Análisis para PS4, Xbox One y PC"
 35887,minecraft,Minecraft,ign,https://pc.ign.com/articles/121/1213266p1.html,90.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 22192,monster-hunter-rise,Monster Hunter Rise,ign,https://jp.ign.com/monsterhunter-rise/50882/review,100.0,,game_mismatch,『モンスターハンターライズ』レビュー 個性が強いが、新要素と変化がうまく融合した最新作
 18231,monster-hunter-world,Monster Hunter: World,ign,https://jp.ign.com/monster-hunter-world/21688/review,97.0,,game_mismatch,ナンバリングは似合わない「モンスターハンター：ワールド」レビュー
-36628,nba-2k1,NBA 2K1,ign,https://dreamcast.ign.com/reviews/14602.html,88.0,,game_mismatch,IGN Brasil
+36628,nba-2k1,NBA 2K1,ign,https://dreamcast.ign.com/reviews/14602.html,88.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 52353,new-world-aeternum,New World: Aeternum,ign,https://ign.com/articles/new-world-review,60.0,,game_mismatch,New World Review - IGN
-2201,nfl-2k1,NFL 2K1,ign,https://dreamcast.ign.com/reviews/14601.html,95.0,,game_mismatch,IGN Brasil
+2201,nfl-2k1,NFL 2K1,ign,https://dreamcast.ign.com/reviews/14601.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 36694,nfl-2k3,NFL 2K3,ign,https://xbox.ign.com/articles/367/367317p1.html,91.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 36715,nhl-2002,NHL 2002,ign,https://ps2.ign.com/reviews/16230.html,92.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 5573,ninja-gaiden-black,Ninja Gaiden Black,ign,https://xbox.ign.com/articles/652/652102p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2849,8 +2879,8 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 12911,onimusha-way-of-the-sword,Onimusha: Way of the Sword,ign,https://jp.ign.com/onimusha-way-of-the-sword/84184/way-of-the-sword,70.0,,game_mismatch,『鬼武者 Way of the Sword』レビュー 多くのことに目をつむる必要はあるが、パリィアクションとしては史上最高クラスの爽快感
 37133,overwatch,Overwatch,ign,https://es.ign.com/overwatch/103665/overwatch-analisis-para-ps4-one-y-pc,90.0,10.0,score_mismatch,"Overwatch. Análisis para PS4, One y PC"
 55074,overwatch,Overwatch,ign,https://es.ign.com/overwatch-xbox-one/103665/review/overwatch-analisis-para-ps4-one-y-pc,90.0,10.0,score_mismatch,"Overwatch. Análisis para PS4, One y PC"
-37379,paper-mario,Paper Mario,ign,https://ign64.ign.com/reviews/453.html,90.0,,game_mismatch,IGN Brasil
-705,perfect-dark-2000,Perfect Dark (2000),ign,https://ign64.ign.com/reviews/3906.html,98.0,,game_mismatch,IGN Brasil
+37379,paper-mario,Paper Mario,ign,https://ign64.ign.com/reviews/453.html,90.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+705,perfect-dark-2000,Perfect Dark (2000),ign,https://ign64.ign.com/reviews/3906.html,98.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 4275,persona-5-royal,Persona 5 Royal,ign,https://jp.ign.com/persona-5-the-royal/40086/review/5,89.0,,game_mismatch,『ペルソナ5 ザ・ロイヤル』レビュー
 37626,pirates-of-black-cove-gold,Pirates of Black Cove,ign,https://pc.ign.com/articles/118/1188328p1.html,55.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 14621,pokemon-pokopia,Pokémon Pokopia,ign,https://jp.ign.com/pokemon-pokopia/82907/review,100.0,,game_mismatch,文句なしの満点！『ぽこ あ ポケモン』レビュー
@@ -2859,12 +2889,12 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 9252,pragmata,Pragmata,ign,https://jp.ign.com/pragmata/83140/review/tps,80.0,,game_mismatch,『プラグマタ』レビュー 細部まで計算された緻密さゆえに気になるところもある完全新作TPS
 38082,prince-of-persia-the-sands-of-time,Prince of Persia: The Sands of Time,ign,https://ps2.ign.com/articles/458/458560p1.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 38129,pro-evolution-soccer-2,Pro Evolution Soccer 2,ign,https://ps2.ign.com/articles/388/388730p1.html,90.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-38165,quake-iii-arena-1999,Quake III Arena,ign,https://dreamcast.ign.com/reviews/14507.html,92.0,,game_mismatch,IGN Brasil
+38165,quake-iii-arena-1999,Quake III Arena,ign,https://dreamcast.ign.com/reviews/14507.html,92.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 4313,red-dead-redemption,Red Dead Redemption,ign,https://xbox360.ign.com/articles/109/1090145p1.html,98.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 4318,red-dead-redemption,Red Dead Redemption,ign,https://xbox360.ign.com/articles/109/1090125p1.html,97.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 55647,red-dead-redemption,Red Dead Redemption,ign,https://xbox360.ign.com/articles/109/1090145p1.html,98.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 1772,red-dead-redemption-2,Red Dead Redemption 2,ign,https://jp.ign.com/red-dead-redemption-2/30228/review/2,93.0,,game_mismatch,膨大な作りこみの果てにロックスターが目指したものは？『レッド・デッド・リデンプション2』レビュー
-2532,resident-evil-4-2005,Resident Evil 4 (2005),ign,https://cube.ign.com/articles/577/577841p1.html,98.0,,game_mismatch,IGN Brasil
+2532,resident-evil-4-2005,Resident Evil 4 (2005),ign,https://cube.ign.com/articles/577/577841p1.html,98.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 45163,resident-evil-4-2005,Resident Evil 4 (2005),ign,https://es.ign.com/resident-evil-4/107703/resident-evil-4-analisis-para-ps4-y-xbox-one,80.0,95.0,score_mismatch,Resident Evil 4 - Análisis para PS4 y Xbox One
 52804,resident-evil-4-2005,Resident Evil 4 (2005),ign,https://es.ign.com/resident-evil-4-xbox-one/107703/review/resident-evil-4-analisis-para-ps4-y-xbox-one,80.0,95.0,score_mismatch,Resident Evil 4 - Análisis para PS4 y Xbox One
 7305,resident-evil-requiem,Resident Evil Requiem,ign,https://jp.ign.com/resident-evil-9/82730/review/re2re4,90.0,,game_mismatch,『バイオハザード レクイエム』レビュー RE:2とRE:4を融合させた、ナンバリング最高傑作
@@ -2874,9 +2904,9 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 38496,shogun-total-war-collection,Total War: Shogun 2,ign,https://pc.ign.com/articles/115/1156095p1.html,90.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 38623,sid-meier-s-railroads,Sid Meier's Railroads!,ign,https://pc.ign.com/articles/741/741678p1.html,80.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 6390,sid-meiers-civilization-iv,Sid Meier's Civilization IV,ign,https://pc.ign.com/articles/660/660495p1.html,94.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-15241,sonic-adventure-2,Sonic Adventure 2,ign,https://cube.ign.com/articles/324/324321p1.html,69.0,,game_mismatch,IGN Brasil
-217,soulcalibur,SoulCalibur,ign,https://dreamcast.ign.com/reviews/10953.html,100.0,,game_mismatch,IGN Brasil
-38844,soulcalibur-ii,SoulCalibur II,ign,https://cube.ign.com/articles/435/435315p1.html,95.0,,game_mismatch,IGN Brasil
+15241,sonic-adventure-2,Sonic Adventure 2,ign,https://cube.ign.com/articles/324/324321p1.html,69.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+217,soulcalibur,SoulCalibur,ign,https://dreamcast.ign.com/reviews/10953.html,100.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+38844,soulcalibur-ii,SoulCalibur II,ign,https://cube.ign.com/articles/435/435315p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 39227,ssx-2000,SSX (2000),ign,https://ps2.ign.com/reviews/14022.html,93.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 39263,ssx-3,SSX 3,ign,https://ps2.ign.com/articles/455/455424p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 39298,ssx-tricky,SSX Tricky,ign,https://ps2.ign.com/reviews/15991.html,94.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2888,20 +2918,20 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 39861,street-fighter-iv,Street Fighter IV,ign,https://xbox360.ign.com/articles/953/953770p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 39875,street-fighter-iv,Street Fighter IV,ign,https://xbox360.ign.com/articles/953/953894p1.html,93.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 56847,street-fighter-iv,Street Fighter IV,ign,https://xbox360.ign.com/articles/953/953770p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-6459,super-mario-64,Super Mario 64,ign,https://ign64.ign.com/reviews/606.html,98.0,,game_mismatch,IGN Brasil
-5654,super-mario-advance-4-super-mario-bros-3,Super Mario Advance 4: Super Mario Bros. 3,ign,https://pocket.ign.com/articles/454/454824p1.html,95.0,,game_mismatch,IGN Brasil
+6459,super-mario-64,Super Mario 64,ign,https://ign64.ign.com/reviews/606.html,98.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+5654,super-mario-advance-4-super-mario-bros-3,Super Mario Advance 4: Super Mario Bros. 3,ign,https://pocket.ign.com/articles/454/454824p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 47360,super-mario-bros-wonder,Super Mario Bros. Wonder,ign,https://jp.ign.com/super-mario-bros-wonder/71413/review/2d,90.0,,game_mismatch,2Dマリオが遂げた驚くべき「進化」と変化へのわずかな躊躇『スーパーマリオブラザーズ ワンダー』レビュー
 452,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/833/833298p1.html,97.0,,game_mismatch,IGN Brasil
-455,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/837/837867p1.html,97.0,,game_mismatch,IGN Brasil
-56925,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/833/833298p1.html,97.0,,game_mismatch,IGN Brasil
+455,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/837/837867p1.html,97.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+56925,super-mario-galaxy,Super Mario Galaxy,ign,https://wii.ign.com/articles/833/833298p1.html,97.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 237,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1091239p1.html,100.0,,game_mismatch,IGN Brasil
 266,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1096123p1.html,100.0,,game_mismatch,IGN Brasil
-55499,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1096123p1.html,100.0,,game_mismatch,IGN Brasil
-56923,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1091239p1.html,100.0,,game_mismatch,IGN Brasil
+55499,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1096123p1.html,100.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+56923,super-mario-galaxy-2,Super Mario Galaxy 2,ign,https://wii.ign.com/articles/109/1091239p1.html,100.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 2056,super-mario-odyssey,Super Mario Odyssey,ign,https://jp.ign.com/super-mario-odyssey/18887/review,100.0,,game_mismatch,「スーパーマリオ オデッセイ」レビュー
 6506,super-smash-bros-brawl,Super Smash Bros. Brawl,ign,https://wii.ign.com/articles/884/884590p1.html,95.0,,game_mismatch,IGN Brasil
 6493,super-smash-bros-brawl,Super Smash Bros. Brawl,ign,https://wii.ign.com/articles/856/856580p1.html,95.0,,game_mismatch,IGN Brasil
-55726,super-smash-bros-brawl,Super Smash Bros. Brawl,ign,https://wii.ign.com/articles/884/884590p1.html,95.0,,game_mismatch,IGN Brasil
+55726,super-smash-bros-brawl,Super Smash Bros. Brawl,ign,https://wii.ign.com/articles/884/884590p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 40327,syberia,Syberia,ign,https://pc.ign.com/articles/373/373976p1.html,71.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 15529,system-shock-2,System Shock 2,ign,https://pc.ign.com/articles/161/161087p1.html,90.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 40412,teenage-mutant-ninja-turtles-splintered-fate,Teenage Mutant Ninja Turtles: Splintered Fate,ign,https://es.ign.com/tmnt-splintered-fate/205710/review/analisis-de-tmnt-el-destino-de-splinter-un-alumno-aventajado-de-hades,70.0,,game_mismatch,Análisis de TMNT: El destino de Splinter. Un alumno aventajado de Hades
@@ -2909,16 +2939,16 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 5234,the-elder-scrolls-iv-oblivion,The Elder Scrolls IV: Oblivion,ign,https://xbox360.ign.com/articles/698/698400p1.html,93.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 3094,the-elder-scrolls-v-skyrim,The Elder Scrolls V: Skyrim,ign,https://xbox360.ign.com/articles/121/1212136p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 40916,the-last-of-us-part-ii,The Last of Us Part II,ign,https://es.ign.com/the-last-of-us-parte-2-ps4/163315/review/analisis-de-the-last-of-us-parte-2-para-ps4,90.0,,game_mismatch,Análisis de The Last of Us - Parte 2 para PS4
-3908,the-legend-of-zelda-a-link-to-the-past-four-swords,The Legend of Zelda: A Link to the Past / Four Swords,ign,https://pocket.ign.com/articles/379/379258p1.html,97.0,,game_mismatch,IGN Brasil
+3908,the-legend-of-zelda-a-link-to-the-past-four-swords,The Legend of Zelda: A Link to the Past / Four Swords,ign,https://pocket.ign.com/articles/379/379258p1.html,97.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 615,the-legend-of-zelda-breath-of-the-wild,The Legend of Zelda: Breath of the Wild,ign,https://es.ign.com/the-legend-of-zelda-breath-of-the-wild/115415/the-legend-of-zelda-breath-of-the-wild-analisis-para-nintendo-switch,97.0,10.0,score_mismatch,The Legend of Zelda: Breath of the Wild. Análisis para Nintendo Switch
 52660,the-legend-of-zelda-breath-of-the-wild,The Legend of Zelda: Breath of the Wild,ign,https://es.ign.com/the-legend-of-zelda-breath-of-the-wild-nintendo-switch/115415/review/the-legend-of-zelda-breath-of-the-wild-analisis-para-nintend,97.0,10.0,score_mismatch,The Legend of Zelda: Breath of the Wild. Análisis para Nintendo Switch
-3938,the-legend-of-zelda-majoras-mask,The Legend of Zelda: Majora's Mask,ign,https://ign64.ign.com/reviews/1933.html,99.0,,game_mismatch,IGN Brasil
+3938,the-legend-of-zelda-majoras-mask,The Legend of Zelda: Majora's Mask,ign,https://ign64.ign.com/reviews/1933.html,99.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 775,the-legend-of-zelda-ocarina-of-time-2026,The Legend of Zelda: Ocarina of Time (2026),ign,https://jp.ign.com/the-legend-of-zelda-ocarina-of-time/84604,100.0,,game_mismatch,『ゼルダの伝説 時のオカリナ』レビュー 僕はこのゲームをクリアしたくなかった
-4995,the-legend-of-zelda-ocarina-of-time-3d,The Legend of Zelda: Ocarina of Time 3D,ign,https://ds.ign.com/articles/117/1177020p1.html,95.0,,game_mismatch,IGN Brasil
-41075,the-legend-of-zelda-skyward-sword,The Legend of Zelda: Skyward Sword,ign,https://wii.ign.com/articles/121/1212220p1.html,100.0,,game_mismatch,IGN Brasil
+4995,the-legend-of-zelda-ocarina-of-time-3d,The Legend of Zelda: Ocarina of Time 3D,ign,https://ds.ign.com/articles/117/1177020p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+41075,the-legend-of-zelda-skyward-sword,The Legend of Zelda: Skyward Sword,ign,https://wii.ign.com/articles/121/1212220p1.html,100.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 3220,the-legend-of-zelda-tears-of-the-kingdom,The Legend of Zelda: Tears of the Kingdom,ign,https://jp.ign.com/the-legend-of-zelda-tears-of-the-kingdom/67987/review,100.0,,game_mismatch,『ゼルダの伝説 ティアーズ オブ ザ キングダム』レビュー：ハイラル全土を覆い尽くす、途方もない量の遊び
-3348,the-legend-of-zelda-the-wind-waker,The Legend of Zelda: The Wind Waker,ign,https://cube.ign.com/articles/390/390314p1.html,96.0,,game_mismatch,IGN Brasil
-4097,the-legend-of-zelda-twilight-princess,The Legend of Zelda: Twilight Princess,ign,https://wii.ign.com/articles/746/746691p1.html,95.0,,game_mismatch,IGN Brasil
+3348,the-legend-of-zelda-the-wind-waker,The Legend of Zelda: The Wind Waker,ign,https://cube.ign.com/articles/390/390314p1.html,96.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
+4097,the-legend-of-zelda-twilight-princess,The Legend of Zelda: Twilight Princess,ign,https://wii.ign.com/articles/746/746691p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 2726,the-orange-box,The Orange Box,ign,https://xbox360.ign.com/articles/826/826062p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 49237,the-outer-worlds,The Outer Worlds,ign,https://es.ign.com/the-outer-worlds/156869/analisis-de-the-outer-worlds-para-ps4-xbox-one-y-pc,82.0,70.0,score_mismatch,"Análisis de The Outer Worlds para PS4, Xbox One y PC"
 53882,the-outer-worlds,The Outer Worlds,ign,https://es.ign.com/the-outer-worlds-xbox-one/156869/review/analisis-de-the-outer-worlds-para-ps4-xbox-one-y-pc,82.0,70.0,score_mismatch,"Análisis de The Outer Worlds para PS4, Xbox One y PC"
@@ -2936,7 +2966,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 55319,uncharted-4-a-thiefs-end,Uncharted 4: A Thief's End,ign,https://es.ign.com/uncharted-4-ps4/102900/review/uncharted-4-el-desenlace-del-ladron-analisis-para,96.0,90.0,score_mismatch,Uncharted 4: El Desenlace del Ladrón. Análisis para PS4
 41993,unreal-tournament-2004,Unreal Tournament 2004,ign,https://pc.ign.com/articles/497/497764p1.html,94.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 42097,vampire-the-masquerade-bloodhunt,Vampire: The Masquerade - Bloodhunt,ign,https://fr.ign.com/vampire-the-masquerade-blood-hunt/59828/review/test-vampire-the-masquerade-blood-hunt,80.0,,game_mismatch,Test Vampire The Masquerade Blood Hunt
-42132,viewtiful-joe,Viewtiful Joe,ign,https://cube.ign.com/articles/452/452942p1.html,95.0,,game_mismatch,IGN Brasil
+42132,viewtiful-joe,Viewtiful Joe,ign,https://cube.ign.com/articles/452/452942p1.html,95.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 6439,virtua-fighter-4,Virtua Fighter 4,ign,https://ps2.ign.com/articles/355/355849p1.html,93.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 42182,virtua-fighter-4-evolution,Virtua Fighter 4: Evolution,ign,https://ps2.ign.com/articles/432/432636p1.html,95.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 42367,warhammer-40-000-space-marine-2,"Warhammer 40,000: Space Marine",ign,https://xbox360.ign.com/articles/119/1193373p1.html,75.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -3639,6 +3669,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 756,the-legend-of-zelda-ocarina-of-time-2026,The Legend of Zelda: Ocarina of Time (2026),nintendo-insider,https://nintendo-insider.com/the-legend-of-zelda-ocarina-of-time-review,100.0,,game_mismatch,The Legend of Zelda: Ocarina of Time Switch 2 Review | Nintendo Insider
 23531,apex-legends,Apex Legends,nintendo-life,https://nintendolife.com/reviews/switch-eshop/apex_legends,50.0,44.44,score_mismatch,Review: Apex Legends (Switch) - A Great Game Hamstrung By A Compromised Switch Port
 23735,ark-survival-evolved,ARK: Survival Evolved,nintendo-life,https://nintendolife.com/reviews/nintendo-switch/ark_survival_evolved,40.0,33.33,score_mismatch,Review: Ark: Survival Evolved (Switch) - An Ambitious Survival Epic That's Borderline Unplayable On Switch
+57011,attack-on-titan-3,Attack on Titan 3,nintendo-life,https://www.nintendolife.com/reviews/nintendo-switch-2/attack-on-titan-3,50.0,44.44,score_mismatch,"Review: Attack On Titan 3 (Switch 2) - Uniquely Engaging, But This Version Needs Some Serious Work"
 31082,digimon-world-next-order,Digimon World: Next Order,nintendo-life,https://nintendolife.com/reviews/nintendo-switch/digimon-world-next-order,40.0,33.33,score_mismatch,"Review: Digimon World: Next Order (Switch) - A Repetitive, Open-World Grind For Die-Hard Fans Only"
 10480,disgaea-mayhem,Disgaea Mayhem,nintendo-life,https://nintendolife.com/reviews/nintendo-switch-2/disgaea-mayhem,50.0,44.44,score_mismatch,Review: Disgaea Mayhem (Switch 2) - The Tactical RPG Series Tackles Action To Mixed Results
 27814,dragon-ball-sparking-zero,Dragon Ball: Sparking! Zero,nintendo-life,https://nintendolife.com/reviews/nintendo-switch-2/dragon-ball-sparking-zero,80.0,,game_mismatch,Review: DRAGON BALL: Sparking! ZERO (Switch 2) - A Brilliant Brawler With A Colossal Roster

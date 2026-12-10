@@ -1,11 +1,12 @@
 outlet_slug,excluded
-ign,238
+ign,240
 gaming-nexus,210
-eurogamer,193
+eurogamer,197
 gamersky,142
 cheat-code-central,117
 ausgamers,103
 inven,91
+gamesradar,67
 gamescreed,64
 ztgd,64
 games-tm,60
@@ -17,7 +18,6 @@ gearnuke,49
 twisted-voxel,48
 gameplanet,47
 cubed3,44
-gamesradar,43
 gameshub,42
 gamezilla,42
 the-digital-fix,41
@@ -69,13 +69,13 @@ ms-xbox-world,18
 yahoo,18
 hobby-consolas,17
 ign-au,17
+nintendo-life,17
 psx-brasil,17
 3djuegos,16
 da-gameboyz,16
 eurogamer-poland,16
 game-informer,16
 gameskinny,16
-nintendo-life,16
 pcgamesn,16
 console-monster,15
 geek-culture-podcast,15
@@ -516,4 +516,4 @@ wade-d-mcginnis,1
 wolf-s-gaming-blog,1
 xbox-exclusive,1
 xbox-nation-magazine,1
-TOTAL,5153
+TOTAL,5184

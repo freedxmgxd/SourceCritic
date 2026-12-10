@@ -1,16 +1,17 @@
 {
-  "generated_at": "2026-12-10T04:13:35Z",
+  "generated_at": "2026-12-10T22:42:07Z",
   "tolerance": 5.0,
-  "mismatch_count": 5153,
-  "unchecked_count": 14020,
+  "mismatch_count": 5184,
+  "unchecked_count": 14027,
   "totals_per_outlet": {
-    "ign": 238,
+    "ign": 240,
     "gaming-nexus": 210,
-    "eurogamer": 193,
+    "eurogamer": 197,
     "gamersky": 142,
     "cheat-code-central": 117,
     "ausgamers": 103,
     "inven": 91,
+    "gamesradar": 67,
     "gamescreed": 64,
     "ztgd": 64,
     "games-tm": 60,
@@ -22,7 +23,6 @@
     "twisted-voxel": 48,
     "gameplanet": 47,
     "cubed3": 44,
-    "gamesradar": 43,
     "gameshub": 42,
     "gamezilla": 42,
     "the-digital-fix": 41,
@@ -74,13 +74,13 @@
     "yahoo": 18,
     "hobby-consolas": 17,
     "ign-au": 17,
+    "nintendo-life": 17,
     "psx-brasil": 17,
     "3djuegos": 16,
     "da-gameboyz": 16,
     "eurogamer-poland": 16,
     "game-informer": 16,
     "gameskinny": 16,
-    "nintendo-life": 16,
     "pcgamesn": 16,
     "console-monster": 15,
     "geek-culture-podcast": 15,
@@ -12283,6 +12283,28 @@
       "page_title": "Eurogamer.net"
     },
     {
+      "review_id": 41205,
+      "game_slug": "the-thaumaturge",
+      "game_title": "The Thaumaturge",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.de/the-thaumaturge-im-test-ein-polnisches-persona-mit-charme-und-herz",
+      "our_score": 60.0,
+      "page_score": 50.0,
+      "reason": "score_mismatch",
+      "page_title": "The Thaumaturge im Test: Ein polnisches Persona mit Charme und Herz"
+    },
+    {
+      "review_id": 41206,
+      "game_slug": "the-thaumaturge",
+      "game_title": "The Thaumaturge",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.net/the-thaumaturge-review-a-refreshingly-different-polish-rpg",
+      "our_score": 60.0,
+      "page_score": 50.0,
+      "reason": "score_mismatch",
+      "page_title": "The Thaumaturge review - a refreshingly different Polish RPG"
+    },
+    {
       "review_id": 47247,
       "game_slug": "the-witcher-3-wild-hunt",
       "game_title": "The Witcher 3: Wild Hunt",
@@ -12292,6 +12314,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
+    },
+    {
+      "review_id": 41288,
+      "game_slug": "thick-as-thieves",
+      "game_title": "Thick as Thieves",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.de/thick-as-thieves-test",
+      "our_score": 40.0,
+      "page_score": 25.0,
+      "reason": "score_mismatch",
+      "page_title": "Thick as Thieves im Test: Warren Spectors Stealth-Hoffnung ist eine herbe Entt\u00e4uschung"
     },
     {
       "review_id": 21497,
@@ -12501,6 +12534,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
+    },
+    {
+      "review_id": 42614,
+      "game_slug": "world-soccer-winning-eleven-7-international",
+      "game_title": "World Soccer Winning Eleven 7 International",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.net/article.php?article_id=55024",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Winning Eleven 7 International"
     },
     {
       "review_id": 15742,
@@ -22458,6 +22502,17 @@
       "page_title": "Among Us season 1 review: \"Flashes of creative brilliance, but not as addictive as the game it's based on\""
     },
     {
+      "review_id": 56995,
+      "game_slug": "assassins-creed-ii",
+      "game_title": "Assassin's Creed II",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/assassin-s-creed/assassins-creed-shadows-review/",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Assassin's Creed Shadows review: \"More confidence, texture, and purpose than we've seen since Assassin's Creed pivoted into RPG territory\""
+    },
+    {
       "review_id": 53677,
       "game_slug": "black-mesa",
       "game_title": "Black Mesa",
@@ -22623,6 +22678,17 @@
       "page_title": "'It's an onion!' I shouted, as I built the Lego Shrek, Donkey & Puss in Boots set"
     },
     {
+      "review_id": 57010,
+      "game_slug": "emperor-battle-for-dune",
+      "game_title": "Emperor: Battle for Dune",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/entertainment/sci-fi-movies/dune-3-review/",
+      "our_score": 100.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Dune 3 review: \"A radical, rewarding conclusion to the greatest trilogy this side of The Lord of the Rings\""
+    },
+    {
       "review_id": 54705,
       "game_slug": "f1-25",
       "game_title": "F1 25",
@@ -22742,6 +22808,28 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "High on Life 2 review: \"I smiled, I laughed, I sorely wished the combat was a lot better\""
+    },
+    {
+      "review_id": 56965,
+      "game_slug": "halo-2",
+      "game_title": "Halo 2",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/halo/halo-campaign-evolved-review/",
+      "our_score": 70.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Halo: Campaign Evolved review: \"I'm not sure this can be called an evolution when it's so afraid to add much of substance to the iconic FPS\""
+    },
+    {
+      "review_id": 56963,
+      "game_slug": "halo-combat-evolved",
+      "game_title": "Halo: Combat Evolved",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/halo/halo-campaign-evolved-review/",
+      "our_score": 70.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Halo: Campaign Evolved review: \"I'm not sure this can be called an evolution when it's so afraid to add much of substance to the iconic FPS\""
     },
     {
       "review_id": 54858,
@@ -22876,6 +22964,72 @@
       "page_title": "Masters of the Universe review: \"An enjoyable and self-consciously silly take on outdated source material\""
     },
     {
+      "review_id": 56978,
+      "game_slug": "monster-prom",
+      "game_title": "Monster Prom",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/dragon-quest/dragon-quest-monsters-the-withered-world-review/",
+      "our_score": 60.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Dragon Quest Monsters: The Withered World review: \"This Pokemon-like rival charms me with hundreds of monsters to collect, but it's quite a grind\""
+    },
+    {
+      "review_id": 56967,
+      "game_slug": "ninja-gaiden-black",
+      "game_title": "Ninja Gaiden Black",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/action/ninja-gaiden-4-review/",
+      "our_score": 100.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "I've waited 17 years for a true followup to NG2, and Ninja Gaiden 4 finally picks up the bloody crown"
+    },
+    {
+      "review_id": 56961,
+      "game_slug": "nintendo-switch-sports-resort",
+      "game_title": "Nintendo Switch Sports Resort",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/hardware/accessories/imp-gaming-dlx2-nintendo-switch-2-charging-stand-review/",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "iMP Gaming DLX2 Nintendo Switch 2 Charging Stand review"
+    },
+    {
+      "review_id": 56975,
+      "game_slug": "nitro-gen-omega",
+      "game_title": "NITRO GEN OMEGA",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/hardware/chairs/gt-omega-pro-series-gen-2-review/",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "GT Omega Pro Series Gen 2 review: \"Enough squish to satisfy, while also staying firm to provide you with support\""
+    },
+    {
+      "review_id": 56979,
+      "game_slug": "outer-wilds",
+      "game_title": "Outer Wilds",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/rpg/the-outer-worlds-2-review/",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "After 60 hours, The Outer Worlds 2 is easily my RPG of the year thanks to how willing it is to react and adapt to different playstyles while still feeling curated"
+    },
+    {
+      "review_id": 56983,
+      "game_slug": "pico-park",
+      "game_title": "Sonic Pico Park",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/hardware/vr/pico-4-ultra-review/",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Pico 4 Ultra review: \u201cThe Quest 3 competitor the industry needs\u201d"
+    },
+    {
       "review_id": 37679,
       "game_slug": "planetside-2",
       "game_title": "PlanetSide 2",
@@ -22885,6 +23039,94 @@
       "page_score": 70.0,
       "reason": "score_mismatch",
       "page_title": "Planetside 2 (PS4) review"
+    },
+    {
+      "review_id": 56984,
+      "game_slug": "pokemon-pokopia-bubbly-basin",
+      "game_title": "Pokemon Pokopia: Bubbly Basin",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/pokemon/pokemon-pokopia-review/",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "I'm in danger: Pokemon nails this cozy life-sim so well that I'm already Animal Crossing-level obsessed"
+    },
+    {
+      "review_id": 56985,
+      "game_slug": "prince-of-persia-the-sands-of-time",
+      "game_title": "Prince of Persia: The Sands of Time",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/roguelike/the-rogue-prince-of-persia-review-2025/",
+      "our_score": 70.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "The Rogue Prince of Persia's full release is fun enough, but I'm inevitably just going to return to Hades and other roguelike loves instead"
+    },
+    {
+      "review_id": 56964,
+      "game_slug": "resident-evil-4-2005",
+      "game_title": "Resident Evil 4 (2005)",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/resident-evil/resident-evil-requiem-review/",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Resident Evil Requiem has brought me pure terror, chaotic zombie slaying, and, yes, some weeping"
+    },
+    {
+      "review_id": 56971,
+      "game_slug": "revolgear-zero",
+      "game_title": "Revolgear Zero",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/hardware/desktop-pc/maingear-zero-mk-2-review/",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Gaming PC sales are down for obvious reasons, but Maingear's revamped Zero range is already selling out, and I can see why"
+    },
+    {
+      "review_id": 56981,
+      "game_slug": "rogue-legacy-2",
+      "game_title": "Rogue Legacy 2",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/roguelike/hades-2-review-2025/",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "After 65 hours playing Hades 2, I'm finally convinced it's superior to its roguelike predecessor thanks to the sheer scope of its Sisyphean challenge and impeccable worldbuilding"
+    },
+    {
+      "review_id": 56969,
+      "game_slug": "servant-of-the-lake",
+      "game_title": "Servant of the Lake",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/entertainment/horror-shows/crystal-lake-review/",
+      "our_score": 40.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Crystal Lake review: \"Meandering and mostly scare-free Friday the 13th prequel\""
+    },
+    {
+      "review_id": 56976,
+      "game_slug": "sonic-frontiers",
+      "game_title": "Sonic Frontiers",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/racing/sonic-racing-crossworlds-review/",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Sonic's latest racer is frantic fun, but I'm disappointed Mario Kart leaves it in the dust as a fuller feeling experience \u2013 even if there's more to come in future updates"
+    },
+    {
+      "review_id": 56968,
+      "game_slug": "star-wars-knights-of-the-old-republic",
+      "game_title": "Star Wars: Knights of the Old Republic",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/strategy/star-wars-zero-company-review/",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Star Wars Zero Company review: \"XCOM with lightsabers is a sweet deal for a tactics diehard like me\""
     },
     {
       "review_id": 40516,
@@ -22898,6 +23140,17 @@
       "page_title": "Tell Me Why review: \"The new gold standard for trans characters in games\""
     },
     {
+      "review_id": 56989,
+      "game_slug": "the-deed-dynasty",
+      "game_title": "The Deed: Dynasty",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/action-rpg/dynasty-warriors-origins-review-a-stripped-back-approach-champions-the-explosive-combats-focus-on-visceral-clashes-and-tactile-battlefields/",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Dynasty Warriors: Origins review: \"A stripped back approach champions the explosive combat's focus on visceral clashes and tactile battlefields\""
+    },
+    {
       "review_id": 3054,
       "game_slug": "the-elder-scrolls-v-skyrim",
       "game_title": "The Elder Scrolls V: Skyrim",
@@ -22907,6 +23160,61 @@
       "page_score": 90.0,
       "reason": "score_mismatch",
       "page_title": "Skyrim Special Edition review: \"Retains the magic that made players fall in love five years ago\""
+    },
+    {
+      "review_id": 56970,
+      "game_slug": "tokyo-scramble",
+      "game_title": "Tokyo Scramble",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/board-games/king-of-tokyo-godzilla-review/",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "My family loves board games and kaiju, so King of Tokyo: Godzilla was a day one purchase for me"
+    },
+    {
+      "review_id": 56973,
+      "game_slug": "town-of-zoz",
+      "game_title": "Town of Zoz",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/entertainment/horror-shows/it-welcome-to-derry-review-a-supremely-confident-step-back-into-the-history-of-stephen-kings-cursed-town-and-killer-clown/",
+      "our_score": 60.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "IT: Welcome to Derry review: \"A supremely confident step back into the history of Stephen King's cursed town and killer clown\""
+    },
+    {
+      "review_id": 56972,
+      "game_slug": "transport-fever-3",
+      "game_title": "Transport Fever 3",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/sports/mario-tennis-fever-review/",
+      "our_score": 70.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Mario Tennis Fever is riotous, hilarious, and chaotic"
+    },
+    {
+      "review_id": 56992,
+      "game_slug": "vampire-the-masquerade-bloodhunt",
+      "game_title": "Vampire: The Masquerade - Bloodhunt",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/games/rpg/vampire-the-masquerade-bloodlines-2-review/",
+      "our_score": 30.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "I waited over 20 years for this Vampire RPG sequel, and it sucked the life out of me \u2013 Bloodlines 2 is a bitter disappointment"
+    },
+    {
+      "review_id": 56980,
+      "game_slug": "void-crew",
+      "game_title": "Void Crew",
+      "outlet_slug": "gamesradar",
+      "url": "https://www.gamesradar.com/hardware/headsets-headphones/corsair-void-wireless-v2-review-a-no-nonsense-budget-headset-that-sounds-as-good-as-it-looks/",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Corsair Void Wireless V2 review - a no nonsense budget headset that sounds as good as it looks"
     },
     {
       "review_id": 48315,
@@ -30334,6 +30642,17 @@
       "page_title": "Assassin's Creed III Remastered for Switch Review - IGN"
     },
     {
+      "review_id": 57004,
+      "game_slug": "assassins-creed-ii",
+      "game_title": "Assassin's Creed II",
+      "outlet_slug": "ign",
+      "url": "https://www.ign.com/articles/2019/05/24/assassins-creed-iii-remastered-for-switch-review",
+      "our_score": 50.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Assassin's Creed III Remastered for Switch Review - IGN"
+    },
+    {
       "review_id": 4564,
       "game_slug": "astro-bot",
       "game_title": "Astro Bot",
@@ -30562,7 +30881,7 @@
       "our_score": 88.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 53227,
@@ -30728,6 +31047,17 @@
       "page_score": 68.0,
       "reason": "score_mismatch",
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
+    },
+    {
+      "review_id": 26253,
+      "game_slug": "death-stranding",
+      "game_title": "Death Stranding",
+      "outlet_slug": "ign",
+      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
+      "our_score": 95.0,
+      "page_score": 68.0,
+      "reason": "score_mismatch",
+      "page_title": "Death Stranding Review - IGN"
     },
     {
       "review_id": 26849,
@@ -30947,7 +31277,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 31439,
@@ -31090,7 +31420,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 3397,
@@ -31156,7 +31486,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 3466,
@@ -31376,7 +31706,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 18675,
@@ -31574,7 +31904,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 2807,
@@ -31706,7 +32036,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 35761,
@@ -31772,7 +32102,7 @@
       "our_score": 88.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 52353,
@@ -31794,7 +32124,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 36694,
@@ -31882,7 +32212,7 @@
       "our_score": 90.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 705,
@@ -31893,7 +32223,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 4275,
@@ -31992,7 +32322,7 @@
       "our_score": 92.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 4313,
@@ -32047,7 +32377,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 45163,
@@ -32157,7 +32487,7 @@
       "our_score": 69.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 217,
@@ -32168,7 +32498,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 38844,
@@ -32179,7 +32509,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 39227,
@@ -32311,7 +32641,7 @@
       "our_score": 98.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 5654,
@@ -32322,7 +32652,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 47360,
@@ -32355,7 +32685,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 56925,
@@ -32366,7 +32696,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 237,
@@ -32399,7 +32729,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 56923,
@@ -32410,7 +32740,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 2056,
@@ -32454,7 +32784,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 40327,
@@ -32542,7 +32872,7 @@
       "our_score": 97.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 615,
@@ -32575,7 +32905,7 @@
       "our_score": 99.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 775,
@@ -32597,7 +32927,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 41075,
@@ -32608,7 +32938,7 @@
       "our_score": 100.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 3220,
@@ -32630,7 +32960,7 @@
       "our_score": 96.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 4097,
@@ -32641,7 +32971,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 2726,
@@ -32839,7 +33169,7 @@
       "our_score": 95.0,
       "page_score": "",
       "reason": "game_mismatch",
-      "page_title": "IGN Brasil"
+      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 6439,
@@ -40562,6 +40892,17 @@
       "page_score": 33.33,
       "reason": "score_mismatch",
       "page_title": "Review: Ark: Survival Evolved (Switch) - An Ambitious Survival Epic That's Borderline Unplayable On Switch"
+    },
+    {
+      "review_id": 57011,
+      "game_slug": "attack-on-titan-3",
+      "game_title": "Attack on Titan 3",
+      "outlet_slug": "nintendo-life",
+      "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/attack-on-titan-3",
+      "our_score": 50.0,
+      "page_score": 44.44,
+      "reason": "score_mismatch",
+      "page_title": "Review: Attack On Titan 3 (Switch 2) - Uniquely Engaging, But This Version Needs Some Serious Work"
     },
     {
       "review_id": 31082,
