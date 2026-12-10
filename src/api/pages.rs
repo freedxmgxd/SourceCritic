@@ -573,6 +573,7 @@ header .site-nav a[aria-current="page"] {
   grid-template-columns: minmax(0, 1fr) 72px;
   align-items: center;
   column-gap: 16px;
+  padding-right: 12px;
 }
 #game-list .row > .meta { min-width: 0; max-width: 100%; }
 #game-list .row > .score {
@@ -585,11 +586,13 @@ header .site-nav a[aria-current="page"] {
 #game-list .row > [data-mean-display] {
   grid-column: 2;
   grid-row: 1;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  justify-self: stretch;
-  min-width: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: baseline;
+  justify-self: end;
+  width: max-content;
+  min-width: 3.4rem;
+  max-width: none;
 }
 #game-list .row .score:not(.score-meta-num) { margin-left: 0; }
 .row-rank {
@@ -1197,6 +1200,7 @@ a.row:has(.provisional) > .score:not(.score-meta-num)::after,
 
 .score-compact .frac {
   display: inline-block;
+  flex: 0 0 auto;
   max-width: 0;
   overflow: hidden;
   opacity: 0;
@@ -3697,6 +3701,24 @@ fn port_release_date(game: &GameView, key: &str) -> Option<String> {
         .map(|(_, date)| format_release_day(date))
 }
 
+fn port_approx_date(game: &GameView, key: &str) -> Option<String> {
+    game.platform_release_approx
+        .iter()
+        .find(|(platform, _)| platform == key)
+        .map(|(_, label)| label.clone())
+        .or_else(|| {
+            if game.released_on.as_deref().and_then(ordinal_date).is_none() {
+                game.release_approx
+                    .as_deref()
+                    .map(str::trim)
+                    .filter(|label| !label.is_empty())
+                    .map(str::to_string)
+            } else {
+                None
+            }
+        })
+}
+
 fn ports_section(game: &GameView, tagged: &[(&ReviewView, Vec<String>)]) -> String {
     let ports = catalog_port_keys(game);
     if ports.is_empty() {
@@ -3714,6 +3736,9 @@ fn ports_section(game: &GameView, tagged: &[(&ReviewView, Vec<String>)]) -> Stri
         if let Some(date) = port_release_date(game, &key) {
             meta.push_str(" · Released ");
             meta.push_str(&date);
+        } else if let Some(label) = port_approx_date(game, &key) {
+            meta.push_str(" · ");
+            meta.push_str(&label);
         }
         let provisional = if score.is_some() {
             early_badge(count as i64, false).trim_start().to_string()
@@ -5464,6 +5489,18 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     let mut meta_bits = Vec::new();
     if let Some(year) = game.release_year {
         meta_bits.push(year.to_string());
+    }
+    if game.released_on.as_deref().and_then(ordinal_date).is_none() {
+        if let Some(approx) = game
+            .release_approx
+            .as_deref()
+            .map(str::trim)
+            .filter(|label| !label.is_empty())
+        {
+            if game.release_year.map(|year| year.to_string()).as_deref() != Some(approx) {
+                meta_bits.push(approx.to_string());
+            }
+        }
     }
     if !game.platforms.is_empty() {
         meta_bits.push(
@@ -8610,6 +8647,43 @@ mod tests {
     }
 
     #[test]
+    fn approximate_release_text_stays_off_the_week_lists() {
+        let monday = days_from_civil(2026, 12, 7);
+        let sunday = monday + 6;
+        let mut soon = dated_game("silver", "Silver Palace", "2026-12-14", &["pc"], 20);
+        soon.release_year = Some(2026);
+        let mut vague = dated_game("mudang", "Mudang Two Hearts", "2026-12-14", &["pc"], 40);
+        vague.released_on = None;
+        vague.release_approx = Some("2026".into());
+        vague.platform_release_approx = vec![("pc".into(), "2026".into())];
+        vague.review_count = 1;
+        vague.reviews = vec![bare_review(
+            "Waiting on a day.",
+            "https://www.ign.com/articles/mudang-review",
+            &[],
+        )];
+        let games = [soon, vague.clone()];
+        let (out, coming) = release_week_sections(&games, monday, sunday);
+        assert!(out.iter().all(|game| game.title != "Mudang Two Hearts"));
+        assert!(coming.iter().any(|game| game.title == "Silver Palace"));
+        assert!(coming.iter().all(|game| game.title != "Mudang Two Hearts"));
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: std::slice::from_ref(&vague),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let html = game_page(&vague, "name", &ctx);
+        assert!(html.contains("2026"), "{html}");
+        assert!(!html.contains("Dec 31, 2026"), "{html}");
+        assert!(html.contains("· 2026") || html.contains(">2026<"), "{html}");
+    }
+
+    #[test]
     fn release_sections_sort_reviewed_first_and_cap_coming_soon() {
         let monday = days_from_civil(2026, 12, 7);
         let sunday = monday + 6;
@@ -8899,6 +8973,8 @@ mod tests {
             platforms: platforms.iter().map(|platform| (*platform).to_string()).collect(),
             platform_years: Vec::new(),
             platform_releases: Vec::new(),
+            release_approx: None,
+            platform_release_approx: Vec::new(),
             synopsis: None,
             agg_score: score,
             simple_mean: score,

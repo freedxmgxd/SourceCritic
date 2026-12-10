@@ -230,6 +230,263 @@ def _iso_from_unix(value: object) -> str | None:
     return None
 
 
+# IGDB release_dates.date_format is a /date_formats id. category is the legacy enum.
+_FORMAT_BY_CATEGORY = {
+    0: "YYYYMMMMDD",
+    1: "YYYYMMMM",
+    2: "YYYY",
+    3: "YYYYQ1",
+    4: "YYYYQ2",
+    5: "YYYYQ3",
+    6: "YYYYQ4",
+    7: "TBD",
+}
+_DAY_FORMATS = frozenset({"YYYYMMMMDD", "YYYYMMDD"})
+_MONTH_SHORT = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+_FULL_DAY_HUMAN = re.compile(
+    r"^(?:[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}|\d{1,2}\s+[A-Za-z]{3,9}\.?\s+\d{4}|\d{4}-\d{2}-\d{2})$"
+)
+RELEASE_DATE_FIELDS = "date,date_format,date_format.format,category,human,y,m,platform.name,game"
+RELEASE_DATE_FIELDS_FALLBACK = "date,date_format,category,human,y,m,platform.name,game"
+_release_date_fields = RELEASE_DATE_FIELDS
+
+
+def igdb_release_dates(query_tail: str, *, token: str, client_id: str) -> list:
+    """POST /release_dates, dropping date_format.format if that expansion is rejected."""
+    global _release_date_fields
+    query = f"fields {_release_date_fields};{query_tail}"
+    try:
+        return igdb_post("release_dates", query, token=token, client_id=client_id)
+    except Exception:
+        if _release_date_fields == RELEASE_DATE_FIELDS_FALLBACK:
+            raise
+        _release_date_fields = RELEASE_DATE_FIELDS_FALLBACK
+        query = f"fields {_release_date_fields};{query_tail}"
+        return igdb_post("release_dates", query, token=token, client_id=client_id)
+_date_format_by_id: dict[int, str] = {}
+_date_formats_loaded = False
+
+
+def ensure_date_formats(token: str, client_id: str) -> None:
+    """Load /date_formats so a date_format id can be read as YYYYMMMMDD and friends."""
+    global _date_formats_loaded
+    if _date_formats_loaded:
+        return
+    try:
+        rows = igdb_post(
+            "date_formats",
+            "fields id,format; limit 50;",
+            token=token,
+            client_id=client_id,
+        )
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("id"), int):
+                continue
+            fmt = row.get("format")
+            if isinstance(fmt, str) and fmt.strip():
+                _date_format_by_id[int(row["id"])] = fmt.strip().upper()
+    except Exception as error:  # noqa: BLE001
+        print(f"IGDB date_formats lookup failed ({error})")
+    _date_formats_loaded = True
+
+
+def _as_int(value: object) -> int | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, str) and value.strip().lstrip("-").isdigit():
+        return int(value.strip())
+    return None
+
+
+def release_date_format_name(row: dict) -> str | None:
+    """Format string for one release_dates row, or None when precision is unknown."""
+    raw = row.get("date_format")
+    if isinstance(raw, dict):
+        fmt = raw.get("format")
+        if isinstance(fmt, str) and fmt.strip():
+            return fmt.strip().upper()
+        raw = raw.get("id")
+    if isinstance(raw, str) and raw.strip() and _as_int(raw) is None:
+        return raw.strip().upper()
+    format_id = _as_int(raw)
+    if format_id is not None and format_id in _date_format_by_id:
+        return _date_format_by_id[format_id]
+    category = _as_int(row.get("category"))
+    if category is not None and category in _FORMAT_BY_CATEGORY:
+        return _FORMAT_BY_CATEGORY[category]
+    # An unresolved date_format id is not treated as a day. Category covers the legacy enum.
+    return None
+
+
+def release_date_is_day_precision(row: dict) -> bool:
+    """True only for full-day IGDB dates (YYYYMMMMDD / category 0)."""
+    if not isinstance(row, dict):
+        return False
+    name = release_date_format_name(row)
+    return name in _DAY_FORMATS
+
+
+def _synthesized_approx_label(row: dict) -> str | None:
+    name = release_date_format_name(row) or ""
+    year = _as_int(row.get("y"))
+    month = _as_int(row.get("m"))
+    iso = _iso_from_unix(row.get("date"))
+    if year is None and iso:
+        year = int(iso[:4])
+    if month is None and iso:
+        month = int(iso[5:7])
+    if name == "TBD" or _as_int(row.get("category")) == 7:
+        return "TBD"
+    if name.startswith("YYYYQ") and len(name) >= 6 and name[-1] in "1234" and year:
+        return f"Q{name[-1]} {year}"
+    if name in {"YYYYMMMM", "YYYYMM"} and year and month and 1 <= month <= 12:
+        return f"{_MONTH_SHORT[month - 1]} {year}"
+    if year:
+        return str(year)
+    return None
+
+
+def approximate_release_label(row: dict) -> str | None:
+    """Year, quarter, or month text for an imprecise IGDB date. None for a real day."""
+    if not isinstance(row, dict) or release_date_is_day_precision(row):
+        return None
+    if release_date_format_name(row) is None:
+        return None
+    human = row.get("human")
+    if isinstance(human, str) and human.strip() and not _FULL_DAY_HUMAN.match(human.strip()):
+        return human.strip()
+    return _synthesized_approx_label(row)
+
+
+def precise_release_day(row: dict) -> str | None:
+    """ISO day for a day-precision release_dates row."""
+    if not release_date_is_day_precision(row):
+        return None
+    return _iso_from_unix(row.get("date"))
+
+
+def first_release_matches_day(first_release_date: object, rows: list[dict]) -> str | None:
+    """Return first_release_date as ISO only when a day-precision row falls on that day."""
+    iso = _iso_from_unix(first_release_date)
+    if not iso:
+        return None
+    for row in rows:
+        if precise_release_day(row) == iso:
+            return iso
+    return None
+
+
+def placeholder_days(rows: list[dict]) -> set[str]:
+    days: set[str] = set()
+    for row in rows:
+        if release_date_is_day_precision(row):
+            continue
+        iso = _iso_from_unix(row.get("date"))
+        if iso:
+            days.add(iso)
+    return days
+
+
+def precise_days(rows: list[dict]) -> set[str]:
+    return {day for row in rows if (day := precise_release_day(row))}
+
+
+def game_approx_label(rows: list[dict], first_release_date: object = None) -> str | None:
+    """Approximate label for the original release, preferring the first_release_date row."""
+    target = _iso_from_unix(first_release_date)
+    chosen: str | None = None
+    for row in rows:
+        label = approximate_release_label(row)
+        if not label:
+            continue
+        iso = _iso_from_unix(row.get("date"))
+        if target and iso == target:
+            return label
+        if chosen is None:
+            chosen = label
+    return chosen
+
+
+def verified_igdb_release(igdb_id: int) -> tuple[str | None, str | None]:
+    """Day-precision first release and approximate label for one IGDB game."""
+    token = igdb_token()
+    client_id = os.environ.get("TWITCH_CLIENT_ID")
+    if not token or not client_id:
+        return None, None
+    ensure_date_formats(token, client_id)
+    try:
+        games = igdb_post(
+            "games",
+            f"fields id,first_release_date; where id = {int(igdb_id)};",
+            token=token,
+            client_id=client_id,
+        )
+    except Exception:  # noqa: BLE001
+        return None, None
+    if not games or not isinstance(games[0], dict):
+        return None, None
+    rows_by_game, failed = fetch_release_dates_for_games(
+        [int(igdb_id)], token=token, client_id=client_id
+    )
+    if int(igdb_id) in failed:
+        return None, None
+    rows = rows_by_game.get(int(igdb_id)) or []
+    precise = first_release_matches_day(games[0].get("first_release_date"), rows)
+    approx = None if precise else game_approx_label(rows, games[0].get("first_release_date"))
+    return precise, approx
+
+
+def fetch_release_dates_for_games(
+    ids: list[int],
+    *,
+    token: str,
+    client_id: str,
+    batch_size: int = 20,
+) -> tuple[dict[int, list[dict]], set[int]]:
+    """Release dates keyed by IGDB game id, plus ids whose fetch failed."""
+    by_game: dict[int, list[dict]] = {int(item): [] for item in ids}
+    failed: set[int] = set()
+    unique = sorted({int(item) for item in ids})
+    for index in range(0, len(unique), batch_size):
+        batch = unique[index : index + batch_size]
+        offset = 0
+        id_list = ",".join(str(item) for item in batch)
+        batch_failed = False
+        while True:
+            query_tail = (
+                f" where game = ({id_list}) & date != null;"
+                f" sort date asc; limit 500; offset {offset};"
+            )
+            try:
+                rows = igdb_release_dates(query_tail, token=token, client_id=client_id)
+            except Exception as error:  # noqa: BLE001
+                print(f"IGDB release_dates batch failed ({error})")
+                batch_failed = True
+                break
+            if not rows:
+                break
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                game_id = row.get("game")
+                if isinstance(game_id, dict):
+                    game_id = game_id.get("id")
+                game_id = _as_int(game_id)
+                if game_id is None:
+                    continue
+                by_game.setdefault(game_id, []).append(row)
+            if len(rows) < 500:
+                break
+            offset += 500
+        if batch_failed:
+            failed.update(batch)
+    return by_game, failed
+
+
 def _cover_url_from_image_id(image_id: object) -> str | None:
     if not isinstance(image_id, str) or not image_id.strip():
         return None
@@ -287,31 +544,53 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
     end_unix = _unix_day(end)
     try:
         allowed_types = load_allowed_game_type_ids(token, client_id)
+        ensure_date_formats(token, client_id)
     except Exception as error:  # noqa: BLE001
         return [], {}, f"IGDB request failed ({error})"
 
     # Aggregate by igdb game id: earliest date in window, union of platforms.
     by_id: dict[int, dict] = {}
     versions: dict[str, str] = {}
+    source_ids: dict[int, int] = {}
+    first_release_raw: dict[int, object] = {}
+    window_rows: dict[int, list[dict]] = {}
+    date_owner_ids: set[int] = set()
     offset = 0
     page_size = 500
     total_raw = 0
     try:
         while True:
-            query = (
-                "fields date, human, platform.name, game.id, game.name, game.slug,"
+            window_fields = (
+                "date, date_format, date_format.format, category, human, y, m,"
+                " platform.name, game.id, game.name, game.slug,"
                 " game.cover.image_id, game.game_type.type, game.summary, game.hypes,"
                 " game.first_release_date,"
                 " game.version_parent.id, game.version_parent.name, game.version_parent.first_release_date,"
-                " game.parent_game.id, game.parent_game.name, game.parent_game.first_release_date;"
+                " game.parent_game.id, game.parent_game.name, game.parent_game.first_release_date"
+            )
+            query = (
+                f"fields {window_fields};"
                 f" where date >= {start_unix} & date < {end_unix};"
                 f" sort date asc; limit {page_size}; offset {offset};"
             )
             try:
                 rows = igdb_post("release_dates", query, token=token, client_id=client_id)
             except Exception as error:  # noqa: BLE001
-                print(f"IGDB release_dates request failed; body={query!r}")
-                return [], {}, f"IGDB request failed ({error})"
+                query = (
+                    "fields date, date_format, category, human, y, m,"
+                    " platform.name, game.id, game.name, game.slug,"
+                    " game.cover.image_id, game.game_type.type, game.summary, game.hypes,"
+                    " game.first_release_date,"
+                    " game.version_parent.id, game.version_parent.name, game.version_parent.first_release_date,"
+                    " game.parent_game.id, game.parent_game.name, game.parent_game.first_release_date;"
+                    f" where date >= {start_unix} & date < {end_unix};"
+                    f" sort date asc; limit {page_size}; offset {offset};"
+                )
+                try:
+                    rows = igdb_post("release_dates", query, token=token, client_id=client_id)
+                except Exception as error:  # noqa: BLE001
+                    print(f"IGDB release_dates request failed; body={query!r}")
+                    return [], {}, f"IGDB request failed ({error})"
             raw_count = len(rows)
             total_raw += raw_count
             if raw_count == 0:
@@ -331,8 +610,9 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
                 if not _game_type_allowed(game, allowed_types):
                     continue
                 gid = int(game["id"])
-                port_date = _iso_from_unix(row.get("date"))
-                if not port_date:
+                port_date = precise_release_day(row)
+                approx_label = approximate_release_label(row)
+                if not port_date and not approx_label and not _iso_from_unix(row.get("date")):
                     continue
                 parent = _edition_parent(game)
                 title = str(game["name"])
@@ -344,11 +624,20 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
                     if isinstance(parent.get("id"), int):
                         canonical_id = int(parent["id"])
                     original_source = parent
-                original = _iso_from_unix(original_source.get("first_release_date"))
+                # Verified against day-precision rows after the window is collected.
+                original = None
                 from platform_keys import platform_key
 
                 port_key = platform_key(str(platform_name))
-                port_releases = {port_key: port_date} if port_key else {}
+                port_releases = {port_key: port_date} if port_key and port_date else {}
+                port_approx = {port_key: approx_label} if port_key and approx_label and not port_date else {}
+                date_owner_ids.add(gid)
+                date_owner_ids.add(canonical_id)
+                source_ids[canonical_id] = (
+                    int(parent["id"]) if parent and isinstance(parent.get("id"), int) else gid
+                )
+                first_release_raw[canonical_id] = original_source.get("first_release_date")
+                window_rows.setdefault(canonical_id, []).append(row)
                 entry = by_id.get(canonical_id)
                 if entry is None:
                     hypes = game.get("hypes")
@@ -357,6 +646,8 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
                         "released_on": original,
                         "released_on_original": bool(original),
                         "platform_releases": port_releases,
+                        "platform_release_approx": port_approx,
+                        "release_approx": approx_label,
                         "platforms": [str(platform_name)],
                         "summary": game.get("summary"),
                         "aliases": [],
@@ -375,6 +666,11 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
                     entry["platform_releases"] = _merge_release_maps(
                         entry.get("platform_releases"), port_releases
                     )
+                    entry["platform_release_approx"] = _merge_approx_maps(
+                        entry.get("platform_release_approx"), port_approx
+                    )
+                    if not entry.get("release_approx") and approx_label:
+                        entry["release_approx"] = approx_label
                     plats = entry.setdefault("platforms", [])
                     if str(platform_name) not in plats:
                         plats.append(str(platform_name))
@@ -401,6 +697,47 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
             f"({start.isoformat()} .. {end.isoformat()})"
         )
 
+    dates_by_game, failed_ids = fetch_release_dates_for_games(
+        sorted(date_owner_ids),
+        token=token,
+        client_id=client_id,
+    )
+    for canonical_id, entry in by_id.items():
+        source_id = source_ids.get(canonical_id, canonical_id)
+        rows = list(dates_by_game.get(source_id) or [])
+        if source_id != canonical_id:
+            rows.extend(dates_by_game.get(canonical_id) or [])
+        if not rows:
+            rows = list(window_rows.get(canonical_id) or [])
+        raw_first = first_release_raw.get(canonical_id)
+        verified = None
+        if source_id not in failed_ids and canonical_id not in failed_ids:
+            verified = first_release_matches_day(raw_first, dates_by_game.get(source_id) or rows)
+            if verified is None and source_id != canonical_id:
+                verified = first_release_matches_day(raw_first, rows)
+        entry["released_on"] = verified
+        entry["released_on_original"] = bool(verified)
+        entry["precise_days"] = sorted(precise_days(rows))
+        entry["placeholder_days"] = sorted(placeholder_days(rows) | placeholder_days(window_rows.get(canonical_id) or []))
+        label = game_approx_label(rows, raw_first) or entry.get("release_approx")
+        if verified:
+            entry["release_approx"] = label if not verified else entry.get("release_approx")
+        else:
+            entry["release_approx"] = label
+            if source_id not in failed_ids and canonical_id not in failed_ids:
+                entry["released_on_imprecise"] = True
+                entry["release_dates_refreshed"] = True
+        precise_platforms = set((entry.get("platform_releases") or {}).keys())
+        approx_map = {
+            key: value
+            for key, value in (entry.get("platform_release_approx") or {}).items()
+            if key not in precise_platforms
+        }
+        entry["platform_release_approx"] = approx_map
+        if verified:
+            # A real original date stays the calendar date. Approximate text is for pages without one.
+            pass
+
     # One page per title. A version folded above shares the parent's row.
     deduped: dict[str, dict] = {}
     for game in by_id.values():
@@ -417,6 +754,11 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
             game["platform_releases"] = _merge_release_maps(
                 existing.get("platform_releases"), game.get("platform_releases")
             )
+            game["platform_release_approx"] = _merge_approx_maps(
+                existing.get("platform_release_approx"), game.get("platform_release_approx")
+            )
+            if not game.get("release_approx") and existing.get("release_approx"):
+                game["release_approx"] = existing.get("release_approx")
             _note_original_release(game, existing.get("released_on") if existing.get("released_on_original") else None)
             deduped[key] = game
         else:
@@ -426,6 +768,11 @@ def fetch_igdb_window(start: date, end: date) -> tuple[list[dict], dict[str, str
             existing["platform_releases"] = _merge_release_maps(
                 existing.get("platform_releases"), game.get("platform_releases")
             )
+            existing["platform_release_approx"] = _merge_approx_maps(
+                existing.get("platform_release_approx"), game.get("platform_release_approx")
+            )
+            if not existing.get("release_approx") and game.get("release_approx"):
+                existing["release_approx"] = game.get("release_approx")
             _note_original_release(existing, game.get("released_on") if game.get("released_on_original") else None)
             if existing.get("igdb_id") is None and game.get("igdb_id") is not None:
                 existing["igdb_id"] = game["igdb_id"]
@@ -452,9 +799,21 @@ def _merge_release_maps(left: dict | None, right: dict | None) -> dict:
             if not key or not date:
                 continue
             iso = str(date)[:10]
+            if len(iso) < 10:
+                continue
             prev = merged.get(str(key))
             if not prev or iso < prev:
                 merged[str(key)] = iso
+    return merged
+
+
+def _merge_approx_maps(left: dict | None, right: dict | None) -> dict:
+    merged: dict[str, str] = {}
+    for source in (left or {}, right or {}):
+        for key, label in source.items():
+            if not key or not label:
+                continue
+            merged.setdefault(str(key), str(label))
     return merged
 
 
@@ -618,8 +977,15 @@ def backfill_released_on_from_igdb(
         except Exception as error:  # noqa: BLE001
             print(f"IGDB backfill name batch failed ({error})")
 
+    ensure_date_formats(token, client_id)
+    hit_ids = [int(row["id"]) for row in fetched.values() if isinstance(row.get("id"), int)]
+    dates_by_game, failed_dates = fetch_release_dates_for_games(
+        hit_ids, token=token, client_id=client_id
+    )
+
     updated = 0
     catalog_changed = False
+    ensure_platform_release_column(con)
     for item in missing:
         hit = None
         if item.get("igdb_id") is not None:
@@ -630,7 +996,28 @@ def backfill_released_on_from_igdb(
             hit = by_name.get(collapse_words(item["title"] or ""))
         if hit is None:
             continue
-        released_on = _iso_from_unix(hit.get("first_release_date"))
+        hit_id = int(hit["id"]) if isinstance(hit.get("id"), int) else None
+        rows = dates_by_game.get(hit_id or -1) or []
+        if hit_id is not None and hit_id in failed_dates:
+            continue
+        released_on = first_release_matches_day(hit.get("first_release_date"), rows)
+        approx = None if released_on else game_approx_label(rows, hit.get("first_release_date"))
+        if not released_on:
+            if approx:
+                con.execute(
+                    "UPDATE games SET release_approx=COALESCE(release_approx, ?) WHERE id=?",
+                    (approx, item["id"]),
+                )
+                entry = catalog_games.get(item["slug"])
+                if isinstance(entry, dict) and not entry.get("merged_into"):
+                    stored = str(entry.get("released_on") or "")[:10]
+                    if stored and stored in placeholder_days(rows) and stored not in precise_days(rows):
+                        entry["released_on"] = None
+                        catalog_changed = True
+                    if entry.get("release_approx") != approx:
+                        entry["release_approx"] = approx
+                        catalog_changed = True
+            continue
         if not released_on:
             continue
         platforms = []
@@ -852,14 +1239,24 @@ def sync_platform_releases(
 
     # Release dates for every id we know, routed onto the parent page when this is a port.
     releases_by_slug: dict[str, dict[str, str]] = {}
+    approx_by_slug: dict[str, dict[str, str]] = {}
     platforms_by_slug: dict[str, list[str]] = {}
     original_by_slug: dict[str, str] = {}
+    rows_by_slug: dict[str, list[dict]] = {}
+    rows_by_game: dict[int, list[dict]] = {}
+    ids_by_slug: dict[str, set[int]] = {}
+    failed_date_ids: set[int] = set()
+    fetched_date_ids: set[int] = set()
     from platform_keys import platform_key
+
+    ensure_date_formats(token, client_id)
+    ensure_platform_release_column(con)
 
     for igdb_id, row in fetched.items():
         slug = target_slug(igdb_id)
         if not slug or slug not in row_by_slug:
             continue
+        ids_by_slug.setdefault(slug, set()).add(igdb_id)
         parent = is_port(row)
         names = []
         for plat in row.get("platforms") or []:
@@ -869,29 +1266,23 @@ def sync_platform_releases(
             platforms_by_slug.setdefault(slug, []).extend(names)
         elif names and slug == slug_by_igdb.get(parent or -1):
             platforms_by_slug.setdefault(slug, []).extend(names)
-        if parent and slug == slug_by_igdb.get(parent):
-            continue
-        original = _iso_from_unix(row.get("first_release_date"))
-        if original and not parent:
-            previous = original_by_slug.get(slug)
-            if not previous or original < previous:
-                original_by_slug[slug] = original
 
     date_ids = sorted(set(fetched) | set(slug_by_igdb))
     for index in range(0, len(date_ids), 20):
         batch = date_ids[index : index + 20]
         offset = 0
+        batch_failed = False
         while True:
             id_list = ",".join(str(item) for item in batch)
-            query = (
-                "fields date,platform.name,game;"
+            query_tail = (
                 f" where game = ({id_list}) & date != null;"
                 f" sort date asc; limit 500; offset {offset};"
             )
             try:
-                rows = igdb_post("release_dates", query, token=token, client_id=client_id)
+                rows = igdb_release_dates(query_tail, token=token, client_id=client_id)
             except Exception as error:  # noqa: BLE001
                 print(f"IGDB release_dates batch failed ({error})")
+                batch_failed = True
                 break
             if not rows:
                 break
@@ -899,57 +1290,139 @@ def sync_platform_releases(
                 if not isinstance(row, dict):
                     continue
                 game_id = _igdb_ref_id(row.get("game"))
+                if game_id is None:
+                    continue
+                rows_by_game.setdefault(game_id, []).append(row)
                 platform = row.get("platform") if isinstance(row.get("platform"), dict) else None
                 name = platform.get("name") if platform else None
-                iso = _iso_from_unix(row.get("date"))
-                if game_id is None or not name or not iso:
-                    continue
                 slug = target_slug(game_id)
                 if not slug or slug not in row_by_slug:
+                    continue
+                ids_by_slug.setdefault(slug, set()).add(game_id)
+                rows_by_slug.setdefault(slug, []).append(row)
+                if not name:
                     continue
                 key = platform_key(str(name))
                 if not key:
                     continue
-                bucket = releases_by_slug.setdefault(slug, {})
-                previous = bucket.get(key)
-                if not previous or iso < previous:
-                    bucket[key] = iso
+                iso = precise_release_day(row)
+                if iso:
+                    bucket = releases_by_slug.setdefault(slug, {})
+                    previous = bucket.get(key)
+                    if not previous or iso < previous:
+                        bucket[key] = iso
+                else:
+                    label = approximate_release_label(row)
+                    if label:
+                        approx_by_slug.setdefault(slug, {}).setdefault(key, label)
                 platforms_by_slug.setdefault(slug, []).append(str(name))
             if len(rows) < 500:
                 break
             offset += 500
+        if batch_failed:
+            failed_date_ids.update(batch)
+        else:
+            fetched_date_ids.update(batch)
+
+    for igdb_id, row in fetched.items():
+        slug = target_slug(igdb_id)
+        if not slug or slug not in row_by_slug:
+            continue
+        parent = is_port(row)
+        if parent and slug == slug_by_igdb.get(parent):
+            continue
+        if igdb_id in failed_date_ids:
+            continue
+        original = first_release_matches_day(
+            row.get("first_release_date"),
+            rows_by_game.get(igdb_id) or [],
+        )
+        if original and not parent:
+            previous = original_by_slug.get(slug)
+            if not previous or original < previous:
+                original_by_slug[slug] = original
 
     updated = 0
     catalog_changed = False
-    slugs = set(original_by_slug) | set(releases_by_slug) | set(platforms_by_slug)
+    slugs = set(ids_by_slug) | set(original_by_slug) | set(releases_by_slug) | set(platforms_by_slug) | set(rows_by_slug)
     for slug in slugs:
         game_id = row_by_slug.get(slug)
         if game_id is None:
             continue
+        contributors = ids_by_slug.get(slug) or set()
+        if contributors & failed_date_ids:
+            continue
+        if contributors and not (contributors & fetched_date_ids) and not any(
+            item in fetched_date_ids for item in contributors
+        ):
+            # The catalog id may have been queried even when /games omitted the row.
+            if not any(item in fetched_date_ids for item in contributors):
+                continue
+        slug_rows = rows_by_slug.get(slug) or []
         original = original_by_slug.get(slug)
+        precise = precise_days(slug_rows)
+        placeholders = placeholder_days(slug_rows)
+        approx_map = {
+            key: label
+            for key, label in (approx_by_slug.get(slug) or {}).items()
+            if key not in (releases_by_slug.get(slug) or {})
+        }
+        approx_label = None
+        if not original:
+            approx_label = game_approx_label(slug_rows)
+        refreshed = bool(slug_rows) or bool(contributors & fetched_date_ids)
+        if not refreshed:
+            continue
         payload = {
             "platforms": platforms_by_slug.get(slug) or [],
             "platform_releases": releases_by_slug.get(slug) or {},
+            "platform_release_approx": approx_map,
+            "release_approx": approx_label,
             "released_on": original,
             "released_on_original": bool(original),
+            "released_on_imprecise": not original,
+            "release_dates_refreshed": True,
+            "replace_platform_releases": bool(slug_rows),
+            "precise_days": sorted(precise),
+            "placeholder_days": sorted(placeholders),
         }
         platforms, released, year, releases = release_columns(con, slug, payload)
-        con.execute(
-            """UPDATE games
-               SET platforms=COALESCE(?, platforms),
-                   released_on=COALESCE(?, released_on),
-                   release_year=COALESCE(?, release_year),
-                   platform_releases=COALESCE(?, platform_releases)
-               WHERE id=?""",
-            (platforms, released, year, releases, game_id),
-        )
+        if payload["replace_platform_releases"]:
+            con.execute(
+                """UPDATE games
+                   SET platforms=COALESCE(?, platforms),
+                       released_on=?,
+                       release_year=COALESCE(?, release_year),
+                       platform_releases=?
+                   WHERE id=?""",
+                (platforms, released, year, releases, game_id),
+            )
+        else:
+            con.execute(
+                """UPDATE games
+                   SET platforms=COALESCE(?, platforms),
+                       released_on=?,
+                       release_year=COALESCE(?, release_year)
+                   WHERE id=?""",
+                (platforms, released, year, game_id),
+            )
+        write_approx_columns(con, slug, payload)
         updated += 1
         entry = catalog_games.get(slug)
-        if isinstance(entry, dict) and not entry.get("merged_into") and original:
-            if entry.get("released_on") != original:
-                entry["released_on"] = original
-                entry["release_year"] = int(original[:4])
-                catalog_changed = True
+        if isinstance(entry, dict) and not entry.get("merged_into"):
+            if original:
+                if entry.get("released_on") != original:
+                    entry["released_on"] = original
+                    entry["release_year"] = int(original[:4])
+                    catalog_changed = True
+            else:
+                stored = str(entry.get("released_on") or "")[:10]
+                if stored and stored in placeholders and stored not in precise:
+                    entry["released_on"] = None
+                    catalog_changed = True
+                if approx_label and entry.get("release_approx") != approx_label:
+                    entry["release_approx"] = approx_label
+                    catalog_changed = True
             if payload["platforms"]:
                 from platform_keys import canon_platforms
 
@@ -1237,6 +1710,8 @@ def repair_seed_text(path: Path) -> None:
 
 def ensure_platform_release_column(con: sqlite3.Connection) -> None:
     ensure_column(con, "games", "platform_releases", "TEXT")
+    ensure_column(con, "games", "release_approx", "TEXT")
+    ensure_column(con, "games", "platform_release_approx", "TEXT")
 
 
 def _parse_json_list(raw: str | None) -> list[str]:
@@ -1298,11 +1773,26 @@ def merged_platform_releases(existing_json: str | None, incoming: dict | None) -
     return json.dumps(canon, sort_keys=True)
 
 
+def _approx_json(raw: dict | None) -> str | None:
+    from platform_keys import platform_key
+
+    mapped: dict[str, str] = {}
+    for key, label in (raw or {}).items():
+        mapped_key = platform_key(str(key))
+        text = str(label).strip() if label else ""
+        if mapped_key and text:
+            mapped[mapped_key] = text
+    if not mapped:
+        return None
+    return json.dumps(mapped, sort_keys=True)
+
+
 def release_columns(con: sqlite3.Connection, slug: str, game: dict) -> tuple[str | None, str | None, int | None, str | None]:
     """Platforms, original released_on, year, and per-port dates to write.
 
     A port date never replaces released_on. first_release_date does, including
-    when a later port date was stored there before.
+    when a later port date was stored there before. An approximate IGDB date
+    does not replace a released_on that matches a day-precision date.
     """
     ensure_platform_release_column(con)
     row = con.execute(
@@ -1314,19 +1804,74 @@ def release_columns(con: sqlite3.Connection, slug: str, game: dict) -> tuple[str
     existing_year = row[2] if row else None
     existing_releases = row[3] if row else None
     platforms = merged_platform_names(existing_platforms, game.get("platforms") or [])
-    releases = merged_platform_releases(existing_releases, game.get("platform_releases") or {})
+    if game.get("replace_platform_releases"):
+        incoming_releases = game.get("platform_releases") or {}
+        releases = json.dumps(
+            {
+                str(key): str(value)[:10]
+                for key, value in incoming_releases.items()
+                if key and value and len(str(value)) >= 10
+            },
+            sort_keys=True,
+        )
+    else:
+        releases = merged_platform_releases(existing_releases, game.get("platform_releases") or {})
     released = existing_released
     year = existing_year
     incoming = game.get("released_on")
-    if incoming and game.get("released_on_original"):
-        # first_release_date replaces a port day that was stored here earlier.
-        released = str(incoming)[:10]
+    incoming_iso = str(incoming)[:10] if incoming else ""
+    precise = {str(day)[:10] for day in (game.get("precise_days") or []) if day}
+    placeholders = {str(day)[:10] for day in (game.get("placeholder_days") or []) if day}
+    existing_iso = str(existing_released)[:10] if existing_released else ""
+    if incoming_iso and game.get("released_on_original") and len(incoming_iso) >= 10:
+        # A verified original day replaces a port day that was stored here earlier.
+        released = incoming_iso
         year = int(released[:4])
-    elif incoming and not released:
+    elif incoming_iso and not released and len(incoming_iso) >= 10 and not game.get("released_on_imprecise"):
         # An unflagged date may only fill a blank. It cannot move the calendar.
-        released = str(incoming)[:10]
+        released = incoming_iso
         year = int(released[:4])
+    if game.get("released_on_imprecise") and not (incoming_iso and game.get("released_on_original")):
+        if existing_iso and existing_iso in precise:
+            released = existing_iso
+        elif existing_iso and existing_iso in placeholders and existing_iso not in precise:
+            released = None
+        elif existing_iso and game.get("release_dates_refreshed") and existing_iso not in precise:
+            # Keep a stored day that is not the placeholder for this game.
+            if existing_iso in placeholders:
+                released = None
+            else:
+                released = existing_iso
+        elif not existing_iso:
+            released = None
+    if released:
+        year = int(str(released)[:4])
+    elif existing_year is not None:
+        year = existing_year
     return platforms, released, year, releases
+
+
+def write_approx_columns(con: sqlite3.Connection, slug: str, game: dict) -> None:
+    """Store approximate IGDB labels. They are display text, not calendar dates."""
+    ensure_platform_release_column(con)
+    approx = game.get("release_approx")
+    approx_text = str(approx).strip() if isinstance(approx, str) and str(approx).strip() else None
+    approx_map = _approx_json(game.get("platform_release_approx") if isinstance(game.get("platform_release_approx"), dict) else None)
+    if game.get("replace_platform_releases") or game.get("release_dates_refreshed"):
+        con.execute(
+            "UPDATE games SET release_approx=?, platform_release_approx=? WHERE slug=?",
+            (approx_text, approx_map, slug),
+        )
+        return
+    if approx_text is None and approx_map is None:
+        return
+    con.execute(
+        """UPDATE games
+           SET release_approx=COALESCE(?, release_approx),
+               platform_release_approx=COALESCE(?, platform_release_approx)
+           WHERE slug=?""",
+        (approx_text, approx_map, slug),
+    )
 
 
 def store_games(con: sqlite3.Connection, games: list[dict]) -> None:
@@ -1359,10 +1904,11 @@ def store_games(con: sqlite3.Connection, games: list[dict]) -> None:
                  release_year=COALESCE(excluded.release_year, games.release_year),
                  platforms=COALESCE(excluded.platforms, games.platforms),
                  synopsis=COALESCE(games.synopsis, excluded.synopsis),
-                 released_on=COALESCE(excluded.released_on, games.released_on),
+                 released_on=excluded.released_on,
                  platform_releases=COALESCE(excluded.platform_releases, games.platform_releases)""",
             (slug, game["title"], year, platforms, synopsis, slug, released, releases),
         )
+        write_approx_columns(con, slug, game)
         for review in game["reviews"]:
             upsert_review(con, slug, review)
     con.commit()
@@ -1408,8 +1954,18 @@ def remember_catalog(games: list[dict]) -> None:
                     entry["released_on"] = original
                     entry["release_year"] = int(original[:4])
                     changed = True
+            elif game.get("released_on_imprecise"):
+                stored = str(entry.get("released_on") or "")[:10]
+                placeholders = {str(day)[:10] for day in (game.get("placeholder_days") or [])}
+                precise = {str(day)[:10] for day in (game.get("precise_days") or [])}
+                if stored and stored in placeholders and stored not in precise:
+                    entry["released_on"] = None
+                    changed = True
             elif game.get("released_on") and not entry.get("released_on") and game.get("released_on_original"):
                 entry["released_on"] = str(game["released_on"])[:10]
+                changed = True
+            if game.get("release_approx") and entry.get("release_approx") != game.get("release_approx"):
+                entry["release_approx"] = game.get("release_approx")
                 changed = True
             if game.get("platforms"):
                 from platform_keys import canon_platforms
@@ -1435,6 +1991,10 @@ def remember_catalog(games: list[dict]) -> None:
         if game.get("released_on_original") and game.get("released_on"):
             rows[slug]["released_on"] = str(game["released_on"])[:10]
             rows[slug]["release_year"] = int(str(game["released_on"])[:4])
+        elif game.get("release_approx"):
+            rows[slug]["release_approx"] = game.get("release_approx")
+            if game.get("released_on"):
+                rows[slug]["release_year"] = int(str(game["released_on"])[:4])
         if game.get("platforms"):
             from platform_keys import canon_platforms
 
@@ -1505,6 +2065,7 @@ def run(db_path: Path) -> None:
         dedupe_database(con)
         repair_database(con)
         store_games(con, publish)
+        sync_platform_releases(con, catalog_path=CATALOG_PATH)
         dedupe_database(con)
     finally:
         con.close()
@@ -1591,6 +2152,55 @@ def self_check() -> None:
     )
     assert released == "2023-08-10", released
     assert json.loads(releases)["switch-2"] == "2026-12-01"
+    assert release_date_is_day_precision({"category": 0})
+    assert release_date_is_day_precision({"date_format": {"id": 9, "format": "YYYYMMMMDD"}})
+    assert not release_date_is_day_precision({"category": 2})
+    assert not release_date_is_day_precision({"category": 1})
+    assert not release_date_is_day_precision({"category": 3})
+    assert not release_date_is_day_precision({"date_format": {"format": "YYYY"}})
+    assert approximate_release_label({"category": 2, "human": "2026", "y": 2026}) == "2026"
+    assert approximate_release_label({"category": 3, "human": "Q1 2027", "y": 2027}) == "Q1 2027"
+    assert approximate_release_label({"category": 1, "y": 2026, "m": 3}) == "Mar 2026"
+    assert approximate_release_label({"category": 2, "human": "Dec 31, 2026", "y": 2026}) == "2026"
+    assert approximate_release_label({"category": 0, "human": "Dec 31, 2026"}) is None
+    day = 1_798_675_200  # 2026-12-31 00:00 UTC
+    assert _iso_from_unix(day) == "2026-12-31", _iso_from_unix(day)
+    assert first_release_matches_day(day, [{"category": 0, "date": day}]) == "2026-12-31"
+    assert first_release_matches_day(day, [{"category": 2, "date": day, "y": 2026}]) is None
+    con.execute(
+        "INSERT INTO games (slug, platforms, released_on, release_year, platform_releases) VALUES ('year-only', ?, '2026-12-31', 2026, NULL)",
+        ('["pc"]',),
+    )
+    _, released, year, _ = release_columns(
+        con,
+        "year-only",
+        {
+            "released_on": None,
+            "released_on_original": False,
+            "released_on_imprecise": True,
+            "release_dates_refreshed": True,
+            "precise_days": [],
+            "placeholder_days": ["2026-12-31"],
+        },
+    )
+    assert released is None, released
+    assert year == 2026
+    con.execute(
+        "INSERT INTO games (slug, platforms, released_on, release_year, platform_releases) VALUES ('real-day', ?, '2026-12-14', 2026, NULL)",
+        ('["pc"]',),
+    )
+    _, released, _, _ = release_columns(
+        con,
+        "real-day",
+        {
+            "released_on": None,
+            "released_on_imprecise": True,
+            "release_dates_refreshed": True,
+            "precise_days": ["2026-12-14"],
+            "placeholder_days": ["2026-12-31"],
+        },
+    )
+    assert released == "2026-12-14", released
     print("discover self-check ok")
 
 

@@ -48,6 +48,7 @@ from discover_recent import (  # noqa: E402
     sync_platform_releases,
     ensure_column,
     fetch_igdb_window,
+    verified_igdb_release,
     igdb_token,
     mentions,
     reviewed_title,
@@ -137,6 +138,12 @@ def igdb_game_to_row(row: dict) -> dict:
         "title": title,
         "released_on": released_on,
         "released_on_original": bool(row.get("released_on_original")),
+        "released_on_imprecise": bool(row.get("released_on_imprecise")),
+        "release_approx": row.get("release_approx"),
+        "platform_release_approx": row.get("platform_release_approx") or {},
+        "precise_days": row.get("precise_days") or [],
+        "placeholder_days": row.get("placeholder_days") or [],
+        "release_dates_refreshed": bool(row.get("release_dates_refreshed")),
         "platform_releases": row.get("platform_releases") or {},
         "platforms": platforms,
         "summary": row.get("summary"),
@@ -151,29 +158,13 @@ def metadata_for_title(title: str) -> dict | None:
     if meta is None:
         return None
     released_on: str | None = None
+    release_approx: str | None = None
     token = igdb_token()
     client_id = os.environ.get("TWITCH_CLIENT_ID")
     original_release = False
     if token and client_id and meta.get("source") == "igdb" and meta.get("igdb_id"):
-        query = f"fields first_release_date; where id = {int(meta['igdb_id'])};"
-        request = urllib.request.Request(
-            "https://api.igdb.com/v4/games",
-            data=query.encode(),
-            headers={
-                "Client-ID": client_id,
-                "Authorization": f"Bearer {token}",
-                "Accept": "application/json",
-            },
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=30) as response:
-                rows = json.loads(response.read().decode("utf-8"))
-            if rows and isinstance(rows[0], dict) and rows[0].get("first_release_date"):
-                ts = int(rows[0]["first_release_date"])
-                released_on = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
-                original_release = True
-        except Exception:  # noqa: BLE001
-            pass
+        released_on, release_approx = verified_igdb_release(int(meta["igdb_id"]))
+        original_release = bool(released_on)
     if released_on is None and meta.get("source") == "rawg":
         rawg = os.environ.get("RAWG_API_KEY")
         if rawg:
@@ -198,6 +189,8 @@ def metadata_for_title(title: str) -> dict | None:
         "cover_url": meta.get("cover_url"),
         "released_on": released_on,
         "released_on_original": original_release,
+        "released_on_imprecise": bool(release_approx) and not released_on,
+        "release_approx": release_approx,
         "igdb_id": meta.get("igdb_id"),
     }
 
@@ -214,6 +207,19 @@ def _catalog_apply_release_fields(entry: dict, game: dict) -> bool:
         if entry.get("released_on") != original:
             entry["released_on"] = original
             entry["release_year"] = int(original[:4])
+            changed = True
+    elif game.get("released_on_imprecise"):
+        stored = str(entry.get("released_on") or "")[:10]
+        placeholders = {str(day)[:10] for day in (game.get("placeholder_days") or [])}
+        precise = {str(day)[:10] for day in (game.get("precise_days") or [])}
+        if stored and (not placeholders or stored in placeholders) and stored not in precise:
+            # Without placeholder days, clear only a Dec 31 / month-end value is unsafe.
+            # Clear when the stored day is one of this game's imprecise placeholder days.
+            if stored in placeholders and stored not in precise:
+                entry["released_on"] = None
+                changed = True
+        if game.get("release_approx") and entry.get("release_approx") != game.get("release_approx"):
+            entry["release_approx"] = game.get("release_approx")
             changed = True
     elif released_on and entry.get("release_year") is None and game.get("released_on_original"):
         entry["release_year"] = int(str(released_on)[:4])
@@ -330,7 +336,7 @@ def upsert_calendar_game(
 ) -> str:
     ensure_column(con, "games", "hypes", "INTEGER NOT NULL DEFAULT 0")
     slug, _existed = resolve_game_slug(con, game, versions=versions)
-    from discover_recent import release_columns
+    from discover_recent import release_columns, write_approx_columns
 
     platforms, released, year, releases = release_columns(con, slug, game)
     synopsis = game.get("summary")
@@ -348,12 +354,13 @@ def upsert_calendar_game(
              release_year=COALESCE(excluded.release_year, games.release_year),
              platforms=COALESCE(excluded.platforms, games.platforms),
              synopsis=COALESCE(games.synopsis, excluded.synopsis),
-             released_on=COALESCE(excluded.released_on, games.released_on),
+             released_on=excluded.released_on,
              cover_path=COALESCE(games.cover_path, excluded.cover_path),
              platform_releases=COALESCE(excluded.platform_releases, games.platform_releases),
              hypes=CASE WHEN excluded.hypes > COALESCE(games.hypes, 0) THEN excluded.hypes ELSE games.hypes END""",
         (slug, game["title"], year, platforms, synopsis, slug, released, cover_path, hypes, releases),
     )
+    write_approx_columns(con, slug, game)
     return slug
 
 
@@ -574,6 +581,9 @@ def create_game_from_meta(
     game = {
         "title": meta.get("title") or title,
         "released_on": meta.get("released_on"),
+        "released_on_original": bool(meta.get("released_on_original")),
+        "released_on_imprecise": bool(meta.get("released_on_imprecise")),
+        "release_approx": meta.get("release_approx"),
         "platforms": meta.get("platforms") or [],
         "summary": meta.get("summary"),
         "aliases": [],
