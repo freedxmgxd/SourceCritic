@@ -283,10 +283,13 @@ fn build_image_sitemap(files: &[(String, String)], stamps: &BTreeMap<String, Sta
         if pages::refresh_target(html).is_some() {
             continue;
         }
-        let Some(loc) = page_loc(path) else { continue };
-        if !path.starts_with("game/") {
+        if html.contains("name=\"robots\" content=\"noindex\"") {
             continue;
         }
+        let Some(loc) = page_loc(path) else { continue };
+        let Some(stamp) = stamps.get(&loc) else {
+            continue;
+        };
         let Some(src) = html.split("property=\"og:image\" content=\"").nth(1) else {
             continue;
         };
@@ -294,12 +297,14 @@ fn build_image_sitemap(files: &[(String, String)], stamps: &BTreeMap<String, Sta
         if image.is_empty() || image.ends_with("/og-default.png") {
             continue;
         }
-        let lastmod = stamps
-            .get(&loc)
-            .map(|stamp| stamp.lastmod.as_str())
-            .unwrap_or("");
+        let lastmod = stamp.lastmod.trim();
+        let lastmod_tag = if lastmod.is_empty() {
+            String::new()
+        } else {
+            format!("<lastmod>{lastmod}</lastmod>")
+        };
         urls.push(format!(
-            "  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod>\
+            "  <url><loc>{loc}</loc>{lastmod_tag}\
              <image:image><image:loc>{image}</image:loc></image:image></url>"
         ));
     }
@@ -341,6 +346,109 @@ mod tests {
         };
         assert_eq!(bumped, "2026-11-26");
         assert_ne!(content_hash("<p>same</p>"), content_hash("<p>edited</p>"));
+    }
+
+    fn stamp(lastmod: &str) -> Stamp {
+        Stamp {
+            hash: "hash".into(),
+            lastmod: lastmod.into(),
+        }
+    }
+
+    fn page(path: &str, image: &str, noindex: bool) -> (String, String) {
+        let robots = if noindex {
+            "<meta name=\"robots\" content=\"noindex\">"
+        } else {
+            ""
+        };
+        (
+            path.to_string(),
+            format!("<html><head>{robots}<meta property=\"og:image\" content=\"{image}\"></head></html>"),
+        )
+    }
+
+    #[test]
+    fn image_sitemap_keeps_indexable_pages_and_omits_empty_lastmod() {
+        let scored = format!("{SITE_URL}/game/hades/");
+        let draft = format!("{SITE_URL}/game/unscored/");
+        let hub = format!("{SITE_URL}/best/");
+        let about = format!("{SITE_URL}/about/");
+        let blank = format!("{SITE_URL}/game/celeste/");
+        let missing = format!("{SITE_URL}/game/orphan/");
+        let redirect = format!("{SITE_URL}/game/baldur-s-gate-3/");
+
+        let files = vec![
+            page(
+                "game/hades/index.html",
+                &format!("{SITE_URL}/og/hades.jpg"),
+                false,
+            ),
+            page(
+                "game/unscored/index.html",
+                &format!("{SITE_URL}/og/unscored.jpg"),
+                true,
+            ),
+            page(
+                "best/index.html",
+                &format!("{SITE_URL}/og/best.jpg"),
+                false,
+            ),
+            page(
+                "about/index.html",
+                &format!("{SITE_URL}/og-default.png"),
+                false,
+            ),
+            page(
+                "game/celeste/index.html",
+                &format!("{SITE_URL}/og/celeste.jpg"),
+                false,
+            ),
+            page(
+                "game/orphan/index.html",
+                &format!("{SITE_URL}/og/orphan.jpg"),
+                false,
+            ),
+            (
+                "game/baldur-s-gate-3/index.html".into(),
+                format!(
+                    "<html><head><meta name=\"robots\" content=\"noindex\">\
+                     <meta http-equiv=\"refresh\" content=\"0; url=/game/baldurs-gate-3/\">\
+                     <meta property=\"og:image\" content=\"{SITE_URL}/og/baldurs-gate-3.jpg\"></head></html>"
+                ),
+            ),
+        ];
+
+        let mut stamps = BTreeMap::new();
+        stamps.insert(scored.clone(), stamp("2026-12-09"));
+        stamps.insert(hub.clone(), stamp("2026-12-08"));
+        stamps.insert(about.clone(), stamp("2026-12-07"));
+        stamps.insert(blank.clone(), stamp("   "));
+        stamps.insert(redirect.clone(), stamp("2026-12-01"));
+        // Draft is intentionally absent from the indexable stamp map, matching sitemap.xml.
+        let _ = missing;
+
+        let xml = build_image_sitemap(&files, &stamps);
+        assert!(xml.contains(&format!(
+            "<loc>{scored}</loc><lastmod>2026-12-09</lastmod><image:image><image:loc>{SITE_URL}/og/hades.jpg</image:loc>"
+        )));
+        assert!(xml.contains(&format!(
+            "<loc>{hub}</loc><lastmod>2026-12-08</lastmod><image:image><image:loc>{SITE_URL}/og/best.jpg</image:loc>"
+        )));
+        assert!(xml.contains(&format!(
+            "<loc>{blank}</loc><image:image><image:loc>{SITE_URL}/og/celeste.jpg</image:loc>"
+        )));
+        assert!(!xml.contains(&draft));
+        assert!(!xml.contains("unscored.jpg"));
+        assert!(!xml.contains(&about));
+        assert!(!xml.contains("og-default.png"));
+        assert!(!xml.contains(&missing));
+        assert!(!xml.contains("orphan.jpg"));
+        assert!(!xml.contains(&redirect));
+        assert!(!xml.contains("baldurs-gate-3.jpg"));
+        assert!(!xml.contains("<lastmod></lastmod>"));
+        assert!(!xml.contains("<lastmod>   </lastmod>"));
+        assert_eq!(xml.matches("<url>").count(), 3);
+        assert_eq!(xml.matches("<lastmod>").count(), 2);
     }
 }
 
