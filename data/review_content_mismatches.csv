@@ -1091,7 +1091,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 17171,watch-dogs-2,Watch Dogs 2,eurogamer,https://eurogamer.it/articles/2016-11-14-watch-dogs-2-recensione,80.0,,game_mismatch,Eurogamer.net
 16152,we-happy-few,We Happy Few,eurogamer,https://eurogamer.it/articles/2018-08-10-we-happy-few-recensione,70.0,,game_mismatch,Eurogamer.net
 21884,we-were-here-forever,We Were Here Forever,eurogamer,https://eurogamer.it/we-were-here-forever-recensione,70.0,,game_mismatch,Eurogamer.net
-42614,world-soccer-winning-eleven-7-international,World Soccer Winning Eleven 7 International,eurogamer,https://eurogamer.net/article.php?article_id=55024,90.0,,game_mismatch,Winning Eleven 7 International
 15742,xcom-2,XCOM 2,eurogamer,https://eurogamer.it/articles/2016-02-01-xcom-2-recensione,90.0,,game_mismatch,Eurogamer.net
 15127,xcom-enemy-unknown,XCOM: Enemy Unknown,eurogamer,https://eurogamer.it/articles/2012-10-08-videogiochi-xcom-enemy-unknown-review-recensione,80.0,,game_mismatch,Eurogamer.net
 47400,xenoblade-chronicles-2,Xenoblade Chronicles 2,eurogamer,https://eurogamer.it/articles/2017-11-30-xenoblade-chronicles-2-recensione,90.0,,game_mismatch,Eurogamer.net
@@ -2774,7 +2773,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 54603,dead-by-daylight,Dead by Daylight,ign,https://es.ign.com/dead-by-daylight-xbox-one/120268/review/dead-by-daylight-analisis-multiplataforma,60.0,90.0,score_mismatch,Dead by Daylight. Análisis multiplataforma
 26286,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding/157191/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
 54610,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding-ps4/157191/review/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
-26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,68.0,score_mismatch,Death Stranding Review - IGN
 26849,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-1/124789/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 54631,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-pc/124789/review/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 4828,devil-may-cry,Devil May Cry,ign,https://ps2.ign.com/reviews/15620.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -3670,6 +3668,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 23531,apex-legends,Apex Legends,nintendo-life,https://nintendolife.com/reviews/switch-eshop/apex_legends,50.0,44.44,score_mismatch,Review: Apex Legends (Switch) - A Great Game Hamstrung By A Compromised Switch Port
 23735,ark-survival-evolved,ARK: Survival Evolved,nintendo-life,https://nintendolife.com/reviews/nintendo-switch/ark_survival_evolved,40.0,33.33,score_mismatch,Review: Ark: Survival Evolved (Switch) - An Ambitious Survival Epic That's Borderline Unplayable On Switch
 57011,attack-on-titan-3,Attack on Titan 3,nintendo-life,https://www.nintendolife.com/reviews/nintendo-switch-2/attack-on-titan-3,50.0,44.44,score_mismatch,"Review: Attack On Titan 3 (Switch 2) - Uniquely Engaging, But This Version Needs Some Serious Work"
+57012,barbie-rewind,Barbie Rewind,nintendo-life,https://www.nintendolife.com/reviews/nintendo-switch-2/barbie-rewind,40.0,33.33,score_mismatch,Review: Barbie Rewind (Switch 2) - Nostalgia Can't Fix Our Pinkwashed Past
 31082,digimon-world-next-order,Digimon World: Next Order,nintendo-life,https://nintendolife.com/reviews/nintendo-switch/digimon-world-next-order,40.0,33.33,score_mismatch,"Review: Digimon World: Next Order (Switch) - A Repetitive, Open-World Grind For Die-Hard Fans Only"
 10480,disgaea-mayhem,Disgaea Mayhem,nintendo-life,https://nintendolife.com/reviews/nintendo-switch-2/disgaea-mayhem,50.0,44.44,score_mismatch,Review: Disgaea Mayhem (Switch 2) - The Tactical RPG Series Tackles Action To Mixed Results
 27814,dragon-ball-sparking-zero,Dragon Ball: Sparking! Zero,nintendo-life,https://nintendolife.com/reviews/nintendo-switch-2/dragon-ball-sparking-zero,80.0,,game_mismatch,Review: DRAGON BALL: Sparking! ZERO (Switch 2) - A Brilliant Brawler With A Colossal Roster

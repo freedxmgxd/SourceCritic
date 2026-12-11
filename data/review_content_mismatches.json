@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-10T22:42:07Z",
+  "generated_at": "2026-12-11T23:32:58Z",
   "tolerance": 5.0,
-  "mismatch_count": 5184,
-  "unchecked_count": 14027,
+  "mismatch_count": 5183,
+  "unchecked_count": 14035,
   "totals_per_outlet": {
-    "ign": 240,
+    "ign": 239,
     "gaming-nexus": 210,
-    "eurogamer": 197,
+    "eurogamer": 196,
     "gamersky": 142,
     "cheat-code-central": 117,
     "ausgamers": 103,
@@ -71,10 +71,10 @@
     "ign-korea": 18,
     "loot-level-chill": 18,
     "ms-xbox-world": 18,
+    "nintendo-life": 18,
     "yahoo": 18,
     "hobby-consolas": 17,
     "ign-au": 17,
-    "nintendo-life": 17,
     "psx-brasil": 17,
     "3djuegos": 16,
     "da-gameboyz": 16,
@@ -12534,17 +12534,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 42614,
-      "game_slug": "world-soccer-winning-eleven-7-international",
-      "game_title": "World Soccer Winning Eleven 7 International",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/article.php?article_id=55024",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Winning Eleven 7 International"
     },
     {
       "review_id": 15742,
@@ -31049,17 +31038,6 @@
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
     },
     {
-      "review_id": 26253,
-      "game_slug": "death-stranding",
-      "game_title": "Death Stranding",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
-      "our_score": 95.0,
-      "page_score": 68.0,
-      "reason": "score_mismatch",
-      "page_title": "Death Stranding Review - IGN"
-    },
-    {
       "review_id": 26849,
       "game_slug": "destiny-2",
       "game_title": "Destiny 2",
@@ -40903,6 +40881,17 @@
       "page_score": 44.44,
       "reason": "score_mismatch",
       "page_title": "Review: Attack On Titan 3 (Switch 2) - Uniquely Engaging, But This Version Needs Some Serious Work"
+    },
+    {
+      "review_id": 57012,
+      "game_slug": "barbie-rewind",
+      "game_title": "Barbie Rewind",
+      "outlet_slug": "nintendo-life",
+      "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/barbie-rewind",
+      "our_score": 40.0,
+      "page_score": 33.33,
+      "reason": "score_mismatch",
+      "page_title": "Review: Barbie Rewind (Switch 2) - Nostalgia Can't Fix Our Pinkwashed Past"
     },
     {
       "review_id": 31082,

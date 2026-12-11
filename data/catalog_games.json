@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T22:35:43Z",
+  "updated_at": "2026-12-11T23:26:50Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -20471,8 +20471,8 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:01:12Z",
       "igdb_id": 125642,
-      "released_on": "2024-12-06",
-      "release_year": 2024,
+      "released_on": "2026-12-11",
+      "release_year": 2026,
       "platforms": [
         "mac",
         "pc",
@@ -25206,7 +25206,9 @@
       "released_on": "2026-11-23",
       "platforms": [
         "mac",
-        "pc"
+        "pc",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -41908,7 +41910,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 416667,
-      "released_on": "2026-12-08",
+      "released_on": "2026-12-09",
       "platforms": [
         "pc"
       ],
@@ -45158,7 +45160,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0
+      "hypes": 1
     },
     "fragment-collapse": {
       "slug": "fragment-collapse",
@@ -45494,7 +45496,7 @@
         "pc",
         "ps5"
       ],
-      "hypes": 145
+      "hypes": 149
     },
     "ffff-fatal-five-finger-fillet": {
       "slug": "ffff-fatal-five-finger-fillet",
@@ -45524,7 +45526,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429370,
-      "released_on": "2026-12-14",
+      "released_on": "2026-12-11",
       "platforms": [
         "pc"
       ],
@@ -49908,7 +49910,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "the-house-in-the-hollow": {
       "slug": "the-house-in-the-hollow",
@@ -50204,10 +50206,11 @@
         "pc",
         "ps5",
         "switch",
-        "xbox-series"
+        "xbox-series",
+        "linux"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "chasetag": {
       "slug": "chasetag",
@@ -50624,7 +50627,7 @@
         "pc"
       ],
       "hypes": 3,
-      "release_approx": "2026"
+      "release_approx": "Q2 2027"
     },
     "out-and-about": {
       "slug": "out-and-about",
@@ -51324,7 +51327,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "bob-battle-of-bots": {
       "slug": "bob-battle-of-bots",
@@ -53957,7 +53960,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "they-come-in-fives": {
       "slug": "they-come-in-fives",
@@ -55939,7 +55942,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "ungodly": {
       "slug": "ungodly",
@@ -56014,7 +56017,7 @@
         "pc"
       ],
       "hypes": 5,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "deep-alchemy-dungeon": {
       "slug": "deep-alchemy-dungeon",
@@ -57343,7 +57346,9 @@
       "platforms": [
         "switch",
         "pc",
-        "ps5"
+        "ps5",
+        "linux",
+        "mac"
       ],
       "hypes": 3,
       "release_approx": "2026"
@@ -58355,7 +58360,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "kindling-hour": {
       "slug": "kindling-hour",
@@ -58465,7 +58470,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "midnight-laundry": {
       "slug": "midnight-laundry",
@@ -61515,7 +61520,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "wandering-wolf": {
       "slug": "wandering-wolf",
@@ -61805,7 +61810,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "diceville": {
       "slug": "diceville",
@@ -62495,7 +62500,7 @@
         "steamvr"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "archetype-blue": {
       "slug": "archetype-blue",
@@ -63776,7 +63781,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "critical-upload": {
       "slug": "critical-upload",
@@ -65028,7 +65033,7 @@
         "pc"
       ],
       "hypes": 18,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "tiny-shop": {
       "slug": "tiny-shop",
@@ -66340,7 +66345,7 @@
         "switch"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "jibbers": {
       "slug": "jibbers",
@@ -72299,7 +72304,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 259216,
-      "released_on": null,
+      "released_on": "2027-01-18",
       "platforms": [
         "pc"
       ],
@@ -75099,7 +75104,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "barely-alive": {
       "slug": "barely-alive",
@@ -75231,7 +75236,7 @@
         "linux"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "the-only-droid": {
       "slug": "the-only-droid",
@@ -75870,7 +75875,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "Q2 2027"
     },
     "frame-of-mind-a-game-of-thoughts": {
       "slug": "frame-of-mind-a-game-of-thoughts",
@@ -77471,7 +77476,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0,
+      "hypes": 1,
       "release_approx": "2026"
     },
     "god-save-the-queens": {
@@ -78023,7 +78028,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "covert-koalas-phasco": {
       "slug": "covert-koalas-phasco",
@@ -78392,7 +78397,7 @@
         "pc"
       ],
       "hypes": 3,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "snap-quest": {
       "slug": "snap-quest",
@@ -80476,7 +80481,7 @@
         "pc"
       ],
       "hypes": 4,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q2 2027"
     },
     "true-nightmare-diner-loop": {
       "slug": "true-nightmare-diner-loop",
@@ -83102,7 +83107,7 @@
         "mac"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "the-blue-cut-hook": {
       "slug": "the-blue-cut-hook",
@@ -85067,7 +85072,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "2027"
     },
     "alpha-spectrum": {
       "slug": "alpha-spectrum",
@@ -94613,7 +94618,7 @@
         "linux",
         "mac"
       ],
-      "hypes": 7
+      "hypes": 8
     },
     "animal-shelter-2": {
       "slug": "animal-shelter-2",
@@ -95066,6 +95071,53 @@
       "released_on": "2001-06-12",
       "platforms": [
         "pc"
+      ],
+      "hypes": 0
+    },
+    "full-throttle-all-american-racing": {
+      "slug": "full-throttle-all-american-racing",
+      "title": "Full Throttle: All-American Racing",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1994,
+      "igdb_id": 159174,
+      "released_on": "1994-12-16",
+      "platforms": [
+        "xbox-series",
+        "pc",
+        "ps4",
+        "ps5",
+        "switch",
+        "xbox-one",
+        "snes",
+        "super-famicom"
+      ],
+      "hypes": 0
+    },
+    "barbie-rewind": {
+      "slug": "barbie-rewind",
+      "title": "Barbie Rewind",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 405096,
+      "released_on": "2026-11-12",
+      "platforms": [
+        "xbox-series",
+        "ps4",
+        "switch-2",
+        "pc",
+        "ps5",
+        "xbox-one",
+        "switch"
       ]
     }
   }
