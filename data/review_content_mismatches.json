@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T23:32:58Z",
+  "generated_at": "2026-12-12T22:13:15Z",
   "tolerance": 5.0,
-  "mismatch_count": 5183,
-  "unchecked_count": 14035,
+  "mismatch_count": 5184,
+  "unchecked_count": 14032,
   "totals_per_outlet": {
     "ign": 239,
     "gaming-nexus": 210,
-    "eurogamer": 196,
+    "eurogamer": 197,
     "gamersky": 142,
     "cheat-code-central": 117,
     "ausgamers": 103,
@@ -12534,6 +12534,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
+    },
+    {
+      "review_id": 42614,
+      "game_slug": "world-soccer-winning-eleven-7-international",
+      "game_title": "World Soccer Winning Eleven 7 International",
+      "outlet_slug": "eurogamer",
+      "url": "https://eurogamer.net/article.php?article_id=55024",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Winning Eleven 7 International"
     },
     {
       "review_id": 15742,

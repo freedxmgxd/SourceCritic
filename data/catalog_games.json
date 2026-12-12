@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11T23:26:50Z",
+  "updated_at": "2026-12-12T22:06:25Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -44407,7 +44407,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 273805,
-      "released_on": "2026-12-10",
+      "released_on": "2026-12-11",
       "platforms": [
         "pc"
       ],
@@ -45496,7 +45496,7 @@
         "pc",
         "ps5"
       ],
-      "hypes": 149
+      "hypes": 151
     },
     "ffff-fatal-five-finger-fillet": {
       "slug": "ffff-fatal-five-finger-fillet",
@@ -47127,9 +47127,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 395886,
-      "released_on": "2026-12-17",
+      "released_on": "2027-01-20",
       "platforms": [
         "pc"
       ],
@@ -49576,7 +49576,7 @@
         "pc"
       ],
       "hypes": 13,
-      "release_approx": "2026"
+      "release_approx": "Q1 2027"
     },
     "sangra": {
       "slug": "sangra",
@@ -49744,7 +49744,7 @@
         "pc"
       ],
       "hypes": 4,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "dark-mass": {
       "slug": "dark-mass",
@@ -69850,7 +69850,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 393506,
-      "released_on": null,
+      "released_on": "2026-12-02",
       "platforms": [
         "pc"
       ],
@@ -77476,7 +77476,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 1,
+      "hypes": 2,
       "release_approx": "2026"
     },
     "god-save-the-queens": {
@@ -82923,7 +82923,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 6
+      "hypes": 7
     },
     "frankenstein-awakening-of-horror": {
       "slug": "frankenstein-awakening-of-horror",
@@ -95118,7 +95118,71 @@
         "ps5",
         "xbox-one",
         "switch"
-      ]
+      ],
+      "hypes": 3
+    },
+    "feda-the-emblem-of-justice": {
+      "slug": "feda-the-emblem-of-justice",
+      "title": "Feda: The Emblem of Justice",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1994,
+      "igdb_id": 42555,
+      "released_on": "1994-10-28",
+      "platforms": [
+        "ps5",
+        "ps4",
+        "pc",
+        "switch",
+        "super-famicom"
+      ],
+      "hypes": 0
+    },
+    "trinea": {
+      "slug": "trinea",
+      "title": "Trinea",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1993,
+      "igdb_id": 42295,
+      "released_on": "1993-10-01",
+      "platforms": [
+        "ps5",
+        "ps4",
+        "pc",
+        "switch",
+        "super-famicom"
+      ],
+      "hypes": 0
+    },
+    "song-master": {
+      "slug": "song-master",
+      "title": "Song Master",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1992,
+      "igdb_id": 42404,
+      "released_on": "1992-11-27",
+      "platforms": [
+        "ps4",
+        "ps5",
+        "pc",
+        "switch",
+        "super-famicom"
+      ],
+      "hypes": 0
     }
   }
 }
