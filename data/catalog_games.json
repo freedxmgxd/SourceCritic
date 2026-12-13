@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T22:06:25Z",
+  "updated_at": "2026-12-13T21:29:53Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -28538,7 +28538,8 @@
       "igdb_id": 431604,
       "released_on": "2026-11-25",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0
     },
@@ -35286,7 +35287,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431444,
-      "released_on": null,
+      "released_on": "2026-12-21",
       "platforms": [
         "pc",
         "mac",
@@ -39071,11 +39072,13 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431392,
-      "released_on": "2026-12-03",
+      "released_on": "2026-10-18",
       "platforms": [
         "pc",
         "mac",
-        "linux"
+        "linux",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -45496,7 +45499,7 @@
         "pc",
         "ps5"
       ],
-      "hypes": 151
+      "hypes": 152
     },
     "ffff-fatal-five-finger-fillet": {
       "slug": "ffff-fatal-five-finger-fillet",
@@ -49441,7 +49444,7 @@
         "ps4"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "Q1 2027"
     },
     "puzkin-magnetic-odyssey": {
       "slug": "puzkin-magnetic-odyssey",
@@ -52128,7 +52131,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "project-kepler-delivery-included": {
       "slug": "project-kepler-delivery-included",
@@ -53002,7 +53005,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "the-endless-elegy-at-the-flowercape": {
       "slug": "the-endless-elegy-at-the-flowercape",
@@ -53223,7 +53226,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "lootbound": {
       "slug": "lootbound",
@@ -53734,7 +53737,7 @@
         "mac"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "depth-loop": {
       "slug": "depth-loop",
@@ -58215,7 +58218,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "goblins-journey": {
       "slug": "goblins-journey",
@@ -60200,7 +60203,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 9,
+      "hypes": 10,
       "release_approx": "2027"
     },
     "adrorium": {
@@ -62720,7 +62723,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "warfactory": {
       "slug": "warfactory",
@@ -63832,7 +63835,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 382365,
-      "released_on": null,
+      "released_on": "2027-02-11",
       "platforms": [
         "pc"
       ],
@@ -65046,7 +65049,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 365094,
-      "released_on": null,
+      "released_on": "2027-01-19",
       "platforms": [
         "pc"
       ],
@@ -69909,7 +69912,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "noble-steed": {
       "slug": "noble-steed",
@@ -72439,7 +72442,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 339042,
-      "released_on": null,
+      "released_on": "2026-10-28",
       "platforms": [
         "pc"
       ],
@@ -74929,7 +74932,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 318351,
-      "released_on": null,
+      "released_on": "2027-02-09",
       "platforms": [
         "pc"
       ],
@@ -92949,7 +92952,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 427162,
-      "released_on": null,
+      "released_on": "2026-12-11",
       "platforms": [
         "pc"
       ],
