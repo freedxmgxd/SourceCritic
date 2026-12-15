@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T21:29:53Z",
+  "updated_at": "2026-12-15T01:33:13Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -37929,7 +37929,7 @@
       "status": "active",
       "release_year": 1986,
       "igdb_id": 432632,
-      "released_on": null,
+      "released_on": "2026-12-02",
       "platforms": [
         "xbox-series",
         "pc",
@@ -39731,7 +39731,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 426385,
-      "released_on": "2026-12-04",
+      "released_on": "2026-12-14",
       "platforms": [
         "pc"
       ],
@@ -45707,9 +45707,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 424490,
-      "released_on": "2026-12-14",
+      "released_on": "2027-01-14",
       "platforms": [
         "pc"
       ],
@@ -52294,7 +52294,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "Q2 2027"
     },
     "3-last-chances": {
       "slug": "3-last-chances",
@@ -55814,7 +55814,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "Q1 2027"
     },
     "hoptale": {
       "slug": "hoptale",
@@ -56255,7 +56255,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "Q1 2027"
     },
     "residiuum-tales-of-coral": {
       "slug": "residiuum-tales-of-coral",
@@ -58124,7 +58124,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2028"
     },
     "explory-story": {
       "slug": "explory-story",
@@ -58548,7 +58548,7 @@
         "linux"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "wire-throne": {
       "slug": "wire-throne",
@@ -59712,7 +59712,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "Jun 2027"
     },
     "lurkers": {
       "slug": "lurkers",
@@ -59943,7 +59943,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 216966,
-      "released_on": null,
+      "released_on": "2027-02-16",
       "platforms": [
         "pc"
       ],
@@ -72627,7 +72627,7 @@
         "pc"
       ],
       "hypes": 3,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q2 2027"
     },
     "crikeymas": {
       "slug": "crikeymas",
@@ -72699,7 +72699,7 @@
         "pc"
       ],
       "hypes": 3,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "in-a-world-after-people": {
       "slug": "in-a-world-after-people",
@@ -72807,7 +72807,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 399378,
-      "released_on": null,
+      "released_on": "2027-01-18",
       "platforms": [
         "pc"
       ],
@@ -75383,7 +75383,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "Feb 2027"
     },
     "earn-your-legacy": {
       "slug": "earn-your-legacy",
@@ -79657,7 +79657,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 347491,
-      "released_on": null,
+      "released_on": "2027-01-20",
       "platforms": [
         "pc",
         "mac",
@@ -82581,7 +82581,7 @@
         "android",
         "ios"
       ],
-      "hypes": 1
+      "hypes": 2
     },
     "valdrys": {
       "slug": "valdrys",
@@ -82926,7 +82926,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 7
+      "hypes": 8
     },
     "frankenstein-awakening-of-horror": {
       "slug": "frankenstein-awakening-of-horror",
@@ -84478,13 +84478,14 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2004,
       "igdb_id": 423682,
-      "released_on": "2026-04-22",
+      "released_on": "2004-11-29",
       "platforms": [
         "android",
         "ios",
-        "pc"
+        "pc",
+        "legacy-mobile-device"
       ],
       "hypes": 0
     },
@@ -89427,7 +89428,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 403209,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-21",
       "platforms": [
         "android",
         "ios"
@@ -89520,9 +89521,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 393338,
-      "released_on": null,
+      "released_on": "2026-12-14",
       "platforms": [
-        "pc"
+        "pc",
+        "web-browser"
       ],
       "hypes": 0,
       "release_approx": "Q4 2026"
