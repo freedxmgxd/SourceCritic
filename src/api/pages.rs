@@ -7793,7 +7793,8 @@ fn discovery_pages(games: &[GameView], outlets: &[crate::db::OutletView]) -> Vec
         "/most-divisive/",
         "Most divisive games | SourceCritic",
         "Most divisive",
-        &intro,
+        &format!("<p class=\"lead\">{intro}</p>"),
+        &intro.replace("&amp;", "&"),
         &divisive,
         true,
         "",
@@ -7825,7 +7826,8 @@ fn discovery_pages(games: &[GameView], outlets: &[crate::db::OutletView]) -> Vec
         "/disagreements/",
         "Where SourceCritic disagrees with the average | SourceCritic",
         "Biggest gaps",
-        &gap_intro,
+        &format!("<p class=\"lead\">{gap_intro}</p>"),
+        &gap_intro.replace("&amp;", "&"),
         &gaps,
         false,
         "",
@@ -7910,15 +7912,7 @@ fn discovery_pages(games: &[GameView], outlets: &[crate::db::OutletView]) -> Vec
                 continue;
             }
             picked.truncate(25);
-            let avg = picked.iter().filter_map(|game| game.agg_score).sum::<f64>() / picked.len() as f64;
-            let leader = &picked[0];
-            let intro = format!(
-                "Best {label} games released in {year}. The top {n} average {avg}. {title} leads with {score}.",
-                n = picked.len(),
-                avg = fmt_score(avg),
-                title = esc(&leader.title),
-                score = fmt_score(leader.agg_score.unwrap_or(0.0)),
-            );
+            let (intro_html, description) = best_year_copy(label, key, *year, &picked);
             let path = format!("/best/{key}/{year}/");
             let crumbs = breadcrumb(&[
                 Crumb::new("Home", "/", false),
@@ -7931,7 +7925,8 @@ fn discovery_pages(games: &[GameView], outlets: &[crate::db::OutletView]) -> Vec
                 &path,
                 &format!("Best {label} games of {year} | SourceCritic"),
                 &format!("Best {label} games of {year}"),
-                &intro,
+                &intro_html,
+                &description,
                 &picked,
                 false,
                 &crumbs,
@@ -8002,14 +7997,16 @@ fn list_page(
     path: &str,
     title: &str,
     heading: &str,
-    intro: &str,
+    intro_html: &str,
+    description: &str,
     games: &[&GameView],
     show_spread: bool,
     crumbs: &str,
 ) -> (String, String) {
     let mut body = format!(
-        "{crumbs}<h1 class=\"page\">{heading}</h1><p class=\"lead\">{intro}</p><div id=\"game-list\">",
+        "{crumbs}<h1 class=\"page\">{heading}</h1>{intro_html}<div id=\"game-list\">",
         heading = esc(heading),
+        intro_html = intro_html,
     );
     for game in games {
         let slug = public_slug(&game.slug, &game.title);
@@ -8087,7 +8084,7 @@ fn list_page(
             &body,
             Some(path),
             &Seo {
-                description: intro.replace("&amp;", "&"),
+                description: description.to_string(),
                 json_ld: item_list_json(heading, &owned),
                 image: Some(format!("{SITE_URL}/og-default.png")),
                 extra_head: String::new(),
@@ -8095,6 +8092,328 @@ fn list_page(
         )
         .0,
     )
+}
+
+fn count_label(n: usize, singular: &str, plural: &str) -> String {
+    if n == 1 {
+        format!("1 {singular}")
+    } else {
+        format!("{n} {plural}")
+    }
+}
+
+fn best_copy_variant(platform: &str, year: i32) -> usize {
+    let mut hash: u32 = 2166136261;
+    for byte in platform.as_bytes() {
+        hash ^= u32::from(*byte);
+        hash = hash.wrapping_mul(16777619);
+    }
+    for byte in year.to_string().as_bytes() {
+        hash ^= u32::from(*byte);
+        hash = hash.wrapping_mul(16777619);
+    }
+    (hash as usize) % 4
+}
+
+fn best_year_stats<'a>(games: &[&'a GameView]) -> BestYearStats<'a> {
+    let count = games.len();
+    let avg = if count == 0 {
+        0.0
+    } else {
+        games
+            .iter()
+            .filter_map(|game| game.agg_score)
+            .sum::<f64>()
+            / count as f64
+    };
+    let provisional = games
+        .iter()
+        .filter(|game| game.review_count > 0 && game.review_count < 10)
+        .count();
+    let mut outlet_counts: BTreeMap<(&str, &str), usize> = BTreeMap::new();
+    for game in games {
+        for review in game.reviews.iter().filter(|review| counts_for_score(review)) {
+            *outlet_counts
+                .entry((review.outlet_slug.as_str(), review.outlet_name.as_str()))
+                .or_insert(0) += 1;
+        }
+    }
+    let mut outlets: Vec<(&str, usize)> = outlet_counts
+        .into_iter()
+        .map(|((_, name), n)| (name, n))
+        .collect();
+    outlets.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(b.0)));
+    BestYearStats {
+        count,
+        avg,
+        provisional,
+        outlets,
+        top: games.iter().copied().take(3).collect(),
+    }
+}
+
+struct BestYearStats<'a> {
+    count: usize,
+    avg: f64,
+    provisional: usize,
+    outlets: Vec<(&'a str, usize)>,
+    top: Vec<&'a GameView>,
+}
+
+fn best_game_score_phrase(game: &GameView, html: bool) -> String {
+    let title = if html {
+        esc(&game.title)
+    } else {
+        game.title.clone()
+    };
+    let score = fmt_score(game.agg_score.unwrap_or(0.0));
+    let reviews = count_label(game.review_count as usize, "review", "reviews");
+    format!("{title}, {score} from {reviews}")
+}
+
+fn best_leader_clause(game: &GameView, html: bool) -> String {
+    let title = if html {
+        esc(&game.title)
+    } else {
+        game.title.clone()
+    };
+    let score = fmt_score(game.agg_score.unwrap_or(0.0));
+    let reviews = count_label(game.review_count as usize, "review", "reviews");
+    if game.review_count >= 3 {
+        format!("{title} leads at {score} from {reviews}")
+    } else {
+        format!("{title} is the highest-scored so far at {score} from {reviews}")
+    }
+}
+
+fn best_top_three_list(games: &[&GameView], html: bool) -> String {
+    let phrases: Vec<String> = games
+        .iter()
+        .take(3)
+        .map(|game| best_game_score_phrase(game, html))
+        .collect();
+    match phrases.as_slice() {
+        [] => String::new(),
+        [one] => one.clone(),
+        [one, two] => format!("{one} and {two}"),
+        [one, two, three] => format!("{one}; {two}; and {three}"),
+        _ => unreachable!(),
+    }
+}
+
+fn best_podium_paragraph(games: &[&GameView], html: bool) -> String {
+    let Some(leader) = games.first() else {
+        return String::new();
+    };
+    let leader_clause = best_leader_clause(leader, html);
+    let rest: Vec<String> = games
+        .iter()
+        .skip(1)
+        .take(2)
+        .map(|game| best_game_score_phrase(game, html))
+        .collect();
+    match rest.as_slice() {
+        [] => format!("{leader_clause}."),
+        [one] => format!("{leader_clause}. Next is {one}."),
+        [one, two] => format!("{leader_clause}. Next are {one}; and {two}."),
+        _ => unreachable!(),
+    }
+}
+
+fn best_outlet_names(outlets: &[(&str, usize)], html: bool) -> String {
+    let names: Vec<String> = outlets
+        .iter()
+        .take(3)
+        .map(|(name, _)| {
+            if html {
+                esc(name)
+            } else {
+                (*name).to_string()
+            }
+        })
+        .collect();
+    match names.as_slice() {
+        [] => String::new(),
+        [one] => one.clone(),
+        [one, two] => format!("{one} and {two}"),
+        [one, two, three] => format!("{one}, {two}, and {three}"),
+        _ => unreachable!(),
+    }
+}
+
+fn best_provisional_sentence(count: usize) -> Option<String> {
+    if count == 0 {
+        return None;
+    }
+    Some(if count == 1 {
+        "1 game still carries a provisional score with fewer than 10 reviews.".into()
+    } else {
+        format!(
+            "{count} games still carry a provisional score with fewer than 10 reviews."
+        )
+    })
+}
+
+fn best_score_method_sentence(html: bool) -> String {
+    if html {
+        "Games are ordered by SourceCritic score; see <a href=\"/score/\">how the SourceCritic score is calculated</a>."
+            .into()
+    } else {
+        "Games are ordered by SourceCritic score.".into()
+    }
+}
+
+fn join_paragraphs(parts: &[String], html: bool) -> String {
+    if html {
+        parts
+            .iter()
+            .enumerate()
+            .map(|(index, part)| {
+                if index == 0 {
+                    format!("<p class=\"lead\">{part}</p>")
+                } else {
+                    format!("<p>{part}</p>")
+                }
+            })
+            .collect()
+    } else {
+        parts.join(" ")
+    }
+}
+
+/// Data-only opening copy for `/best/{platform}/{year}/` (HTML + meta description).
+fn best_year_copy(
+    label: &str,
+    platform: &str,
+    year: i32,
+    games: &[&GameView],
+) -> (String, String) {
+    let stats = best_year_stats(games);
+    let description = best_year_meta(label, year, &stats);
+    if stats.count < 3 {
+        let leader = stats.top.first().copied();
+        let html = match leader {
+            Some(game) => {
+                let phrase = best_leader_clause(game, true);
+                format!(
+                    "<p class=\"lead\">This {label} {year} list has {games} with verifiable critic reviews averaging {avg}; {phrase}.</p>",
+                    games = count_label(stats.count, "game", "games"),
+                    avg = fmt_score(stats.avg),
+                )
+            }
+            None => format!(
+                "<p class=\"lead\">No scored {label} games from {year} meet the list threshold yet.</p>"
+            ),
+        };
+        return (html, description);
+    }
+
+    let variant = best_copy_variant(platform, year);
+    let games_label = count_label(stats.count, "game", "games");
+    let avg = fmt_score(stats.avg);
+    let outlets_label = count_label(stats.outlets.len(), "outlet", "outlets");
+    let top_outlets = best_outlet_names(&stats.outlets, true);
+    let top_list = best_top_three_list(&stats.top, true);
+    let leader_clause = best_leader_clause(stats.top[0], true);
+    let podium = best_podium_paragraph(&stats.top, true);
+    let provisional = best_provisional_sentence(stats.provisional);
+    let method = best_score_method_sentence(true);
+
+    let count_avg = format!(
+        "This list covers {games_label} released on {label} in {year} that have verifiable critic reviews on SourceCritic. Taken together, their SourceCritic scores average {avg}."
+    );
+    let outlets = if stats.outlets.is_empty() {
+        format!("No outlet reviews are attached to these titles yet. {method}")
+    } else if top_outlets.is_empty() {
+        format!(
+            "{outlets_label} published the verifiable reviews counted on this page. {method}"
+        )
+    } else {
+        format!(
+            "{outlets_label} published the verifiable reviews counted on this page; {top_outlets} contributed the most. {method}"
+        )
+    };
+    let mut paragraphs = match variant {
+        0 => vec![count_avg, podium.clone(), outlets],
+        1 => vec![
+            format!("{podium} That is the top of the {label} {year} list."),
+            format!(
+                "The ranking includes {games_label} with verifiable critic reviews and an average SourceCritic score of {avg} across the full list."
+            ),
+            outlets,
+        ],
+        2 => vec![
+            if stats.outlets.is_empty() {
+                format!(
+                    "This {label} {year} ranking draws on verifiable critic reviews across {games_label} that cleared the list threshold."
+                )
+            } else {
+                format!(
+                    "{outlets_label} published the verifiable reviews behind this {label} {year} ranking; {top_outlets} appear most often among those outlets."
+                )
+            },
+            format!(
+                "The page covers {games_label} that meet the review floor for this list, with an average SourceCritic score of {avg}."
+            ),
+            format!("{podium} {method}"),
+        ],
+        _ => vec![
+            format!(
+                "{games_label} released on {label} in {year} appear here, ordered by SourceCritic score (see <a href=\"/score/\">how the SourceCritic score is calculated</a>). Across the list, those scores average {avg}."
+            ),
+            format!(
+                "{leader_clause}. The top three overall are {top_list}."
+            ),
+            if stats.outlets.is_empty() {
+                "No outlet totals are available for this list yet.".into()
+            } else {
+                format!(
+                    "{outlets_label} contributed verifiable reviews to the titles below; the busiest are {top_outlets}."
+                )
+            },
+        ],
+    };
+    if let Some(sentence) = provisional {
+        // Keep provisional facts on the last paragraph without inventing claims.
+        if let Some(last) = paragraphs.last_mut() {
+            last.push(' ');
+            last.push_str(&sentence);
+        }
+    }
+    (join_paragraphs(&paragraphs, true), description)
+}
+
+fn best_year_meta(label: &str, year: i32, stats: &BestYearStats<'_>) -> String {
+    let games = count_label(stats.count, "game", "games");
+    let avg = fmt_score(stats.avg);
+    let mut meta = if let Some(leader) = stats.top.first() {
+        let score = fmt_score(leader.agg_score.unwrap_or(0.0));
+        let reviews = count_label(leader.review_count as usize, "review", "reviews");
+        format!(
+            "{games} on {label} from {year} average {avg}. {}: {score} from {reviews}.",
+            leader.title
+        )
+    } else {
+        format!("Best {label} games from {year}.")
+    };
+    if meta.chars().count() > 159 {
+        if let Some(leader) = stats.top.first() {
+            let score = fmt_score(leader.agg_score.unwrap_or(0.0));
+            meta = format!(
+                "{games} on {label} ({year}) avg {avg}. {}: {score}.",
+                leader.title
+            );
+        }
+        if meta.chars().count() > 159 {
+            let mut clipped: String = meta.chars().take(156).collect();
+            while clipped.ends_with(' ') {
+                clipped.pop();
+            }
+            clipped.push_str("...");
+            meta = clipped;
+        }
+    }
+    meta
 }
 
 /// Print recovered / archived / excluded counts from the last recovery report
@@ -8859,6 +9178,92 @@ mod tests {
             !has_robots_noindex(&current.1),
             "current /releases/ must stay indexable"
         );
+    }
+
+    #[test]
+    fn best_year_copy_uses_data_and_avoids_leads_under_three_reviews() {
+        let mut a = bare_game("alpha", "Alpha", 2026, &["ps4"], Some(91.0));
+        a.review_count = 2;
+        a.reviews = vec![
+            {
+                let mut review = bare_review("A.", "https://ign.com/articles/alpha", &[]);
+                review.outlet_slug = "ign".into();
+                review.outlet_name = "IGN".into();
+                review
+            },
+            {
+                let mut review = bare_review("B.", "https://gamespot.com/reviews/alpha", &[]);
+                review.outlet_slug = "gamespot".into();
+                review.outlet_name = "GameSpot".into();
+                review.raw_score_norm = 90.0;
+                review
+            },
+        ];
+        let mut b = bare_game("beta", "Beta", 2026, &["ps4"], Some(88.0));
+        b.review_count = 5;
+        b.reviews = vec![{
+            let mut review = bare_review("C.", "https://eurogamer.net/alpha", &[]);
+            review.outlet_slug = "eurogamer".into();
+            review.outlet_name = "Eurogamer".into();
+            review.raw_score_norm = 88.0;
+            review
+        }];
+        let mut c = bare_game("gamma", "Gamma", 2026, &["ps4"], Some(85.0));
+        c.review_count = 12;
+        let games = [&a, &b, &c];
+        let (html, meta) = best_year_copy("PlayStation 4", "ps4", 2026, &games);
+        assert!(html.contains("3 games"), "{html}");
+        assert!(html.contains("highest-scored so far"), "{html}");
+        assert!(!html.contains("leads"), "{html}");
+        assert!(html.contains("Beta, 88 from 5 reviews"), "{html}");
+        assert!(html.contains("href=\"/score/\""), "{html}");
+        assert!(meta.chars().count() < 160, "{meta}");
+        assert!(meta.contains("Alpha"), "{meta}");
+        assert_eq!(best_copy_variant("ps4", 2026), best_copy_variant("ps4", 2026));
+        assert_ne!(best_copy_variant("ps4", 2026), best_copy_variant("pc", 2025));
+    }
+
+    #[test]
+    fn best_year_copy_short_form_under_three_games() {
+        let mut game = bare_game("solo", "Solo", 2002, &["gamecube"], Some(90.0));
+        game.review_count = 8;
+        let (html, meta) = best_year_copy("GameCube", "gamecube", 2002, &[&game]);
+        assert!(html.contains("1 game"), "{html}");
+        assert!(html.contains("8 reviews"), "{html}");
+        assert!(meta.contains("Solo"), "{meta}");
+        assert!(meta.chars().count() < 160, "{meta}");
+    }
+
+    #[test]
+    #[ignore = "local catalog samples for /best/ copy review"]
+    fn print_best_year_copy_samples() {
+        let db = crate::db::Database::open("sourcecritic.db").expect("db");
+        let mut games = db.list_games().expect("games");
+        games.retain(|game| withhold_page(game).is_none());
+        for (key, year, label) in [
+            ("ps4", 2026, "PlayStation 4"),
+            ("pc", 2025, "PC"),
+            ("gamecube", 2002, "GameCube"),
+        ] {
+            let mut picked = scored_on(&games, key, year);
+            picked.truncate(25);
+            let (html, meta) = best_year_copy(label, key, year, &picked);
+            let plain = html
+                .replace("<p class=\"lead\">", "")
+                .replace("<p>", "")
+                .replace("</p>", "\n")
+                .replace("<a href=\"/score/\">", "")
+                .replace("</a>", "");
+            let words = plain.split_whitespace().count();
+            eprintln!(
+                "==== /best/{key}/{year}/ games={} words={} meta_len={}\nMETA: {meta}\n{plain}",
+                picked.len(),
+                words,
+                meta.chars().count()
+            );
+            assert!((80..=160).contains(&words), "{words} {plain}");
+            assert!(meta.chars().count() < 160, "{meta}");
+        }
     }
 
     #[test]
