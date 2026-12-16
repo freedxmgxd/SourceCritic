@@ -738,10 +738,11 @@ async fn pages_are_separate_documents() {
             .to_vec(),
     )
     .unwrap();
-    assert!(about.contains("FAQ, contact"));
+    assert!(about.contains("FAQ &amp; contact") || about.contains("FAQ & contact"));
     assert!(about.contains("id=\"contact\""));
-    assert!(about.contains("id=\"donate\""));
-    assert!(about.contains("coming soon"));
+    assert!(!about.contains("id=\"donate\""));
+    assert!(!about.to_lowercase().contains("donat"));
+    assert!(!about.to_lowercase().contains("coming soon"));
     assert!(about.contains("mailto:joeltondbrandao@freedxm.com"));
     assert!(about.contains("https://github.com/freedxmgxd"));
     assert!(about.contains("aria-current=\"page\""));

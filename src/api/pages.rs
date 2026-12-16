@@ -2177,24 +2177,7 @@ html.sc-consent-set .cookie-banner,
   #game-list .row .score:not(.score-meta-num) { margin-left: 0; }
 }
 
-.crypto-list { display: grid; gap: 12px; margin: 16px 0 0; }
-.crypto-row {
-  display: grid;
-  gap: 6px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface-muted);
-}
-.crypto-row .coin { font-weight: 600; color: var(--ink); }
-.crypto-row code {
-  display: block;
-  overflow-wrap: anywhere;
-  font: 13px/1.45 "IBM Plex Mono", ui-monospace, monospace;
-  color: var(--text-body);
-}
-.crypto-row .crypto-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.crypto-row button, .about-actions button {
+.about-actions button {
   appearance: none;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -2204,19 +2187,13 @@ html.sc-consent-set .cookie-banner,
   font: 500 13px/1.2 "IBM Plex Sans", sans-serif;
   cursor: pointer;
 }
-.crypto-row button:hover, .about-actions button:hover { background: var(--surface-hover); }
+.about-actions button:hover { background: var(--surface-hover); }
 "#;
 
 /// Public contact address shown on /about. `None` until an inbox exists.
 const CONTACT_EMAIL: Option<&str> = Some("joeltondbrandao@freedxm.com");
 /// Public GitHub profile linked from /about.
 const GITHUB_URL: Option<&str> = Some("https://github.com/freedxmgxd");
-/// Donation URL (Ko-fi, PayPal, Pix page, etc.). `None` until a page exists.
-const DONATE_URL: Option<&str> = None;
-/// Optional crypto donation addresses shown on /about. Fill in when wallets are ready.
-const DONATE_BTC: Option<&str> = None;
-const DONATE_ETH: Option<&str> = None;
-const DONATE_XMR: Option<&str> = None;
 /// AdSense publisher client (`ca-pub-…`). Loaded only after consent. Auto ads stay off.
 #[allow(dead_code)]
 const ADSENSE_CLIENT: Option<&str> = Some("ca-pub-5490722539415533");
@@ -5775,59 +5752,9 @@ fn about_page() -> String {
         contact_block.push_str("</div>");
     }
 
-    let mut donate_block = String::from(
-        "<p class=\"lead\">Hosting, cover storage, and catalog work cost money. Donations are optional and go toward keeping the site up—not paywalled scores.</p>",
-    );
-    let mut has_donate = false;
-    if let Some(url) = DONATE_URL {
-        has_donate = true;
-        donate_block.push_str(&format!(
-            "<div class=\"about-actions\"><a href=\"{url}\">Donate</a></div>",
-            url = esc(url),
-        ));
-    }
-    let crypto = [
-        ("BTC", DONATE_BTC),
-        ("ETH", DONATE_ETH),
-        ("XMR", DONATE_XMR),
-    ];
-    let crypto_rows: Vec<String> = crypto
-        .iter()
-        .filter_map(|(coin, addr)| {
-            let addr = (*addr)?;
-            Some(format!(
-                "<div class=\"crypto-row\">\
-                   <span class=\"coin\">{coin}</span>\
-                   <code>{addr}</code>\
-                   <div class=\"crypto-actions\">\
-                     <button type=\"button\" data-copy=\"{addr}\">Copy address</button>\
-                   </div>\
-                 </div>",
-                coin = esc(coin),
-                addr = esc(addr),
-            ))
-        })
-        .collect();
-    if !crypto_rows.is_empty() {
-        has_donate = true;
-        donate_block.push_str(
-            "<p class=\"muted\">Crypto donations (Monero, Ethereum, Bitcoin)—send only on the matching network.</p>",
-        );
-        donate_block.push_str("<div class=\"crypto-list\">");
-        for row in crypto_rows {
-            donate_block.push_str(&row);
-        }
-        donate_block.push_str("</div>");
-    }
-    if !has_donate {
-        donate_block.push_str(
-            "<p class=\"muted\">Donation link and crypto addresses coming soon.</p>",
-        );
-    }
-
     format!(
-        "<h1 class=\"page\">FAQ, contact &amp; donations</h1>\
-         <p class=\"lead\">Answers to common questions, how to reach us, and how to keep SourceCritic online.</p>\
+        "<h1 class=\"page\">FAQ &amp; contact</h1>\
+         <p class=\"lead\">Answers to common questions and how to reach us.</p>\
          <section class=\"about-block\" aria-labelledby=\"faq-heading\">\
            <h2 id=\"faq-heading\">FAQ</h2>\
            <p class=\"lead\">Short answers. For the math, see <a href=\"/score/\">how the score works</a>.</p>\
@@ -5858,15 +5785,10 @@ fn about_page() -> String {
            <h2 id=\"contact-heading\">Contact</h2>\
            {contact_block}\
            {newsletter}\
-         </section>\
-         <section class=\"about-block\" id=\"donate\" aria-labelledby=\"donate-heading\">\
-           <h2 id=\"donate-heading\">Donations</h2>\
-           {donate_block}\
          </section>",
         contact_faq = contact_faq,
         contact_block = contact_block,
         newsletter = newsletter_form(),
-        donate_block = donate_block,
     )
 }
 
