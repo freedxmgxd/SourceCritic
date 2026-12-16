@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-16T02:26:32Z",
+  "generated_at": "2026-12-16T17:18:44Z",
   "tolerance": 5.0,
-  "mismatch_count": 5184,
-  "unchecked_count": 14030,
+  "mismatch_count": 5181,
+  "unchecked_count": 14037,
   "totals_per_outlet": {
     "ign": 240,
     "gaming-nexus": 210,
-    "eurogamer": 196,
+    "eurogamer": 193,
     "gamersky": 142,
     "cheat-code-central": 117,
     "ausgamers": 103,
@@ -12283,28 +12283,6 @@
       "page_title": "Eurogamer.net"
     },
     {
-      "review_id": 41205,
-      "game_slug": "the-thaumaturge",
-      "game_title": "The Thaumaturge",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.de/the-thaumaturge-im-test-ein-polnisches-persona-mit-charme-und-herz",
-      "our_score": 60.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "The Thaumaturge im Test: Ein polnisches Persona mit Charme und Herz"
-    },
-    {
-      "review_id": 41206,
-      "game_slug": "the-thaumaturge",
-      "game_title": "The Thaumaturge",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.net/the-thaumaturge-review-a-refreshingly-different-polish-rpg",
-      "our_score": 60.0,
-      "page_score": 50.0,
-      "reason": "score_mismatch",
-      "page_title": "The Thaumaturge review - a refreshingly different Polish RPG"
-    },
-    {
       "review_id": 47247,
       "game_slug": "the-witcher-3-wild-hunt",
       "game_title": "The Witcher 3: Wild Hunt",
@@ -12314,17 +12292,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Eurogamer.net"
-    },
-    {
-      "review_id": 41288,
-      "game_slug": "thick-as-thieves",
-      "game_title": "Thick as Thieves",
-      "outlet_slug": "eurogamer",
-      "url": "https://eurogamer.de/thick-as-thieves-test",
-      "our_score": 40.0,
-      "page_score": 25.0,
-      "reason": "score_mismatch",
-      "page_title": "Thick as Thieves im Test: Warren Spectors Stealth-Hoffnung ist eine herbe Entt\u00e4uschung"
     },
     {
       "review_id": 21497,

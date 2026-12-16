@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T02:19:47Z",
+  "updated_at": "2026-12-16T17:11:50Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -56119,7 +56119,7 @@
         "xbox-series"
       ],
       "hypes": 11,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "slam-city-with-scottie-pippen-respect-edition": {
       "slug": "slam-city-with-scottie-pippen-respect-edition",
@@ -61137,7 +61137,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "plush-shop-simulator": {
       "slug": "plush-shop-simulator",
@@ -61957,10 +61957,12 @@
       "igdb_id": 322835,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 30,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "space-diner-simulator": {
       "slug": "space-diner-simulator",
@@ -63124,7 +63126,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 316667,
-      "released_on": null,
+      "released_on": "2026-12-18",
       "platforms": [
         "pc"
       ],
@@ -69507,7 +69509,7 @@
         "pc"
       ],
       "hypes": 17,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "orson-p-i-midnight-at-the-grand-hotel": {
       "slug": "orson-p-i-midnight-at-the-grand-hotel",
@@ -73908,7 +73910,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "dungeon-sweeper": {
       "slug": "dungeon-sweeper",
@@ -78231,7 +78233,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 389278,
-      "released_on": null,
+      "released_on": "2027-01-20",
       "platforms": [
         "pc"
       ],
@@ -78936,7 +78938,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 327111,
-      "released_on": null,
+      "released_on": "2027-05-18",
       "platforms": [
         "switch",
         "pc",
@@ -79242,7 +79244,7 @@
         "pc"
       ],
       "hypes": 6,
-      "release_approx": "2026"
+      "release_approx": "Q1 2027"
     },
     "memento-fragment": {
       "slug": "memento-fragment",
@@ -80572,7 +80574,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 413536,
-      "released_on": null,
+      "released_on": "2027-01-14",
       "platforms": [
         "steamvr",
         "meta-quest"
@@ -82584,7 +82586,7 @@
         "android",
         "ios"
       ],
-      "hypes": 2
+      "hypes": 3
     },
     "valdrys": {
       "slug": "valdrys",
@@ -86102,7 +86104,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 426686,
-      "released_on": null,
+      "released_on": "2026-12-15",
       "platforms": [
         "pc"
       ],
@@ -86729,7 +86731,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "grex": {
       "slug": "grex",
@@ -89543,7 +89545,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 110125,
-      "released_on": null,
+      "released_on": "2026-12-21",
       "platforms": [
         "pc"
       ],
@@ -93380,7 +93382,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 433154,
-      "released_on": "2026-12-12",
+      "released_on": "2026-12-16",
       "platforms": [
         "pc"
       ],
@@ -93737,7 +93739,8 @@
       "igdb_id": 433410,
       "released_on": "2026-11-28",
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -95270,7 +95273,8 @@
         "pc",
         "xbox-one",
         "switch"
-      ]
+      ],
+      "hypes": 1
     }
   }
 }
