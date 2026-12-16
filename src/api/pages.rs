@@ -7600,8 +7600,9 @@ fn collect_release_weeks(all_games: &[GameView]) -> BTreeSet<(i32, u32)> {
 }
 
 /// Weeks kept in the Google index: the build week's ISO week, the previous
-/// eight weeks, and every future week that already has dated catalog releases.
-/// Older archive weeks stay published (links keep working) but are noindex.
+/// eight weeks, and every future week that already has day-dated catalog
+/// releases (any `released_on` YYYY-MM-DD in that week — not the listing
+/// hype/review bar). Older archive weeks stay published but are noindex.
 fn release_week_is_live(
     year: i32,
     week: u32,
@@ -7614,6 +7615,18 @@ fn release_week_is_live(
         return has_dated_releases;
     }
     week_monday >= current_monday - 8 * 7
+}
+
+/// True when at least one catalog game has a day-precision `released_on` in
+/// `[monday, sunday]`. Listing filters (hype bar / outlet review) do not apply.
+fn release_week_has_day_dated_releases(
+    all_games: &[GameView],
+    monday: i64,
+    sunday: i64,
+) -> bool {
+    all_games.iter().any(|game| {
+        release_date(game).is_some_and(|day| (monday..=sunday).contains(&day))
+    })
 }
 
 fn release_archive_robots_meta() -> &'static str {
@@ -7724,7 +7737,7 @@ fn release_pages(all_games: &[GameView]) -> Vec<(String, String)> {
             *year,
             *week,
             (current_year, current_week),
-            !out.is_empty(),
+            release_week_has_day_dated_releases(all_games, monday, sunday),
         );
         let extra_head = if live {
             String::new()
@@ -8855,8 +8868,11 @@ mod tests {
         assert!(release_week_is_live(2026, 43, current, false));
         assert!(!release_week_is_live(2026, 42, current, false));
         assert!(!release_week_is_live(2024, 12, current, true));
+        // ISO year wrap: w52 and next year's w01 are future relative to w51.
         assert!(release_week_is_live(2026, 52, current, true));
+        assert!(release_week_is_live(2027, 1, current, true));
         assert!(!release_week_is_live(2026, 52, current, false));
+        assert!(!release_week_is_live(2027, 1, current, false));
         assert!(has_robots_noindex(
             &format!("<head>{}</head>", release_archive_robots_meta())
         ));
@@ -8864,6 +8880,41 @@ mod tests {
             "<meta name=\"robots\" content=\"noindex\">"
         ));
         assert!(!has_robots_noindex("<meta name=\"description\" content=\"x\">"));
+    }
+
+    #[test]
+    fn future_weeks_index_on_day_dated_releases_not_listing_bar() {
+        // Below RELEASE_HYPE_BAR and no outlet review → empty "Out this week",
+        // but a real YYYY-MM-DD still makes the future week indexable.
+        let mut thin = bare_game("thin-dated", "Thin Dated", 2027, &["pc"], None);
+        thin.released_on = Some("2027-02-09".into());
+        thin.hypes = 0;
+        thin.review_count = 0;
+        // Calendar-eligible title a few days later so w06 is still generated
+        // via Coming soon even though "Out this week" stays empty.
+        let mut soon = bare_game("soon-hype", "Soon Hype", 2027, &["pc"], None);
+        soon.released_on = Some("2027-02-16".into());
+        soon.hypes = RELEASE_HYPE_BAR.0;
+        soon.review_count = 0;
+        let monday = monday_of_iso_week(2027, 6);
+        assert!(release_week_has_day_dated_releases(
+            std::slice::from_ref(&thin),
+            monday,
+            monday + 6
+        ));
+        let pages = release_pages(&[thin, soon]);
+        let (_, html) = pages
+            .iter()
+            .find(|(path, _)| path == "releases/2027-w06/index.html")
+            .expect("2027-w06 page from day-dated release");
+        assert!(
+            !has_robots_noindex(html),
+            "future week with day-dated games must stay indexable: {html}"
+        );
+        assert!(
+            html.contains("No catalog games are dated in this window"),
+            "listing bar may still hide the row"
+        );
     }
 
     #[test]
