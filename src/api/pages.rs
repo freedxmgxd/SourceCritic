@@ -7599,6 +7599,33 @@ fn collect_release_weeks(all_games: &[GameView]) -> BTreeSet<(i32, u32)> {
     weeks
 }
 
+/// Weeks kept in the Google index: the build week's ISO week, the previous
+/// eight weeks, and every future week that already has dated catalog releases.
+/// Older archive weeks stay published (links keep working) but are noindex.
+fn release_week_is_live(
+    year: i32,
+    week: u32,
+    current: (i32, u32),
+    has_dated_releases: bool,
+) -> bool {
+    let current_monday = monday_of_iso_week(current.0, current.1);
+    let week_monday = monday_of_iso_week(year, week);
+    if week_monday > current_monday {
+        return has_dated_releases;
+    }
+    week_monday >= current_monday - 8 * 7
+}
+
+fn release_archive_robots_meta() -> &'static str {
+    "<meta name=\"robots\" content=\"noindex,follow\">"
+}
+
+/// True when the page asks crawlers not to index it (`noindex` or `noindex,follow`).
+pub fn has_robots_noindex(html: &str) -> bool {
+    html.contains("name=\"robots\" content=\"noindex")
+}
+
+
 fn release_pages(all_games: &[GameView]) -> Vec<(String, String)> {
     let today = today_ordinal();
     let (current_year, current_week) = iso_year_week(today);
@@ -7693,6 +7720,17 @@ fn release_pages(all_games: &[GameView]) -> Vec<(String, String)> {
         } else {
             format!("releases/{stamp}/index.html")
         };
+        let live = release_week_is_live(
+            *year,
+            *week,
+            (current_year, current_week),
+            !out.is_empty(),
+        );
+        let extra_head = if live {
+            String::new()
+        } else {
+            release_archive_robots_meta().to_string()
+        };
         pages.push((
             file,
             document(
@@ -7703,6 +7741,7 @@ fn release_pages(all_games: &[GameView]) -> Vec<(String, String)> {
                 &Seo {
                     description,
                     json_ld: release_item_list_json(&range, &out),
+                    extra_head,
                     ..Seo::default()
                 },
             )
@@ -8803,6 +8842,50 @@ mod tests {
             current.1.contains(&range),
             "expected range {range} in html"
         );
+        assert!(
+            !has_robots_noindex(&current.1),
+            "current /releases/ must stay indexable"
+        );
+    }
+
+    #[test]
+    fn release_week_live_window_keeps_recent_and_future() {
+        let current = (2026, 51);
+        assert!(release_week_is_live(2026, 51, current, false));
+        assert!(release_week_is_live(2026, 43, current, false));
+        assert!(!release_week_is_live(2026, 42, current, false));
+        assert!(!release_week_is_live(2024, 12, current, true));
+        assert!(release_week_is_live(2026, 52, current, true));
+        assert!(!release_week_is_live(2026, 52, current, false));
+        assert!(has_robots_noindex(
+            &format!("<head>{}</head>", release_archive_robots_meta())
+        ));
+        assert!(has_robots_noindex(
+            "<meta name=\"robots\" content=\"noindex\">"
+        ));
+        assert!(!has_robots_noindex("<meta name=\"description\" content=\"x\">"));
+    }
+
+    #[test]
+    fn old_release_weeks_are_noindex_follow() {
+        let mut game = bare_game("archive-title", "Archive Title", 2024, &["pc"], Some(80.0));
+        game.released_on = Some("2024-03-12".into());
+        game.hypes = 500;
+        let pages = release_pages(&[game]);
+        let (_, html) = pages
+            .iter()
+            .find(|(path, _)| path == "releases/2024-w11/index.html")
+            .expect("2024 week page");
+        assert!(
+            html.contains(release_archive_robots_meta()),
+            "old week must be noindex,follow: {html}"
+        );
+        assert!(html.contains("Release archive"), "{html}");
+        let (_, current) = pages
+            .iter()
+            .find(|(path, _)| path == "releases/index.html")
+            .expect("current releases page");
+        assert!(!has_robots_noindex(current));
     }
 
     #[test]

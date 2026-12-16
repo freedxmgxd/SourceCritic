@@ -149,7 +149,7 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
         if pages::refresh_target(html).is_some() {
             continue;
         }
-        if html.contains("name=\"robots\" content=\"noindex\"") {
+        if pages::has_robots_noindex(html) {
             continue;
         }
         let Some(loc) = page_loc(path) else {
@@ -283,7 +283,7 @@ fn build_image_sitemap(files: &[(String, String)], stamps: &BTreeMap<String, Sta
         if pages::refresh_target(html).is_some() {
             continue;
         }
-        if html.contains("name=\"robots\" content=\"noindex\"") {
+        if pages::has_robots_noindex(html) {
             continue;
         }
         let Some(loc) = page_loc(path) else { continue };
@@ -388,6 +388,13 @@ mod tests {
                 &format!("{SITE_URL}/og/unscored.jpg"),
                 true,
             ),
+            (
+                "releases/2024-w11/index.html".into(),
+                format!(
+                    "<html><head><meta name=\"robots\" content=\"noindex,follow\">\
+                     <meta property=\"og:image\" content=\"{SITE_URL}/og/releases.jpg\"></head></html>"
+                ),
+            ),
             page(
                 "best/index.html",
                 &format!("{SITE_URL}/og/best.jpg"),
@@ -445,10 +452,14 @@ mod tests {
         assert!(!xml.contains("orphan.jpg"));
         assert!(!xml.contains(&redirect));
         assert!(!xml.contains("baldurs-gate-3.jpg"));
+        assert!(!xml.contains("/releases/2024-w11/"));
         assert!(!xml.contains("<lastmod></lastmod>"));
         assert!(!xml.contains("<lastmod>   </lastmod>"));
         assert_eq!(xml.matches("<url>").count(), 3);
         assert_eq!(xml.matches("<lastmod>").count(), 2);
+        assert!(pages::has_robots_noindex(
+            "<meta name=\"robots\" content=\"noindex,follow\">"
+        ));
     }
 }
 
