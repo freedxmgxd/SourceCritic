@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T01:33:13Z",
+  "updated_at": "2026-12-16T02:19:47Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -5268,7 +5268,8 @@
         "pc",
         "mac",
         "xbox-one",
-        "switch"
+        "switch",
+        "switch-2"
       ],
       "release_year": 2015,
       "hypes": 5
@@ -19068,7 +19069,9 @@
       "igdb_id": 387496,
       "released_on": "2026-09-01",
       "platforms": [
-        "pc"
+        "pc",
+        "xbox-series",
+        "ps5"
       ],
       "release_year": 2026,
       "hypes": 16
@@ -27584,7 +27587,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 387321,
-      "released_on": "2026-11-25",
+      "released_on": "2026-12-15",
       "platforms": [
         "pc"
       ],
@@ -46645,7 +46648,7 @@
         "pc",
         "linux"
       ],
-      "hypes": 0
+      "hypes": 1
     },
     "fakutori": {
       "slug": "fakutori",
@@ -46713,7 +46716,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 3
+      "hypes": 4
     },
     "punching-a-dirty-wizard": {
       "slug": "punching-a-dirty-wizard",
@@ -48357,7 +48360,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0
+      "hypes": 1
     },
     "the-echo-of-meme-for-you-adrift-in-the-sea-of-reveries": {
       "slug": "the-echo-of-meme-for-you-adrift-in-the-sea-of-reveries",
@@ -64839,7 +64842,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 385492,
-      "released_on": null,
+      "released_on": "2026-12-16",
       "platforms": [
         "pc"
       ],
@@ -67153,7 +67156,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0,
+      "hypes": 1,
       "release_approx": "2026"
     },
     "santas-burnout": {
@@ -70543,7 +70546,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "Q1 2027"
     },
     "nakano-jinkaku-ishoku-kenkyuushou": {
       "slug": "nakano-jinkaku-ishoku-kenkyuushou",
@@ -87873,7 +87876,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 398301,
-      "released_on": null,
+      "released_on": "2026-12-15",
       "platforms": [
         "mac",
         "pc"
@@ -89071,7 +89074,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "backrooms": {
       "slug": "backrooms",
@@ -89739,7 +89742,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 428576,
-      "released_on": null,
+      "released_on": "2026-12-17",
       "platforms": [
         "pc"
       ],
@@ -93836,7 +93839,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 433243,
-      "released_on": null,
+      "released_on": "2026-12-09",
       "platforms": [
         "pc"
       ],
@@ -94955,7 +94958,8 @@
         "pc",
         "ps5",
         "xbox-one",
-        "switch"
+        "switch",
+        "switch-2"
       ],
       "hypes": 0
     },
@@ -95188,6 +95192,85 @@
         "super-famicom"
       ],
       "hypes": 0
+    },
+    "raiden-fighters-jet-remix": {
+      "slug": "raiden-fighters-jet-remix",
+      "title": "Raiden Fighters Jet Remix",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 394656,
+      "released_on": "2026-02-25",
+      "platforms": [
+        "pc",
+        "ps4",
+        "ps5",
+        "switch"
+      ],
+      "hypes": 0
+    },
+    "raiden-fighters-remix": {
+      "slug": "raiden-fighters-remix",
+      "title": "Raiden Fighters Remix",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 394652,
+      "released_on": "2026-02-25",
+      "platforms": [
+        "pc",
+        "ps4",
+        "ps5",
+        "switch"
+      ],
+      "hypes": 0
+    },
+    "raiden-fighters-2-remix": {
+      "slug": "raiden-fighters-2-remix",
+      "title": "Raiden Fighters 2 Remix",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 394654,
+      "released_on": "2026-02-25",
+      "platforms": [
+        "pc",
+        "ps4",
+        "ps5",
+        "switch"
+      ],
+      "hypes": 0
+    },
+    "yooka-laylee-and-the-impossible-lair": {
+      "slug": "yooka-laylee-and-the-impossible-lair",
+      "title": "Yooka-Laylee and the Impossible Lair",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": 2019,
+      "igdb_id": 119259,
+      "released_on": "2019-10-07",
+      "platforms": [
+        "ps4",
+        "pc",
+        "xbox-one",
+        "switch"
+      ]
     }
   }
 }
