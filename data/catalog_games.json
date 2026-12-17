@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T17:11:50Z",
+  "updated_at": "2026-12-17T12:59:45Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -20939,7 +20939,7 @@
         "pc"
       ],
       "release_year": 2027,
-      "hypes": 115,
+      "hypes": 116,
       "release_approx": "2027"
     },
     "countryballs-conquest": {
@@ -46956,9 +46956,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 431832,
-      "released_on": "2026-12-17",
+      "released_on": "2027-01-04",
       "platforms": [
         "pc"
       ],
@@ -50021,7 +50021,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 334133,
-      "released_on": null,
+      "released_on": "2027-01-26",
       "platforms": [
         "pc"
       ],
@@ -61175,7 +61175,7 @@
         "mac"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "gravitech": {
       "slug": "gravitech",
@@ -65863,7 +65863,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 337563,
-      "released_on": null,
+      "released_on": "2026-10-31",
       "platforms": [
         "pc"
       ],
@@ -71871,7 +71871,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 349706,
-      "released_on": null,
+      "released_on": "2026-12-16",
       "platforms": [
         "pc"
       ],
@@ -73071,7 +73071,7 @@
         "pc"
       ],
       "hypes": 4,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "labyrintheam": {
       "slug": "labyrintheam",
@@ -74256,9 +74256,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2024,
+      "release_year": 2026,
       "igdb_id": 342117,
-      "released_on": "2024-07-14",
+      "released_on": "2026-12-17",
       "platforms": [
         "linux",
         "pc",
@@ -74427,7 +74427,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "hips-n-noses": {
       "slug": "hips-n-noses",
@@ -77480,7 +77480,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 406649,
-      "released_on": null,
+      "released_on": "2026-12-10",
       "platforms": [
         "pc"
       ],
@@ -84597,7 +84597,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 423996,
-      "released_on": null,
+      "released_on": "2027-01-14",
       "platforms": [
         "pc"
       ],
@@ -95275,6 +95275,108 @@
         "switch"
       ],
       "hypes": 1
+    },
+    "radical-radial": {
+      "slug": "radical-radial",
+      "title": "Radical Radial",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": null,
+      "igdb_id": 40088,
+      "platforms": [
+        "xbox-series",
+        "pc",
+        "ps5",
+        "switch-2",
+        "arcade"
+      ],
+      "hypes": 0,
+      "release_approx": "1982"
+    },
+    "neko-zamurai": {
+      "slug": "neko-zamurai",
+      "title": "Neko Zamurai",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1999,
+      "igdb_id": 128364,
+      "released_on": "1999-03-04",
+      "platforms": [
+        "ps5",
+        "switch-2",
+        "ps3",
+        "ps1",
+        "psp"
+      ],
+      "hypes": 0
+    },
+    "pyramids": {
+      "slug": "pyramids",
+      "title": "Pyramids",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 435685,
+      "released_on": "2027-01-07",
+      "platforms": [
+        "switch"
+      ],
+      "hypes": 0
+    },
+    "terranigma": {
+      "slug": "terranigma",
+      "title": "Terranigma",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 414224,
+      "released_on": "2027-01-14",
+      "platforms": [
+        "switch",
+        "switch-2",
+        "pc",
+        "ps4",
+        "ps5",
+        "xbox-series"
+      ],
+      "hypes": 3
+    },
+    "time-commando": {
+      "slug": "time-commando",
+      "title": "Time Commando",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1996,
+      "igdb_id": 9646,
+      "released_on": "1996-07-31",
+      "platforms": [
+        "ps5",
+        "pc",
+        "dos",
+        "sega-saturn",
+        "ps1"
+      ],
+      "hypes": 0
     }
   }
 }
