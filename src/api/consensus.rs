@@ -116,15 +116,49 @@ pub(crate) fn critics_say_section(
     )
 }
 
+/// `"1 review"` / `"2 reviews"` (and the same for critic/outlet/game nouns).
+pub(crate) fn count_label(n: usize, singular: &str, plural: &str) -> String {
+    if n == 1 {
+        format!("1 {singular}")
+    } else {
+        format!("{n} {plural}")
+    }
+}
+
 /// Browser `<title>` / og:title / twitter:title for a game page.
 pub(crate) fn game_document_title(title: &str, score: Option<f64>, count: usize) -> String {
     match score {
         Some(score) => format!(
-            "{title} reviews: SourceCritic score {n} from {count} verifiable critics",
+            "{title} reviews: SourceCritic score {n} from {critics}",
             n = round_score(score),
+            critics = count_label(count, "verifiable critic", "verifiable critics"),
         ),
         None => format!("{title} reviews: no SourceCritic score yet"),
     }
+}
+
+/// True when `title` already ends with a parenthesized four-digit year, e.g. `God of War (2005)`.
+fn title_ends_with_paren_year(title: &str) -> bool {
+    let trimmed = title.trim_end();
+    let Some(rest) = trimmed.strip_suffix(')') else {
+        return false;
+    };
+    let Some((before, year)) = rest.rsplit_once('(') else {
+        return false;
+    };
+    if !before.is_empty() && !before.ends_with(' ') {
+        // Require a space before '(' so "Thing(2005)" is not treated as titled-with-year.
+        // Actual catalog titles use "Name (YYYY)".
+        return false;
+    }
+    year.len() == 4 && year.chars().all(|ch| ch.is_ascii_digit())
+}
+
+fn meta_year_bit(title: &str, year: Option<i32>) -> String {
+    if title_ends_with_paren_year(title) {
+        return String::new();
+    }
+    year.map(|y| format!(" ({y})")).unwrap_or_default()
 }
 
 /// Meta / og / twitter description. Must stay unique across games.
@@ -136,7 +170,7 @@ pub(crate) fn game_meta_description(
     count: usize,
     reviews: &[&ReviewView],
 ) -> String {
-    let year_bit = year.map(|y| format!(" ({y})")).unwrap_or_default();
+    let year_bit = meta_year_bit(title, year);
     let platform_bit = if platforms.is_empty() {
         String::new()
     } else {
@@ -153,12 +187,18 @@ pub(crate) fn game_meta_description(
         Some(score) => {
             let norms: Vec<f64> = reviews.iter().map(|r| r.raw_score_norm).collect();
             let (lo, hi) = min_max(&norms).unwrap_or((score, score));
+            let lo_n = round_score(lo);
+            let hi_n = round_score(hi);
+            let grades = if count == 1 || lo_n == hi_n {
+                format!("Critic grade: {lo_n}.")
+            } else {
+                format!("Critic grades span {lo_n}–{hi_n}.")
+            };
             let theme = meta_theme_clause(reviews);
             format!(
-                "{title}{year_bit} reviews: SourceCritic score {n} from {count} verifiable critics. Critic grades span {lo}–{hi}.{theme}{platform_bit}",
+                "{title}{year_bit} reviews: SourceCritic score {n} from {critics}. {grades}{theme}{platform_bit}",
                 n = round_score(score),
-                lo = round_score(lo),
-                hi = round_score(hi),
+                critics = count_label(count, "verifiable critic", "verifiable critics"),
             )
         }
         None => format!(
@@ -232,12 +272,14 @@ fn opening_paragraph(
     let spread_phrase = spread_phrase(spread, count);
     let outlet_phrase = if family_count < count {
         format!(
-            "{count} verifiable critic scores from {family_count} outlet families (regional editions of the same outlet are not treated as separate voices)"
+            "{} from {} (regional editions of the same outlet are not treated as separate voices)",
+            count_label(count, "verifiable critic score", "verifiable critic scores"),
+            count_label(family_count, "outlet family", "outlet families"),
         )
     } else if count == 1 {
         "a single verifiable critic score".to_string()
     } else {
-        format!("{count} verifiable critic scores")
+        count_label(count, "verifiable critic score", "verifiable critic scores")
     };
 
     match variant % 3 {
@@ -1001,5 +1043,77 @@ mod tests {
         assert_ne!(scored, empty);
         assert!(scored.contains("SourceCritic score 80"));
         assert!(empty.contains("no SourceCritic score yet"));
+    }
+
+    #[test]
+    fn meta_skips_year_when_title_already_has_paren_year() {
+        assert!(title_ends_with_paren_year("God of War (2005)"));
+        assert!(title_ends_with_paren_year("Jet Set Radio (2000)"));
+        assert!(!title_ends_with_paren_year("Cyberpunk 2077"));
+        assert!(!title_ends_with_paren_year("F1 Manager 2022"));
+        assert!(!title_ends_with_paren_year("Let's Sing 2027"));
+        let review = review("ign", "IGN", 90.0, "Great.", "https://ign.com/articles/gow");
+        let gow = game_meta_description(
+            "God of War (2005)",
+            Some(2005),
+            &["PlayStation 2".into()],
+            Some(90.0),
+            2,
+            &[&review, &review],
+        );
+        assert!(gow.starts_with("God of War (2005) reviews:"), "{gow}");
+        assert!(!gow.contains("(2005) (2005)"), "{gow}");
+        let cyber = game_meta_description(
+            "Cyberpunk 2077",
+            Some(2020),
+            &["PC".into()],
+            Some(80.0),
+            2,
+            &[&review, &review],
+        );
+        assert!(cyber.starts_with("Cyberpunk 2077 (2020) reviews:"), "{cyber}");
+    }
+
+    #[test]
+    fn singular_count_labels_and_single_grade_meta() {
+        assert_eq!(count_label(1, "review", "reviews"), "1 review");
+        assert_eq!(count_label(2, "review", "reviews"), "2 reviews");
+        assert_eq!(
+            count_label(1, "verifiable critic", "verifiable critics"),
+            "1 verifiable critic"
+        );
+        let title = game_document_title("Goat of Duty", Some(72.0), 1);
+        assert!(title.contains("1 verifiable critic"), "{title}");
+        assert!(!title.contains("1 verifiable critics"), "{title}");
+        let one = review("ign", "IGN", 70.0, "Ok.", "https://ign.com/articles/goat");
+        let meta = game_meta_description(
+            "Goat of Duty",
+            Some(2019),
+            &["PC".into()],
+            Some(72.0),
+            1,
+            &[&one],
+        );
+        assert!(meta.contains("1 verifiable critic"), "{meta}");
+        assert!(meta.contains("Critic grade: 70."), "{meta}");
+        assert!(!meta.contains("span 70–70"), "{meta}");
+        let low = review("ign", "IGN", 60.0, "Low.", "https://ign.com/articles/wide");
+        let high = review(
+            "gamespot",
+            "GameSpot",
+            80.0,
+            "High.",
+            "https://gamespot.com/reviews/wide",
+        );
+        let span = game_meta_description(
+            "Wide",
+            Some(2020),
+            &[],
+            Some(70.0),
+            2,
+            &[&low, &high],
+        );
+        assert!(span.contains("2 verifiable critics"), "{span}");
+        assert!(span.contains("Critic grades span 60–80."), "{span}");
     }
 }

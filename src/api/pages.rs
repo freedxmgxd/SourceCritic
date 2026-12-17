@@ -2481,7 +2481,7 @@ const SITE_JS: &str = r#"
         cover +
         '<span class="title-block"><strong>' + title + '</strong><small><span class="row-secondary" data-score-meta>' +
         subtitle + '</span><span class="row-dot row-secondary"> · </span><span class="row-count">' +
-        game.reviews + ' reviews</span>' + (bits ? '<span class="row-secondary"> · ' + bits + '</span>' : '') +
+        game.reviews + (Number(game.reviews) === 1 ? ' review' : ' reviews') + '</span>' + (bits ? '<span class="row-secondary"> · ' + bits + '</span>' : '') +
         '</small>' + provisional + '</span></span>' +
         (showMean
           ? '<span data-score-display hidden></span><span data-mean-display>' + headline + '</span>'
@@ -3705,11 +3705,7 @@ fn ports_section(game: &GameView, tagged: &[(&ReviewView, Vec<String>)]) -> Stri
     for key in ports {
         let (score, count) = port_stat(tagged, game.mu_global, Some(&key));
         let label = platform_label(&key);
-        let mut meta = if count == 1 {
-            "1 review".to_string()
-        } else {
-            format!("{count} reviews")
-        };
+        let mut meta = count_label(count, "review", "reviews");
         if let Some(date) = port_release_date(game, &key) {
             meta.push_str(" · Released ");
             meta.push_str(&date);
@@ -4542,11 +4538,7 @@ fn game_list(
     for (index, game) in games.iter().enumerate() {
         let rank = rank_start + index;
         let top_class = if rank <= 3 { " row-top" } else { "" };
-        let count = if game.review_count == 1 {
-            "1 review".to_string()
-        } else {
-            format!("{} reviews", game.review_count)
-        };
+        let count = count_label(game.review_count as usize, "review", "reviews");
         let cover = cover_img(game.cover_path.as_deref(), false, &game.title);
         let score_value = adjusted_score(game);
         let mean_value = game.simple_mean.filter(|value| value.is_finite());
@@ -4842,15 +4834,14 @@ fn outlet_list(outlets: &[OutletView], sort: &str) -> String {
     for outlet in outlets {
         let (count, score) = if outlet.n == 0 {
             (
-                format!("{} reviews, none scored", outlet.reviews.len()),
+                format!(
+                    "{}, none scored",
+                    count_label(outlet.reviews.len(), "review", "reviews")
+                ),
                 "—".to_string(),
             )
         } else {
-            let count = if outlet.n == 1 {
-                "1 review".to_string()
-            } else {
-                format!("{} reviews", outlet.n)
-            };
+            let count = count_label(outlet.n as usize, "review", "reviews");
             (
                 format!(
                     "{count} · μ {mu} · σ {sigma} · μ′ {mu_p} · σ′ {sigma_p}",
@@ -4909,15 +4900,14 @@ fn outlet_page(outlet: &OutletView, sort: &str, published: &BTreeMap<String, Str
     let count = if unscored_outlet {
         if visible == 0 {
             "No verifiable reviews yet".to_string()
-        } else if visible == 1 {
-            "1 review, none scored. Listed for the excerpt and the link".to_string()
         } else {
-            format!("{visible} reviews, none scored. Listed for the excerpt and the link")
+            format!(
+                "{}, none scored. Listed for the excerpt and the link",
+                count_label(visible, "review", "reviews")
+            )
         }
-    } else if outlet.n == 1 {
-        "1 review".to_string()
     } else {
-        format!("{} reviews", outlet.n)
+        count_label(outlet.n as usize, "review", "reviews")
     };
     let mut reviews = String::from("<section class=\"reviews\"><h2>Reviews from this outlet</h2>");
     reviews.push_str(&sort_bar(
@@ -5450,11 +5440,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     let scored = game.reviews.iter().filter(|review| counts_for_score(review)).count();
     let under_floor = under_review_floor(game);
     let score = if under_floor { None } else { adjusted_score(game) };
-    let count = if scored == 1 {
-        "1 review".to_string()
-    } else {
-        format!("{scored} reviews")
-    };
+    let count = count_label(scored, "review", "reviews");
     let cover = cover_img(game.cover_path.as_deref(), true, &game.title);
     let synopsis = game
         .synopsis
@@ -6412,8 +6398,8 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
             Some("/outlets/"),
             &Seo {
                 description: format!(
-                    "{} critic outlets and the scoring habit behind each SourceCritic score.",
-                    outlets.len()
+                    "{} and the scoring habit behind each SourceCritic score.",
+                    count_label(outlets.len(), "critic outlet", "critic outlets"),
                 ),
                 ..Seo::default()
             },
@@ -6437,9 +6423,9 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
                 Some(&path),
                 &Seo {
                     description: format!(
-                        "{} has {} reviews in SourceCritic. Raw mean {}, shrunk mean {}.",
+                        "{} has {} in SourceCritic. Raw mean {}, shrunk mean {}.",
                         detailed.name,
-                        detailed.n,
+                        count_label(detailed.n as usize, "review", "reviews"),
                         fmt_num(detailed.mu),
                         fmt_num(detailed.mu_prime)
                     ),
@@ -7203,11 +7189,7 @@ fn released_on(game: &GameView, platform: &str, year: i32) -> bool {
 }
 
 fn habit_row(outlet: &crate::db::OutletView) -> String {
-    let reviews = if outlet.n == 1 {
-        "1 review".to_string()
-    } else {
-        format!("{} reviews", outlet.n)
-    };
+    let reviews = count_label(outlet.n as usize, "review", "reviews");
     format!(
         "<a class=\"row\" href=\"/outlet/{slug}/\"><span><strong>{name}</strong><small>{reviews} · μ′ {mu}</small></span><span class=\"score\">{mu}</span></a>",
         slug = esc(&outlet.slug),
@@ -7932,11 +7914,7 @@ fn list_page(
     );
     for game in games {
         let slug = public_slug(&game.slug, &game.title);
-        let reviews = if game.review_count == 1 {
-            "1 review".to_string()
-        } else {
-            format!("{} reviews", game.review_count)
-        };
+        let reviews = count_label(game.review_count as usize, "review", "reviews");
         // Most divisive is ranked by how far outlets sit from each other, so the
         // row shows that standard deviation and not the score-versus-mean gap.
         let (detail, figures) = if show_spread {
@@ -8017,11 +7995,7 @@ fn list_page(
 }
 
 fn count_label(n: usize, singular: &str, plural: &str) -> String {
-    if n == 1 {
-        format!("1 {singular}")
-    } else {
-        format!("{n} {plural}")
-    }
+    super::consensus::count_label(n, singular, plural)
 }
 
 fn best_copy_variant(platform: &str, year: i32) -> usize {
@@ -8105,21 +8079,6 @@ fn best_leader_clause(game: &GameView, html: bool) -> String {
         format!("{title} leads at {score} from {reviews}")
     } else {
         format!("{title} is the highest-scored so far at {score} from {reviews}")
-    }
-}
-
-fn best_top_three_list(games: &[&GameView], html: bool) -> String {
-    let phrases: Vec<String> = games
-        .iter()
-        .take(3)
-        .map(|game| best_game_score_phrase(game, html))
-        .collect();
-    match phrases.as_slice() {
-        [] => String::new(),
-        [one] => one.clone(),
-        [one, two] => format!("{one} and {two}"),
-        [one, two, three] => format!("{one}; {two}; and {three}"),
-        _ => unreachable!(),
     }
 }
 
@@ -8235,8 +8194,6 @@ fn best_year_copy(
     let avg = fmt_score(stats.avg);
     let outlets_label = count_label(stats.outlets.len(), "outlet", "outlets");
     let top_outlets = best_outlet_names(&stats.outlets, true);
-    let top_list = best_top_three_list(&stats.top, true);
-    let leader_clause = best_leader_clause(stats.top[0], true);
     let podium = best_podium_paragraph(&stats.top, true);
     let provisional = best_provisional_sentence(stats.provisional);
     let method = best_score_method_sentence(true);
@@ -8283,9 +8240,7 @@ fn best_year_copy(
             format!(
                 "{games_label} released on {label} in {year} appear here, ordered by SourceCritic score (see <a href=\"/score/\">how the SourceCritic score is calculated</a>). Across the list, those scores average {avg}."
             ),
-            format!(
-                "{leader_clause}. The top three overall are {top_list}."
-            ),
+            podium.clone(),
             if stats.outlets.is_empty() {
                 "No outlet totals are available for this list yet.".into()
             } else {
@@ -9138,11 +9093,18 @@ mod tests {
         assert!(html.contains("highest-scored so far"), "{html}");
         assert!(!html.contains("leads"), "{html}");
         assert!(html.contains("Beta, 88 from 5 reviews"), "{html}");
+        assert!(!html.contains("The top three overall are"), "{html}");
         assert!(html.contains("href=\"/score/\""), "{html}");
         assert!(meta.chars().count() < 160, "{meta}");
         assert!(meta.contains("Alpha"), "{meta}");
         assert_eq!(best_copy_variant("ps4", 2026), best_copy_variant("ps4", 2026));
         assert_ne!(best_copy_variant("ps4", 2026), best_copy_variant("pc", 2025));
+        // Variant 3 (pc/2025) must use "Next are", not repeat the leader in a top-three list.
+        assert_eq!(best_copy_variant("pc", 2025), 3);
+        let (pc_html, _) = best_year_copy("PC", "pc", 2025, &games);
+        assert!(pc_html.contains("Next are"), "{pc_html}");
+        assert!(!pc_html.contains("The top three overall are"), "{pc_html}");
+        assert_eq!(pc_html.matches("Alpha").count(), 1, "{pc_html}");
     }
 
     #[test]
