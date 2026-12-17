@@ -7391,7 +7391,7 @@ fn release_week_sections<'a>(
     monday: i64,
     sunday: i64,
 ) -> (Vec<&'a GameView>, Vec<&'a GameView>) {
-    let soon_end = monday + 28;
+    let soon_end = sunday + 28;
     let mut out: Vec<&GameView> = all_games
         .iter()
         .filter(|game| {
@@ -7424,8 +7424,8 @@ fn release_intro(out: &[&GameView], coming: &[&GameView], range: &str) -> String
         }
     }
     let mut parts = vec![format!(
-        "The week of {range} lists {} games with a storefront release date in that window.",
-        out.len(),
+        "The week of {range} lists {} with a storefront release date in that window.",
+        count_label(out.len(), "game", "games"),
     )];
     match best {
         Some((game, score)) => parts.push(format!(
@@ -7438,10 +7438,18 @@ fn release_intro(out: &[&GameView], coming: &[&GameView], range: &str) -> String
         }
         _ => {}
     }
-    parts.push(format!(
-        "{} additional games have release dates in the following four weeks and are listed under coming soon.",
-        coming.len(),
-    ));
+    let coming_label = count_label(coming.len(), "game", "games");
+    let (count_word, noun) = coming_label.split_once(' ').expect("count label");
+    let coming_sentence = if coming.len() == 1 {
+        format!(
+            "{count_word} additional {noun} has a release date in the following four weeks and is listed under coming soon."
+        )
+    } else {
+        format!(
+            "{count_word} additional {noun} have release dates in the following four weeks and are listed under coming soon."
+        )
+    };
+    parts.push(coming_sentence);
     parts.push(
         "Scores update as outlets publish reviews; the list only reflects games already in the SourceCritic catalog."
             .into(),
@@ -7628,8 +7636,8 @@ fn release_pages(all_games: &[GameView]) -> Vec<(String, String)> {
         }
         body.push_str("</section>");
         let description = format!(
-            "{count} games out {range} plus {soon} dated in the following four weeks on SourceCritic.",
-            count = out.len(),
+            "{count} out {range} plus {soon} dated in the following four weeks on SourceCritic.",
+            count = count_label(out.len(), "game", "games"),
             soon = coming.len(),
         );
         let file = if is_current {
@@ -8967,6 +8975,97 @@ mod tests {
     }
 
     #[test]
+    fn coming_soon_covers_four_full_weeks_after_sunday() {
+        let monday = days_from_civil(2026, 12, 14);
+        let sunday = monday + 6;
+        let inside = dated_game(
+            "to-kill-a-god",
+            "To Kill a God",
+            "2027-01-12",
+            &["pc"],
+            RELEASE_HYPE_BAR.0,
+        );
+        let outside = dated_game(
+            "later",
+            "Later Release",
+            "2027-01-18",
+            &["pc"],
+            RELEASE_HYPE_BAR.0,
+        );
+        let games = [inside, outside];
+        let (out, coming) = release_week_sections(&games, monday, sunday);
+        assert!(out.iter().all(|game| game.slug != "to-kill-a-god"));
+        assert!(out.iter().all(|game| game.slug != "later"));
+        assert!(coming.iter().any(|game| game.slug == "to-kill-a-god"));
+        assert!(coming.iter().all(|game| game.slug != "later"));
+    }
+
+    #[test]
+    fn release_counts_agree_in_number() {
+        fn games(n: usize, prefix: &str) -> Vec<GameView> {
+            (0..n)
+                .map(|index| {
+                    dated_game(
+                        &format!("{prefix}-{index}"),
+                        &format!("{prefix} {index}"),
+                        "2026-12-14",
+                        &["pc"],
+                        RELEASE_HYPE_BAR.0,
+                    )
+                })
+                .collect()
+        }
+        let intro = |out_n: usize, coming_n: usize| {
+            let out_games = games(out_n, "out");
+            let coming_games = games(coming_n, "coming");
+            let out: Vec<&GameView> = out_games.iter().collect();
+            let coming: Vec<&GameView> = coming_games.iter().collect();
+            release_intro(&out, &coming, "Dec 14–20, 2026")
+        };
+
+        let one_out = intro(1, 0);
+        assert!(one_out.contains("lists 1 game with"), "{one_out}");
+        assert!(
+            one_out.contains("0 additional games have release dates"),
+            "{one_out}"
+        );
+        assert!(!one_out.contains("1 games"), "{one_out}");
+
+        let one_coming = intro(0, 1);
+        assert!(
+            one_coming.contains(
+                "1 additional game has a release date in the following four weeks and is listed under coming soon."
+            ),
+            "{one_coming}"
+        );
+        assert!(!one_coming.contains("1 additional games"), "{one_coming}");
+        assert!(!one_coming.contains("1 additional game have"), "{one_coming}");
+
+        let many = intro(2, 3);
+        assert!(many.contains("lists 2 games"), "{many}");
+        assert!(many.contains("3 additional games have release dates"), "{many}");
+
+        let none = intro(0, 0);
+        assert!(none.contains("lists 0 games"), "{none}");
+        assert!(none.contains("0 additional games have"), "{none}");
+
+        let solo = dated_game(
+            "solo",
+            "Solo Release",
+            "2020-06-15",
+            &["pc"],
+            RELEASE_HYPE_BAR.0,
+        );
+        let pages = release_pages(std::slice::from_ref(&solo));
+        let html = pages
+            .iter()
+            .find(|(_, html)| html.contains("content=\"1 game out"))
+            .map(|(_, html)| html.as_str())
+            .expect("one-game week");
+        assert!(html.contains("content=\"1 game out"), "{html}");
+    }
+
+    #[test]
     fn iso_week_monday_matches_calendar() {
         let monday = monday_of_iso_week(2026, 49);
         let (y, m, d) = civil_from_days(monday);
@@ -10016,7 +10115,7 @@ mod tests {
         assert!(coming.len() <= RELEASE_COMING_CAP, "coming {}", coming.len());
         assert!(
             coming.iter().all(|game| {
-                release_date(game).is_some_and(|day| day > sunday && day <= monday + 28)
+                release_date(game).is_some_and(|day| day > sunday && day <= sunday + 28)
             }),
             "coming soon left the four-week window"
         );
