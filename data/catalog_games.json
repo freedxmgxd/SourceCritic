@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T12:59:45Z",
+  "updated_at": "2026-12-18T12:40:15Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -644,7 +644,9 @@
         "ps3",
         "pc",
         "mac",
-        "xbox-360"
+        "xbox-360",
+        "ps5",
+        "xbox-series"
       ],
       "release_year": 2007,
       "hypes": 1
@@ -1680,7 +1682,9 @@
         "pc",
         "mac",
         "xbox-360",
-        "xbox-one"
+        "xbox-one",
+        "xbox-series",
+        "ps5"
       ],
       "release_year": 2013,
       "hypes": 0
@@ -11572,7 +11576,9 @@
         "ps3",
         "pc",
         "mac",
-        "xbox-360"
+        "xbox-360",
+        "ps5",
+        "xbox-series"
       ],
       "release_year": 2010,
       "hypes": 0
@@ -34782,7 +34788,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 391241,
-      "released_on": null,
+      "released_on": "2026-12-15",
       "platforms": [
         "pc"
       ],
@@ -34954,7 +34960,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429754,
-      "released_on": null,
+      "released_on": "2026-12-17",
       "platforms": [
         "pc"
       ],
@@ -41140,7 +41146,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 390595,
-      "released_on": "2026-12-07",
+      "released_on": "2026-12-15",
       "platforms": [
         "pc",
         "mac"
@@ -43475,7 +43481,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429594,
-      "released_on": "2026-12-10",
+      "released_on": "2026-12-15",
       "platforms": [
         "pc",
         "mac"
@@ -45644,7 +45650,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424061,
-      "released_on": "2026-12-14",
+      "released_on": "2026-12-15",
       "platforms": [
         "pc"
       ],
@@ -49407,8 +49413,8 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 44,
-      "release_approx": "2026"
+      "hypes": 45,
+      "release_approx": "2027"
     },
     "elodya": {
       "slug": "elodya",
@@ -50353,7 +50359,7 @@
         "pc"
       ],
       "hypes": 7,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "no-gods-of-men": {
       "slug": "no-gods-of-men",
@@ -56109,7 +56115,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 252349,
-      "released_on": null,
+      "released_on": "2027-04-01",
       "platforms": [
         "switch",
         "pc",
@@ -57356,7 +57362,7 @@
         "linux",
         "mac"
       ],
-      "hypes": 3,
+      "hypes": 2,
       "release_approx": "2026"
     },
     "bat-galaxy": {
@@ -61616,7 +61622,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "the-m-s-cornelia-ii-incident": {
       "slug": "the-m-s-cornelia-ii-incident",
@@ -69522,7 +69528,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 392054,
-      "released_on": null,
+      "released_on": "2026-12-15",
       "platforms": [
         "pc"
       ],
@@ -75822,7 +75828,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 404576,
-      "released_on": null,
+      "released_on": "2026-12-16",
       "platforms": [
         "pc"
       ],
@@ -77881,7 +77887,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 406753,
-      "released_on": null,
+      "released_on": "2026-12-15",
       "platforms": [
         "pc"
       ],
@@ -81715,7 +81721,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 415354,
-      "released_on": null,
+      "released_on": "2026-12-16",
       "platforms": [
         "pc"
       ],
@@ -86212,7 +86218,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 427136,
-      "released_on": null,
+      "released_on": "2026-12-15",
       "platforms": [
         "pc"
       ],
@@ -95375,6 +95381,27 @@
         "dos",
         "sega-saturn",
         "ps1"
+      ],
+      "hypes": 0
+    },
+    "ridge-racer-2": {
+      "slug": "ridge-racer-2",
+      "title": "Ridge Racer 2",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1994,
+      "igdb_id": 140479,
+      "released_on": "1994-06-08",
+      "platforms": [
+        "xbox-series",
+        "pc",
+        "ps5",
+        "switch-2",
+        "arcade"
       ],
       "hypes": 0
     }
