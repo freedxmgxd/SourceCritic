@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T12:40:15Z",
+  "updated_at": "2026-12-19T12:00:52Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -31189,7 +31189,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 304848,
-      "released_on": "2026-11-27",
+      "released_on": "2026-11-26",
       "platforms": [
         "pc"
       ],
@@ -44040,7 +44040,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 244648,
-      "released_on": "2026-12-10",
+      "released_on": "2026-12-14",
       "platforms": [
         "pc"
       ],
@@ -44579,7 +44579,8 @@
         "switch-2",
         "android",
         "ios",
-        "ps5"
+        "ps5",
+        "switch"
       ],
       "hypes": 0
     },
@@ -45686,7 +45687,9 @@
       "igdb_id": 431747,
       "released_on": "2026-12-14",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -45767,9 +45770,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2023,
       "igdb_id": 276290,
-      "released_on": "2026-12-14",
+      "released_on": "2023-10-30",
       "platforms": [
         "mac",
         "pc",
@@ -46463,7 +46466,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 383456,
-      "released_on": "2026-12-16",
+      "released_on": "2026-12-10",
       "platforms": [
         "pc"
       ],
@@ -46735,7 +46738,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 417247,
-      "released_on": "2026-12-16",
+      "released_on": "2026-12-14",
       "platforms": [
         "pc"
       ],
@@ -54613,7 +54616,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 372916,
-      "released_on": null,
+      "released_on": "2027-01-12",
       "platforms": [
         "pc",
         "mac"
@@ -57187,9 +57190,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 378250,
-      "released_on": null,
+      "released_on": "2026-12-10",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 1,
       "release_approx": "2026"
@@ -66219,7 +66223,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 388878,
-      "released_on": null,
+      "released_on": "2026-11-17",
       "platforms": [
         "pc",
         "ps5"
@@ -79450,7 +79454,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 2
+      "hypes": 3
     },
     "unpetrified-echoes-of-nature": {
       "slug": "unpetrified-echoes-of-nature",
@@ -83308,7 +83312,8 @@
       "platforms": [
         "linux",
         "mac",
-        "pc"
+        "pc",
+        "xbox-series"
       ],
       "hypes": 2
     },
@@ -88051,7 +88056,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 391534,
-      "released_on": null,
+      "released_on": "2026-11-18",
       "platforms": [
         "pc"
       ],
@@ -93512,9 +93517,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425688,
-      "released_on": null,
+      "released_on": "2026-12-14",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -95402,6 +95408,65 @@
         "ps5",
         "switch-2",
         "arcade"
+      ],
+      "hypes": 0
+    },
+    "super-steampuff-double-reload": {
+      "slug": "super-steampuff-double-reload",
+      "title": "Super SteamPuff: Double Reload",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 430687,
+      "released_on": "2026-12-15",
+      "platforms": [
+        "pc",
+        "mac"
+      ],
+      "hypes": 0
+    },
+    "rollercoaster-tycoon-3": {
+      "slug": "rollercoaster-tycoon-3",
+      "title": "RollerCoaster Tycoon 3",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2004,
+      "igdb_id": 235,
+      "released_on": "2004-11-02",
+      "platforms": [
+        "switch-2",
+        "pc",
+        "mac"
+      ],
+      "hypes": 0
+    },
+    "ikki": {
+      "slug": "ikki",
+      "title": "Ikki",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1985,
+      "igdb_id": 12915,
+      "released_on": "1985-11-28",
+      "platforms": [
+        "ps5",
+        "pc",
+        "arcade",
+        "wii",
+        "family-computer",
+        "wii-u"
       ],
       "hypes": 0
     }
