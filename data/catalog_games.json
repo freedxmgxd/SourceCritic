@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T12:00:52Z",
+  "updated_at": "2026-12-20T12:09:03Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -21263,7 +21263,7 @@
         "switch"
       ],
       "release_year": 2027,
-      "hypes": 16
+      "hypes": 17
     },
     "helldivers-dive-harder-edition": {
       "slug": "helldivers-dive-harder-edition",
@@ -31087,7 +31087,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425842,
-      "released_on": "2026-11-27",
+      "released_on": "2026-12-18",
       "platforms": [
         "pc"
       ],
@@ -34177,7 +34177,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 418843,
-      "released_on": null,
+      "released_on": "2026-12-06",
       "platforms": [
         "pc",
         "mac",
@@ -34303,7 +34303,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 408339,
-      "released_on": null,
+      "released_on": "2027-01-28",
       "platforms": [
         "mac",
         "pc"
@@ -34582,7 +34582,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425949,
-      "released_on": null,
+      "released_on": "2026-12-19",
       "platforms": [
         "pc",
         "mac"
@@ -35571,7 +35571,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 426205,
-      "released_on": null,
+      "released_on": "2026-12-14",
       "platforms": [
         "pc"
       ],
@@ -38800,7 +38800,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424617,
-      "released_on": "2026-12-03",
+      "released_on": "2026-12-09",
       "platforms": [
         "pc"
       ],
@@ -41565,9 +41565,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 427391,
-      "released_on": "2026-12-08",
+      "released_on": "2027-01-28",
       "platforms": [
         "pc",
         "linux"
@@ -42447,9 +42447,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 416977,
-      "released_on": "2026-12-09",
+      "released_on": "2026-12-10",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -45169,7 +45171,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 408542,
-      "released_on": "2026-12-11",
+      "released_on": "2026-12-10",
       "platforms": [
         "pc"
       ],
@@ -46000,7 +46002,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 422694,
-      "released_on": "2026-12-15",
+      "released_on": "2026-12-19",
       "platforms": [
         "pc"
       ],
@@ -47108,7 +47110,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 190870,
-      "released_on": "2026-12-17",
+      "released_on": "2026-12-18",
       "platforms": [
         "pc",
         "linux",
@@ -53626,7 +53628,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 369613,
-      "released_on": null,
+      "released_on": "2026-12-10",
       "platforms": [
         "pc",
         "mac"
@@ -64854,7 +64856,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 385492,
-      "released_on": "2026-12-16",
+      "released_on": "2026-12-19",
       "platforms": [
         "pc"
       ],
@@ -69868,7 +69870,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 393506,
-      "released_on": "2026-12-02",
+      "released_on": "2026-12-10",
       "platforms": [
         "pc"
       ],
@@ -73577,7 +73579,7 @@
         "mac"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "the-house-always-wins": {
       "slug": "the-house-always-wins",
@@ -73933,7 +73935,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 349139,
-      "released_on": null,
+      "released_on": "2026-11-16",
       "platforms": [
         "linux",
         "pc"
@@ -75483,7 +75485,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 404170,
-      "released_on": null,
+      "released_on": "2026-12-11",
       "platforms": [
         "pc"
       ],
@@ -80111,7 +80113,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 412489,
-      "released_on": null,
+      "released_on": "2026-11-16",
       "platforms": [
         "pc"
       ],
@@ -85396,7 +85398,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 424506,
-      "released_on": null,
+      "released_on": "2026-12-10",
       "platforms": [
         "pc",
         "xbox-series",
@@ -86095,7 +86097,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 426684,
-      "released_on": null,
+      "released_on": "2026-12-14",
       "platforms": [
         "android",
         "linux",
@@ -90170,7 +90172,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 427838,
-      "released_on": null,
+      "released_on": "2026-12-10",
       "platforms": [
         "pc"
       ],
@@ -93836,7 +93838,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 433222,
-      "released_on": null,
+      "released_on": "2026-12-14",
       "platforms": [
         "pc"
       ],
@@ -94341,7 +94343,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 255392,
-      "released_on": "2026-12-05",
+      "released_on": "2026-12-14",
       "platforms": [
         "pc"
       ],

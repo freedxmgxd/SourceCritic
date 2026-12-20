@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-19T12:07:42Z",
+  "generated_at": "2026-12-20T12:15:30Z",
   "tolerance": 5.0,
-  "mismatch_count": 5198,
-  "unchecked_count": 14020,
+  "mismatch_count": 5197,
+  "unchecked_count": 14027,
   "totals_per_outlet": {
-    "ign": 240,
+    "ign": 239,
     "gaming-nexus": 210,
     "eurogamer": 208,
     "gamersky": 142,
@@ -31168,17 +31168,6 @@
       "page_score": 68.0,
       "reason": "score_mismatch",
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
-    },
-    {
-      "review_id": 26253,
-      "game_slug": "death-stranding",
-      "game_title": "Death Stranding",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
-      "our_score": 95.0,
-      "page_score": 68.0,
-      "reason": "score_mismatch",
-      "page_title": "Death Stranding Review - IGN"
     },
     {
       "review_id": 26849,
