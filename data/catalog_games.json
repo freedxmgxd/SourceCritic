@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T12:09:03Z",
+  "updated_at": "2026-12-21T15:08:54Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -34036,7 +34036,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Dec 2026"
+      "release_approx": "2027"
     },
     "graven": {
       "slug": "graven",
@@ -46844,7 +46844,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425981,
-      "released_on": "2026-12-17",
+      "released_on": "2026-12-18",
       "platforms": [
         "pc"
       ],
@@ -47199,7 +47199,8 @@
       "igdb_id": 407724,
       "released_on": "2026-12-17",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -47545,7 +47546,8 @@
       "igdb_id": 424286,
       "released_on": "2026-12-18",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 1
     },
@@ -54998,7 +55000,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 374355,
-      "released_on": null,
+      "released_on": "2026-12-17",
       "platforms": [
         "pc"
       ],
@@ -56839,7 +56841,8 @@
       "released_on": null,
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "switch"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -59616,7 +59619,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "sunkissed-city": {
       "slug": "sunkissed-city",
@@ -61605,7 +61608,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 332847,
-      "released_on": null,
+      "released_on": "2026-12-17",
       "platforms": [
         "pc"
       ],
@@ -67567,7 +67570,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 390577,
-      "released_on": null,
+      "released_on": "2026-12-18",
       "platforms": [
         "pc"
       ],
@@ -73630,10 +73633,11 @@
       "igdb_id": 400540,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "lightfold": {
       "slug": "lightfold",
@@ -78344,7 +78348,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q2 2027"
     },
     "good-hands": {
       "slug": "good-hands",
@@ -79182,7 +79186,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "Q1 2027"
     },
     "mr-grins-final-act": {
       "slug": "mr-grins-final-act",
@@ -81582,7 +81586,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 415169,
-      "released_on": null,
+      "released_on": "2026-12-18",
       "platforms": [
         "pc"
       ],
@@ -82611,7 +82615,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 418391,
-      "released_on": null,
+      "released_on": "2026-12-18",
       "platforms": [
         "pc"
       ],
@@ -83444,7 +83448,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 2
+      "hypes": 3
     },
     "the-royal-restoration-society": {
       "slug": "the-royal-restoration-society",
@@ -90135,7 +90139,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432123,
-      "released_on": null,
+      "released_on": "2026-09-09",
       "platforms": [
         "ios",
         "android"
@@ -90250,7 +90254,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 4,
+      "hypes": 5,
       "release_approx": "Q4 2027"
     },
     "dance-of-the-flock": {
@@ -95471,6 +95475,198 @@
         "wii-u"
       ],
       "hypes": 0
+    },
+    "atlantis-no-nazo": {
+      "slug": "atlantis-no-nazo",
+      "title": "Atlantis no Nazo",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1986,
+      "igdb_id": 6568,
+      "released_on": "1986-04-17",
+      "platforms": [
+        "pc",
+        "3ds",
+        "wii",
+        "family-computer",
+        "wii-u"
+      ],
+      "hypes": 0
+    },
+    "maharaja": {
+      "slug": "maharaja",
+      "title": "Maharaja",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1989,
+      "igdb_id": 64197,
+      "released_on": "1989-09-29",
+      "platforms": [
+        "pc",
+        "family-computer"
+      ],
+      "hypes": 0
+    },
+    "super-arabian": {
+      "slug": "super-arabian",
+      "title": "Super Arabian",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1985,
+      "igdb_id": 48665,
+      "released_on": "1985-08-25",
+      "platforms": [
+        "pc",
+        "family-computer"
+      ],
+      "hypes": 0
+    },
+    "sinister-turmoil-sewers": {
+      "slug": "sinister-turmoil-sewers",
+      "title": "Sinister Turmoil: Sewers",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 427226,
+      "released_on": "2026-12-20",
+      "platforms": [
+        "pc"
+      ],
+      "hypes": 0
+    },
+    "shunkyoku-no-tyrhhia-what-a-beautiful-dawn": {
+      "slug": "shunkyoku-no-tyrhhia-what-a-beautiful-dawn",
+      "title": "Shunkyoku no Tyrhhia: What a Beautiful Dawn",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2018,
+      "igdb_id": 144958,
+      "released_on": "2018-05-25",
+      "platforms": [
+        "pc"
+      ],
+      "hypes": 0
+    },
+    "dune-ii-the-building-of-a-dynasty": {
+      "slug": "dune-ii-the-building-of-a-dynasty",
+      "title": "Dune II: The Building of a Dynasty",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": null,
+      "igdb_id": 86,
+      "platforms": [
+        "acorn-archimedes",
+        "sega-mega-drive-genesis",
+        "dos",
+        "amiga"
+      ],
+      "release_approx": "Dec 1992"
+    },
+    "transformers-revenge-of-the-fallen-decepticons": {
+      "slug": "transformers-revenge-of-the-fallen-decepticons",
+      "title": "Transformers: Revenge of the Fallen - Decepticons",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": 2009,
+      "igdb_id": 206710,
+      "released_on": "2009-06-23",
+      "platforms": [
+        "ds"
+      ]
+    },
+    "pokemon-white-version-2": {
+      "slug": "pokemon-white-version-2",
+      "title": "Pokémon White Version 2",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": 2012,
+      "igdb_id": 8353,
+      "released_on": "2012-06-23",
+      "platforms": [
+        "ds"
+      ]
+    },
+    "mega-man-star-force-pegasus": {
+      "slug": "mega-man-star-force-pegasus",
+      "title": "Mega Man Star Force: Pegasus",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": 2006,
+      "igdb_id": 1781,
+      "released_on": "2006-12-14",
+      "platforms": [
+        "ds"
+      ]
+    },
+    "digimon-world-dusk": {
+      "slug": "digimon-world-dusk",
+      "title": "Digimon World Dusk",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": 2007,
+      "igdb_id": 78285,
+      "released_on": "2007-03-29",
+      "platforms": [
+        "ds"
+      ]
+    },
+    "the-witcher-iv": {
+      "slug": "the-witcher-iv",
+      "title": "The Witcher IV",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "outlet-pickup"
+      ],
+      "status": "active",
+      "release_year": null,
+      "igdb_id": 194662,
+      "platforms": [
+        "xbox-series",
+        "pc",
+        "ps5"
+      ],
+      "release_approx": "2028"
     }
   }
 }

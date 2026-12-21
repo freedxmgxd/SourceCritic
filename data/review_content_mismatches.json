@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-20T12:15:30Z",
+  "generated_at": "2026-12-21T15:13:03Z",
   "tolerance": 5.0,
-  "mismatch_count": 5197,
-  "unchecked_count": 14027,
+  "mismatch_count": 5199,
+  "unchecked_count": 14037,
   "totals_per_outlet": {
-    "ign": 239,
+    "ign": 240,
     "gaming-nexus": 210,
     "eurogamer": 208,
     "gamersky": 142,
@@ -434,6 +434,7 @@
     "cheat-code-central-platinum": 1,
     "comingsoon-net": 1,
     "dailygame": 1,
+    "destructoid": 1,
     "digiato": 1,
     "digitale-anime": 1,
     "downtime-bros": 1,
@@ -8552,6 +8553,17 @@
       "page_score": 44.44,
       "reason": "score_mismatch",
       "page_title": "Recensione R-Type Dimensions III - Denjin Den"
+    },
+    {
+      "review_id": 57023,
+      "game_slug": "dune-ii-the-building-of-a-dynasty",
+      "game_title": "Dune II: The Building of a Dynasty",
+      "outlet_slug": "destructoid",
+      "url": "https://www.destructoid.com/reviews/dune-part-three-review/",
+      "our_score": 65.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Dune: Part Three review\u2014The pinnacle of sci-fi aesthetics, but that\u2019s not enough to carry a 150-minute movie"
     },
     {
       "review_id": 23394,
@@ -32367,6 +32379,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "\u6587\u53e5\u306a\u3057\u306e\u6e80\u70b9\uff01\u300e\u307d\u3053 \u3042 \u30dd\u30b1\u30e2\u30f3\u300f\u30ec\u30d3\u30e5\u30fc"
+    },
+    {
+      "review_id": 57026,
+      "game_slug": "pokemon-white-version-2",
+      "game_title": "Pok\u00e9mon White Version 2",
+      "outlet_slug": "ign",
+      "url": "https://www.ign.com/articles/pokemon-white-review",
+      "our_score": 90.0,
+      "page_score": "",
+      "reason": "game_mismatch",
+      "page_title": "Pokemon White Review - IGN"
     },
     {
       "review_id": 37834,

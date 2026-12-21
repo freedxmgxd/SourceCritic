@@ -729,6 +729,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 10428,city-hunter,City Hunter,denjin-den,https://denjinden.com/recensioni/pc/city-hunter-pc-engine-port,50.0,44.44,score_mismatch,City Hunter: la recensione di un gioco riesumato - Denjin Den
 45677,metaphor-refantazio,Metaphor: ReFantazio,denjin-den,https://denjinden.com/recensioni/pc/metaphor-re-fantazio,100.0,,game_mismatch,Recensione Metaphor Re Fantazio: al di là dello specchio
 10386,r-type-dimensions-iii,R-Type Dimensions III,denjin-den,https://denjinden.com/recensioni/switch-2/r-type-dimensions-iii,50.0,44.44,score_mismatch,Recensione R-Type Dimensions III - Denjin Den
+57023,dune-ii-the-building-of-a-dynasty,Dune II: The Building of a Dynasty,destructoid,https://www.destructoid.com/reviews/dune-part-three-review/,65.0,,game_mismatch,"Dune: Part Three review—The pinnacle of sci-fi aesthetics, but that’s not enough to carry a 150-minute movie"
 23394,ai-limit,AI LIMIT,dexerto,https://dexerto.com/reviews/ai-limit-review-a-rewarding-soulslike-with-an-identity-problem-3168449,60.0,50.0,score_mismatch,AI Limit review: A decent Soulslike that’s missing the FromSoft magic - Dexerto
 29634,crimson-desert,Crimson Desert,dexerto,https://dexerto.com/gaming/crimson-desert-review-3337191,60.0,50.0,score_mismatch,Crimson Desert review: Fantastic open world can’t hide the flaws - Dexerto
 27222,digimon-story-time-stranger,Digimon Story Time Stranger,dexerto,https://dexerto.com/gaming/digimon-story-time-stranger-review-brilliant-rpg-held-back-by-the-maps-3258610,60.0,50.0,score_mismatch,Digimon Story Time Stranger review: Brilliant RPG held back by the maps - Dexerto
@@ -2894,6 +2895,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 4275,persona-5-royal,Persona 5 Royal,ign,https://jp.ign.com/persona-5-the-royal/40086/review/5,89.0,,game_mismatch,『ペルソナ5 ザ・ロイヤル』レビュー
 37626,pirates-of-black-cove-gold,Pirates of Black Cove,ign,https://pc.ign.com/articles/118/1188328p1.html,55.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 14621,pokemon-pokopia,Pokémon Pokopia,ign,https://jp.ign.com/pokemon-pokopia/82907/review,100.0,,game_mismatch,文句なしの満点！『ぽこ あ ポケモン』レビュー
+57026,pokemon-white-version-2,Pokémon White Version 2,ign,https://www.ign.com/articles/pokemon-white-review,90.0,,game_mismatch,Pokemon White Review - IGN
 37834,portal,Portal,ign,https://pc.ign.com/articles/825/825987p1.html,82.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 4407,portal-2,Portal 2,ign,https://xbox360.ign.com/articles/116/1162433p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 9252,pragmata,Pragmata,ign,https://jp.ign.com/pragmata/83140/review/tps,80.0,,game_mismatch,『プラグマタ』レビュー 細部まで計算された緻密さゆえに気になるところもある完全新作TPS
