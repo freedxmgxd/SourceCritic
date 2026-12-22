@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T15:08:54Z",
+  "updated_at": "2026-12-22T13:58:59Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -31634,7 +31634,8 @@
       "released_on": "2026-11-27",
       "platforms": [
         "nes",
-        "family-computer"
+        "family-computer",
+        "gb"
       ],
       "hypes": 0
     },
@@ -46308,7 +46309,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 420157,
-      "released_on": "2026-12-15",
+      "released_on": "2026-12-20",
       "platforms": [
         "pc"
       ],
@@ -47664,7 +47665,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 407339,
-      "released_on": "2026-12-18",
+      "released_on": "2026-12-20",
       "platforms": [
         "pc"
       ],
@@ -61717,7 +61718,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 365827,
-      "released_on": null,
+      "released_on": "2026-11-12",
       "platforms": [
         "ps5",
         "pc"
@@ -64672,7 +64673,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 195899,
-      "released_on": null,
+      "released_on": "2027-02-16",
       "platforms": [
         "mac",
         "pc"
@@ -64732,7 +64733,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "a-game-about-a-king-saving-a-dragon": {
       "slug": "a-game-about-a-king-saving-a-dragon",
@@ -64768,7 +64769,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "toxoplasma": {
       "slug": "toxoplasma",
@@ -73543,7 +73544,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "hollowed-oath": {
       "slug": "hollowed-oath",
@@ -75241,7 +75242,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "myms-sword": {
       "slug": "myms-sword",
@@ -80633,10 +80634,11 @@
       "released_on": null,
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "mac"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "Q1 2027"
     },
     "the-derailed-devour-the-harvest": {
       "slug": "the-derailed-devour-the-harvest",
@@ -81166,7 +81168,7 @@
         "ps5",
         "xbox-series"
       ],
-      "hypes": 6,
+      "hypes": 7,
       "release_approx": "Q1 2027"
     },
     "ambience": {
@@ -93915,10 +93917,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 433375,
-      "released_on": null,
+      "released_on": "2026-12-20",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "linux"
       ],
       "hypes": 0,
       "release_approx": "Dec 2026"
@@ -95392,7 +95395,8 @@
         "pc",
         "dos",
         "sega-saturn",
-        "ps1"
+        "ps1",
+        "xbox-series"
       ],
       "hypes": 0
     },
@@ -95584,7 +95588,8 @@
         "dos",
         "amiga"
       ],
-      "release_approx": "Dec 1992"
+      "release_approx": "Dec 1992",
+      "hypes": 0
     },
     "transformers-revenge-of-the-fallen-decepticons": {
       "slug": "transformers-revenge-of-the-fallen-decepticons",
@@ -95600,7 +95605,8 @@
       "released_on": "2009-06-23",
       "platforms": [
         "ds"
-      ]
+      ],
+      "hypes": 0
     },
     "pokemon-white-version-2": {
       "slug": "pokemon-white-version-2",
@@ -95616,7 +95622,8 @@
       "released_on": "2012-06-23",
       "platforms": [
         "ds"
-      ]
+      ],
+      "hypes": 0
     },
     "mega-man-star-force-pegasus": {
       "slug": "mega-man-star-force-pegasus",
@@ -95632,7 +95639,8 @@
       "released_on": "2006-12-14",
       "platforms": [
         "ds"
-      ]
+      ],
+      "hypes": 0
     },
     "digimon-world-dusk": {
       "slug": "digimon-world-dusk",
@@ -95648,7 +95656,8 @@
       "released_on": "2007-03-29",
       "platforms": [
         "ds"
-      ]
+      ],
+      "hypes": 0
     },
     "the-witcher-iv": {
       "slug": "the-witcher-iv",
@@ -95666,7 +95675,8 @@
         "pc",
         "ps5"
       ],
-      "release_approx": "2028"
+      "release_approx": "2028",
+      "hypes": 331
     }
   }
 }
