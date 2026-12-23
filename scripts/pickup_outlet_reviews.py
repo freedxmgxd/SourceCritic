@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import email.utils
+import gzip
 import html as html_lib
 import json
 import os
@@ -19,6 +20,7 @@ import re
 import socket
 import sqlite3
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -33,6 +35,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from adapters import canon_platforms, download_cover, is_hub_url, repair_mojibake  # noqa: E402
 from collect import (  # noqa: E402
     KNOWN_FEEDS,
+    MIN_INTERVAL_SECONDS,
+    USER_AGENT,
+    _last_hit,
     article_url,
     attach,
     cache_path,
@@ -44,6 +49,7 @@ from collect import (  # noqa: E402
     load_catalog_index,
     norm_title,
     rating_to_100,
+    robots_allows,
 )
 from dedupe_reviews import (  # noqa: E402
     dedupe_database,
@@ -88,6 +94,8 @@ REVIEW_IN_PROGRESS = re.compile(r"review-in-progress|in progress", re.I)
 WAYBACK_FALLBACK_OUTLETS = {"gamespot"}
 # Outlets whose JSON-LD itemReviewed can be a franchise stub ("Thief" for a remaster).
 HEADLINE_TITLE_OUTLETS = {"gamespot"}
+# The Wayback lookup APIs answer 503 / refuse connections in bursts from CI runners.
+WAYBACK_RETRY_DELAYS = (0.0, 20.0, 60.0)
 CHALLENGE_PAGE = re.compile(r"<title>\s*Just a moment\.\.\.\s*</title>|window\._cf_chl_opt", re.I)
 
 
@@ -105,33 +113,50 @@ def is_challenge_page(html: str) -> bool:
     return bool(CHALLENGE_PAGE.search(html[:20000]))
 
 
-def fetch_article_html(url: str) -> str:
-    try:
-        body = decode_response(fetch(url))
-    except HTTPError as err:
+def fetch_error(err: Exception) -> ArticleFetchError:
+    if isinstance(err, HTTPError):
         code = int(err.code)
-        raise ArticleFetchError(f"http-{code}", archivable=code in (403, 429) or code >= 500) from err
-    except TimeoutError as err:
-        raise ArticleFetchError("timeout", archivable=True) from err
-    except URLError as err:
+        return ArticleFetchError(f"http-{code}", archivable=code in (403, 429) or code >= 500)
+    if isinstance(err, TimeoutError):
+        return ArticleFetchError("timeout", archivable=True)
+    if isinstance(err, URLError):
         if isinstance(err.reason, (TimeoutError, socket.timeout)):
-            raise ArticleFetchError("timeout", archivable=True) from err
-        raise ArticleFetchError(f"URLError: {err.reason}") from err
-    except RuntimeError as err:
-        detail = "robots-disallow" if "robots.txt" in str(err) else type(err).__name__
-        raise ArticleFetchError(detail) from err
-    except Exception as err:  # noqa: BLE001
-        raise ArticleFetchError(type(err).__name__) from err
-    if is_challenge_page(body):
+            return ArticleFetchError("timeout", archivable=True)
+        return ArticleFetchError(f"URLError: {err.reason}")
+    if isinstance(err, RuntimeError) and "robots.txt" in str(err):
+        return ArticleFetchError("robots-disallow")
+    return ArticleFetchError(type(err).__name__)
+
+
+def page_html(url: str, body: bytes, *, gunzip: bool = False) -> str:
+    if gunzip and body[:2] == b"\x1f\x8b":
+        try:
+            body = gzip.decompress(body)
+        except (OSError, EOFError) as err:
+            raise ArticleFetchError("bad-gzip") from err
+    text = decode_response(body)
+    if is_challenge_page(text):
         # collect.fetch caches 200 bodies; a cached challenge would block every later run.
         cache_path(url).unlink(missing_ok=True)
         raise ArticleFetchError("challenge", archivable=True)
-    return repair_mojibake(body) or body
+    return repair_mojibake(text) or text
+
+
+def fetch_article_html(url: str, *, gunzip: bool = False) -> str:
+    try:
+        body = fetch(url)
+    except Exception as err:  # noqa: BLE001
+        raise fetch_error(err) from err
+    return page_html(url, body, gunzip=gunzip)
 
 
 def wayback_raw_url(snapshot: str) -> str:
     """Raw (id_) form of a Wayback snapshot URL, without the archive toolbar or rewritten links."""
     return re.sub(r"(/web/\d+)(?:[a-z]{2}_)?/", r"\1id_/", snapshot, count=1)
+
+
+def wayback_display_url(snapshot: str) -> str:
+    return re.sub(r"(/web/\d+)[a-z]{2}_/", r"\1/", snapshot, count=1)
 
 
 def _same_article(a: str, b: str) -> bool:
@@ -141,19 +166,58 @@ def _same_article(a: str, b: str) -> bool:
     return host_a == host_b and pa.path.rstrip("/") == pb.path.rstrip("/")
 
 
-def archived_article_html(url: str) -> tuple[str, str]:
-    """(snapshot_url, html) for the latest Wayback copy of the article."""
-    snapshot = wayback_any(url)
-    if not snapshot:
-        raise ArticleFetchError("no-snapshot")
-    original = archive_original(snapshot)
-    if not original or not _same_article(original, url):
-        raise ArticleFetchError("snapshot-other-url")
+def wayback_redirect_fetch(url: str) -> tuple[str, bytes]:
+    """GET web/<year>id_/<url>; Wayback redirects to the closest capture. Returns (final_url, body)."""
+    target = f"https://web.archive.org/web/{datetime.now(timezone.utc).year}id_/{url}"
+    if not robots_allows(target):
+        raise RuntimeError(f"robots.txt disallows {target}")
+    host = "web.archive.org"
+    elapsed = time.time() - _last_hit.get(host, 0.0)
+    if elapsed < MIN_INTERVAL_SECONDS:
+        time.sleep(MIN_INTERVAL_SECONDS - elapsed)
+    request = urllib.request.Request(target, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
     try:
-        html = fetch_article_html(wayback_raw_url(snapshot))
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.geturl(), response.read()
+    finally:
+        _last_hit[host] = time.time()
+
+
+def _archived_article_once(url: str) -> tuple[str, str]:
+    snapshot = wayback_any(url)
+    if snapshot:
+        original = archive_original(snapshot)
+        if not original or not _same_article(original, url):
+            raise ArticleFetchError("snapshot-other-url")
+        try:
+            return snapshot, fetch_article_html(wayback_raw_url(snapshot), gunzip=True)
+        except ArticleFetchError as err:
+            raise ArticleFetchError(f"snapshot-{err.detail}") from err
+    # Availability and CDX APIs can be down while snapshots still serve.
+    try:
+        final, body = wayback_redirect_fetch(url)
+    except Exception as err:  # noqa: BLE001
+        raise ArticleFetchError(f"no-snapshot (redirect {fetch_error(err).detail})") from err
+    original = archive_original(final)
+    if not re.search(r"/web/\d{14}", final) or not original or not _same_article(original, url):
+        raise ArticleFetchError("no-snapshot")
+    try:
+        return wayback_display_url(final), page_html(final, body, gunzip=True)
     except ArticleFetchError as err:
         raise ArticleFetchError(f"snapshot-{err.detail}") from err
-    return snapshot, html
+
+
+def archived_article_html(url: str) -> tuple[str, str]:
+    """(snapshot_url, html) for the latest Wayback copy of the article."""
+    details: list[str] = []
+    for delay in WAYBACK_RETRY_DELAYS:
+        if delay:
+            time.sleep(delay)
+        try:
+            return _archived_article_once(url)
+        except ArticleFetchError as err:
+            details.append(err.detail)
+    raise ArticleFetchError(" / ".join(dict.fromkeys(details)))
 
 
 def headline_game_name(html: str, feed_title: str | None = None) -> str | None:
@@ -800,6 +864,7 @@ def pickup_outlet(
             continue
         if parsed is None:
             reasons["no-jsonld"] += 1
+            print(f"  no-jsonld {slug} {link}")
             continue
         url = parsed.get("url")
         if not url or is_hub_url(url):

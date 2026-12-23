@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import io
 import sqlite3
 import sys
@@ -10,7 +11,7 @@ from contextlib import redirect_stdout
 from datetime import date
 from pathlib import Path
 from unittest import mock
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -81,7 +82,21 @@ def thief_page() -> bytes:
     return (FIXTURES / "gamespot_thief_wayback.html").read_bytes()
 
 
-class ReviewFromArticleTests(unittest.TestCase):
+class OfflineTestCase(unittest.TestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        patches = [
+            mock.patch.object(pickup, "WAYBACK_RETRY_DELAYS", (0.0,)),
+            mock.patch.object(
+                pickup, "wayback_redirect_fetch", side_effect=URLError(ConnectionRefusedError(111, "refused"))
+            ),
+        ]
+        for patch in patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+
+
+class ReviewFromArticleTests(OfflineTestCase):
     def test_gamespot_403_falls_back_to_wayback_snapshot(self) -> None:
         fetch, calls = fake_fetch({THIEF_URL: http_error(THIEF_URL, 403), THIEF_RAW: thief_page()})
         with mock.patch.object(pickup, "fetch", fetch), mock.patch.object(
@@ -97,6 +112,47 @@ class ReviewFromArticleTests(unittest.TestCase):
         self.assertEqual(review["url"], THIEF_URL)
         self.assertEqual(review["archive_url"], THIEF_SNAPSHOT)
         self.assertEqual(review["title"], "Thief: The Dark Project Remastered")
+
+    def test_gzipped_snapshot_is_decompressed(self) -> None:
+        fetch, _ = fake_fetch({THIEF_URL: http_error(THIEF_URL, 403), THIEF_RAW: gzip.compress(thief_page())})
+        with mock.patch.object(pickup, "fetch", fetch), mock.patch.object(
+            pickup, "wayback_any", return_value=THIEF_SNAPSHOT
+        ):
+            review = pickup.review_from_article(THIEF_URL, THIEF_URL, GAMESPOT)
+        self.assertEqual(review["score"], 80.0)
+        self.assertEqual(review["archive_url"], THIEF_SNAPSHOT)
+
+    def test_lookup_apis_down_uses_wayback_redirect(self) -> None:
+        fetch, calls = fake_fetch({THIEF_URL: http_error(THIEF_URL, 403)})
+        with mock.patch.object(pickup, "fetch", fetch), mock.patch.object(
+            pickup, "wayback_any", return_value=None
+        ), mock.patch.object(
+            pickup, "wayback_redirect_fetch", return_value=(THIEF_RAW, gzip.compress(thief_page()))
+        ) as redirect:
+            review = pickup.review_from_article(THIEF_URL, THIEF_URL, GAMESPOT)
+        redirect.assert_called_once_with(THIEF_URL)
+        self.assertEqual(calls, [THIEF_URL])
+        self.assertEqual(review["score"], 80.0)
+        self.assertEqual(review["url"], THIEF_URL)
+        self.assertEqual(review["archive_url"], THIEF_SNAPSHOT)
+
+    def test_redirect_to_other_page_is_not_a_snapshot(self) -> None:
+        other = "https://web.archive.org/web/20261209195517id_/https://www.gamespot.com/reviews/"
+        fetch, _ = fake_fetch({THIEF_URL: http_error(THIEF_URL, 403)})
+        with mock.patch.object(pickup, "fetch", fetch), mock.patch.object(
+            pickup, "wayback_any", return_value=None
+        ), mock.patch.object(pickup, "wayback_redirect_fetch", return_value=(other, b"<html></html>")):
+            with self.assertRaises(pickup.ArticleFetchError) as ctx:
+                pickup.review_from_article(THIEF_URL, THIEF_URL, GAMESPOT)
+        self.assertIn("no-snapshot", ctx.exception.detail)
+
+    def test_wayback_is_retried_after_transient_failure(self) -> None:
+        fetch, _ = fake_fetch({THIEF_URL: http_error(THIEF_URL, 403), THIEF_RAW: thief_page()})
+        with mock.patch.object(pickup, "WAYBACK_RETRY_DELAYS", (0.0, 0.0)), mock.patch.object(
+            pickup, "fetch", fetch
+        ), mock.patch.object(pickup, "wayback_any", side_effect=[None, THIEF_SNAPSHOT]):
+            review = pickup.review_from_article(THIEF_URL, THIEF_URL, GAMESPOT)
+        self.assertEqual(review["archive_url"], THIEF_SNAPSHOT)
 
     def test_gamespot_challenge_page_falls_back(self) -> None:
         fetch, _ = fake_fetch({THIEF_URL: CHALLENGE_PAGE.encode(), THIEF_RAW: thief_page()})
@@ -166,8 +222,9 @@ class HeadlineNameTests(unittest.TestCase):
         self.assertEqual(pickup.wayback_raw_url(THIEF_RAW), THIEF_RAW)
 
 
-class PickupOutletTests(unittest.TestCase):
+class PickupOutletTests(OfflineTestCase):
     def setUp(self) -> None:
+        super().setUp()
         self.con = sqlite3.connect(":memory:")
         self.con.executescript(SCHEMA)
         for slug, title in (
