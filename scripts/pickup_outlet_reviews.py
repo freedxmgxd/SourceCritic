@@ -12,9 +12,11 @@ from __future__ import annotations
 
 import argparse
 import email.utils
+import html as html_lib
 import json
 import os
 import re
+import socket
 import sqlite3
 import sys
 import urllib.parse
@@ -23,6 +25,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -32,15 +35,22 @@ from collect import (  # noqa: E402
     KNOWN_FEEDS,
     article_url,
     attach,
+    cache_path,
     decode_response,
     excerpt_of,
     fetch,
     fetch_metadata,
     jsonld_reviews,
     load_catalog_index,
+    norm_title,
     rating_to_100,
 )
-from dedupe_reviews import dedupe_database, relax_review_uniqueness, upsert_review  # noqa: E402
+from dedupe_reviews import (  # noqa: E402
+    dedupe_database,
+    relax_review_uniqueness,
+    resolve_outlet,
+    upsert_review,
+)
 from discover_recent import (  # noqa: E402
     author_name,
     backfill_igdb_hypes,
@@ -65,6 +75,7 @@ from game_identity import (  # noqa: E402
     slugify,
     title_match_keys,
 )
+from recover_review_urls import archive_original, wayback_any  # noqa: E402
 
 DATA = ROOT / "data"
 OUTLETS_PATH = DATA / "outlets.json"
@@ -72,6 +83,111 @@ CATALOG_PATH = DATA / "catalog_games.json"
 DB_PATH = ROOT / "sourcecritic.db"
 
 REVIEW_IN_PROGRESS = re.compile(r"review-in-progress|in progress", re.I)
+
+# Outlets whose article pages sit behind a bot challenge: read the Wayback copy instead.
+WAYBACK_FALLBACK_OUTLETS = {"gamespot"}
+# Outlets whose JSON-LD itemReviewed can be a franchise stub ("Thief" for a remaster).
+HEADLINE_TITLE_OUTLETS = {"gamespot"}
+CHALLENGE_PAGE = re.compile(r"<title>\s*Just a moment\.\.\.\s*</title>|window\._cf_chl_opt", re.I)
+
+
+class ArticleFetchError(Exception):
+    """The article could not be downloaded (not the same as a page without a Review node)."""
+
+    def __init__(self, detail: str, *, archivable: bool = False) -> None:
+        super().__init__(detail)
+        self.detail = detail
+        # 403/429/5xx, challenge page or timeout: a Wayback copy may still exist.
+        self.archivable = archivable
+
+
+def is_challenge_page(html: str) -> bool:
+    return bool(CHALLENGE_PAGE.search(html[:20000]))
+
+
+def fetch_article_html(url: str) -> str:
+    try:
+        body = decode_response(fetch(url))
+    except HTTPError as err:
+        code = int(err.code)
+        raise ArticleFetchError(f"http-{code}", archivable=code in (403, 429) or code >= 500) from err
+    except TimeoutError as err:
+        raise ArticleFetchError("timeout", archivable=True) from err
+    except URLError as err:
+        if isinstance(err.reason, (TimeoutError, socket.timeout)):
+            raise ArticleFetchError("timeout", archivable=True) from err
+        raise ArticleFetchError(f"URLError: {err.reason}") from err
+    except RuntimeError as err:
+        detail = "robots-disallow" if "robots.txt" in str(err) else type(err).__name__
+        raise ArticleFetchError(detail) from err
+    except Exception as err:  # noqa: BLE001
+        raise ArticleFetchError(type(err).__name__) from err
+    if is_challenge_page(body):
+        # collect.fetch caches 200 bodies; a cached challenge would block every later run.
+        cache_path(url).unlink(missing_ok=True)
+        raise ArticleFetchError("challenge", archivable=True)
+    return repair_mojibake(body) or body
+
+
+def wayback_raw_url(snapshot: str) -> str:
+    """Raw (id_) form of a Wayback snapshot URL, without the archive toolbar or rewritten links."""
+    return re.sub(r"(/web/\d+)(?:[a-z]{2}_)?/", r"\1id_/", snapshot, count=1)
+
+
+def _same_article(a: str, b: str) -> bool:
+    pa, pb = urllib.parse.urlparse(a), urllib.parse.urlparse(b)
+    host_a = (pa.hostname or "").lower().removeprefix("www.")
+    host_b = (pb.hostname or "").lower().removeprefix("www.")
+    return host_a == host_b and pa.path.rstrip("/") == pb.path.rstrip("/")
+
+
+def archived_article_html(url: str) -> tuple[str, str]:
+    """(snapshot_url, html) for the latest Wayback copy of the article."""
+    snapshot = wayback_any(url)
+    if not snapshot:
+        raise ArticleFetchError("no-snapshot")
+    original = archive_original(snapshot)
+    if not original or not _same_article(original, url):
+        raise ArticleFetchError("snapshot-other-url")
+    try:
+        html = fetch_article_html(wayback_raw_url(snapshot))
+    except ArticleFetchError as err:
+        raise ArticleFetchError(f"snapshot-{err.detail}") from err
+    return snapshot, html
+
+
+def headline_game_name(html: str, feed_title: str | None = None) -> str | None:
+    """Game name from a "<Game> Review - <tagline>" headline (og:title, <title>, feed title)."""
+    candidates: list[str] = []
+    og = re.search(
+        r"<meta[^>]+property=[\"']og:title[\"'][^>]+content=[\"']([^\"']+)[\"']", html, flags=re.I
+    )
+    if og:
+        candidates.append(og.group(1))
+    title_tag = re.search(r"<title>(.*?)</title>", html, flags=re.I | re.S)
+    if title_tag:
+        candidates.append(title_tag.group(1))
+    if feed_title:
+        candidates.append(feed_title)
+    for raw in candidates:
+        text = re.sub(r"\s+", " ", html_lib.unescape(raw)).strip()
+        match = re.match(r"(.+?)\s+review\b", text, flags=re.I)
+        if match:
+            name = match.group(1).strip(" :-–—|")
+            if name:
+                return name
+    return None
+
+
+def prefer_headline_name(item_name: str, headline_name: str | None) -> str:
+    """Use the headline's game name when itemReviewed is only its leading words."""
+    if not headline_name:
+        return item_name
+    item_tokens = norm_title(item_name).split()
+    head_tokens = norm_title(headline_name).split()
+    if item_tokens and len(head_tokens) > len(item_tokens) and head_tokens[: len(item_tokens)] == item_tokens:
+        return headline_name
+    return item_name
 
 
 def release_window_bounds(today: date) -> tuple[date, date]:
@@ -517,18 +633,43 @@ def match_game(
     return None
 
 
-def review_from_article(url: str, feed_link: str, outlet: dict) -> dict | None:
+def review_from_article(
+    url: str, feed_link: str, outlet: dict, *, feed_title: str | None = None
+) -> dict | None:
+    """Parse the article's Review JSON-LD. None when the page has no usable Review node.
+
+    Raises ArticleFetchError when the page could not be downloaded.
+    """
     if REVIEW_IN_PROGRESS.search(url):
         return None
+    outlet_slug = outlet.get("slug") or ""
+    archive_url = None
     try:
-        body = decode_response(fetch(url))
-        html = repair_mojibake(body) or body
-    except Exception:  # noqa: BLE001
-        return None
+        html = fetch_article_html(url)
+    except ArticleFetchError as err:
+        if not (err.archivable and outlet_slug in WAYBACK_FALLBACK_OUTLETS):
+            raise
+        try:
+            archive_url, html = archived_article_html(url)
+        except ArticleFetchError as wayback_err:
+            raise ArticleFetchError(f"{err.detail}; wayback {wayback_err.detail}") from wayback_err
+    parsed = review_from_html(html, url, feed_link, outlet, feed_title=feed_title)
+    if parsed is not None and archive_url:
+        parsed["archive_url"] = archive_url
+    return parsed
+
+
+def review_from_html(
+    html: str, url: str, feed_link: str, outlet: dict, *, feed_title: str | None = None
+) -> dict | None:
     scale = float(outlet.get("scale_max") or 100)
-    skip_score = (outlet.get("slug") or "") == "kotaku"
+    outlet_slug = outlet.get("slug") or ""
+    skip_score = outlet_slug == "kotaku"
+    headline = headline_game_name(html, feed_title) if outlet_slug in HEADLINE_TITLE_OUTLETS else None
     for node in jsonld_reviews(html):
         title = reviewed_title(node, html, url)
+        if headline:
+            title = prefer_headline_name(title, headline)
         if REVIEW_IN_PROGRESS.search(title):
             continue
         score = None if skip_score else rating_to_100(node, scale)
@@ -649,7 +790,11 @@ def pickup_outlet(
         seen_urls.add(link)
         found += 1
         try:
-            parsed = review_from_article(link, link, outlet)
+            parsed = review_from_article(link, link, outlet, feed_title=title)
+        except ArticleFetchError as err:
+            reasons["fetch-failed"] += 1
+            print(f"  fetch-failed {slug} {link}: {err.detail}")
+            continue
         except Exception:  # noqa: BLE001
             reasons["fetch-error"] += 1
             continue
@@ -736,9 +881,26 @@ def pickup_outlet(
             if naive and naive != game_slug:
                 print(f"merged: {slug} {url} -> {game_slug}")
         upsert_review(con, game_slug, parsed)
+        if parsed.get("archive_url"):
+            store_archive_url(con, game_slug, parsed)
+            print(f"  archived copy {slug} {url} -> {parsed['archive_url']}")
         con.commit()
         added += 1
     return found, added, reasons
+
+
+def store_archive_url(con: sqlite3.Connection, game_slug: str, review: dict) -> None:
+    ensure_column(con, "reviews", "archive_url", "TEXT")
+    outlet_id, _ = resolve_outlet(
+        con, review.get("outlet_slug") or "", review.get("outlet_name") or review.get("outlet_slug") or ""
+    )
+    con.execute(
+        """UPDATE reviews SET archive_url=?
+           WHERE outlet_id=? AND review_url=?
+             AND game_id=(SELECT id FROM games WHERE slug=?)
+             AND (archive_url IS NULL OR trim(archive_url)='')""",
+        (review["archive_url"], outlet_id, review.get("url"), game_slug),
+    )
 
 
 def pickup_reviews(

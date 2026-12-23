@@ -5,6 +5,11 @@ on:
     # Refresh scores through the week as outlets publish.
     - cron: "15 6 * * *"
   workflow_dispatch:
+    inputs:
+      pickup_days:
+        description: "Outlet feed look-back window in days"
+        required: false
+        default: "14"
 
 permissions:
   contents: write
@@ -42,7 +47,8 @@ jobs:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
           RAWG_API_KEY: ${{ secrets.RAWG_API_KEY }}
-        run: python3 scripts/pickup_outlet_reviews.py --db sourcecritic.db
+          PICKUP_DAYS: ${{ inputs.pickup_days || '14' }}
+        run: python3 scripts/pickup_outlet_reviews.py --db sourcecritic.db --days "$PICKUP_DAYS"
 
       - name: Discover recent window
         env:
