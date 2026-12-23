@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T17:51:58Z",
+  "updated_at": "2026-12-23T18:28:24Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -9517,7 +9517,8 @@
         "android",
         "ios"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "dredge": {
       "slug": "dredge",
@@ -89300,7 +89301,8 @@
         "android",
         "ios"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "eluria-the-endless-night": {
       "slug": "eluria-the-endless-night",
@@ -89318,7 +89320,8 @@
         "android",
         "ios"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "osaria": {
       "slug": "osaria",
@@ -89336,7 +89339,8 @@
         "android",
         "ios"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "pogo-egg": {
       "slug": "pogo-egg",
@@ -89941,7 +89945,8 @@
         "ios",
         "android"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "Q4 2026"
     },
     "snowtub-bowling": {
       "slug": "snowtub-bowling",
@@ -95699,6 +95704,28 @@
         "pc"
       ],
       "hypes": 0
+    },
+    "guzzler": {
+      "slug": "guzzler",
+      "title": "Guzzler",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": null,
+      "igdb_id": 13865,
+      "platforms": [
+        "xbox-series",
+        "pc",
+        "switch-2",
+        "ps5",
+        "arcade",
+        "sg-1000"
+      ],
+      "hypes": 0,
+      "release_approx": "Apr 1983"
     }
   }
 }
