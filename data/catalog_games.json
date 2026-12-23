@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T13:58:59Z",
+  "updated_at": "2026-12-23T13:43:34Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -832,7 +832,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:11:35Z",
       "igdb_id": 472,
-      "released_on": "2011-11-10",
+      "released_on": "2011-11-11",
       "platforms": [
         "ps3",
         "pc",
@@ -1311,7 +1311,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:10:14Z",
       "igdb_id": 72,
-      "released_on": "2011-04-18",
+      "released_on": "2011-04-19",
       "platforms": [
         "ps3",
         "linux",
@@ -4586,7 +4586,8 @@
       "released_on": "2026-05-27",
       "platforms": [
         "pc",
-        "switch"
+        "switch",
+        "switch-2"
       ],
       "release_year": 2026,
       "hypes": 3
@@ -15167,7 +15168,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:08:07Z",
       "igdb_id": 181,
-      "released_on": "1998-10-28",
+      "released_on": "1998-10-30",
       "platforms": [
         "pc"
       ],
@@ -35261,7 +35262,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 427236,
-      "released_on": null,
+      "released_on": "2026-12-21",
       "platforms": [
         "pc"
       ],
@@ -45281,7 +45282,9 @@
         "mac",
         "android",
         "ios",
-        "xbox-one"
+        "xbox-one",
+        "ps4",
+        "ps5"
       ],
       "hypes": 0
     },
@@ -46658,7 +46661,8 @@
       "released_on": "2026-12-16",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "mac"
       ],
       "hypes": 1
     },
@@ -47949,7 +47953,8 @@
       "released_on": "2026-12-21",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "linux"
       ],
       "hypes": 0
     },
@@ -56132,7 +56137,7 @@
         "xbox-one",
         "xbox-series"
       ],
-      "hypes": 11,
+      "hypes": 12,
       "release_approx": "2027"
     },
     "slam-city-with-scottie-pippen-respect-edition": {
@@ -80596,7 +80601,7 @@
         "steamvr",
         "meta-quest"
       ],
-      "hypes": 1,
+      "hypes": 2,
       "release_approx": "2026"
     },
     "monowave": {
@@ -80692,7 +80697,7 @@
         "steamvr",
         "meta-quest"
       ],
-      "hypes": 1,
+      "hypes": 2,
       "release_approx": "Q1 2027"
     },
     "shell-as-hard-as-steel": {
@@ -92164,7 +92169,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 427913,
-      "released_on": null,
+      "released_on": "2027-01-19",
       "platforms": [
         "pc"
       ],
@@ -93880,7 +93885,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431864,
-      "released_on": null,
+      "released_on": "2026-12-21",
       "platforms": [
         "pc"
       ],
@@ -95676,7 +95681,24 @@
         "ps5"
       ],
       "release_approx": "2028",
-      "hypes": 331
+      "hypes": 332
+    },
+    "new": {
+      "slug": "new",
+      "title": "New",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 438045,
+      "released_on": "2026-12-21",
+      "platforms": [
+        "pc"
+      ],
+      "hypes": 0
     }
   }
 }
