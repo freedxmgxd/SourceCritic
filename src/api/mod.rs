@@ -81,6 +81,7 @@ pub fn app(db: Database) -> Router {
         .route("/releases/{stamp}", get(pages::releases_week))
         .route("/releases/{stamp}/", get(pages::releases_week))
         .route("/games-index.json", get(pages::games_index))
+        .route("/assets/user-reviews.js", get(user_reviews_js))
         .route("/reviews", post(create_reviews))
         .route("/games", get(list_games))
         .route("/games/{slug}", get(get_game))
@@ -99,6 +100,16 @@ pub fn app(db: Database) -> Router {
         )
         .route_service("/og-default.png", ServeFile::new("static/og-default.png"))
         .with_state(state)
+}
+
+async fn user_reviews_js() -> impl axum::response::IntoResponse {
+    (
+        [(
+            axum::http::header::CONTENT_TYPE,
+            "text/javascript; charset=utf-8",
+        )],
+        pages::USER_REVIEWS_JS,
+    )
 }
 
 #[derive(Debug, Deserialize)]

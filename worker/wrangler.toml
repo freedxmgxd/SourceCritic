@@ -1,0 +1,13 @@
+name = "sourcecritic-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sourcecritic-community"
+database_id = "aa530539-1d9b-4cea-98ec-9deb833577f7"
+
+[vars]
+ALLOWED_ORIGIN = "https://sourcecritic.com"
+TURNSTILE_SITE_KEY = "0x4AAAAAAG-eTLb2K3Irwtwr"
+ADMIN_EMAIL = "juniorzatchbel@gmail.com"

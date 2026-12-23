@@ -2188,6 +2188,331 @@ html.sc-consent-set .cookie-banner,
   cursor: pointer;
 }
 .about-actions button:hover { background: var(--surface-hover); }
+
+/* Hero secondary User Score chip + editorial reviews tablist. */
+.hero-user-score {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.hero-user-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.6rem;
+  padding: 0.12em 0.42em 0.08em;
+  font-family: var(--font-score);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--brass) 60%, var(--line));
+  border-radius: 1px;
+}
+.hero-user-value.is-empty {
+  color: var(--muted);
+  font-weight: 500;
+  background: transparent;
+  border-style: dashed;
+}
+.hero-user-copy { display: grid; gap: 1px; min-width: 0; }
+.hero-user-label {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero-user-meta { color: var(--ink); font-size: 0.86rem; }
+.hero-user-meta .provisional { margin-left: 6px; vertical-align: 1px; }
+.hero-user-cta {
+  margin-left: auto;
+  padding: 4px 11px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--accent-mid);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.hero-user-cta:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.reviews-tabs { margin-top: 26px; }
+.reviews-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.reviews-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 10px 2px 9px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.reviews-tab:hover { color: var(--ink); }
+.reviews-tab:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.reviews-tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--brass);
+}
+.reviews-tab .tab-count {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.reviews-tabs .reviews { margin-top: 0; }
+#panel-critics[hidden],
+.user-reviews[hidden],
+#unscored-reviews[hidden] {
+  display: none !important;
+}
+
+/* User reviews: community scores, visually separate from the critic score. */
+.user-reviews {
+  margin-top: 0;
+  padding: 20px 22px 22px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.user-reviews h2 {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+}
+.user-reviews h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+}
+.ur-lede { margin: 0 0 14px; color: var(--muted); font-size: var(--fs-small); }
+.ur-muted { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.ur-body { display: grid; gap: 14px; }
+.ur-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.ur-summary-copy { display: grid; gap: 2px; min-width: 0; }
+.ur-summary-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ur-summary-meta { color: var(--ink); font-size: 0.95rem; }
+.ur-summary-meta .provisional { vertical-align: 1px; }
+.ur-score {
+  flex: none;
+  min-width: 2.9rem;
+  padding: 0.16em 0.45em 0.12em;
+  font-family: var(--font-score);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1.5px solid var(--brass);
+  border-radius: 1px;
+}
+.ur-summary .ur-score { font-size: var(--fs-score); min-width: 3.6rem; }
+.ur-score-provisional {
+  font-weight: 500;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--brass) 50%, var(--line));
+}
+.ur-score-empty {
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: 1px dashed var(--rose);
+}
+.ur-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  font-size: 0.95rem;
+}
+.ur-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ur-who strong { overflow-wrap: anywhere; }
+.ur-signin,
+.ur-signin-inline { color: var(--accent); font-weight: 500; }
+.ur-signin-inline { font-size: 0.92rem; }
+.ur-avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+}
+.ur-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.ur-comment .ur-avatar { width: 24px; height: 24px; font-size: 0.75rem; }
+.ur-btn {
+  appearance: none;
+  padding: 6px 14px;
+  font: 500 0.88rem/1.2 var(--font-sans);
+  color: var(--on-band);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ur-btn:hover { background: color-mix(in srgb, var(--accent) 88%, black); }
+.ur-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.ur-btn:disabled { opacity: 0.55; cursor: default; }
+.ur-btn-quiet {
+  color: var(--ink);
+  background: var(--panel);
+  border-color: var(--line);
+}
+.ur-btn-quiet:hover { background: var(--surface-hover); }
+.ur-btn-quiet[aria-pressed="true"],
+.ur-btn-quiet[aria-expanded="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-mid);
+}
+.ur-btn-danger:hover { color: var(--danger); }
+.ur-form {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.ur-field { display: grid; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+.ur-field input,
+.ur-field select,
+.ur-field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  font: 400 1rem/1.45 var(--font-sans);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.ur-field textarea { resize: vertical; min-height: 4.5rem; }
+.ur-field input:focus,
+.ur-field select:focus,
+.ur-field textarea:focus { outline: 2px solid var(--brass-soft); border-color: var(--brass); }
+.ur-field-score input { max-width: 7rem; font-family: var(--font-score); font-weight: 600; }
+.ur-field-platform select { max-width: 18rem; }
+.ur-form-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
+.ur-platform-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 1px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+}
+.ur-port-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.ur-port-filter .ur-btn { padding: 4px 11px; font-size: 0.82rem; }
+.ur-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ur-counter { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.ur-turnstile:empty { display: none; }
+.ur-status, .ur-note, .ur-flash { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.ur-status.ur-error { color: var(--danger); }
+.ur-note { padding: 8px 10px; background: var(--accent-soft); border-radius: 2px; }
+.ur-flash { color: var(--accent); }
+.ur-list { display: grid; gap: 10px; }
+.ur-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.ur-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ur-author { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ur-author-copy { display: grid; min-width: 0; }
+.ur-author-copy strong { overflow-wrap: anywhere; }
+.ur-date { color: var(--muted); font-size: 0.82rem; }
+.ur-text {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--text-body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ur-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ur-thread { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ur-thread[hidden] { display: none; }
+.ur-comments { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ur-comment { padding-left: 12px; border-left: 2px solid var(--brass-soft); }
+.ur-comment-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.9rem; }
+.ur-comment-head .ur-btn { margin-left: auto; padding: 3px 10px; font-size: 0.8rem; }
+.ur-comment .ur-text { margin-top: 4px; font-size: 0.92rem; }
+.ur-comment-form { padding: 10px; background: var(--surface-muted); }
+.ur-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .user-reviews { padding: 14px 12px 16px; margin-inline: -4px; }
+  .ur-summary { padding: 10px 12px; }
+  .ur-summary .ur-score { font-size: 1.5rem; min-width: 3rem; }
+  .ur-card { padding: 12px; }
+  .ur-account { flex-direction: column; align-items: flex-start; }
+  .ur-form-actions .ur-btn { flex: 1; }
+}
 "#;
 
 /// Public contact address shown on /about. `None` until an inbox exists.
@@ -2199,6 +2524,13 @@ const GITHUB_URL: Option<&str> = Some("https://github.com/freedxmgxd");
 const ADSENSE_CLIENT: Option<&str> = Some("ca-pub-5490722539415533");
 #[allow(dead_code)]
 const GA_MEASUREMENT_ID: Option<&str> = None;
+/// Community API (Cloudflare Worker). User scores never feed the critic score or JSON-LD.
+const USER_REVIEWS_API_BASE: &str = "https://sourcecritic-api.juniorzatchbel.workers.dev";
+/// Public Turnstile site key; the secret lives only in the Worker.
+const TURNSTILE_SITE_KEY: &str = "0x4AAAAAAG-eTLb2K3Irwtwr";
+/// Served at `/assets/user-reviews.js`; the export writes it next to the HTML.
+pub(crate) const USER_REVIEWS_JS: &str = include_str!("../../static/assets/user-reviews.js");
+pub(crate) const USER_REVIEWS_JS_PATH: &str = "assets/user-reviews.js";
 const PAGE_SIZE: usize = 50;
 const DEFAULT_MIN_REVIEWS: i64 = 0;
 /// The explicit 10+ filter still keeps a release from the last 30 days once it has 1 review.
@@ -5489,7 +5821,10 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         .filter(|review| is_public_outlet(&review.outlet_slug))
         .map(|review| (review, review_port_keys(review, &catalog_ports)))
         .collect();
-    let mut reviews = String::from("<section class=\"reviews\"><h2>Outlet reviews</h2>");
+    let mut reviews = String::from(
+        "<section class=\"reviews\" id=\"panel-critics\" role=\"tabpanel\" aria-labelledby=\"tab-critics\">\
+         <h2 class=\"ur-visually-hidden\">Outlet reviews</h2>",
+    );
     if catalog_ports.len() > 1 {
         reviews.push_str(
             "<div class=\"port-filter\" id=\"port-filter\" role=\"group\" aria-label=\"Filter by platform\">",
@@ -5641,6 +5976,14 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
                <span class=\"score-hero-meta\" id=\"score-hero-meta\" data-mean=\"{mean_n}\" data-count=\"{scored}\" data-provisional=\"{provisional_flag}\">{hero_meta}</span>\
              </span>\
            </div>\
+           <div class=\"hero-user-score\" id=\"hero-user-score\">\
+             <span class=\"hero-user-value\" data-hero-user-value>—</span>\
+             <span class=\"hero-user-copy\">\
+               <span class=\"hero-user-label\">User score</span>\
+               <span class=\"hero-user-meta\" data-hero-user-meta>No user score yet</span>\
+             </span>\
+             <a class=\"hero-user-cta\" href=\"#user-reviews\">Write a review</a>\
+           </div>\
            {buy}\
            {synopsis}\
            {meta}\
@@ -5648,7 +5991,14 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
          </div></div>\
          {critics_say}\
          {ports}\
-         {reviews}\
+         <div class=\"reviews-tabs\" id=\"reviews-tabs\">\
+           <div class=\"reviews-tablist\" id=\"reviews-tablist\" role=\"tablist\" aria-label=\"Review sections\">\
+             <button type=\"button\" class=\"reviews-tab\" id=\"tab-critics\" role=\"tab\" aria-selected=\"true\" aria-controls=\"panel-critics\">Critic reviews <span class=\"tab-count\">({scored})</span></button>\
+             <button type=\"button\" class=\"reviews-tab\" id=\"tab-users\" role=\"tab\" aria-selected=\"false\" aria-controls=\"user-reviews\">User reviews<span class=\"tab-count\" id=\"tab-users-count\"></span></button>\
+           </div>\
+           {reviews}\
+           {user_reviews}\
+         </div>\
          {more}\
          {similar}\
          {ad}",
@@ -5668,8 +6018,49 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         critics_say = critics_say,
         ports = ports,
         reviews = reviews,
+        user_reviews = user_reviews_section(&game.slug, &catalog_ports),
         more = more,
         similar = similar,
+    )
+}
+
+/// Keyed by the DB slug: the published slug can swap when two titles collide.
+fn user_reviews_section(slug: &str, catalog_ports: &[String]) -> String {
+    let platforms_json = serde_json::to_string(
+        &catalog_ports
+            .iter()
+            .map(|key| serde_json::json!({ "key": key, "label": platform_label(key) }))
+            .collect::<Vec<_>>(),
+    )
+    .unwrap_or_else(|_| "[]".to_string());
+    format!(
+        "<section class=\"user-reviews\" id=\"user-reviews\" role=\"tabpanel\" aria-labelledby=\"tab-users\" hidden \
+           data-game-slug=\"{slug}\" \
+           data-game-platforms=\"{platforms}\" \
+           data-api-base=\"{api}\" data-turnstile-sitekey=\"{key}\">\
+           <h2 class=\"ur-visually-hidden\">User reviews</h2>\
+           <p class=\"ur-lede\">Player scores, kept separate from the SourceCritic score.</p>\
+           <div class=\"ur-body\" aria-live=\"polite\">\
+             <p class=\"ur-muted\">Loading user reviews...</p>\
+           </div>\
+           <noscript><p class=\"ur-muted\">Enable JavaScript to read and write user reviews.</p></noscript>\
+         </section>",
+        slug = esc(slug),
+        platforms = esc(&platforms_json),
+        api = esc(USER_REVIEWS_API_BASE),
+        key = esc(TURNSTILE_SITE_KEY),
+    )
+}
+
+fn user_reviews_script_tag() -> String {
+    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
+    for byte in USER_REVIEWS_JS.as_bytes() {
+        hash ^= u64::from(*byte);
+        hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    format!(
+        "<script defer src=\"/{USER_REVIEWS_JS_PATH}?v={:08x}\"></script>",
+        hash as u32
     )
 }
 
@@ -6729,6 +7120,7 @@ fn game_seo(game: &GameView, slug: &str) -> Seo {
     if under_review_floor(game) {
         extra_head = "<meta name=\"robots\" content=\"noindex\">".to_string();
     }
+    extra_head.push_str(&user_reviews_script_tag());
     Seo {
         description,
         image,
@@ -9666,6 +10058,103 @@ mod tests {
             mu_prime: 0.0,
             sigma_prime: 0.0,
         }
+    }
+
+    fn user_reviews_fixture() -> (GameView, GameView) {
+        let mut game = bare_game("hollow-knight", "Hollow Knight", 2017, &["pc-microsoft-windows"], Some(86.0));
+        let mut first = bare_review("Precise, haunting, and huge.", "https://www.ign.com/articles/hollow-knight-review", &[]);
+        first.z_score = 1.2;
+        let mut second = bare_review("A modern classic.", "https://www.gamespot.com/reviews/hollow-knight-review/", &[]);
+        second.outlet_slug = "gamespot".into();
+        second.outlet_name = "GameSpot".into();
+        second.z_score = 0.8;
+        game.reviews = vec![first, second];
+        game.review_count = 2;
+        let mut sibling = bare_game("ori", "Ori", 2017, &["pc-microsoft-windows"], Some(85.0));
+        sibling.reviews = game.reviews.clone();
+        (game, sibling)
+    }
+
+    #[test]
+    fn user_reviews_section_sits_between_outlet_reviews_and_related() {
+        let (game, sibling) = user_reviews_fixture();
+        let games = vec![game.clone(), sibling];
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: &games,
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let html = game_page(&game, "name", &ctx);
+        assert!(html.contains("id=\"hero-user-score\""), "{html}");
+        assert!(html.contains("href=\"#user-reviews\">Write a review</a>"), "{html}");
+        assert!(html.contains("role=\"tablist\""), "{html}");
+        assert!(html.contains("id=\"tab-critics\""), "{html}");
+        assert!(html.contains("Critic reviews <span class=\"tab-count\">(2)</span>"), "{html}");
+        assert!(html.contains("id=\"tab-users\""), "{html}");
+        let outlet = html
+            .find("<section class=\"reviews\" id=\"panel-critics\"")
+            .expect("outlet reviews");
+        let user = html.find("id=\"user-reviews\"").expect("user reviews");
+        let related = html.find("<section class=\"related\">").expect("related section");
+        assert!(outlet < user && user < related, "{html}");
+        let section = &html[user..related];
+        assert!(section.contains("role=\"tabpanel\""), "{section}");
+        assert!(section.contains(" hidden "), "{section}");
+        assert!(section.contains("data-game-slug=\"hollow-knight\""), "{section}");
+        assert!(
+            section.contains("data-game-platforms=\"[{&quot;key&quot;:&quot;pc&quot;,&quot;label&quot;:&quot;PC&quot;}]\""),
+            "{section}"
+        );
+        assert!(section.contains(&format!("data-api-base=\"{USER_REVIEWS_API_BASE}\"")));
+        assert!(section.contains(&format!("data-turnstile-sitekey=\"{TURNSTILE_SITE_KEY}\"")));
+        assert!(section.contains("User reviews</h2>"));
+        assert!(section.contains("Loading user reviews..."));
+        // The page audit counts outlet cards and checks internal links.
+        assert!(!section.contains("<div class=\"review\""), "{section}");
+        assert!(!section.contains("<a "), "{section}");
+        assert_eq!(html.matches("<div class=\"review\"").count(), 2);
+    }
+
+    #[test]
+    fn user_reviews_leave_critic_score_and_json_ld_alone() {
+        let (game, _) = user_reviews_fixture();
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: std::slice::from_ref(&game),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let html = game_page(&game, "name", &ctx);
+        assert_eq!(hero_adjusted_score(&html), adjusted_score(&game));
+        assert_eq!(hero_review_count(&html), Some(2));
+        let ld = game_json_ld(&game, &game.slug);
+        assert!(ld.contains("\"ratingCount\":2"), "{ld}");
+        for leak in ["user-reviews", "sourcecritic-api", "User reviews", "userReview"] {
+            assert!(!ld.contains(leak), "{leak} in {ld}");
+        }
+        let seo = game_seo(&game, &game.slug);
+        assert_eq!(seo.json_ld, ld);
+        assert!(seo.extra_head.contains("<script defer src=\"/assets/user-reviews.js?v="));
+        assert!(!seo.extra_head.contains("noindex"));
+    }
+
+    #[test]
+    fn user_reviews_script_never_injects_raw_html() {
+        assert!(!USER_REVIEWS_JS.contains("innerHTML"));
+        assert!(!USER_REVIEWS_JS.contains("insertAdjacentHTML"));
+        assert!(!USER_REVIEWS_JS.contains("document.write"));
+        assert!(USER_REVIEWS_JS.contains("credentials: \"include\""));
+        assert!(USER_REVIEWS_JS.contains("challenges.cloudflare.com/turnstile/v0/api.js"));
+        assert!(CSS.contains(".user-reviews {"));
     }
 
     #[test]

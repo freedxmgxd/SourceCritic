@@ -109,6 +109,11 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
             fs::copy(&src, out_dir.join(name))?;
         }
     }
+    let user_reviews_js = out_dir.join(pages::USER_REVIEWS_JS_PATH);
+    if let Some(parent) = user_reviews_js.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::write(&user_reviews_js, pages::USER_REVIEWS_JS)?;
     if let Ok(mut games) = db.list_games() {
         games.retain(|game| pages::withhold_page(game).is_none());
         fs::write(out_dir.join("games-index.json"), pages::games_index_json(&games))?;
