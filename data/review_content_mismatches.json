@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-23T15:36:39Z",
+  "generated_at": "2026-12-23T18:02:26Z",
   "tolerance": 5.0,
-  "mismatch_count": 5200,
-  "unchecked_count": 14039,
+  "mismatch_count": 5198,
+  "unchecked_count": 14045,
   "totals_per_outlet": {
-    "ign": 241,
+    "ign": 239,
     "gaming-nexus": 210,
     "eurogamer": 208,
     "gamersky": 142,
@@ -30973,17 +30973,6 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
-      "review_id": 1489,
-      "game_slug": "castlevania-belmonts-curse",
-      "game_title": "Castlevania: Belmont's Curse",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/castlevania-belmonts-curse-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Castlevania: Belmont\u2019s Curse Brings Konami\u2019s Beloved Series Into the Modern Era With a Fast-paced Focus on Action First - Review"
-    },
-    {
       "review_id": 25105,
       "game_slug": "champions-online",
       "game_title": "Champions Online",
@@ -31180,17 +31169,6 @@
       "page_score": 68.0,
       "reason": "score_mismatch",
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
-    },
-    {
-      "review_id": 26253,
-      "game_slug": "death-stranding",
-      "game_title": "Death Stranding",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
-      "our_score": 95.0,
-      "page_score": 68.0,
-      "reason": "score_mismatch",
-      "page_title": "Death Stranding Review - IGN"
     },
     {
       "review_id": 26849,
