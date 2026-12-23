@@ -94,8 +94,9 @@ REVIEW_IN_PROGRESS = re.compile(r"review-in-progress|in progress", re.I)
 WAYBACK_FALLBACK_OUTLETS = {"gamespot"}
 # Outlets whose JSON-LD itemReviewed can be a franchise stub ("Thief" for a remaster).
 HEADLINE_TITLE_OUTLETS = {"gamespot"}
-# The Wayback lookup APIs answer 503 / refuse connections in bursts from CI runners.
-WAYBACK_RETRY_DELAYS = (0.0, 20.0, 60.0)
+# The Wayback lookup APIs answer 503, and web.archive.org refuses connections for a few
+# minutes after a burst of requests from one IP.
+WAYBACK_RETRY_DELAYS = (0.0, 60.0, 180.0)
 CHALLENGE_PAGE = re.compile(r"<title>\s*Just a moment\.\.\.\s*</title>|window\._cf_chl_opt", re.I)
 
 
