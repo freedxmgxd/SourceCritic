@@ -166,10 +166,7 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
             continue;
         };
         let hash = content_hash(html);
-        let lastmod = match stamps.get(&loc) {
-            Some(stamp) if stamp.hash == hash => stamp.lastmod.clone(),
-            _ => today.clone(),
-        };
+        let lastmod = resolve_lastmod(stamps.get(&loc), &hash, &today);
         next.insert(loc, Stamp { hash, lastmod });
     }
     if let Some(parent) = Path::new("data/lastmod.json").parent() {
@@ -250,6 +247,39 @@ fn load_stamps(path: &Path) -> BTreeMap<String, Stamp> {
     serde_json::from_slice(&bytes).unwrap_or_default()
 }
 
+const CONTENT_HASH_PREFIX: &str = "main:";
+
+fn extract_main_content(html: &str) -> String {
+    let region = match html.find("<main") {
+        Some(start) => match html[start..].find('>') {
+            Some(open_end) => {
+                let body_start = start + open_end + 1;
+                match html[body_start..].find("</main>") {
+                    Some(close_rel) => &html[body_start..body_start + close_rel],
+                    None => html,
+                }
+            }
+            None => html,
+        },
+        None => html,
+    };
+    let mut out = String::with_capacity(region.len());
+    let mut rest = region;
+    while let Some(script_start) = rest.find("<script") {
+        out.push_str(&rest[..script_start]);
+        let after_open = &rest[script_start..];
+        match after_open.find("</script>") {
+            Some(close_rel) => rest = &after_open[close_rel + "</script>".len()..],
+            None => {
+                rest = "";
+                break;
+            }
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
 fn content_hash(html: &str) -> String {
     fn fnv(bytes: &[u8], offset: u64) -> u64 {
         let mut hash = offset;
@@ -259,12 +289,28 @@ fn content_hash(html: &str) -> String {
         }
         hash
     }
-    let bytes = html.as_bytes();
+    let content = extract_main_content(html);
+    let bytes = content.as_bytes();
     format!(
-        "{:016x}{:016x}",
+        "{CONTENT_HASH_PREFIX}{:016x}{:016x}",
         fnv(bytes, 0xcbf2_9ce4_8422_2325),
         fnv(bytes, 0x8422_2325_cbf2_9ce4)
     )
+}
+
+fn resolve_lastmod(previous: Option<&Stamp>, hash: &str, today: &str) -> String {
+    match previous {
+        Some(stamp) if stamp.hash == hash => stamp.lastmod.clone(),
+        // Legacy full-HTML hashes (without the `main:` prefix) keep their existing
+        // lastmod date on migration so changing the hash scope does not reset every URL.
+        Some(stamp)
+            if !stamp.hash.starts_with(CONTENT_HASH_PREFIX)
+                && !stamp.lastmod.trim().is_empty() =>
+        {
+            stamp.lastmod.clone()
+        }
+        _ => today.to_string(),
+    }
 }
 
 fn build_sitemap(stamps: &BTreeMap<String, Stamp>) -> String {
@@ -356,6 +402,55 @@ mod tests {
         };
         assert_eq!(bumped, "2026-11-26");
         assert_ne!(content_hash("<p>same</p>"), content_hash("<p>edited</p>"));
+    }
+
+    #[test]
+    fn chrome_and_script_edits_do_not_bump_lastmod() {
+        let before = "<html><head><style>body{color:black}</style></head>\
+            <body><header><nav>v1</nav></header>\
+            <main><h1>Hades</h1><p>Score 93</p><script>console.log('v1')</script></main>\
+            <footer>v1</footer></body></html>";
+        let chrome_changed = "<html><head><style>body{color:white}</style></head>\
+            <body><header><nav>v2 + account</nav></header>\
+            <main><h1>Hades</h1><p>Score 93</p><script>console.log('v2')</script></main>\
+            <footer>v2</footer></body></html>";
+        let content_changed = "<html><head><style>body{color:white}</style></head>\
+            <body><header><nav>v2 + account</nav></header>\
+            <main><h1>Hades</h1><p>Score 94</p><script>console.log('v2')</script></main>\
+            <footer>v2</footer></body></html>";
+
+        let prev = Stamp {
+            hash: content_hash(before),
+            lastmod: "2026-12-17".into(),
+        };
+        assert_eq!(content_hash(before), content_hash(chrome_changed));
+        assert_eq!(
+            resolve_lastmod(Some(&prev), &content_hash(chrome_changed), "2026-12-24"),
+            "2026-12-17"
+        );
+        assert_ne!(content_hash(before), content_hash(content_changed));
+        assert_eq!(
+            resolve_lastmod(Some(&prev), &content_hash(content_changed), "2026-12-24"),
+            "2026-12-24"
+        );
+    }
+
+    #[test]
+    fn legacy_hash_migration_preserves_existing_lastmod() {
+        let legacy = Stamp {
+            hash: "c1db8672cb73a69a2a33e38c77aae6fb".into(),
+            lastmod: "2026-12-17".into(),
+        };
+        let new_hash = content_hash("<main><h1>Hades</h1></main>");
+        assert!(new_hash.starts_with(CONTENT_HASH_PREFIX));
+        assert_eq!(
+            resolve_lastmod(Some(&legacy), &new_hash, "2026-12-24"),
+            "2026-12-17"
+        );
+        assert_eq!(
+            resolve_lastmod(None, &new_hash, "2026-12-24"),
+            "2026-12-24"
+        );
     }
 
     fn stamp(lastmod: &str) -> Stamp {

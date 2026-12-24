@@ -319,14 +319,28 @@ def _score_link(title: str, href: str) -> float:
     path = urllib.parse.urlparse(href).path.lower()
     if "review" not in path:
         return -1.0
-    # Prefer exact-ish slug presence.
-    hit = 0
-    for tok in tokens:
-        if tok in path:
-            hit += 1
     if not tokens:
         return 0.0
-    return hit / len(tokens)
+    # Whole path words only: "strike" must not match "superstrike".
+    words = set(re.findall(r"[a-z0-9]+", path))
+    return len(tokens & words) / len(tokens)
+
+
+def _url_names_other_game(title: str, href: str) -> bool:
+    """The review URL's slug names another entry of the series (issue #15)."""
+    from series_guard import different_series_entry
+
+    segments = [part for part in urllib.parse.urlparse(href).path.lower().split("/") if part]
+    if not segments:
+        return False
+    name = re.sub(r"(^|-)(review|reviews|19\d\d|20\d\d)(?=-|$)", " ", segments[-1])
+    return different_series_entry(name.replace("-", " "), title)
+
+
+def _guess_landed(slug: str, final: str) -> bool:
+    """Outlets redirect unknown guesses to a similar article; keep only real slug hits."""
+    path = urllib.parse.urlparse(final).path.lower()
+    return bool(re.search(rf"(^|/){re.escape(slug)}-review(/|$|-)", path))
 
 
 def search_review_url(adapter_id: str, title: str) -> str | None:
@@ -340,7 +354,11 @@ def search_review_url(adapter_id: str, title: str) -> str | None:
         guess = guess_tmpl.format(slug=slug)
         try:
             final, html = http_text(guess)
-            if ratings_from_html(html):
+            if (
+                _guess_landed(slug, final)
+                and not _url_names_other_game(title, final)
+                and ratings_from_html(html)
+            ):
                 return final
         except Exception:
             pass
@@ -372,7 +390,8 @@ def search_review_url(adapter_id: str, title: str) -> str | None:
             if path.count("/") <= 2:
                 continue
         score = _score_link(title, abs_url)
-        if score >= 0.4:
+        # 0.4 let "Grand Theft Auto: San Andreas" take the Vice City review (3 of 5 words).
+        if score >= 0.75 and not _url_names_other_game(title, abs_url):
             candidates.append((score, abs_url.split("?")[0]))
 
     if not candidates:

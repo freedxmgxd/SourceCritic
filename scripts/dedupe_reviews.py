@@ -34,6 +34,9 @@ OUTLETS_PATH = ROOT / "data" / "outlets.json"
 WAYBACK_WRAPPER = re.compile(r"^https?://web\.archive\.org/web/\d+[a-z_]*/(https?://.+)$", re.I)
 GAMER_NO_ARTICLE = re.compile(r"^/artikler/(?:[^/]+/)?(\d+)$")
 RPG_FAN_OLD_PATH = re.compile(r"^/reviews/([^/]+)/index\.html$", re.I)
+# IGN republished legacy articles under a dated path (issue #16):
+# /articles/2010/03/17/<slug> and /articles/<slug> are the same review.
+IGN_DATED_ARTICLE = re.compile(r"^/articles/\d{4}/\d{2}/\d{2}/([^/]+)$")
 
 # Hosts whose stored outlet slug can be wrong: the bare "eurogamer", "gamepro" and
 # "official-xbox-magazine" slugs mix regional editions. The URL host decides.
@@ -69,6 +72,10 @@ def _outlet_path_rule(outlet_slug: str, host: str, path: str) -> str:
         match = GAMER_NO_ARTICLE.match(path)
         if match:
             return f"/artikler/{match.group(1)}"
+    if outlet_slug == "ign" or host == "ign.com":
+        match = IGN_DATED_ARTICLE.match(path)
+        if match:
+            return f"/articles/{match.group(1)}"
     if outlet_slug == "rpg-fan" or host == "rpgfan.com":
         match = RPG_FAN_OLD_PATH.match(path)
         if match:

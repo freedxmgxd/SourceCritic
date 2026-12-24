@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T04:05:31Z",
+  "updated_at": "2026-12-24T15:17:46Z",
   "outlets": {
     "but-why-tho": {
       "slug": "but-why-tho",
@@ -675,21 +675,11 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
-    },
-    "press-start-australia": {
-      "slug": "press-start-australia",
-      "name": "Press Start",
-      "homepage": "https://press-start.com.au/",
-      "review_index_urls": [],
-      "scrape_adapter": "via_aggregator",
-      "scale": "0-100",
-      "discovered_via": [
-        "seed"
-      ],
-      "status": "active",
       "last_scraped_at": null,
-      "country": "Australia"
+      "aliases": [
+        "oyungezer-online",
+        "Oyungezer Online"
+      ]
     },
     "playstation-universe": {
       "slug": "playstation-universe",
@@ -884,7 +874,11 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "aliases": [
+        "the-outerhaven-productions",
+        "The Outerhaven Productions"
+      ]
     },
     "tierragamer": {
       "slug": "tierragamer",
@@ -963,7 +957,11 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "aliases": [
+        "xgn-nl",
+        "XGN.nl"
+      ]
     },
     "respec": {
       "slug": "respec",
@@ -1218,7 +1216,11 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "aliases": [
+        "eurogamer-pt",
+        "Eurogamer.pt"
+      ]
     },
     "impulsegamer": {
       "slug": "impulsegamer",
@@ -1812,19 +1814,6 @@
         "everyeyeit"
       ]
     },
-    "gameblog": {
-      "slug": "gameblog",
-      "name": "Gameblog",
-      "homepage": "https://gameblog.fr/jeu-video/",
-      "review_index_urls": [],
-      "scrape_adapter": "via_aggregator",
-      "scale": "0-100",
-      "discovered_via": [
-        "seed"
-      ],
-      "status": "active",
-      "last_scraped_at": null
-    },
     "xbox-achievements": {
       "slug": "xbox-achievements",
       "name": "Xbox Achievements",
@@ -1853,19 +1842,6 @@
       "aliases": [
         "gryonlinepl"
       ]
-    },
-    "the-outerhaven-productions": {
-      "slug": "the-outerhaven-productions",
-      "name": "The Outerhaven Productions",
-      "homepage": "https://theouterhaven.net/",
-      "review_index_urls": [],
-      "scrape_adapter": "via_aggregator",
-      "scale": "0-100",
-      "discovered_via": [
-        "seed"
-      ],
-      "status": "active",
-      "last_scraped_at": null
     },
     "thexboxhub": {
       "slug": "thexboxhub",
@@ -1900,19 +1876,6 @@
       "slug": "ppe-pl",
       "name": "PPE.pl",
       "homepage": "https://ppe.pl/",
-      "review_index_urls": [],
-      "scrape_adapter": "via_aggregator",
-      "scale": "0-100",
-      "discovered_via": [
-        "seed"
-      ],
-      "status": "active",
-      "last_scraped_at": null
-    },
-    "oyungezer-online": {
-      "slug": "oyungezer-online",
-      "name": "Oyungezer Online",
-      "homepage": "https://oyungezer.com.tr/",
       "review_index_urls": [],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
@@ -2085,19 +2048,6 @@
       "status": "active",
       "last_scraped_at": null
     },
-    "eurogamer-pt": {
-      "slug": "eurogamer-pt",
-      "name": "Eurogamer.pt",
-      "homepage": "https://eurogamer.pt/",
-      "review_index_urls": [],
-      "scrape_adapter": "via_aggregator",
-      "scale": "0-100",
-      "discovered_via": [
-        "seed"
-      ],
-      "status": "active",
-      "last_scraped_at": null
-    },
     "xbox-tavern": {
       "slug": "xbox-tavern",
       "name": "Xbox Tavern",
@@ -2187,7 +2137,12 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "aliases": [
+        "uagna-it",
+        "Uagna.it",
+        "uagnait"
+      ]
     },
     "weekly-famitsu": {
       "slug": "weekly-famitsu",
@@ -4875,7 +4830,10 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": null
+      "last_scraped_at": null,
+      "aliases": [
+        "press-start-australia"
+      ]
     },
     "testingbuddies": {
       "slug": "testingbuddies",
@@ -9473,19 +9431,6 @@
       "status": "active",
       "last_scraped_at": null
     },
-    "xgn-nl": {
-      "slug": "xgn-nl",
-      "name": "XGN.nl",
-      "homepage": "https://xgn.nl/",
-      "review_index_urls": [],
-      "scrape_adapter": "via_aggregator",
-      "scale": "0-100",
-      "discovered_via": [
-        "seed"
-      ],
-      "status": "active",
-      "last_scraped_at": null
-    },
     "adventuregames-hu": {
       "slug": "adventuregames-hu",
       "name": "AdventureGames.hu",
@@ -12933,22 +12878,6 @@
         "spilstrom"
       ]
     },
-    "uagna-it": {
-      "slug": "uagna-it",
-      "name": "Uagna.it",
-      "homepage": "https://uagna.it/videogiochi/",
-      "review_index_urls": [],
-      "scrape_adapter": "via_aggregator",
-      "scale": "0-100",
-      "discovered_via": [
-        "seed"
-      ],
-      "status": "active",
-      "last_scraped_at": null,
-      "aliases": [
-        "uagnait"
-      ]
-    },
     "gameblog-fr": {
       "slug": "gameblog-fr",
       "name": "Gameblog.fr",
@@ -12962,7 +12891,9 @@
       "status": "active",
       "last_scraped_at": null,
       "aliases": [
-        "gameblogfr"
+        "gameblogfr",
+        "gameblog",
+        "Gameblog"
       ]
     },
     "games-cz": {

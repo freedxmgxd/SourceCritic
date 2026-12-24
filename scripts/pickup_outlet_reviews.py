@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from adapters import canon_platforms, download_cover, is_hub_url, repair_mojibake  # noqa: E402
 from release_guard import keeps_stored_release, known_release_days  # noqa: E402
 from review_scope import article_section, blocks_with_context, non_game_reason  # noqa: E402
+from series_guard import wrong_series_entry  # noqa: E402
 from collect import (  # noqa: E402
     KNOWN_FEEDS,
     MIN_INTERVAL_SECONDS,
@@ -941,10 +942,25 @@ def pickup_outlet(
                 dlc_context=parsed.get("dlc_context"),
                 guard_title=review_title,
             )
+        if matched is not None and wrong_series_entry(review_title, url, matched.get("title") or ""):
+            reasons["wrong-series-entry"] += 1
+            print(f"  wrong-series-entry {slug} {url} -> {matched.get('title')}")
+            continue
         if matched is None:
             meta = meta_preview or metadata_for_title(review_title)
             if meta is None:
                 reasons["unmatched-no-meta"] += 1
+                continue
+            if wrong_series_entry(
+                review_title,
+                url,
+                meta.get("title") or "",
+                released_on=meta.get("released_on"),
+                release_approx=meta.get("release_approx"),
+                today=today,
+            ):
+                reasons["wrong-series-entry"] += 1
+                print(f"  wrong-series-entry {slug} {url} -> {meta.get('title')}")
                 continue
             game_slug, created = create_game_from_meta(
                 con,

@@ -71,6 +71,30 @@ def review_urls(con, game_slug):
 
 
 class UrlNormalizationTests(unittest.TestCase):
+    def test_ign_dated_legacy_url_collapses_with_current_url(self):
+        # Issue #16: IGN republished the Dragon Age: Origins - Awakening review.
+        dated = dedupe.dedupe_key(
+            "ign",
+            "https://ign.com/articles/2010/03/17/dragon-age-origins-awakening-review",
+            85,
+            None,
+        )
+        current = dedupe.dedupe_key(
+            "ign",
+            "https://www.ign.com/articles/dragon-age-origins-awakening-review",
+            85,
+            None,
+        )
+        self.assertEqual(dated, current)
+
+    def test_ign_different_articles_stay_separate(self):
+        # BioShock Infinite has a PC review and a console review; different slugs.
+        pc = dedupe.dedupe_key("ign", "https://ign.com/articles/2013/03/22/bioshock-infinite-pc-review", 95, None)
+        console = dedupe.dedupe_key(
+            "ign", "https://www.ign.com/articles/bioshock-infinite-xbox-360ps3-review", 94, None
+        )
+        self.assertNotEqual(pc, console)
+
     def test_gamer_no_article_id_pair_collapses(self):
         a = dedupe.dedupe_key(
             "gamer-no",
