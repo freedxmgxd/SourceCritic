@@ -120,6 +120,8 @@ pub struct ReviewView {
 pub struct GameView {
     pub slug: String,
     pub title: String,
+    /// Alternate titles / edition names for this game (from `catalog_games.json`).
+    pub aliases: Vec<String>,
     pub cover_path: Option<String>,
     pub release_year: Option<i32>,
     /// ISO date (YYYY-MM-DD) of this edition's first release, when it is known.
@@ -211,6 +213,7 @@ impl Database {
         ensure_column(&self.conn, "games", "platform_releases", "TEXT")?;
         ensure_column(&self.conn, "games", "release_approx", "TEXT")?;
         ensure_column(&self.conn, "games", "platform_release_approx", "TEXT")?;
+        ensure_column(&self.conn, "games", "aliases", "TEXT")?;
         ensure_column(&self.conn, "games", "hypes", "INTEGER NOT NULL DEFAULT 0")?;
         ensure_column(&self.conn, "reviews", "excerpt", "TEXT")?;
         ensure_column(&self.conn, "reviews", "review_url", "TEXT")?;
@@ -589,7 +592,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
                       r.excerpt, r.review_url, r.archive_url, r.verifiable, r.platforms,
                       o.review_count, o.mu, o.sigma, o.mu_prime, o.sigma_prime,
                       g.released_on, COALESCE(g.hypes, 0), g.platform_releases,
-                      g.release_approx, g.platform_release_approx
+                      g.release_approx, g.platform_release_approx, g.aliases
                FROM games g
                LEFT JOIN reviews r ON r.game_id = g.id
                LEFT JOIN outlets o ON o.id = r.outlet_id
@@ -629,6 +632,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             platform_releases: row.get(28)?,
             release_approx: row.get(29)?,
             platform_release_approx: row.get(30)?,
+            aliases: row.get(31)?,
         })
     })?;
 
@@ -644,6 +648,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             games.push(GameView {
                 slug: row.game_slug.clone(),
                 title: decode_entities(&row.title),
+                aliases: parse_aliases(row.aliases.as_deref()),
                 cover_path: row.cover_path,
                 release_year: row.release_year,
                 released_on: row.released_on,
@@ -1304,6 +1309,24 @@ struct FlatRow {
     platform_releases: Option<String>,
     release_approx: Option<String>,
     platform_release_approx: Option<String>,
+    aliases: Option<String>,
+}
+
+fn parse_aliases(raw: Option<&str>) -> Vec<String> {
+    let Some(raw) = raw.filter(|value| !value.trim().is_empty()) else {
+        return Vec::new();
+    };
+    let Ok(items) = serde_json::from_str::<Vec<String>>(raw) else {
+        return Vec::new();
+    };
+    let mut out: Vec<String> = Vec::new();
+    for item in items {
+        let trimmed = decode_entities(item.trim());
+        if !trimmed.is_empty() && !out.iter().any(|existing| existing.eq_ignore_ascii_case(&trimmed)) {
+            out.push(trimmed);
+        }
+    }
+    out
 }
 
 fn parse_platform_releases(raw: Option<&str>) -> Vec<(String, String)> {

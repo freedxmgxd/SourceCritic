@@ -7434,6 +7434,9 @@ fn game_json_ld(game: &GameView, slug: &str) -> String {
         "gamePlatform": game.platforms.iter().map(|platform| platform_label(&platform_key(platform))).collect::<Vec<_>>(),
         "review": reviews,
     });
+    if !game.aliases.is_empty() {
+        value["alternateName"] = serde_json::json!(game.aliases);
+    }
     if let Some(year) = game.release_year {
         value["datePublished"] = serde_json::Value::String(year.to_string());
     }
@@ -10349,6 +10352,7 @@ mod tests {
             platform_releases: Vec::new(),
             release_approx: None,
             platform_release_approx: Vec::new(),
+            aliases: Vec::new(),
             synopsis: None,
             agg_score: score,
             simple_mean: score,
