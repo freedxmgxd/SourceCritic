@@ -17,6 +17,7 @@ OpenCritic and Metacritic are not requested.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -33,6 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from adapters import is_hub_url, repair_mojibake  # noqa: E402
+from review_scope import blocks_match, non_game_reason, article_section  # noqa: E402
+from release_guard import keeps_stored_release, known_release_days  # noqa: E402
 from dedupe_reviews import dedupe_database, dedupe_key, prefer_review, relax_review_uniqueness, upsert_review  # noqa: E402
 from collect import (  # noqa: E402
     KNOWN_FEEDS,
@@ -1504,15 +1507,30 @@ def author_name(node: dict) -> str | None:
     return None
 
 
-def reviewed_title(node: dict, html: str, url: str) -> str:
+REVIEW_LABEL_PREFIX = re.compile(
+    r"^(?:mini\s+|video\s+|hands[\s-]on\s+)?reviews?\s*[:\-–—]\s*", re.I
+)
+
+
+def reviewed_title(node: dict, html: str, url: str, site_names: tuple[str, ...] = ()) -> str:
+    """Title of the game a review is about.
+
+    Only the " | Site" suffix and a trailing "Review ..." part are removed. A subtitle
+    after " - " / " – " stays ("Hollow Knight: Silksong - Sea of Sorrow Review" keeps
+    "- Sea of Sorrow"), so DLC titles are not reduced to the base game.
+    """
     item = node.get("itemReviewed") if isinstance(node.get("itemReviewed"), dict) else {}
     name = item.get("name") or ""
     if name and "review" not in str(name).lower():
         return str(name)
     title_match = re.search(r"<title>(.*?)</title>", html, flags=re.I | re.S)
     headline = re.sub(r"\s+", " ", title_match.group(1)).strip() if title_match else ""
-    headline = re.split(r"\s+[|–—-]\s+", headline)[0]
-    headline = re.sub(r"\breview\b.*$", "", headline, flags=re.I).strip(" :-")
+    headline = re.split(r"\s+\|\s+", headline)[0]
+    headline = REVIEW_LABEL_PREFIX.sub("", headline)
+    for site in site_names:
+        if site:
+            headline = re.sub(rf"\s+[-–—]\s+{re.escape(site)}\s*$", "", headline, flags=re.I)
+    headline = re.sub(r"\s+(?:\([^)]*\)\s*)*\breview\b.*$", "", headline, flags=re.I).strip(" :-–—")
     return headline or str(name) or url
 
 
@@ -1527,7 +1545,7 @@ def review_from_page(url: str, outlet: dict) -> dict | None:
     html = repair_mojibake(html) or html
     scale = float(outlet.get("scale_max") or 100)
     for node in jsonld_reviews(html):
-        title = reviewed_title(node, html, url)
+        title = reviewed_title(node, html, url, site_names=(outlet.get("name") or "",))
         if "in progress" in title.lower():
             continue
         score = rating_to_100(node, scale)
@@ -1555,8 +1573,25 @@ def review_from_page(url: str, outlet: dict) -> dict | None:
             "outlet_slug": outlet.get("slug"),
             "outlet_name": outlet.get("name"),
             "platforms": attributed_platforms(article, excerpt, html),
+            "dlc_context": dlc_context(node, html),
+            "section": article_section(html),
         }
     return None
+
+
+def dlc_context(node: dict, html: str) -> dict:
+    """Signals review_scope uses to tell a DLC review from a base-game review."""
+    from review_scope import keyword_list
+
+    item = node.get("itemReviewed") if isinstance(node.get("itemReviewed"), dict) else {}
+    title_match = re.search(r"<title>(.*?)</title>", html, flags=re.I | re.S)
+    headline = re.sub(r"\s+", " ", title_match.group(1)).strip() if title_match else ""
+    extra = [str(item.get("@id") or ""), str(item.get("url") or "")]
+    return {
+        "headline": headline,
+        "extra": [text for text in extra if text],
+        "keywords": keyword_list(node.get("keywords")),
+    }
 
 
 def outlet_by_host(outlets: list[dict]) -> dict[str, dict]:
@@ -1624,11 +1659,16 @@ def attach_reviews(games: list[dict], versions: dict[str, str], reviews: list[di
             review["url"] = None
         if not review.get("url"):
             continue
+        if non_game_reason(review.get("outlet_slug"), review.get("url"), review.get("section")):
+            continue  # movie / TV pages on a shared feed are not game reviews
         matched = None
         for key, game in grouped.items():
-            if same_game(review.get("title") or "", game, versions) or slug_hit(review.get("url") or "", game):
-                matched = key
-                break
+            if not (same_game(review.get("title") or "", game, versions) or slug_hit(review.get("url") or "", game)):
+                continue
+            if blocks_match(game, review):
+                continue  # a DLC/expansion review never counts on the base game's page
+            matched = key
+            break
         if matched is None:
             continue
         bucket = grouped[matched]["reviews"]
@@ -1697,8 +1737,52 @@ def ensure_column(con: sqlite3.Connection, table: str, column: str, decl: str) -
         con.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
 
 
+def decode_synopsis(value: str) -> str:
+    """Decode HTML entities until stable, so `&amp;quot;` becomes a quotation mark (issue #11)."""
+    text = value
+    for _ in range(5):
+        decoded = html.unescape(text)
+        if decoded == text:
+            break
+        text = decoded
+    return text
+
+
+# Outlets whose stored excerpts lost curly quotes to U+FFFD (issue #12). Other
+# outlets are not touched: a replacement character there has no known meaning.
+REPLACEMENT_QUOTE_OUTLETS = ("everyeye-it",)
+REPLACEMENT = "\ufffd"
+QUOTED_PHRASE = re.compile("\ufffd(\\w[^\ufffd]{0,300}?\\w)\ufffd")
+
+
+def repair_replacement_quotes(con: sqlite3.Connection, outlet_slug: str) -> tuple[int, list[int]]:
+    """Turn a U+FFFD pair around a quoted phrase into curly quotes. Returns (fixed, left_ids)."""
+    fixed = 0
+    left: list[int] = []
+    rows = con.execute(
+        """SELECT r.id, r.excerpt FROM reviews r JOIN outlets o ON o.id = r.outlet_id
+           WHERE o.slug = ? AND r.excerpt LIKE ?""",
+        (outlet_slug, f"%{REPLACEMENT}%"),
+    ).fetchall()
+    for rid, excerpt in rows:
+        new = QUOTED_PHRASE.sub(lambda match: "\u201c" + match.group(1) + "\u201d", excerpt)
+        if new != excerpt:
+            con.execute("UPDATE reviews SET excerpt=? WHERE id=?", (new, rid))
+            fixed += 1
+        if REPLACEMENT in new:
+            left.append(rid)
+            print(f"  U+FFFD left in {outlet_slug} review {rid}: kept as is")
+    return fixed, left
+
+
 def repair_database(con: sqlite3.Connection) -> None:
     ensure_column(con, "games", "released_on", "TEXT")
+    for outlet_slug in REPLACEMENT_QUOTE_OUTLETS:
+        repair_replacement_quotes(con, outlet_slug)
+    for gid, synopsis in con.execute("SELECT id, synopsis FROM games WHERE synopsis LIKE '%&%;%'").fetchall():
+        fixed = decode_synopsis(synopsis)
+        if fixed != synopsis:
+            con.execute("UPDATE games SET synopsis=? WHERE id=?", (fixed, gid))
     for table, columns in (("games", ("title", "synopsis")), ("reviews", ("excerpt",)), ("outlets", ("name",))):
         rows = con.execute(f"SELECT id, {', '.join(columns)} FROM {table}").fetchall()
         for row in rows:
@@ -1877,8 +1961,11 @@ def release_columns(con: sqlite3.Connection, slug: str, game: dict) -> tuple[str
     precise = {str(day)[:10] for day in (game.get("precise_days") or []) if day}
     placeholders = {str(day)[:10] for day in (game.get("placeholder_days") or []) if day}
     existing_iso = str(existing_released)[:10] if existing_released else ""
-    if incoming_iso and game.get("released_on_original") and len(incoming_iso) >= 10:
+    known_days = known_release_days(releases, precise)
+    keeps_stored = keeps_stored_release(existing_released, incoming_iso, known_days)
+    if incoming_iso and game.get("released_on_original") and len(incoming_iso) >= 10 and not keeps_stored:
         # A verified original day replaces a port day that was stored here earlier.
+        # A later IGDB date (1.0 launch) does not replace a stored early-access or port day.
         released = incoming_iso
         year = int(released[:4])
     elif incoming_iso and not released and len(incoming_iso) >= 10 and not game.get("released_on_imprecise"):
@@ -2083,6 +2170,8 @@ def collect_reviews(outlets: list[dict], games: list[dict]) -> list[dict]:
         if outlet is None:
             host = (urllib.parse.urlparse(url).hostname or "").lower().removeprefix("www.")
             outlet = {"slug": slugify(host), "name": host, "scale_max": 100, "domain": host}
+        if non_game_reason(outlet.get("slug"), url):
+            continue
         found = review_from_page(url, outlet)
         if found:
             reviews.append(found)

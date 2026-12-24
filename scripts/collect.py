@@ -84,14 +84,38 @@ def cache_path(url: str) -> Path:
     return CACHE / digest[:2] / digest
 
 
+DECLARED_CHARSET = re.compile(
+    rb"""<meta[^>]+charset\s*=\s*["']?\s*([A-Za-z0-9_.:-]+)|charset=([A-Za-z0-9_.:-]+)""",
+    re.I,
+)
+
+
 def decode_response(body: bytes) -> str:
-    """Decode a response as UTF-8. A charset label is only a fallback when UTF-8 fails."""
+    """Decode a response as UTF-8. When UTF-8 fails, try the declared charset, then Windows-1252.
+
+    Replacing undecodable bytes with U+FFFD loses curly quotes (0x93/0x94 in Windows-1252),
+    so `replace` is only the last resort (issue #12).
+    """
     if body.startswith(b"\xef\xbb\xbf"):
         body = body[3:]
     try:
         return body.decode("utf-8")
     except UnicodeDecodeError:
-        return body.decode("utf-8", errors="replace")
+        pass
+    candidates: list[str] = []
+    head = body[:4096]
+    match = DECLARED_CHARSET.search(head)
+    if match:
+        declared = (match.group(1) or match.group(2) or b"").decode("ascii", "ignore")
+        if declared:
+            candidates.append(declared)
+    candidates.append("windows-1252")
+    for name in candidates:
+        try:
+            return body.decode(name)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return body.decode("utf-8", errors="replace")
 
 
 def fetch(url: str) -> bytes:

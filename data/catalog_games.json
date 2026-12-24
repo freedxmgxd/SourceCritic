@@ -1226,7 +1226,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T03:59:27Z",
       "igdb_id": 228525,
-      "released_on": "2025-09-25",
+      "released_on": "2024-05-06",
       "platforms": [
         "xbox-series",
         "switch-2",
@@ -1235,7 +1235,7 @@
         "mac",
         "switch"
       ],
-      "release_year": 2025,
+      "release_year": 2024,
       "hypes": 25
     },
     "persona-5-royal": {
@@ -2181,7 +2181,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:03:31Z",
       "igdb_id": 104967,
-      "released_on": "2026-09-09",
+      "released_on": "2021-02-02",
       "platforms": [
         "xbox-series",
         "linux",
@@ -2191,7 +2191,7 @@
         "mac",
         "xbox-one"
       ],
-      "release_year": 2026,
+      "release_year": 2021,
       "hypes": 0
     },
     "doom-the-dark-ages-revelations": {
@@ -2381,8 +2381,9 @@
         "seed",
         "oc-year-2026-topbottom"
       ],
-      "status": "active",
-      "last_scraped_at": "2026-12-10T04:10:12Z"
+      "status": "merged_into",
+      "last_scraped_at": "2026-12-10T04:10:12Z",
+      "merged_into": "pokemon-pokopia-bubbly-basin"
     },
     "ace-combat-8-wings-of-theve": {
       "slug": "ace-combat-8-wings-of-theve",
@@ -3185,7 +3186,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:09:56Z",
       "igdb_id": 286869,
-      "released_on": "2026-05-11",
+      "released_on": "2025-04-10",
       "platforms": [
         "xbox-series",
         "switch-2",
@@ -3194,7 +3195,7 @@
         "xbox-one",
         "switch"
       ],
-      "release_year": 2026,
+      "release_year": 2025,
       "hypes": 34
     },
     "bus-simulator-27": {
@@ -3654,14 +3655,14 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:09:51Z",
       "igdb_id": 319146,
-      "released_on": "2026-05-12",
+      "released_on": "2025-06-17",
       "platforms": [
         "xbox-series",
         "pc",
         "ps5",
         "switch"
       ],
-      "release_year": 2026,
+      "release_year": 2025,
       "hypes": 7
     },
     "mafia-the-old-country-man-of-honor": {
@@ -3883,13 +3884,13 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T03:58:44Z",
       "igdb_id": 248643,
-      "released_on": "2026-10-15",
+      "released_on": "2024-01-24",
       "platforms": [
         "xbox-series",
         "pc",
         "ps5"
       ],
-      "release_year": 2026,
+      "release_year": 2024,
       "hypes": 0
     },
     "queens-domain": {
@@ -5355,7 +5356,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:03:43Z",
       "igdb_id": 9182,
-      "released_on": "2018-08-10",
+      "released_on": "2016-07-26",
       "platforms": [
         "ps4",
         "linux",
@@ -5363,7 +5364,7 @@
         "mac",
         "xbox-one"
       ],
-      "release_year": 2018,
+      "release_year": 2016,
       "hypes": 37
     },
     "frostpunk": {
@@ -7541,7 +7542,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:05:34Z",
       "igdb_id": 117843,
-      "released_on": "2023-08-03",
+      "released_on": "2020-02-18",
       "platforms": [
         "xbox-series",
         "ps4",
@@ -7550,7 +7551,7 @@
         "xbox-one",
         "switch"
       ],
-      "release_year": 2023,
+      "release_year": 2020,
       "hypes": 0
     },
     "one-piece-pirate-warriors-4": {
@@ -7720,14 +7721,14 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T03:57:57Z",
       "igdb_id": 125373,
-      "released_on": "2021-02-23",
+      "released_on": "2020-03-03",
       "platforms": [
         "ps4",
         "pc",
         "xbox-one",
         "switch"
       ],
-      "release_year": 2021,
+      "release_year": 2020,
       "hypes": 2
     },
     "everspace-2": {
@@ -8097,7 +8098,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:01:47Z",
       "igdb_id": 132058,
-      "released_on": "2022-04-28",
+      "released_on": "2020-04-18",
       "platforms": [
         "xbox-series",
         "ps4",
@@ -8106,7 +8107,7 @@
         "xbox-one",
         "switch"
       ],
-      "release_year": 2022,
+      "release_year": 2020,
       "hypes": 2
     },
     "deathbound": {
@@ -10745,7 +10746,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T03:58:38Z",
       "igdb_id": 303808,
-      "released_on": "2025-01-17",
+      "released_on": "2025-01-14",
       "platforms": [
         "xbox-series",
         "switch-2",
@@ -12352,13 +12353,13 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:02:47Z",
       "igdb_id": 7504,
-      "released_on": "2018-04-30",
+      "released_on": "2014-05-30",
       "platforms": [
         "ps4",
         "pc",
         "steamvr"
       ],
-      "release_year": 2018,
+      "release_year": 2014,
       "hypes": 2
     },
     "palworld": {
@@ -13801,12 +13802,16 @@
     "pokemon-pokopia-bubbly-basin": {
       "slug": "pokemon-pokopia-bubbly-basin",
       "title": "Pokemon Pokopia: Bubbly Basin",
-      "aliases": [],
+      "aliases": [
+        "Pokémon Pokopia Expansion Pass - Part 1: Bubbly Basin"
+      ],
       "external": {
         "metacritic": "pokemon-pokopia-bubbly-basin"
       },
       "discovered_via": [
-        "mc-year-2026-topbottom"
+        "mc-year-2026-topbottom",
+        "seed",
+        "oc-year-2026-topbottom"
       ],
       "status": "active",
       "last_scraped_at": "2026-12-10T04:10:13Z",
@@ -15902,7 +15907,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:09:41Z",
       "igdb_id": 127465,
-      "released_on": "2024-05-16",
+      "released_on": "2020-01-14",
       "platforms": [
         "xbox-series",
         "ps4",
@@ -15911,7 +15916,7 @@
         "xbox-one",
         "switch"
       ],
-      "release_year": 2024,
+      "release_year": 2020,
       "hypes": 0
     },
     "nba-2k1": {
@@ -16081,7 +16086,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:09:53Z",
       "igdb_id": 18918,
-      "released_on": "2018-03-07",
+      "released_on": "2017-02-22",
       "platforms": [
         "ps4",
         "linux",
@@ -16092,7 +16097,7 @@
         "xbox-one",
         "switch"
       ],
-      "release_year": 2018,
+      "release_year": 2017,
       "hypes": 3
     },
     "old-world": {
@@ -16113,13 +16118,13 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:01:00Z",
       "igdb_id": 133674,
-      "released_on": "2021-07-01",
+      "released_on": "2020-05-05",
       "platforms": [
         "linux",
         "pc",
         "mac"
       ],
-      "release_year": 2021,
+      "release_year": 2020,
       "hypes": 0
     },
     "order-of-the-sinking-star": {
@@ -16166,13 +16171,13 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:09:57Z",
       "igdb_id": 19542,
-      "released_on": "2019-07-30",
+      "released_on": "2017-05-18",
       "platforms": [
         "linux",
         "pc",
         "mac"
       ],
-      "release_year": 2019,
+      "release_year": 2017,
       "hypes": 7
     },
     "panzer-knights-commander-s-edition": {
@@ -16305,12 +16310,12 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:10:07Z",
       "igdb_id": 33027,
-      "released_on": "2019-06-08",
+      "released_on": "2016-04-28",
       "platforms": [
         "pc",
         "switch"
       ],
-      "release_year": 2019,
+      "release_year": 2016,
       "hypes": 0
     },
     "please-dont-touch-anything": {
@@ -16428,13 +16433,13 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:10:27Z",
       "igdb_id": 173428,
-      "released_on": "2024-12-05",
+      "released_on": "2021-10-01",
       "platforms": [
         "xbox-series",
         "pc",
         "ps5"
       ],
-      "release_year": 2024,
+      "release_year": 2021,
       "hypes": 0
     },
     "rain-world": {
@@ -16756,14 +16761,14 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:10:45Z",
       "igdb_id": 337712,
-      "released_on": "2026-09-15",
+      "released_on": "2025-04-15",
       "platforms": [
         "xbox-series",
         "switch-2",
         "pc",
         "ps5"
       ],
-      "release_year": 2026,
+      "release_year": 2025,
       "hypes": 4
     },
     "rust": {
@@ -16936,13 +16941,13 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:10:56Z",
       "igdb_id": 119273,
-      "released_on": "2024-09-26",
+      "released_on": "2023-04-24",
       "platforms": [
         "xbox-series",
         "pc",
         "ps5"
       ],
-      "release_year": 2024,
+      "release_year": 2023,
       "hypes": 6
     },
     "sid-meiers-civilization-ii": {
@@ -16985,14 +16990,14 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:11:03Z",
       "igdb_id": 77730,
-      "released_on": "2024-02-15",
+      "released_on": "2023-03-29",
       "platforms": [
         "xbox-series",
         "switch-2",
         "pc",
         "ps5"
       ],
-      "release_year": 2024,
+      "release_year": 2023,
       "hypes": 0
     },
     "space-engineers": {
@@ -17949,13 +17954,13 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:12:35Z",
       "igdb_id": 123925,
-      "released_on": "2025-11-07",
+      "released_on": "2023-05-09",
       "platforms": [
         "xbox-series",
         "pc",
         "ps5"
       ],
-      "release_year": 2025,
+      "release_year": 2023,
       "hypes": 7
     },
     "wartales": {
@@ -18470,7 +18475,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:07:55Z",
       "igdb_id": 244178,
-      "released_on": "2026-07-16",
+      "released_on": "2024-06-18",
       "platforms": [
         "xbox-series",
         "ps4",
@@ -18480,7 +18485,7 @@
         "xbox-one",
         "switch"
       ],
-      "release_year": 2026,
+      "release_year": 2024,
       "hypes": 2
     },
     "hermit-and-pig": {
@@ -19232,7 +19237,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T03:58:48Z",
       "igdb_id": 7046,
-      "released_on": "2020-08-14",
+      "released_on": "2013-03-10",
       "platforms": [
         "linux",
         "switch-2",
@@ -19240,7 +19245,7 @@
         "mac",
         "switch"
       ],
-      "release_year": 2020,
+      "release_year": 2013,
       "hypes": 13
     },
     "empires-of-the-undergrowth": {
@@ -19820,12 +19825,12 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:06:04Z",
       "igdb_id": 290914,
-      "released_on": "2025-02-04",
+      "released_on": "2024-10-28",
       "platforms": [
         "pc",
         "mac"
       ],
-      "release_year": 2025,
+      "release_year": 2024,
       "hypes": 1
     },
     "bloons-td-6": {
@@ -19891,7 +19896,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:06:08Z",
       "igdb_id": 10233,
-      "released_on": "2017-10-17",
+      "released_on": "2014-04-30",
       "platforms": [
         "ps4",
         "android",
@@ -19901,7 +19906,7 @@
         "xbox-one",
         "switch"
       ],
-      "release_year": 2017,
+      "release_year": 2014,
       "hypes": 3
     },
     "bread-fred": {
@@ -20019,7 +20024,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:06:38Z",
       "igdb_id": 242408,
-      "released_on": "2023-09-27",
+      "released_on": "2023-03-22",
       "platforms": [
         "linux",
         "pc"
@@ -20345,14 +20350,14 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:09:03Z",
       "igdb_id": 261627,
-      "released_on": "2025-10-09",
+      "released_on": "2024-11-05",
       "platforms": [
         "xbox-series",
         "pc",
         "ps5",
         "switch"
       ],
-      "release_year": 2025,
+      "release_year": 2024,
       "hypes": 2
     },
     "manor-lords": {
@@ -20391,12 +20396,12 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:00:22Z",
       "igdb_id": 279526,
-      "released_on": "2025-07-01",
+      "released_on": "2024-08-02",
       "platforms": [
         "xbox-series",
         "pc"
       ],
-      "release_year": 2025,
+      "release_year": 2024,
       "hypes": 82
     },
     "monster-prom-2-monster-camp": {
@@ -20457,7 +20462,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:01:09Z",
       "igdb_id": 151467,
-      "released_on": "2023-12-14",
+      "released_on": "2023-10-24",
       "release_year": 2023,
       "platforms": [
         "switch",
@@ -20482,8 +20487,8 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:01:12Z",
       "igdb_id": 125642,
-      "released_on": "2026-12-11",
-      "release_year": 2026,
+      "released_on": "2024-12-06",
+      "release_year": 2024,
       "platforms": [
         "mac",
         "pc",
@@ -20575,7 +20580,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:11:39Z",
       "igdb_id": 362114,
-      "released_on": "2026-10-21",
+      "released_on": "2026-02-18",
       "platforms": [
         "xbox-series",
         "pc",
@@ -20598,13 +20603,13 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T04:12:08Z",
       "igdb_id": 252839,
-      "released_on": "2026-02-26",
+      "released_on": "2024-09-10",
       "platforms": [
         "xbox-series",
         "pc",
         "ps5"
       ],
-      "release_year": 2026,
+      "release_year": 2024,
       "hypes": 4
     },
     "train-sim-world-6": {
@@ -25830,9 +25835,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2024,
       "igdb_id": 289268,
-      "released_on": "2026-11-23",
+      "released_on": "2024-01-31",
       "platforms": [
         "ps5",
         "pc"
@@ -27575,9 +27580,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 189233,
-      "released_on": "2026-11-25",
+      "released_on": "2025-11-05",
       "platforms": [
         "switch",
         "pc"
@@ -28035,7 +28040,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 393299,
-      "released_on": "2026-11-25",
+      "released_on": "2026-01-11",
       "platforms": [
         "pc",
         "web-browser"
@@ -31774,9 +31779,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2025,
+      "release_year": 2024,
       "igdb_id": 177207,
-      "released_on": "2025-10-27",
+      "released_on": "2024-10-07",
       "platforms": [
         "ps5",
         "linux",
@@ -33195,9 +33200,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 373483,
-      "released_on": "2026-11-30",
+      "released_on": "2025-08-09",
       "platforms": [
         "pc",
         "linux",
@@ -37753,7 +37758,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 397835,
-      "released_on": "2026-12-02",
+      "released_on": "2026-04-10",
       "platforms": [
         "pc",
         "web-browser"
@@ -38690,9 +38695,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2025,
       "igdb_id": 255389,
-      "released_on": "2026-12-03",
+      "released_on": "2025-07-01",
       "platforms": [
         "xbox-series",
         "ps4",
@@ -39065,7 +39070,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 410475,
-      "released_on": "2026-12-03",
+      "released_on": "2026-07-17",
       "platforms": [
         "pc",
         "mac",
@@ -40748,7 +40753,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 404715,
-      "released_on": "2026-12-10",
+      "released_on": "2026-12-07",
       "platforms": [
         "pc",
         "switch-2",
@@ -40817,9 +40822,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2023,
+      "release_year": 2022,
       "igdb_id": 143061,
-      "released_on": "2023-11-14",
+      "released_on": "2022-10-11",
       "platforms": [
         "switch-2",
         "xbox-series",
@@ -45561,9 +45566,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2022,
+      "release_year": 2021,
       "igdb_id": 200611,
-      "released_on": "2022-09-27",
+      "released_on": "2021-04-27",
       "platforms": [
         "ps5",
         "switch",
@@ -71930,7 +71935,7 @@
       "status": "active",
       "release_year": 2025,
       "igdb_id": 236664,
-      "released_on": "2025-05-21",
+      "released_on": "2025-05-18",
       "platforms": [
         "ios",
         "android",
@@ -72758,7 +72763,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 338089,
-      "released_on": "2026-06-11",
+      "released_on": "2026-04-30",
       "platforms": [
         "switch",
         "pc",
@@ -79813,7 +79818,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 310885,
-      "released_on": "2026-08-18",
+      "released_on": "2026-02-11",
       "platforms": [
         "mac",
         "xbox-series",

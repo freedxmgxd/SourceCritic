@@ -5925,7 +5925,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     let synopsis = game
         .synopsis
         .as_deref()
-        .map(clean_synopsis)
+        .map(|raw| decode_entities(&clean_synopsis(raw)))
         .filter(|text| !text.is_empty())
         .map(|text| format!("<p class=\"synopsis\">{}</p>", esc(&text)))
         .unwrap_or_default();
@@ -7169,6 +7169,62 @@ pub fn games_index_json(games: &[GameView]) -> String {
 }
 
 
+/// Decodes HTML character references once (`&quot;` -> `"`, `&#8220;` -> `“`).
+/// Synopses are stored with entities still encoded; esc() then runs on the decoded text.
+/// Unknown names are left as written. The database repair decodes until stable.
+fn decode_entities(raw: &str) -> String {
+    if !raw.contains('&') {
+        return raw.to_string();
+    }
+    let mut out = String::with_capacity(raw.len());
+    let mut rest = raw;
+    while let Some(start) = rest.find('&') {
+        out.push_str(&rest[..start]);
+        let tail = &rest[start..];
+        let decoded = tail.find(';').filter(|end| *end <= 12).and_then(|end| {
+            named_or_numeric_entity(&tail[1..end]).map(|ch| (ch, end + 1))
+        });
+        match decoded {
+            Some((ch, consumed)) => {
+                out.push(ch);
+                rest = &tail[consumed..];
+            }
+            None => {
+                out.push('&');
+                rest = &tail[1..];
+            }
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
+fn named_or_numeric_entity(name: &str) -> Option<char> {
+    if let Some(number) = name.strip_prefix('#') {
+        let code = match number.strip_prefix(['x', 'X']) {
+            Some(hex) => u32::from_str_radix(hex, 16).ok()?,
+            None => number.parse::<u32>().ok()?,
+        };
+        return char::from_u32(code);
+    }
+    Some(match name {
+        "amp" => '&',
+        "quot" => '"',
+        "apos" => '\'',
+        "lt" => '<',
+        "gt" => '>',
+        "nbsp" => '\u{a0}',
+        "ndash" => '\u{2013}',
+        "mdash" => '\u{2014}',
+        "hellip" => '\u{2026}',
+        "lsquo" => '\u{2018}',
+        "rsquo" => '\u{2019}',
+        "ldquo" => '\u{201c}',
+        "rdquo" => '\u{201d}',
+        _ => return None,
+    })
+}
+
 fn esc(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for ch in value.chars() {
@@ -7374,7 +7430,7 @@ fn game_json_ld(game: &GameView, slug: &str) -> String {
         "@type": "VideoGame",
         "name": game.title,
         "url": format!("{SITE_URL}/game/{slug}/"),
-        "description": game.synopsis.clone().unwrap_or_default(),
+        "description": decode_entities(&game.synopsis.clone().unwrap_or_default()),
         "gamePlatform": game.platforms.iter().map(|platform| platform_label(&platform_key(platform))).collect::<Vec<_>>(),
         "review": reviews,
     });
@@ -8116,33 +8172,21 @@ fn collect_release_weeks(all_games: &[GameView]) -> BTreeSet<(i32, u32)> {
 }
 
 /// Weeks kept in the Google index: the build week's ISO week, the previous
-/// eight weeks, and every future week that already has day-dated catalog
-/// releases (any `released_on` YYYY-MM-DD in that week — not the listing
-/// hype/review bar). Older archive weeks stay published but are noindex.
+/// eight weeks, and every future week that actually renders at least one game
+/// in "Out this week". Empty future weeks and older archive weeks stay
+/// published as `noindex,follow` and are excluded from the sitemap.
 fn release_week_is_live(
     year: i32,
     week: u32,
     current: (i32, u32),
-    has_dated_releases: bool,
+    has_rendered_releases: bool,
 ) -> bool {
     let current_monday = monday_of_iso_week(current.0, current.1);
     let week_monday = monday_of_iso_week(year, week);
     if week_monday > current_monday {
-        return has_dated_releases;
+        return has_rendered_releases;
     }
     week_monday >= current_monday - 8 * 7
-}
-
-/// True when at least one catalog game has a day-precision `released_on` in
-/// `[monday, sunday]`. Listing filters (hype bar / outlet review) do not apply.
-fn release_week_has_day_dated_releases(
-    all_games: &[GameView],
-    monday: i64,
-    sunday: i64,
-) -> bool {
-    all_games.iter().any(|game| {
-        release_date(game).is_some_and(|day| (monday..=sunday).contains(&day))
-    })
 }
 
 fn release_archive_robots_meta() -> &'static str {
@@ -8253,7 +8297,7 @@ fn release_pages(all_games: &[GameView]) -> Vec<(String, String)> {
             *year,
             *week,
             (current_year, current_week),
-            release_week_has_day_dated_releases(all_games, monday, sunday),
+            !out.is_empty(),
         );
         let extra_head = if live {
             String::new()
@@ -9875,37 +9919,40 @@ mod tests {
     }
 
     #[test]
-    fn future_weeks_index_on_day_dated_releases_not_listing_bar() {
+    fn empty_future_weeks_are_noindex_while_populated_future_weeks_stay_indexable() {
         // Below RELEASE_HYPE_BAR and no outlet review → empty "Out this week",
-        // but a real YYYY-MM-DD still makes the future week indexable.
+        // so the future week must be noindex,follow even though a game is dated in it.
         let mut thin = bare_game("thin-dated", "Thin Dated", 2027, &["pc"], None);
         thin.released_on = Some("2027-02-09".into());
         thin.hypes = 0;
         thin.review_count = 0;
-        // Calendar-eligible title a few days later so w06 is still generated
-        // via Coming soon even though "Out this week" stays empty.
+        // Calendar-eligible title a week later so w06 is still generated
+        // via Coming soon, while w07 actually renders a game in "Out this week".
         let mut soon = bare_game("soon-hype", "Soon Hype", 2027, &["pc"], None);
         soon.released_on = Some("2027-02-16".into());
         soon.hypes = RELEASE_HYPE_BAR.0;
         soon.review_count = 0;
-        let monday = monday_of_iso_week(2027, 6);
-        assert!(release_week_has_day_dated_releases(
-            std::slice::from_ref(&thin),
-            monday,
-            monday + 6
-        ));
         let pages = release_pages(&[thin, soon]);
-        let (_, html) = pages
+        let (_, empty_html) = pages
             .iter()
             .find(|(path, _)| path == "releases/2027-w06/index.html")
-            .expect("2027-w06 page from day-dated release");
+            .expect("2027-w06 page generated via Coming soon");
         assert!(
-            !has_robots_noindex(html),
-            "future week with day-dated games must stay indexable: {html}"
+            empty_html.contains(release_archive_robots_meta()),
+            "empty future week must be noindex,follow: {empty_html}"
         );
+        assert!(has_robots_noindex(empty_html));
         assert!(
-            html.contains("No catalog games are dated in this window"),
-            "listing bar may still hide the row"
+            empty_html.contains("No catalog games are dated in this window"),
+            "empty future week has 0 rendered games"
+        );
+        let (_, populated_html) = pages
+            .iter()
+            .find(|(path, _)| path == "releases/2027-w07/index.html")
+            .expect("2027-w07 page with rendered release");
+        assert!(
+            !has_robots_noindex(populated_html),
+            "future week with rendered games must stay indexable: {populated_html}"
         );
     }
 
@@ -10729,6 +10776,23 @@ mod tests {
             "Paint job."
         );
         assert_eq!(clean_synopsis("No tags here."), "No tags here.");
+    }
+
+    #[test]
+    fn synopsis_entities_render_as_quotes_not_as_text() {
+        let decoded = decode_entities("christened the &quot;Best RPG Creation&quot;");
+        assert_eq!(decoded, "christened the \"Best RPG Creation\"");
+        assert_eq!(esc(&decoded), "christened the &quot;Best RPG Creation&quot;");
+        assert!(!esc(&decoded).contains("&amp;quot;"));
+    }
+
+    #[test]
+    fn synopsis_ampersand_and_plain_characters_stay_escaped() {
+        assert_eq!(decode_entities("Tom &amp; Jerry"), "Tom & Jerry");
+        assert_eq!(esc(&decode_entities("Tom &amp; Jerry")), "Tom &amp; Jerry");
+        assert_eq!(esc(&decode_entities("a < b & c")), "a &lt; b &amp; c");
+        assert_eq!(decode_entities("&#8220;Quoted&#8221; &#x2014; done"), "\u{201c}Quoted\u{201d} \u{2014} done");
+        assert_eq!(decode_entities("Unknown &foo; stays"), "Unknown &foo; stays");
     }
 
     #[test]

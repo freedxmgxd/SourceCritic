@@ -33,6 +33,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from adapters import canon_platforms, download_cover, is_hub_url, repair_mojibake  # noqa: E402
+from release_guard import keeps_stored_release, known_release_days  # noqa: E402
+from review_scope import article_section, blocks_with_context, non_game_reason  # noqa: E402
 from collect import (  # noqa: E402
     KNOWN_FEEDS,
     MIN_INTERVAL_SECONDS,
@@ -384,7 +386,14 @@ def _catalog_apply_release_fields(entry: dict, game: dict) -> bool:
         entry["igdb_id"] = game["igdb_id"]
         changed = True
     released_on = game.get("released_on")
-    if released_on and game.get("released_on_original"):
+    stored = str(entry.get("released_on") or "")[:10]
+    known = known_release_days(game.get("platform_releases") or {}, game.get("precise_days") or [])
+    if released_on and game.get("released_on_original") and keeps_stored_release(
+        stored, str(released_on)[:10], known
+    ):
+        # A later IGDB date (1.0 launch) must not move an earlier release day.
+        pass
+    elif released_on and game.get("released_on_original"):
         original = str(released_on)[:10]
         if entry.get("released_on") != original:
             entry["released_on"] = original
@@ -667,7 +676,19 @@ def match_game(
     index: dict[str, list[dict]],
     *,
     igdb_id: int | None = None,
+    dlc_context: dict | None = None,
+    guard_title: str | None = None,
 ) -> dict | None:
+    """Catalog game for a review, or None. Never returns a base game a DLC review names.
+
+    guard_title is the parsed page title; pass it when review_title is a metadata
+    lookup, so the DLC check still sees what the outlet actually reviewed.
+    """
+    guard = guard_title or review_title
+
+    def blocked(game: dict) -> bool:
+        return blocks_with_context(game.get("title") or "", guard, url, dlc_context)
+
     hit = find_canonical_game(
         games,
         title=review_title,
@@ -675,10 +696,10 @@ def match_game(
         versions=versions,
         catalog_igdb=load_catalog_igdb_index(),
     )
-    if hit is not None:
+    if hit is not None and not blocked(hit):
         return hit
     for game in games:
-        if same_game(review_title, game, versions) or slug_hit(url, game):
+        if (same_game(review_title, game, versions) or slug_hit(url, game)) and not blocked(game):
             return game
     game, reason = attach(index, review_title, igdb_id)
     if game is not None and reason in {"title", "igdb"}:
@@ -693,8 +714,8 @@ def match_game(
             catalog_igdb=load_catalog_igdb_index(),
         )
         if resolved is not None:
-            return resolved
-        return {"slug": slug, **game}
+            return None if blocked(resolved) else resolved
+        return None if blocked(game) else {"slug": slug, **game}
     return None
 
 
@@ -724,6 +745,21 @@ def review_from_article(
     return parsed
 
 
+def dlc_context(node: dict, html: str) -> dict:
+    """Signals review_scope uses to tell a DLC review from a base-game review."""
+    from review_scope import keyword_list
+
+    item = node.get("itemReviewed") if isinstance(node.get("itemReviewed"), dict) else {}
+    title_match = re.search(r"<title>(.*?)</title>", html, flags=re.I | re.S)
+    headline = re.sub(r"\s+", " ", title_match.group(1)).strip() if title_match else ""
+    extra = [str(item.get("@id") or ""), str(item.get("url") or "")]
+    return {
+        "headline": headline,
+        "extra": [text for text in extra if text],
+        "keywords": keyword_list(node.get("keywords")),
+    }
+
+
 def review_from_html(
     html: str, url: str, feed_link: str, outlet: dict, *, feed_title: str | None = None
 ) -> dict | None:
@@ -732,7 +768,7 @@ def review_from_html(
     skip_score = outlet_slug == "kotaku"
     headline = headline_game_name(html, feed_title) if outlet_slug in HEADLINE_TITLE_OUTLETS else None
     for node in jsonld_reviews(html):
-        title = reviewed_title(node, html, url)
+        title = reviewed_title(node, html, url, site_names=(outlet.get("name") or "",))
         if headline:
             title = prefer_headline_name(title, headline)
         if REVIEW_IN_PROGRESS.search(title):
@@ -771,6 +807,8 @@ def review_from_html(
             "outlet_slug": outlet.get("slug"),
             "outlet_name": outlet.get("name"),
             "platforms": attributed_platforms(canonical, excerpt, html),
+            "dlc_context": dlc_context(node, html),
+            "section": article_section(html),
         }
     return None
 
@@ -843,6 +881,9 @@ def pickup_outlet(
         if not re.search(r"review", link, re.I) and not re.search(r"review", title, re.I):
             reasons["not-review"] += 1
             continue
+        if non_game_reason(outlet.get("slug"), link):
+            reasons["not-game"] += 1
+            continue
         published = item.get("published")
         if published is not None and published < cutoff:
             reasons["old"] += 1
@@ -871,12 +912,17 @@ def pickup_outlet(
         if not url or is_hub_url(url):
             reasons["hub"] += 1
             continue
+        if non_game_reason(outlet.get("slug"), url, parsed.get("section")):
+            reasons["not-game"] += 1
+            continue
         if parsed.get("score") is None:
             reasons["no-score"] += 1
             continue
         review_title = parsed.get("title") or title
         meta_preview = None
-        matched = match_game(review_title, url, games, versions, index)
+        matched = match_game(
+            review_title, url, games, versions, index, dlc_context=parsed.get("dlc_context")
+        )
         if matched is None:
             meta_preview = metadata_for_title(review_title)
             igdb_id = None
@@ -892,6 +938,8 @@ def pickup_outlet(
                 versions,
                 index,
                 igdb_id=igdb_id,
+                dlc_context=parsed.get("dlc_context"),
+                guard_title=review_title,
             )
         if matched is None:
             meta = meta_preview or metadata_for_title(review_title)

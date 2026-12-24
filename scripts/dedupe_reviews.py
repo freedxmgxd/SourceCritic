@@ -18,6 +18,7 @@ import json
 import sqlite3
 from collections import defaultdict
 from pathlib import Path
+import re
 from urllib.parse import urlparse, urlunparse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,21 +26,72 @@ import sys
 
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from adapters import canonicalize_outlet_slug, fold_name  # noqa: E402
+from adapters import OUTLET_ALIASES, canonicalize_outlet_slug, fold_name  # noqa: E402
 
 OUTLETS_PATH = ROOT / "data" / "outlets.json"
 
 
-def normalize_review_url(url: str | None) -> str:
-    """Lowercase host, no query, no fragment, no trailing slash.
+WAYBACK_WRAPPER = re.compile(r"^https?://web\.archive\.org/web/\d+[a-z_]*/(https?://.+)$", re.I)
+GAMER_NO_ARTICLE = re.compile(r"^/artikler/(?:[^/]+/)?(\d+)$")
+RPG_FAN_OLD_PATH = re.compile(r"^/reviews/([^/]+)/index\.html$", re.I)
 
-    A leading ``www.`` is part of host normalization, and the port is not
-    part of the host, so ``https://www.jeuxvideo.com:443/a/?q=1#x`` and
+# Hosts whose stored outlet slug can be wrong: the bare "eurogamer", "gamepro" and
+# "official-xbox-magazine" slugs mix regional editions. The URL host decides.
+HOST_OUTLETS = {
+    "eurogamer.it": "eurogamer-italy",
+    "eurogamer.de": "eurogamer-germany",
+    "eurogamer.es": "eurogamer-spain",
+    "eurogamer.pt": "eurogamer-portugal",
+    "gamepro.de": "gamepro-germany",
+    "oxm.co.uk": "official-xbox-magazine-uk",
+}
+
+
+def _url_host(url: str | None) -> str:
+    try:
+        host = (urlparse(str(url or "").strip()).hostname or "").lower()
+    except ValueError:
+        return ""
+    return host[4:] if host.startswith("www.") else host
+
+
+def canonical_outlet_for_url(outlet_slug: str | None, url: str | None) -> str:
+    """Outlet slug for a review: host-based for regional editions, else the alias map."""
+    host = _url_host(url)
+    if host in HOST_OUTLETS:
+        return HOST_OUTLETS[host]
+    return canonicalize_outlet_slug(outlet_slug or "")
+
+
+def _outlet_path_rule(outlet_slug: str, host: str, path: str) -> str:
+    """Per-outlet URL variants that point at the same article (issue #13)."""
+    if outlet_slug == "gamer-no" or host == "gamer.no":
+        match = GAMER_NO_ARTICLE.match(path)
+        if match:
+            return f"/artikler/{match.group(1)}"
+    if outlet_slug == "rpg-fan" or host == "rpgfan.com":
+        match = RPG_FAN_OLD_PATH.match(path)
+        if match:
+            slug = re.sub(r"[^a-z0-9]+", "-", match.group(1).replace("_", " ").lower()).strip("-")
+            return f"/review/{slug}"
+    return path
+
+
+def normalize_review_url(url: str | None, outlet_slug: str = "") -> str:
+    """Lowercase host, no www, no port, no query or fragment, no trailing slash.
+
+    A Wayback copy (``web.archive.org/web/<ts>/<url>``) is unwrapped to the original
+    URL. Known per-outlet variants (Gamer.no article id, RPGFan old paths) are mapped
+    to one form. So ``https://www.jeuxvideo.com:443/a/?q=1#x`` and
     ``https://jeuxvideo.com/a`` are one URL.
     """
     if not url or not str(url).strip():
         return ""
-    parsed = urlparse(str(url).strip())
+    text = str(url).strip()
+    wrapped = WAYBACK_WRAPPER.match(text)
+    if wrapped:
+        text = wrapped.group(1)
+    parsed = urlparse(text)
     scheme = (parsed.scheme or "").lower()
     if scheme not in {"http", "https"}:
         return ""
@@ -48,7 +100,8 @@ def normalize_review_url(url: str | None) -> str:
         host = host[4:]
     if not host:
         return ""
-    path = (parsed.path or "").rstrip("/")
+    path = _outlet_path_rule(canonicalize_outlet_slug(outlet_slug or ""), host, parsed.path or "")
+    path = path.rstrip("/")
     return urlunparse((scheme, host, path, "", "", ""))
 
 
@@ -68,10 +121,15 @@ def reviewer_token(reviewer: str | None) -> str:
 
 
 def dedupe_key(outlet_slug: str, url: str | None, score, reviewer: str | None) -> tuple:
+    """One article is one review, whichever outlet name stored it (issue #13).
+
+    The URL key has no outlet in it, so the same link under two outlet names collapses.
+    Rows without a URL still fall back to outlet + score + reviewer.
+    """
     slug = canonicalize_outlet_slug(outlet_slug or "")
-    norm = normalize_review_url(url)
+    norm = normalize_review_url(url, slug)
     if norm:
-        return ("url", slug, norm)
+        return ("url", norm)
     return ("bare", slug, score_token(score), reviewer_token(reviewer))
 
 
@@ -207,6 +265,31 @@ def _merge_aliased_outlets(con: sqlite3.Connection) -> int:
     return merged
 
 
+def _retarget_by_host(con: sqlite3.Connection) -> int:
+    """Move reviews from a mixed bare slug to the regional outlet their URL host names."""
+    moved = 0
+    rows = con.execute(
+        """SELECT r.id, o.slug, r.review_url, r.outlet_id
+           FROM reviews r JOIN outlets o ON o.id = r.outlet_id
+           WHERE r.review_url IS NOT NULL"""
+    ).fetchall()
+    for rid, slug, url, outlet_id in rows:
+        target = canonical_outlet_for_url(slug, url)
+        if target == slug or _url_host(url) not in HOST_OUTLETS:
+            continue
+        row = con.execute("SELECT id, name FROM outlets WHERE slug=?", (target,)).fetchone()
+        if row is None:
+            con.execute(
+                """INSERT INTO outlets (slug, name, review_count, mu, sigma, mu_prime, sigma_prime)
+                   VALUES (?, ?, 0, 0, 0, 0, 0)""",
+                (target, target),
+            )
+            row = con.execute("SELECT id, name FROM outlets WHERE slug=?", (target,)).fetchone()
+        con.execute("UPDATE reviews SET outlet_id=? WHERE id=?", (row[0], rid))
+        moved += 1
+    return moved
+
+
 def _merge_same_publication(con: sqlite3.Connection, catalog: set[str]) -> int:
     """Daily Dot / The Daily Dot, and Geeks & Com's two slugs, are one outlet."""
     grouped: dict[str, list[dict]] = defaultdict(list)
@@ -244,12 +327,43 @@ def _row_rank(url, raw, reviewed_on) -> tuple:
     return _completeness(url, raw, reviewed_on)
 
 
-def _collapse_rows(rows: list[sqlite3.Row]) -> tuple[list[dict], list[int]]:
+MIN_EXCERPT_FOR_CONTENT_MATCH = 80
+
+
+def content_key(outlet_slug: str, excerpt: str | None, score, boilerplate=frozenset()) -> tuple | None:
+    """Same outlet, same score, same long excerpt: one article republished under two URLs.
+
+    Score alone never matches. The excerpt must be long, identical, and specific to one
+    game (page footers and stock lines repeat across games and never count).
+    """
+    text = " ".join(str(excerpt or "").split())
+    if len(text) < MIN_EXCERPT_FOR_CONTENT_MATCH or text in boilerplate:
+        return None
+    return (canonicalize_outlet_slug(outlet_slug or ""), score_token(score), text)
+
+
+def _shared_excerpts(rows) -> frozenset[str]:
+    """Excerpt texts that appear under more than one game: boilerplate, not article text."""
+    games_by_text: dict[str, set] = defaultdict(set)
+    for row in rows:
+        text = " ".join(str(row["excerpt"] or "").split())
+        if text:
+            games_by_text[text].add(row["game_id"])
+    return frozenset(text for text, games in games_by_text.items() if len(games) > 1)
+
+
+def _collapse_rows(rows: list[sqlite3.Row], boilerplate=frozenset()) -> tuple[list[dict], list[int]]:
     """Return updates for kept ids and ids to delete."""
     kept: dict[tuple, dict] = {}
+    content_index: dict[tuple, tuple] = {}
     delete_ids: list[int] = []
     for row in rows:
         key = dedupe_key(row["slug"], row["review_url"], row["raw_score_norm"], row["reviewer"])
+        ckey = content_key(row["slug"], row["excerpt"], row["raw_score_norm"], boilerplate)
+        if key not in kept and ckey is not None and ckey in content_index:
+            key = content_index[ckey]
+        if ckey is not None:
+            content_index.setdefault(ckey, key)
         current = {
             "id": row["id"],
             "raw_score": row["raw_score"],
@@ -295,6 +409,7 @@ def dedupe_database(con: sqlite3.Connection) -> int:
     relax_review_uniqueness(con)
     catalog = _catalog_slugs()
     _merge_aliased_outlets(con)
+    _retarget_by_host(con)
     _merge_same_publication(con, catalog)
     con.row_factory = sqlite3.Row
     grouped: dict[int, list[sqlite3.Row]] = defaultdict(list)
@@ -306,8 +421,9 @@ def dedupe_database(con: sqlite3.Connection) -> int:
     ):
         grouped[row["game_id"]].append(row)
     removed = 0
+    boilerplate = _shared_excerpts(row for rows in grouped.values() for row in rows)
     for rows in grouped.values():
-        updates, delete_ids = _collapse_rows(rows)
+        updates, delete_ids = _collapse_rows(rows, boilerplate)
         if not delete_ids:
             continue
         for item in updates:
@@ -370,7 +486,9 @@ def _platforms_json(review: dict) -> str | None:
 def upsert_review(con: sqlite3.Connection, game_slug: str, review: dict) -> None:
     """Insert a critic row, or fold it into the existing (outlet, URL) row."""
     outlet_id, outlet_slug = resolve_outlet(
-        con, review.get("outlet_slug") or "", review.get("outlet_name") or review.get("outlet_slug") or ""
+        con,
+        canonical_outlet_for_url(review.get("outlet_slug"), review.get("url") or review.get("review_url")),
+        review.get("outlet_name") or review.get("outlet_slug") or "",
     )
     game = con.execute("SELECT id FROM games WHERE slug=?", (game_slug,)).fetchone()
     if game is None:
@@ -502,6 +620,23 @@ def self_check() -> None:
     assert normalize_review_url("https://gameover.gr/reviews/1/") == "https://gameover.gr/reviews/1"
     assert normalize_review_url("http://gamer.no/artikler/x/") == "http://gamer.no/artikler/x"
     assert normalize_review_url("") == ""
+    assert normalize_review_url(
+        "https://web.archive.org/web/20141114113343/http://www.allgame.com/game.php?id=1"
+    ) == "http://allgame.com/game.php"
+    assert normalize_review_url("https://www.gamer.no/artikler/embargo-18-november/521326", "gamer-no") == (
+        normalize_review_url("https://www.gamer.no/artikler/rockstar-har-gjort-det-igjen/521326", "gamer-no")
+    )
+    assert normalize_review_url("https://rpgfan.com/reviews/Mass_Effect_2/index.html", "rpg-fan") == (
+        "https://rpgfan.com/review/mass-effect-2"
+    )
+    assert dedupe_key("gamepro", "https://www.gamepro.de/x-test", 80, None) == dedupe_key(
+        "gamepro-germany", "https://gamepro.de/x-test/", 80, None
+    )
+    assert dedupe_key("eurogamer", "https://www.eurogamer.net/x", 80, None) != dedupe_key(
+        "eurogamer", "https://www.eurogamer.de/x", 80, None
+    )
+    assert canonical_outlet_for_url("eurogamer", "https://www.eurogamer.it/recensione") == "eurogamer-italy"
+    assert canonical_outlet_for_url("eurogamer", "https://www.eurogamer.net/review") == "eurogamer"
     assert dedupe_key("gameovergr", "https://gameover.gr/reviews/1", 100, None) == dedupe_key(
         "gameover-gr", "https://gameover.gr/reviews/1/", 90, "Ann"
     )

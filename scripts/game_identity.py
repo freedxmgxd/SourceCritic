@@ -374,6 +374,85 @@ def reconcile_titles_from_catalog(con: sqlite3.Connection, path: Path | None = N
     return fixed
 
 
+# Words that name the same expansion under different catalog titles (issue #14).
+DLC_MARKER = re.compile(r"\bexpansion pass\b|\bpart (?:1|one|i)\b")
+
+
+def _is_dlc_marked(title: str) -> bool:
+    return bool(DLC_MARKER.search(norm_title(title or "")))
+
+
+def _has_dlc_separator(title: str) -> bool:
+    return ":" in (title or "") or " - " in (title or "") or " \u2013 " in (title or "")
+
+
+def dlc_identity_key(title: str) -> str:
+    """Key for DLC titles that name one expansion.
+
+    "Pokémon Pokopia Expansion Pass - Part 1: Bubbly Basin" and "Pokemon Pokopia: Bubbly Basin"
+    both give "pokemon pokopia bubbly basin". The base game "Pokemon Pokopia" keeps a key
+    without the DLC name, so it never matches an expansion.
+    """
+    text = DLC_MARKER.sub(" ", norm_title(title or ""))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def dlc_duplicate_groups(games: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """Groups of DB games that are the same expansion page.
+
+    A title must carry an expansion marker or a "Base: Name" separator. At least one member
+    must carry the marker. Bare titles such as "Game" never join a group, so an
+    "X Expansion Pass" page is not merged into base game "X".
+    """
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for game in games:
+        title = game.get("title") or ""
+        if not (_is_dlc_marked(title) or _has_dlc_separator(title)):
+            continue
+        key = dlc_identity_key(title)
+        if len(key.split()) < 2:
+            continue
+        groups.setdefault(key, []).append(game)
+    return {
+        key: members
+        for key, members in groups.items()
+        if len(members) > 1 and any(_is_dlc_marked(m.get("title") or "") for m in members)
+    }
+
+
+def _dlc_survivor_order(game: dict[str, Any]) -> tuple:
+    """Keep the page with an IGDB id, then the plain (unmarked) title, then the older row."""
+    return (
+        game.get("igdb_id") is None,
+        _is_dlc_marked(game.get("title") or ""),
+        game["id"],
+        game["slug"],
+    )
+
+
+def merge_dlc_duplicates(con: sqlite3.Connection) -> list[tuple[str, str]]:
+    """Merge same-expansion DLC pages (issue #14). Base games are never touched."""
+    catalog_igdb = load_catalog_igdb_index()
+    games = list_db_games(con)
+    for game in games:
+        for igdb_id, slug in catalog_igdb.items():
+            if slug == game["slug"]:
+                game["igdb_id"] = igdb_id
+    merges: list[tuple[str, str]] = []
+    for group in dlc_duplicate_groups(games).values():
+        group.sort(key=_dlc_survivor_order)
+        target = group[0]
+        for source in group[1:]:
+            if con.execute("SELECT 1 FROM games WHERE slug=?", (source["slug"],)).fetchone() is None:
+                continue
+            merge_db_game(con, source["slug"], target["slug"])
+            merges.append((source["slug"], target["slug"]))
+            print(f"merged-dlc: {source['slug']} -> {target['slug']}")
+    if merges:
+        con.commit()
+    return merges
+
+
 def merge_duplicate_games(
     con: sqlite3.Connection,
     *,
@@ -427,6 +506,8 @@ def merge_duplicate_games(
         by_title.setdefault(key, []).append(game)
     for group in by_title.values():
         apply_group(group)
+
+    merges.extend(merge_dlc_duplicates(con))
 
     if merges:
         con.commit()

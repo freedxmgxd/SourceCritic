@@ -42,6 +42,7 @@ from recover_review_urls import (  # noqa: E402
     openable_archive,
     openable_original,
 )
+from review_scope import blocks_with_context, keyword_list, non_game_reason  # noqa: E402
 
 DB = ROOT / "sourcecritic.db"
 CACHE = ROOT / "data" / "http_cache"
@@ -266,6 +267,7 @@ def page_signals(html: str) -> dict:
             text = re.sub(r"\s+", " ", text).strip()
             if text:
                 titles.append(text)
+    keywords: list[str] = []
     blocks = 0
     for raw in iter_ld_json_blocks(html):
         blocks += 1
@@ -289,7 +291,25 @@ def page_signals(html: str) -> dict:
                     reviewed.append(name.strip()[:300])
             elif isinstance(item, str) and item.strip():
                 reviewed.append(item.strip()[:300])
-    return {"titles": titles, "reviewed": reviewed}
+            if "Review" in str(node.get("@type") or ""):
+                keywords.extend(keyword_list(node.get("keywords"))[:40])
+    return {"titles": titles, "reviewed": reviewed, "keywords": keywords}
+
+
+def dlc_scope_mismatch(game_title: str, url: str, signals: dict) -> bool:
+    """True when the page reviews a DLC/expansion that the counted game title only prefixes."""
+    titles = signals.get("titles") or []
+    headline = (titles[0] if titles else "").split(" | ")[0]
+    reviewed = signals.get("reviewed") or []
+    subject = (reviewed[0] if reviewed else headline).split(" | ")[0]
+    if not subject:
+        return False
+    context = {
+        "headline": titles[0] if titles else "",
+        "extra": [],
+        "keywords": signals.get("keywords") or [],
+    }
+    return blocks_with_context(game_title, subject, url, context)
 
 
 def ratings_from_html(html: str) -> list[dict]:
@@ -448,6 +468,10 @@ def validate_row(row: sqlite3.Row) -> dict:
     if not fetch_url:
         result["reason"] = "no_url"
         return result
+    if non_game_reason(outlet, url):
+        # Movie / TV page on a shared outlet feed (issue #9): not a game review.
+        result["reason"] = "not_game"
+        return result
     html = fetch_html(fetch_url)
     if not html:
         result["reason"] = "fetch_failed"
@@ -460,6 +484,9 @@ def validate_row(row: sqlite3.Row) -> dict:
         result["page_title"] = signals["titles"][0][:200]
     if not about_game(game, signals):
         result["reason"] = "game_mismatch"
+        return result
+    if dlc_scope_mismatch(game, url or fetch_url, signals):
+        result["reason"] = "dlc_mismatch"
         return result
     page_score = extract_page_score(html, outlet)
     if page_score is None:
@@ -601,7 +628,9 @@ def main() -> None:
                     print(f"  checked {done}/{len(rows)}", flush=True)
 
     mismatches = [
-        r for r in results if r["reason"] in {"game_mismatch", "score_mismatch"}
+        r
+        for r in results
+        if r["reason"] in {"game_mismatch", "score_mismatch", "dlc_mismatch", "not_game"}
     ]
     unchecked = [r for r in results if r["reason"] == "score_unchecked"]
     ok_ids = {r["review_id"] for r in results if r["reason"] == "ok"}

@@ -289,6 +289,12 @@ def _source_rank(source: str | None) -> int:
 # Collapse aggregator naming drift onto one critic identity.
 # Keys are slugify(name) / raw slug forms; values are canonical outlet slugs.
 OUTLET_ALIASES: dict[str, str] = {
+    # Same publication under a second slug (shared review host checked in issue #13).
+    "the-outerhaven-productions": "the-outerhaven",
+    "press-start-australia": "press-start",
+    "oyungezer-online": "oyungezer",
+    "xgn-nl": "xgn",
+    "eurogamer-pt": "eurogamer-portugal",
     "gamesradar": "gamesradar",
     "gamesradar+": "gamesradar",
     "games-radar": "gamesradar",
@@ -331,6 +337,7 @@ OUTLET_ALIASES: dict[str, str] = {
     "play!-zine": "play-zine",
     # TLD / punctuation slug variants (MC vs OC / API drift).
     "gameblogfr": "gameblog-fr",
+    "gameblog": "gameblog-fr",
     "gameblog-fr": "gameblog-fr",
     "4pde": "4p-de",
     "4p-de": "4p-de",
@@ -346,8 +353,8 @@ OUTLET_ALIASES: dict[str, str] = {
     "insidegamer-nl": "insidegamer-nl",
     "totalgamesnet": "totalgames-net",
     "totalgames-net": "totalgames-net",
-    "uagnait": "uagna-it",
-    "uagna-it": "uagna-it",
+    "uagnait": "uagna",
+    "uagna-it": "uagna",
     "level7nu": "level7-nu",
     "level7-nu": "level7-nu",
     "playtm": "play-tm",
