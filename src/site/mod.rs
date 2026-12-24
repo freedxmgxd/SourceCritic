@@ -301,14 +301,10 @@ fn content_hash(html: &str) -> String {
 fn resolve_lastmod(previous: Option<&Stamp>, hash: &str, today: &str) -> String {
     match previous {
         Some(stamp) if stamp.hash == hash => stamp.lastmod.clone(),
-        // Legacy full-HTML hashes (without the `main:` prefix) keep their existing
-        // lastmod date on migration so changing the hash scope does not reset every URL.
-        Some(stamp)
-            if !stamp.hash.starts_with(CONTENT_HASH_PREFIX)
-                && !stamp.lastmod.trim().is_empty() =>
-        {
-            stamp.lastmod.clone()
-        }
+        // Legacy full-HTML hashes (without the `main:` prefix) were stamped with the
+        // deploy date on every build, so their dates are not content dates. Migrate
+        // them to "unknown" (empty) rather than freezing the deploy date (issue #18).
+        Some(stamp) if !stamp.hash.starts_with(CONTENT_HASH_PREFIX) => String::new(),
         _ => today.to_string(),
     }
 }
@@ -317,9 +313,14 @@ fn build_sitemap(stamps: &BTreeMap<String, Stamp>) -> String {
     let mut urls: Vec<String> = stamps
         .iter()
         .map(|(loc, stamp)| {
+            let lastmod = stamp.lastmod.trim();
+            let lastmod_tag = if lastmod.is_empty() {
+                String::new()
+            } else {
+                format!("<lastmod>{lastmod}</lastmod>")
+            };
             format!(
-                "  <url><loc>{loc}</loc><lastmod>{}</lastmod><changefreq>weekly</changefreq></url>",
-                stamp.lastmod
+                "  <url><loc>{loc}</loc>{lastmod_tag}<changefreq>weekly</changefreq></url>"
             )
         })
         .collect();
@@ -436,17 +437,15 @@ mod tests {
     }
 
     #[test]
-    fn legacy_hash_migration_preserves_existing_lastmod() {
+    fn legacy_hash_migration_marks_deploy_dates_unknown() {
         let legacy = Stamp {
             hash: "c1db8672cb73a69a2a33e38c77aae6fb".into(),
-            lastmod: "2026-12-17".into(),
+            lastmod: "2026-12-24".into(),
         };
         let new_hash = content_hash("<main><h1>Hades</h1></main>");
         assert!(new_hash.starts_with(CONTENT_HASH_PREFIX));
-        assert_eq!(
-            resolve_lastmod(Some(&legacy), &new_hash, "2026-12-24"),
-            "2026-12-17"
-        );
+        // A legacy date is the deploy date, not a content date: it must not be frozen.
+        assert_eq!(resolve_lastmod(Some(&legacy), &new_hash, "2026-12-24"), "");
         assert_eq!(
             resolve_lastmod(None, &new_hash, "2026-12-24"),
             "2026-12-24"
