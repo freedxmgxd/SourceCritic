@@ -2270,6 +2270,30 @@ html.sc-consent-set .cookie-banner,
   background: var(--accent-soft);
   border-color: var(--accent);
 }
+.source-seal[hidden] { display: none !important; }
+.source-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 5px 11px 5px 9px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--brass);
+  border-radius: 1px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.source-seal::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--brass);
+  transform: rotate(45deg);
+  flex: none;
+}
 .reviews-tabs { margin-top: 26px; }
 .reviews-tablist {
   display: flex;
@@ -2480,6 +2504,8 @@ html.sc-consent-set .cookie-banner,
 .ur-port-filter { display: flex; flex-wrap: wrap; gap: 6px; }
 .ur-port-filter .ur-btn { padding: 4px 11px; font-size: 0.82rem; }
 .ur-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ur-form-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ur-form-edit { padding: 12px; background: var(--surface-muted); }
 .ur-counter { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .ur-turnstile:empty { display: none; }
 .ur-status, .ur-note, .ur-flash { margin: 0; font-size: 0.9rem; color: var(--muted); }
@@ -2499,7 +2525,9 @@ html.sc-consent-set .cookie-banner,
 .ur-author { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .ur-author-copy { display: grid; min-width: 0; }
 .ur-author-copy strong { overflow-wrap: anywhere; }
+.ur-date-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .ur-date { color: var(--muted); font-size: 0.82rem; }
+.ur-edited { color: var(--muted); font-size: 0.78rem; }
 .ur-text {
   margin: 0;
   max-width: 42rem;
@@ -2532,8 +2560,90 @@ html.sc-consent-set .cookie-banner,
   .ur-summary .ur-score { font-size: 1.5rem; min-width: 3rem; }
   .ur-card { padding: 12px; }
   .ur-account { flex-direction: column; align-items: flex-start; }
-  .ur-form-actions .ur-btn { flex: 1; }
+  .ur-form-actions { flex-wrap: wrap; }
+  .ur-form-buttons { width: 100%; }
+  .ur-form-buttons .ur-btn { flex: 1; }
 }
+.acct-wrap {
+  display: grid;
+  gap: 20px;
+  max-width: 48rem;
+  margin-top: 18px;
+}
+.acct-body { display: grid; gap: 20px; }
+.acct-card {
+  display: grid;
+  gap: 14px;
+  padding: 20px 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.acct-danger {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+}
+.acct-section { display: grid; gap: 14px; }
+.acct-heading {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.acct-copy, .acct-muted {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.acct-profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.acct-profile-meta {
+  display: grid;
+  gap: 2px;
+  margin-right: auto;
+  min-width: 0;
+}
+.acct-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  flex: none;
+}
+.acct-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 1.1rem;
+}
+.acct-form { display: grid; gap: 12px; max-width: 24rem; }
+.acct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.acct-review-info { display: grid; gap: 4px; min-width: 0; }
+.acct-game-link {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.acct-game-link:hover { color: var(--brass); text-decoration: underline; }
+.acct-review-counts {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.ur-btn-danger-solid {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+.ur-btn-danger-solid:hover { opacity: 0.9; }
 "#;
 
 /// Public contact address shown on /about. `None` until an inbox exists.
@@ -2552,6 +2662,9 @@ const TURNSTILE_SITE_KEY: &str = "0x4AAAAAAG-eTLb2K3Irwtwr";
 /// Served at `/assets/user-reviews.js`; the export writes it next to the HTML.
 pub(crate) const USER_REVIEWS_JS: &str = include_str!("../../static/assets/user-reviews.js");
 pub(crate) const USER_REVIEWS_JS_PATH: &str = "assets/user-reviews.js";
+/// Served at `/assets/account.js`; the export writes it next to the HTML.
+pub(crate) const ACCOUNT_JS: &str = include_str!("../../static/assets/account.js");
+pub(crate) const ACCOUNT_JS_PATH: &str = "assets/account.js";
 const PAGE_SIZE: usize = 50;
 const DEFAULT_MIN_REVIEWS: i64 = 0;
 /// The explicit 10+ filter still keeps a release from the last 30 days once it has 1 review.
@@ -3448,6 +3561,17 @@ pub(super) async fn terms(State(state): State<AppState>) -> impl IntoResponse {
         &legal_page(false),
         "/terms/",
         "Terms for using SourceCritic. Reviews belong to the outlets that published them.",
+    )
+}
+
+pub(super) async fn account(State(state): State<AppState>) -> impl IntoResponse {
+    publish_nav_from_state(&state);
+    document(
+        Section::Other,
+        "Account | SourceCritic",
+        &account_page(),
+        Some("/account/"),
+        &account_seo(),
     )
 }
 
@@ -4625,6 +4749,7 @@ fn site_header(section: Section, path: Option<&str>) -> String {
                  <a href=\"/most-divisive/\"{divisive}>Most divisive</a>\
                  <a href=\"/disagreements/\"{disagreements}>Disagreements</a>\
                  <a href=\"/outlets/ranking/\"{habits}>Outlet habits</a>\
+                 <a href=\"/account/\"{account}>Account</a>\
                </div>\
              </nav>\
            </div>\
@@ -4639,6 +4764,7 @@ fn site_header(section: Section, path: Option<&str>) -> String {
         divisive = aria_current(path.starts_with("/most-divisive")),
         disagreements = aria_current(path.starts_with("/disagreements")),
         habits = aria_current(on_ranking),
+        account = aria_current(path.starts_with("/account")),
     )
 }
 
@@ -6011,6 +6137,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
              </span>\
              <a class=\"hero-user-cta\" href=\"#user-reviews\">Write a review</a>\
            </div>\
+           <span class=\"source-seal\" id=\"source-seal\" hidden></span>\
            {buy}\
            {synopsis}\
            {meta}\
@@ -6043,14 +6170,19 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         cover = cover,
         critics_say = critics_say,
         reviews = reviews,
-        user_reviews = user_reviews_section(&game.slug, &catalog_ports),
+        user_reviews = user_reviews_section(&game.slug, &catalog_ports, score, scored),
         more = more,
         similar = similar,
     )
 }
 
 /// Keyed by the DB slug: the published slug can swap when two titles collide.
-fn user_reviews_section(slug: &str, catalog_ports: &[String]) -> String {
+fn user_reviews_section(
+    slug: &str,
+    catalog_ports: &[String],
+    critic_score: Option<f64>,
+    critic_count: usize,
+) -> String {
     let platforms_json = serde_json::to_string(
         &catalog_ports
             .iter()
@@ -6058,10 +6190,16 @@ fn user_reviews_section(slug: &str, catalog_ports: &[String]) -> String {
             .collect::<Vec<_>>(),
     )
     .unwrap_or_else(|_| "[]".to_string());
+    let critic_score_attr = critic_score
+        .filter(|value| value.is_finite())
+        .map(|value| value.to_string())
+        .unwrap_or_default();
     format!(
         "<section class=\"user-reviews\" id=\"user-reviews\" role=\"tabpanel\" aria-labelledby=\"tab-users\" hidden \
            data-game-slug=\"{slug}\" \
            data-game-platforms=\"{platforms}\" \
+           data-critic-score=\"{critic_score_attr}\" \
+           data-critic-count=\"{critic_count}\" \
            data-api-base=\"{api}\" data-turnstile-sitekey=\"{key}\">\
            <h2 class=\"ur-visually-hidden\">User reviews</h2>\
            <p class=\"ur-lede\">Player scores, kept separate from the SourceCritic score.</p>\
@@ -6072,6 +6210,8 @@ fn user_reviews_section(slug: &str, catalog_ports: &[String]) -> String {
          </section>",
         slug = esc(slug),
         platforms = esc(&platforms_json),
+        critic_score_attr = esc(&critic_score_attr),
+        critic_count = critic_count,
         api = esc(USER_REVIEWS_API_BASE),
         key = esc(TURNSTILE_SITE_KEY),
     )
@@ -6086,6 +6226,42 @@ fn user_reviews_script_tag() -> String {
     format!(
         "<script defer src=\"/{USER_REVIEWS_JS_PATH}?v={:08x}\"></script>",
         hash as u32
+    )
+}
+
+fn account_script_tag() -> String {
+    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
+    for byte in ACCOUNT_JS.as_bytes() {
+        hash ^= u64::from(*byte);
+        hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    format!(
+        "<script defer src=\"/{ACCOUNT_JS_PATH}?v={:08x}\"></script>",
+        hash as u32
+    )
+}
+
+fn account_seo() -> Seo {
+    Seo {
+        description: "Manage your SourceCritic account, display name, and user reviews.".into(),
+        extra_head: "<meta name=\"robots\" content=\"noindex,follow\">".into(),
+        ..Seo::default()
+    }
+}
+
+fn account_page() -> String {
+    format!(
+        "<h1 class=\"page\">Account</h1>\
+         <p class=\"lead\">Manage your display name, review history, and account settings.</p>\
+         <section class=\"acct-wrap\" id=\"account-root\" data-api-base=\"{api}\">\
+           <div class=\"acct-body\" aria-live=\"polite\">\
+             <p class=\"acct-muted\">Loading your account…</p>\
+           </div>\
+           <noscript><p class=\"acct-muted\">Account management needs JavaScript enabled.</p></noscript>\
+         </section>\
+         {script}",
+        api = esc(USER_REVIEWS_API_BASE),
+        script = account_script_tag(),
     )
 }
 
@@ -6905,6 +7081,17 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
                 description: "Terms for using SourceCritic. Reviews belong to the outlets that published them.".into(),
                 ..Seo::default()
             },
+        )
+        .0,
+    ));
+    pages.push((
+        "account/index.html".into(),
+        document(
+            Section::Other,
+            "Account | SourceCritic",
+            &account_page(),
+            Some("/account/"),
+            &account_seo(),
         )
         .0,
     ));
@@ -10117,6 +10304,10 @@ mod tests {
         let html = game_page(&game, "name", &ctx);
         assert!(html.contains("id=\"hero-user-score\""), "{html}");
         assert!(html.contains("href=\"#user-reviews\">Write a review</a>"), "{html}");
+        assert!(
+            html.contains("<span class=\"source-seal\" id=\"source-seal\" hidden>"),
+            "{html}"
+        );
         assert!(html.contains("role=\"tablist\""), "{html}");
         assert!(html.contains("id=\"tab-critics\""), "{html}");
         assert!(html.contains("Critic reviews <span class=\"tab-count\">(2)</span>"), "{html}");
@@ -10131,6 +10322,8 @@ mod tests {
         assert!(section.contains("role=\"tabpanel\""), "{section}");
         assert!(section.contains(" hidden "), "{section}");
         assert!(section.contains("data-game-slug=\"hollow-knight\""), "{section}");
+        assert!(section.contains("data-critic-score=\"86\""), "{section}");
+        assert!(section.contains("data-critic-count=\"2\""), "{section}");
         assert!(
             section.contains("data-game-platforms=\"[{&quot;key&quot;:&quot;pc&quot;,&quot;label&quot;:&quot;PC&quot;}]\""),
             "{section}"
@@ -10163,7 +10356,14 @@ mod tests {
         assert_eq!(hero_review_count(&html), Some(2));
         let ld = game_json_ld(&game, &game.slug);
         assert!(ld.contains("\"ratingCount\":2"), "{ld}");
-        for leak in ["user-reviews", "sourcecritic-api", "User reviews", "userReview"] {
+        for leak in [
+            "user-reviews",
+            "sourcecritic-api",
+            "User reviews",
+            "userReview",
+            "source-seal",
+            "Source Seal",
+        ] {
             assert!(!ld.contains(leak), "{leak} in {ld}");
         }
         let seo = game_seo(&game, &game.slug);
@@ -10179,7 +10379,40 @@ mod tests {
         assert!(!USER_REVIEWS_JS.contains("document.write"));
         assert!(USER_REVIEWS_JS.contains("credentials: \"include\""));
         assert!(USER_REVIEWS_JS.contains("challenges.cloudflare.com/turnstile/v0/api.js"));
+        assert!(USER_REVIEWS_JS.contains("\"Save changes\""));
+        assert!(USER_REVIEWS_JS.contains("\"Edit\""));
+        assert!(USER_REVIEWS_JS.contains("(edited)"));
+        assert!(USER_REVIEWS_JS.contains("Your review was hidden by a moderator."));
+        assert!(USER_REVIEWS_JS.contains("SOURCE_SEAL_MIN_SCORE = 90"));
+        assert!(USER_REVIEWS_JS.contains("SOURCE_SEAL_MIN_REVIEWS = 10"));
+        assert!(USER_REVIEWS_JS.contains("Source Seal"));
         assert!(CSS.contains(".user-reviews {"));
+        assert!(CSS.contains(".ur-edited"));
+        assert!(CSS.contains(".source-seal"));
+    }
+
+    #[test]
+    fn account_page_is_noindex_and_script_is_safe() {
+        let html = document(
+            Section::Other,
+            "Account | SourceCritic",
+            &account_page(),
+            Some("/account/"),
+            &account_seo(),
+        )
+        .0;
+        assert!(html.contains("<meta name=\"robots\" content=\"noindex,follow\">"));
+        assert!(has_robots_noindex(&html));
+        assert!(html.contains("href=\"/account/\""));
+        assert!(html.contains("id=\"account-root\""));
+        assert!(html.contains("/assets/account.js?v="));
+        assert!(!ACCOUNT_JS.contains("innerHTML"));
+        assert!(!ACCOUNT_JS.contains("insertAdjacentHTML"));
+        assert!(!ACCOUNT_JS.contains("document.write"));
+        assert!(ACCOUNT_JS.contains("credentials: \"include\""));
+        assert!(ACCOUNT_JS.contains("/account/me"));
+        assert!(ACCOUNT_JS.contains("X-Confirm"));
+        assert!(ACCOUNT_JS.contains("Hidden by a moderator."));
     }
 
     #[test]

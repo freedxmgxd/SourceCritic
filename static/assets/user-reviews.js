@@ -7,6 +7,10 @@
   var REVIEW_MAX = 2000;
   var COMMENT_MIN = 2;
   var COMMENT_MAX = 800;
+  var SOURCE_SEAL_MIN_SCORE = 90;
+  var SOURCE_SEAL_MIN_REVIEWS = 10;
+  var SOURCE_SEAL_TITLE =
+    "Source Seal: 90+ from both critics and players (10+ reviews each)";
 
   var ERRORS = {
     unauthorized: "Your session expired. Sign in again.",
@@ -21,6 +25,8 @@
     body_too_long: "Your text is too long.",
     invalid_platform: "Choose a valid platform.",
     invalid_slug: "This game can't take user reviews.",
+    "This review was hidden by a moderator and cannot be republished.":
+      "This review was hidden by a moderator and cannot be republished.",
   };
 
   var root = document.getElementById("user-reviews");
@@ -46,7 +52,7 @@
     }
   } catch (_e) {}
 
-  var state = { me: null, data: null, expanded: {}, platformFilter: "all" };
+  var state = { me: null, data: null, expanded: {}, platformFilter: "all", editing: false };
   var turnstilePromise = null;
 
   var tablist = document.getElementById("reviews-tablist");
@@ -428,6 +434,7 @@
         .then(function () {
           clearStoredToken();
           state.me = null;
+          state.editing = false;
           return refresh();
         });
     });
@@ -436,14 +443,9 @@
   }
 
   function reviewForm(mine) {
-    var form = el("form", "ur-form");
+    var form = el("form", "ur-form" + (mine ? " ur-form-edit" : ""));
     form.noValidate = true;
-    form.appendChild(el("h3", "", mine ? "Your review" : "Write a review"));
-    if (mine && mine.status === "hidden") {
-      form.appendChild(
-        el("p", "ur-note", "A moderator hid your review. Saving it again will publish the new version."),
-      );
-    }
+    form.appendChild(el("h3", "", mine ? "Edit your review" : "Write a review"));
 
     var topRow = el("div", "ur-form-row");
 
@@ -507,9 +509,20 @@
     form.appendChild(slot.node);
 
     var actions = el("div", "ur-form-actions");
-    var submit = el("button", "ur-btn", mine ? "Update review" : "Post review");
+    var buttons = el("div", "ur-form-buttons");
+    var submit = el("button", "ur-btn", mine ? "Save changes" : "Post review");
     submit.type = "submit";
-    actions.appendChild(submit);
+    buttons.appendChild(submit);
+    if (mine) {
+      var cancel = el("button", "ur-btn ur-btn-quiet", "Cancel");
+      cancel.type = "button";
+      cancel.addEventListener("click", function () {
+        state.editing = false;
+        render();
+      });
+      buttons.appendChild(cancel);
+    }
+    actions.appendChild(buttons);
     actions.appendChild(counter(text, REVIEW_MAX));
     form.appendChild(actions);
 
@@ -545,7 +558,10 @@
         });
       }).then(function (result) {
         submit.disabled = false;
-        if (result) return refresh("Review saved.");
+        if (result) {
+          state.editing = false;
+          return refresh("Review saved.");
+        }
       });
     });
 
@@ -687,15 +703,34 @@
       );
     }
     names.appendChild(nameLine);
+    var dateLine = el("span", "ur-date-line");
     var date = el("time", "ur-date", formatDate(review.created_at));
     if (review.created_at) date.dateTime = review.created_at.replace(" ", "T") + "Z";
-    names.appendChild(date);
+    dateLine.appendChild(date);
+    if (review.updated_at && review.created_at && review.updated_at !== review.created_at) {
+      dateLine.appendChild(el("span", "ur-edited", "(edited)"));
+    }
+    names.appendChild(dateLine);
     who.appendChild(names);
     head.appendChild(who);
     head.appendChild(scoreBadge(review.score));
     card.appendChild(head);
 
-    card.appendChild(el("p", "ur-text", review.body));
+    var mine = state.data && state.data.my_review;
+    var ownVisible =
+      Boolean(state.me) &&
+      review.author &&
+      review.author.id === state.me.id &&
+      mine &&
+      mine.id === review.id &&
+      mine.status !== "hidden";
+    var editing = Boolean(ownVisible && state.editing);
+
+    if (editing) {
+      card.appendChild(reviewForm(mine));
+    } else {
+      card.appendChild(el("p", "ur-text", review.body));
+    }
 
     var comments = review.comments || [];
     var actions = el("div", "ur-actions");
@@ -703,6 +738,20 @@
     var toggle = el("button", "ur-btn ur-btn-quiet", "Comments (" + comments.length + ")");
     toggle.type = "button";
     actions.appendChild(toggle);
+    if (ownVisible && !editing) {
+      var edit = el("button", "ur-btn ur-btn-quiet", "Edit");
+      edit.type = "button";
+      edit.addEventListener("click", function () {
+        state.editing = true;
+        render();
+        var form = document.getElementById("user-review-" + review.id);
+        if (form) {
+          var field = form.querySelector("textarea, input, select");
+          if (field) field.focus();
+        }
+      });
+      actions.appendChild(edit);
+    }
     if (canModerate(review.author.id)) {
       actions.appendChild(removeButton(review.author.id, "/reviews/" + encodeURIComponent(review.id), "review"));
     }
@@ -742,11 +791,50 @@
     return card;
   }
 
+  function hideSourceSeal() {
+    var seal = document.getElementById("source-seal");
+    if (!seal) return;
+    seal.hidden = true;
+    seal.textContent = "";
+    seal.removeAttribute("title");
+  }
+
+  function attrNumber(name) {
+    var raw = root.getAttribute(name);
+    if (raw === null || raw === "") return NaN;
+    return Number(raw);
+  }
+
+  function syncSourceSeal(data) {
+    var seal = document.getElementById("source-seal");
+    if (!seal) return;
+    var criticScore = attrNumber("data-critic-score");
+    var criticCount = attrNumber("data-critic-count");
+    var userAverage = data && typeof data.average === "number" ? data.average : NaN;
+    var userCount = data && typeof data.count === "number" ? data.count : 0;
+    var earned =
+      Number.isFinite(criticScore) &&
+      criticScore >= SOURCE_SEAL_MIN_SCORE &&
+      Number.isFinite(criticCount) &&
+      criticCount >= SOURCE_SEAL_MIN_REVIEWS &&
+      Number.isFinite(userAverage) &&
+      userAverage >= SOURCE_SEAL_MIN_SCORE &&
+      userCount >= SOURCE_SEAL_MIN_REVIEWS;
+    if (!earned) {
+      hideSourceSeal();
+      return;
+    }
+    seal.hidden = false;
+    seal.textContent = "Source Seal";
+    seal.title = SOURCE_SEAL_TITLE;
+  }
+
   function syncHeroAndTab(data) {
     var count = (data && data.count) || 0;
     if (tabUsersCount) {
       tabUsersCount.textContent = " (" + count + ")";
     }
+    syncSourceSeal(data);
     if (!heroUser) return;
     var valEl = heroUser.querySelector("[data-hero-user-value]");
     var metaEl = heroUser.querySelector("[data-hero-user-meta]");
@@ -781,7 +869,12 @@
       note.setAttribute("role", "status");
       frag.appendChild(note);
     }
-    if (state.me) frag.appendChild(reviewForm(data.my_review));
+    var mine = data.my_review;
+    if (state.me && mine && mine.status === "hidden") {
+      frag.appendChild(el("p", "ur-note", "Your review was hidden by a moderator."));
+    } else if (state.me && !mine) {
+      frag.appendChild(reviewForm(null));
+    }
     var reviews = data.reviews || [];
     if (reviews.length) {
       var hasTagged = reviews.some(function (r) {
@@ -830,6 +923,7 @@
         state.platformFilter === "all"
           ? reviews
           : reviews.filter(function (r) {
+              if (mine && r.id === mine.id) return true;
               return r.platform === state.platformFilter;
             });
 
@@ -846,6 +940,7 @@
   }
 
   function unavailable() {
+    hideSourceSeal();
     body.replaceChildren(el("p", "ur-muted", "User reviews are unavailable right now."));
     root.setAttribute("data-state", "error");
   }

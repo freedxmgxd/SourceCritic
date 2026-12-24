@@ -67,6 +67,8 @@ pub fn app(db: Database) -> Router {
         .route("/privacy/", get(pages::privacy))
         .route("/terms", get(pages::terms))
         .route("/terms/", get(pages::terms))
+        .route("/account", get(pages::account))
+        .route("/account/", get(pages::account))
         .route("/most-divisive", get(pages::most_divisive))
         .route("/most-divisive/", get(pages::most_divisive))
         .route("/disagreements", get(pages::disagreements))
@@ -82,6 +84,7 @@ pub fn app(db: Database) -> Router {
         .route("/releases/{stamp}/", get(pages::releases_week))
         .route("/games-index.json", get(pages::games_index))
         .route("/assets/user-reviews.js", get(user_reviews_js))
+        .route("/assets/account.js", get(account_js))
         .route("/reviews", post(create_reviews))
         .route("/games", get(list_games))
         .route("/games/{slug}", get(get_game))
@@ -109,6 +112,16 @@ async fn user_reviews_js() -> impl axum::response::IntoResponse {
             "text/javascript; charset=utf-8",
         )],
         pages::USER_REVIEWS_JS,
+    )
+}
+
+async fn account_js() -> impl axum::response::IntoResponse {
+    (
+        [(
+            axum::http::header::CONTENT_TYPE,
+            "text/javascript; charset=utf-8",
+        )],
+        pages::ACCOUNT_JS,
     )
 }
 
