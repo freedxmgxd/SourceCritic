@@ -2,8 +2,8 @@ name: Daily release pickup
 
 on:
   schedule:
-    # Refresh scores through the week as outlets publish.
-    - cron: "15 6 * * *"
+    # Refresh scores 4x/day as outlets publish.
+    - cron: "15 0,6,12,18 * * *"
   workflow_dispatch:
     inputs:
       pickup_days:
@@ -42,67 +42,55 @@ jobs:
             exit 1
           fi
 
-      - name: Outlet review pickup
+      - name: Install Python image dependencies
+        run: python3 -m pip install --user 'pillow>=11' pillow-avif-plugin
+
+      - name: Run daily pickup, export, and commit (with rebase-conflict retry)
         env:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
           RAWG_API_KEY: ${{ secrets.RAWG_API_KEY }}
           PICKUP_DAYS: ${{ inputs.pickup_days || '14' }}
-        run: python3 scripts/pickup_outlet_reviews.py --db sourcecritic.db --days "$PICKUP_DAYS"
-
-      - name: Discover recent window
-        env:
-          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
-          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-        run: python3 scripts/discover_recent.py --db sourcecritic.db
-
-      - name: Validate and recover (feed outlets)
-        run: |
-          outlets='ign,pc-gamer,eurogamer,gamespot,gamesradar,rock-paper-shotgun,polygon,destructoid,vg247,push-square,nintendo-life'
-          python3 scripts/validate_review_content.py --outlets="$outlets" --write
-          python3 scripts/recover_review_urls.py --outlets="$outlets" --write
-
-      - name: Tag review platforms
-        run: cargo run --release --bin tag_review_platforms -- .
-
-      - name: Recompute scores
-        run: cargo run --release --bin recompute
-        env:
-          SOURCECRITIC_DB: sourcecritic.db
-
-      - name: Convert covers
-        run: |
-          python3 -m pip install --user 'pillow>=11' pillow-avif-plugin
-          python3 scripts/convert_covers.py
-
-      - name: Export static site
-        run: cargo run --release --bin export_static -- dist
-        env:
-          SOURCECRITIC_DB: sourcecritic.db
-          # Pickup + discover already ran above; do not rediscover during export.
-          SOURCECRITIC_PICKUP: "0"
-          SOURCECRITIC_SKIP_DISCOVERY: "1"
-          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
-          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-
-      - name: Commit catalog updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A sourcecritic.db data/catalog_games.json data/lastmod.json data/review_content_mismatches.json data/review_content_mismatches.csv data/review_content_mismatch_totals.csv data/review_content_unchecked.csv data/verifiability_report.json static/covers || true
-          if git diff --cached --quiet; then
-            echo "No catalog changes to commit."
-          else
-            git commit -m "$(cat <<'EOF'
-          Refresh release calendar and outlet reviews.
 
-          EOF
-          )"
-            # Pages deploys / parallel pushes can land while this job runs; also
-            # convert_covers may leave unstaged derivatives outside the commit.
-            git pull --rebase --autostash origin master
-            git push origin HEAD
-          fi
+          max_attempts=3
+          for attempt in $(seq 1 "$max_attempts"); do
+            echo "=== Daily pipeline attempt ${attempt}/${max_attempts} ==="
+            bash scripts/run_daily_pipeline.sh
+
+            git add -A sourcecritic.db data/catalog_games.json data/lastmod.json data/review_content_mismatches.json data/review_content_mismatches.csv data/review_content_mismatch_totals.csv data/review_content_unchecked.csv data/verifiability_report.json static/covers || true
+
+            if git diff --cached --quiet; then
+              echo "No catalog changes to commit."
+              exit 0
+            fi
+
+            git commit -m "Refresh release calendar and outlet reviews."
+
+            # Drop any unstaged derivatives (e.g. convert_covers) before rebasing.
+            git checkout -- . || true
+
+            git fetch origin master
+            if git rebase origin/master; then
+              if git push origin HEAD:master; then
+                echo "Pushed catalog updates on attempt ${attempt}."
+                exit 0
+              fi
+              echo "Push raced with a new commit on master; resetting to origin/master and retrying."
+            else
+              echo "Rebase conflicted with a parallel push to master (e.g. binary sourcecritic.db); aborting and re-running on top of origin/master."
+              git rebase --abort || true
+            fi
+
+            if [ "$attempt" -eq "$max_attempts" ]; then
+              echo "Exhausted ${max_attempts} attempts to push catalog updates."
+              exit 1
+            fi
+
+            git reset --hard origin/master
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
