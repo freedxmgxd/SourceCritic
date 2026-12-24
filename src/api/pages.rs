@@ -8072,6 +8072,157 @@ fn release_week_sections<'a>(
     (out, coming)
 }
 
+/// How precisely a game without an exact day is announced (`/releases/`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum VagueWindow {
+    Month,
+    Season,
+    Year,
+    Unknown,
+}
+
+impl VagueWindow {
+    const ALL: [VagueWindow; 4] = [
+        VagueWindow::Month,
+        VagueWindow::Season,
+        VagueWindow::Year,
+        VagueWindow::Unknown,
+    ];
+
+    fn heading(self) -> &'static str {
+        match self {
+            VagueWindow::Month => "Month announced",
+            VagueWindow::Season => "Season announced",
+            VagueWindow::Year => "Year announced",
+            VagueWindow::Unknown => "No date announced",
+        }
+    }
+}
+
+const RELEASE_VAGUE_CAP: usize = 60;
+
+/// Parses an announced window into its precision and the `(year, end month)` it ends in.
+/// Accepts `Jan 2027`, `Q4 2026` (a season), `2028` and `2027-05`.
+fn parse_release_window(text: &str) -> Option<(VagueWindow, i64, u32)> {
+    const MONTHS: [&str; 12] = [
+        "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+    ];
+    let text = text.trim();
+    let parts: Vec<&str> = text.split(' ').collect();
+    match parts.as_slice() {
+        [first, year] => {
+            let year: i64 = year.parse().ok()?;
+            if let Some(quarter) = first.strip_prefix('Q').and_then(|n| n.parse::<u32>().ok()) {
+                return (1..=4)
+                    .contains(&quarter)
+                    .then_some((VagueWindow::Season, year, quarter * 3));
+            }
+            let month = MONTHS.iter().position(|m| first.eq_ignore_ascii_case(m))?;
+            Some((VagueWindow::Month, year, month as u32 + 1))
+        }
+        [only] => {
+            if let Ok(year) = only.parse::<i64>() {
+                return (only.len() == 4).then_some((VagueWindow::Year, year, 12));
+            }
+            let (year, month) = only.split_once('-')?;
+            let year: i64 = year.parse().ok()?;
+            let month: u32 = month.parse().ok()?;
+            ((1..=12).contains(&month)).then_some((VagueWindow::Month, year, month))
+        }
+        _ => None,
+    }
+}
+
+/// A game with no exact day and no verifiable review that is still ahead of today.
+/// Games that already have a review but no day belong to the release-date backlog.
+fn vague_window(game: &GameView, today: i64) -> Option<VagueWindow> {
+    if game.released_on.is_some() || game.review_count > 0 || !release_calendar_game(game) {
+        return None;
+    }
+    let approx = game
+        .release_approx
+        .as_deref()
+        .map(str::trim)
+        .filter(|text| !text.is_empty());
+    let Some(text) = approx else {
+        return Some(VagueWindow::Unknown);
+    };
+    let (year, month, _) = civil_from_days(today);
+    match parse_release_window(text) {
+        Some((_, end_year, end_month)) if (end_year, end_month) < (year, month) => None,
+        Some((window, _, _)) => Some(window),
+        None => Some(VagueWindow::Unknown),
+    }
+}
+
+fn release_vague_row(game: &GameView) -> String {
+    let slug = public_slug(&game.slug, &game.title);
+    let platforms = game
+        .platforms
+        .iter()
+        .map(|platform| platform_label(&platform_key(platform)))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let window = game.release_approx.clone().unwrap_or_default();
+    let detail = if platforms.is_empty() {
+        window
+    } else {
+        format!("{window} · {platforms}")
+    };
+    format!(
+        "<a class=\"release-row\" href=\"/game/{slug}/\">\
+           <span class=\"meta\"><span><strong>{title}</strong><small>{detail}</small></span></span>\
+         </a>",
+        slug = esc(&slug),
+        title = esc(&game.title),
+        detail = esc(&detail),
+    )
+}
+
+/// Per window precision: the total count and the most-hyped rows (capped).
+fn release_vague_groups<'a>(
+    all_games: &'a [GameView],
+    today: i64,
+) -> Vec<(VagueWindow, usize, Vec<&'a GameView>)> {
+    VagueWindow::ALL
+        .iter()
+        .map(|window| {
+            let mut games: Vec<&GameView> = all_games
+                .iter()
+                .filter(|game| vague_window(game, today) == Some(*window))
+                .collect();
+            games.sort_by(|a, b| b.hypes.cmp(&a.hypes).then_with(|| a.title.cmp(&b.title)));
+            let total = games.len();
+            games.truncate(RELEASE_VAGUE_CAP);
+            (*window, total, games)
+        })
+        .collect()
+}
+
+fn release_vague_section(all_games: &[GameView], today: i64) -> String {
+    let mut html = String::from("<section class=\"release-vague\"><h2>Coming soon, no exact day</h2>");
+    for (window, total, games) in release_vague_groups(all_games, today) {
+        html.push_str(&format!(
+            "<h3>{heading} <small>({total})</small></h3>",
+            heading = window.heading(),
+        ));
+        if games.is_empty() {
+            html.push_str("<p class=\"muted\">None listed.</p>");
+        }
+        for game in &games {
+            html.push_str(&release_vague_row(game));
+        }
+        if total > games.len() {
+            html.push_str(&format!(
+                "<p class=\"muted\">{} more not shown.</p>",
+                total - games.len()
+            ));
+        }
+    }
+    html.push_str("</section>");
+    html
+}
+
 fn release_intro(out: &[&GameView], coming: &[&GameView], range: &str) -> String {
     let mut best: Option<(&GameView, f64)> = None;
     for game in out {
@@ -8283,6 +8434,9 @@ fn release_pages(all_games: &[GameView]) -> Vec<(String, String)> {
             }
         }
         body.push_str("</section>");
+        if is_current {
+            body.push_str(&release_vague_section(all_games, today));
+        }
         let description = format!(
             "{count} out {range} plus {soon} dated in the following four weeks on SourceCritic.",
             count = count_label(out.len(), "game", "games"),
@@ -9585,6 +9739,53 @@ mod tests {
         assert!(html.contains("2026"), "{html}");
         assert!(!html.contains("Dec 31, 2026"), "{html}");
         assert!(html.contains("· 2026") || html.contains(">2026<"), "{html}");
+    }
+
+    #[test]
+    fn release_window_formats_parse_to_their_precision() {
+        assert_eq!(parse_release_window("Q4 2026"), Some((VagueWindow::Season, 2026, 12)));
+        assert_eq!(parse_release_window("Jan 2027"), Some((VagueWindow::Month, 2027, 1)));
+        assert_eq!(parse_release_window("dec 2026"), Some((VagueWindow::Month, 2026, 12)));
+        assert_eq!(parse_release_window("2028"), Some((VagueWindow::Year, 2028, 12)));
+        assert_eq!(parse_release_window("2027-05"), Some((VagueWindow::Month, 2027, 5)));
+        assert_eq!(parse_release_window("Q5 2027"), None);
+        assert_eq!(parse_release_window("Spring 2027"), None);
+    }
+
+    #[test]
+    fn vague_games_are_grouped_by_announced_precision() {
+        let today = days_from_civil(2026, 12, 24);
+        let make = |slug: &str, approx: Option<&str>| {
+            let mut game = dated_game(slug, slug, "2026-12-14", &["pc"], 20);
+            game.released_on = None;
+            game.release_approx = approx.map(str::to_string);
+            game.review_count = 0;
+            game
+        };
+        assert_eq!(vague_window(&make("a", Some("Q4 2026")), today), Some(VagueWindow::Season));
+        assert_eq!(vague_window(&make("b", Some("Jan 2027")), today), Some(VagueWindow::Month));
+        assert_eq!(vague_window(&make("c", Some("2028")), today), Some(VagueWindow::Year));
+        assert_eq!(vague_window(&make("d", None), today), Some(VagueWindow::Unknown));
+        // Window already over and still no day: release-date backlog, not "coming soon".
+        assert_eq!(vague_window(&make("e", Some("Nov 2026")), today), None);
+        assert_eq!(vague_window(&make("f", Some("2025")), today), None);
+    }
+
+    #[test]
+    fn released_games_without_a_day_stay_out_of_coming_soon() {
+        let today = days_from_civil(2026, 12, 24);
+        let mut reviewed = dated_game("rev", "Reviewed Old Game", "2026-12-14", &["pc"], 20);
+        reviewed.released_on = None;
+        reviewed.release_approx = Some("2028".into());
+        reviewed.review_count = 1;
+        reviewed.reviews = vec![bare_review(
+            "Already out.",
+            "https://www.ign.com/articles/reviewed-old-game",
+            &[],
+        )];
+        assert_eq!(vague_window(&reviewed, today), None);
+        let groups = release_vague_groups(std::slice::from_ref(&reviewed), today);
+        assert!(groups.iter().all(|(_, total, _)| *total == 0));
     }
 
     #[test]
