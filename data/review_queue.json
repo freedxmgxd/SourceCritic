@@ -38,6 +38,23 @@
     {
       "outlet_slug": "gamespot",
       "outlet_name": "GameSpot",
+      "title": "Stupid Never Dies",
+      "score": 60.0,
+      "scale_max": 10.0,
+      "excerpt": "Stupid Never Dies makes a strong, if extremely weird, first impression. Wrapping roguelite progression around the system of an action-RPG and setting that story in an inventive punk-inspired world of monsters is an inviting hook.",
+      "author": "Steve Watts",
+      "date": "2026-10-20T10:46:14-07:00",
+      "url": "https://www.gamespot.com/reviews/this-character-action-zombie-game-stumbles-into-its-own-way/",
+      "platforms": [
+        "pc",
+        "ps5"
+      ],
+      "raw_score": 6.0,
+      "reason": "unmatched"
+    },
+    {
+      "outlet_slug": "gamespot",
+      "outlet_name": "GameSpot",
       "title": "Valor Mortis",
       "score": 60.0,
       "scale_max": 10.0,
