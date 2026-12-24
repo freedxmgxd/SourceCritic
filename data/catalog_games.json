@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T15:26:32Z",
+  "updated_at": "2026-12-24T17:16:01Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -17,7 +17,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:14:07Z",
+      "last_scraped_at": "2026-12-24T17:09:49Z",
       "igdb_id": 52189,
       "released_on": "2026-11-19",
       "platforms": [
@@ -114,7 +114,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:41Z",
+      "last_scraped_at": "2026-12-24T17:09:37Z",
       "igdb_id": 731,
       "released_on": "2008-04-29",
       "platforms": [
@@ -327,7 +327,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-10T03:58:54Z",
+      "last_scraped_at": "2026-12-24T17:06:17Z",
       "igdb_id": 405454,
       "released_on": "2026-10-22",
       "platforms": [
@@ -402,7 +402,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:03:55Z",
+      "last_scraped_at": "2026-12-24T16:57:35Z",
       "igdb_id": 389434,
       "released_on": "2026-10-15",
       "platforms": [
@@ -504,7 +504,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:40Z",
+      "last_scraped_at": "2026-12-24T17:09:31Z",
       "igdb_id": 730,
       "released_on": "2001-10-22",
       "platforms": [
@@ -603,7 +603,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:50Z",
+      "last_scraped_at": "2026-12-24T17:10:34Z",
       "igdb_id": 233,
       "released_on": "2004-11-16",
       "platforms": [
@@ -637,7 +637,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:16Z",
+      "last_scraped_at": "2026-12-24T16:54:57Z",
       "igdb_id": 20,
       "released_on": "2007-08-21",
       "platforms": [
@@ -663,7 +663,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:34Z",
+      "last_scraped_at": "2026-12-24T17:08:38Z",
       "igdb_id": 1638,
       "released_on": "1997-08-23",
       "platforms": [
@@ -767,7 +767,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:57Z",
+      "last_scraped_at": "2026-12-24T17:15:55Z",
       "igdb_id": 74,
       "released_on": "2010-01-26",
       "platforms": [
@@ -857,7 +857,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:50Z",
+      "last_scraped_at": "2026-12-24T17:10:29Z",
       "igdb_id": 231,
       "released_on": "1998-11-19",
       "platforms": [
@@ -947,7 +947,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:40Z",
+      "last_scraped_at": "2026-12-24T17:09:25Z",
       "igdb_id": 119155,
       "released_on": "2003-10-24",
       "platforms": [
@@ -969,7 +969,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:09Z",
+      "last_scraped_at": "2026-12-24T16:53:43Z",
       "igdb_id": 6,
       "released_on": "2000-09-21",
       "platforms": [
@@ -992,7 +992,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:42Z",
+      "last_scraped_at": "2026-12-24T17:09:43Z",
       "igdb_id": 732,
       "released_on": "2004-10-26",
       "platforms": [
@@ -1047,7 +1047,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:42Z",
+      "last_scraped_at": "2026-12-24T17:15:00Z",
       "igdb_id": 1058,
       "released_on": "2008-10-27",
       "platforms": [
@@ -1068,7 +1068,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:52Z",
+      "last_scraped_at": "2026-12-24T17:10:52Z",
       "igdb_id": 986,
       "released_on": "2004-11-09",
       "platforms": [
@@ -1091,7 +1091,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:37Z",
+      "last_scraped_at": "2026-12-24T17:09:06Z",
       "igdb_id": 1600,
       "released_on": "2001-04-28",
       "platforms": [
@@ -1195,7 +1195,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:48Z",
+      "last_scraped_at": "2026-12-24T17:15:26Z",
       "igdb_id": 776,
       "released_on": "2002-08-12",
       "platforms": [
@@ -1336,7 +1336,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:00:38Z",
+      "last_scraped_at": "2026-12-24T16:53:26Z",
       "igdb_id": 303811,
       "released_on": "2024-09-06",
       "platforms": [
@@ -1358,7 +1358,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:14Z",
+      "last_scraped_at": "2026-12-24T17:06:11Z",
       "igdb_id": 421,
       "released_on": "2000-07-07",
       "platforms": [
@@ -1455,7 +1455,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:26Z",
+      "last_scraped_at": "2026-12-24T17:01:53Z",
       "igdb_id": 134,
       "released_on": "2001-08-23",
       "platforms": [
@@ -1476,7 +1476,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:47Z",
+      "last_scraped_at": "2026-12-24T17:15:20Z",
       "igdb_id": 3539,
       "released_on": "2001-08-20",
       "platforms": [
@@ -1546,7 +1546,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:49Z",
+      "last_scraped_at": "2026-12-24T17:15:31Z",
       "igdb_id": 777,
       "released_on": "2003-08-11",
       "platforms": [
@@ -1570,7 +1570,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:27Z",
+      "last_scraped_at": "2026-12-24T17:07:29Z",
       "igdb_id": 547,
       "released_on": "2006-11-07",
       "platforms": [
@@ -1644,7 +1644,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:32Z",
+      "last_scraped_at": "2026-12-24T16:56:54Z",
       "igdb_id": 623,
       "released_on": "2007-11-05",
       "platforms": [
@@ -1768,7 +1768,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:14Z"
+      "last_scraped_at": "2026-12-24T17:12:44Z"
     },
     "super-mario-advance-4-super-mario-bros-3": {
       "slug": "super-mario-advance-4-super-mario-bros-3",
@@ -1824,7 +1824,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:12:17Z",
+      "last_scraped_at": "2026-12-24T17:08:23Z",
       "igdb_id": 112875,
       "released_on": "2022-11-09",
       "platforms": [
@@ -1847,7 +1847,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:30Z",
+      "last_scraped_at": "2026-12-24T16:56:32Z",
       "igdb_id": 5761,
       "released_on": "2004-09-03",
       "platforms": [
@@ -1934,7 +1934,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:31Z"
+      "last_scraped_at": "2026-12-24T17:08:01Z"
     },
     "star-wars-knights-of-the-old-republic": {
       "slug": "star-wars-knights-of-the-old-republic",
@@ -2153,7 +2153,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:43Z",
+      "last_scraped_at": "2026-12-24T17:15:06Z",
       "igdb_id": 224629,
       "released_on": "2026-03-06",
       "platforms": [
@@ -2634,7 +2634,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:08Z",
+      "last_scraped_at": "2026-12-24T17:00:07Z",
       "igdb_id": 361888,
       "released_on": "2026-01-22",
       "platforms": [
@@ -2843,7 +2843,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:53Z",
+      "last_scraped_at": "2026-12-24T16:51:46Z",
       "igdb_id": 356188,
       "released_on": "2026-08-12",
       "platforms": [
@@ -2867,7 +2867,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T13:59:02Z",
+      "last_scraped_at": "2026-12-24T16:51:15Z",
       "igdb_id": 362064,
       "released_on": "2026-03-12",
       "platforms": [
@@ -2962,7 +2962,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:13Z",
+      "last_scraped_at": "2026-12-24T17:06:03Z",
       "igdb_id": 306653,
       "released_on": "2026-01-23",
       "platforms": [
@@ -3038,7 +3038,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:16Z",
+      "last_scraped_at": "2026-12-24T17:13:09Z",
       "igdb_id": 212197,
       "released_on": "2026-07-16",
       "platforms": [
@@ -3063,7 +3063,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:01Z",
+      "last_scraped_at": "2026-12-24T16:59:32Z",
       "igdb_id": 305177,
       "released_on": "2026-06-16",
       "platforms": [
@@ -3113,7 +3113,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:45Z",
+      "last_scraped_at": "2026-12-24T16:58:33Z",
       "igdb_id": 37718,
       "released_on": "1990-03-02",
       "platforms": [
@@ -3159,7 +3159,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:36Z",
+      "last_scraped_at": "2026-12-24T17:02:57Z",
       "igdb_id": 335576,
       "released_on": "2026-01-29",
       "platforms": [
@@ -3211,7 +3211,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:31Z",
+      "last_scraped_at": "2026-12-24T16:56:39Z",
       "igdb_id": 355086,
       "released_on": "2026-09-08",
       "platforms": [
@@ -3235,7 +3235,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:12Z",
+      "last_scraped_at": "2026-12-24T17:00:33Z",
       "igdb_id": 395294,
       "released_on": "2026-06-22",
       "platforms": [
@@ -3258,7 +3258,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:14:48Z",
+      "last_scraped_at": "2026-12-24T17:10:46Z",
       "igdb_id": 40790,
       "released_on": "1983-10-01",
       "platforms": [
@@ -3280,7 +3280,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T13:59:33Z",
+      "last_scraped_at": "2026-12-24T16:52:13Z",
       "igdb_id": 400824,
       "released_on": "2026-08-25",
       "platforms": [
@@ -3304,7 +3304,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:26Z",
+      "last_scraped_at": "2026-12-24T17:07:22Z",
       "igdb_id": 381154,
       "released_on": "2026-02-19",
       "platforms": [
@@ -3329,7 +3329,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:10:12Z",
+      "last_scraped_at": "2026-12-24T17:05:16Z",
       "igdb_id": 393932,
       "released_on": "2026-07-09",
       "platforms": [
@@ -3425,7 +3425,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:06:22Z",
+      "last_scraped_at": "2026-12-24T17:01:04Z",
       "igdb_id": 389425,
       "released_on": "2026-06-25",
       "platforms": [
@@ -3449,7 +3449,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:12:23Z",
+      "last_scraped_at": "2026-12-24T17:08:32Z",
       "igdb_id": 389443,
       "released_on": "2026-02-12",
       "platforms": [
@@ -3513,7 +3513,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:28Z",
+      "last_scraped_at": "2026-12-24T17:14:21Z",
       "igdb_id": 346735,
       "released_on": "2026-04-07",
       "platforms": [
@@ -3536,7 +3536,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:24Z",
+      "last_scraped_at": "2026-12-24T16:55:54Z",
       "igdb_id": 396024,
       "released_on": "2026-10-15",
       "platforms": [
@@ -3613,7 +3613,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:46Z"
+      "last_scraped_at": "2026-12-24T17:04:21Z"
     },
     "disciples-domination": {
       "slug": "disciples-domination",
@@ -3628,7 +3628,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:34Z",
+      "last_scraped_at": "2026-12-24T17:02:52Z",
       "igdb_id": 360140,
       "released_on": "2026-02-12",
       "platforms": [
@@ -3727,7 +3727,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:06Z",
+      "last_scraped_at": "2026-12-24T17:00:00Z",
       "igdb_id": 334670,
       "released_on": "2026-04-16",
       "platforms": [
@@ -3775,7 +3775,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:01Z"
+      "last_scraped_at": "2026-12-24T16:52:48Z"
     },
     "and-roger": {
       "slug": "and-roger",
@@ -3790,7 +3790,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:59Z",
+      "last_scraped_at": "2026-12-24T16:52:30Z",
       "igdb_id": 324784,
       "released_on": "2025-07-24",
       "platforms": [
@@ -3832,7 +3832,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:11:05Z",
+      "last_scraped_at": "2026-12-24T17:06:29Z",
       "igdb_id": 366896,
       "released_on": "2026-09-17",
       "platforms": [
@@ -3853,7 +3853,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:22Z",
+      "last_scraped_at": "2026-12-24T17:13:42Z",
       "igdb_id": 405459,
       "released_on": "2026-10-08",
       "platforms": [
@@ -4024,7 +4024,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:09:32Z"
+      "last_scraped_at": "2026-12-24T17:04:35Z"
     },
     "control-resonant": {
       "slug": "control-resonant",
@@ -4180,7 +4180,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:38Z",
+      "last_scraped_at": "2026-12-24T17:09:13Z",
       "igdb_id": 388441,
       "released_on": "2026-07-09",
       "platforms": [
@@ -4311,7 +4311,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:57Z",
+      "last_scraped_at": "2026-12-24T17:05:21Z",
       "igdb_id": 388431,
       "released_on": "2026-06-03",
       "platforms": [
@@ -4454,7 +4454,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:11:53Z",
+      "last_scraped_at": "2026-12-24T17:07:47Z",
       "igdb_id": 317627,
       "released_on": "2025-10-02",
       "platforms": [
@@ -4611,7 +4611,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:09Z",
+      "last_scraped_at": "2026-12-24T17:05:51Z",
       "igdb_id": 15,
       "released_on": "2008-10-28",
       "platforms": [
@@ -4639,7 +4639,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:09:05Z",
+      "last_scraped_at": "2026-12-24T17:04:03Z",
       "igdb_id": 77,
       "released_on": "2010-03-16",
       "platforms": [
@@ -4863,7 +4863,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:08:32Z",
+      "last_scraped_at": "2026-12-24T17:03:29Z",
       "igdb_id": 3152,
       "released_on": "2013-04-23",
       "platforms": [
@@ -4970,7 +4970,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:37Z",
+      "last_scraped_at": "2026-12-24T16:57:58Z",
       "igdb_id": 21713,
       "released_on": "2013-08-27",
       "platforms": [
@@ -5080,7 +5080,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:34Z",
+      "last_scraped_at": "2026-12-24T17:14:44Z",
       "igdb_id": 8262,
       "released_on": "2014-08-27",
       "platforms": [
@@ -5204,7 +5204,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:02Z",
+      "last_scraped_at": "2026-12-24T16:52:54Z",
       "igdb_id": 18853,
       "released_on": "2016-10-04",
       "platforms": [
@@ -5297,7 +5297,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:04:07Z",
+      "last_scraped_at": "2026-12-24T16:57:52Z",
       "igdb_id": 1149,
       "released_on": "2013-03-05",
       "platforms": [
@@ -5322,7 +5322,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:00:22Z",
+      "last_scraped_at": "2026-12-24T16:53:10Z",
       "igdb_id": 11260,
       "released_on": "2015-01-22",
       "platforms": [
@@ -5414,7 +5414,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:28Z",
+      "last_scraped_at": "2026-12-24T17:01:58Z",
       "igdb_id": 20022,
       "released_on": "2015-06-18",
       "platforms": [
@@ -5472,7 +5472,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:08Z",
+      "last_scraped_at": "2026-12-24T16:53:32Z",
       "igdb_id": 13205,
       "released_on": "2019-02-06",
       "platforms": [
@@ -5724,7 +5724,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:15:04Z",
+      "last_scraped_at": "2026-12-24T17:11:12Z",
       "igdb_id": 7603,
       "released_on": "2017-08-07",
       "platforms": [
@@ -5843,7 +5843,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:21Z",
+      "last_scraped_at": "2026-12-24T17:01:29Z",
       "igdb_id": 20326,
       "released_on": "2019-10-10",
       "platforms": [
@@ -5906,7 +5906,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:09:16Z",
+      "last_scraped_at": "2026-12-24T17:04:15Z",
       "igdb_id": 19449,
       "released_on": "2016-10-25",
       "platforms": [
@@ -6053,7 +6053,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:01:53Z",
+      "last_scraped_at": "2026-12-24T16:54:44Z",
       "igdb_id": 19765,
       "released_on": "2016-10-27",
       "platforms": [
@@ -6112,7 +6112,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:45Z",
+      "last_scraped_at": "2026-12-24T17:10:04Z",
       "igdb_id": 26801,
       "released_on": "2017-03-30",
       "platforms": [
@@ -6497,7 +6497,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:43Z",
+      "last_scraped_at": "2026-12-24T16:58:27Z",
       "igdb_id": 1802,
       "released_on": "1995-03-11",
       "platforms": [
@@ -6554,7 +6554,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:28Z",
+      "last_scraped_at": "2026-12-24T17:02:06Z",
       "igdb_id": 20734,
       "released_on": "2012-03-22",
       "platforms": [
@@ -6579,7 +6579,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:16Z",
+      "last_scraped_at": "2026-12-24T17:06:24Z",
       "igdb_id": 80877,
       "released_on": "2018-03-06",
       "platforms": [
@@ -6605,7 +6605,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:15Z",
+      "last_scraped_at": "2026-12-24T17:12:57Z",
       "igdb_id": 1352,
       "released_on": "2012-03-13",
       "platforms": [
@@ -6836,7 +6836,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:18Z",
+      "last_scraped_at": "2026-12-24T16:55:11Z",
       "igdb_id": 76736,
       "released_on": "2018-09-13",
       "platforms": [
@@ -7141,7 +7141,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:00Z",
+      "last_scraped_at": "2026-12-24T16:59:25Z",
       "igdb_id": 136604,
       "released_on": "2020-08-27",
       "platforms": [
@@ -7175,7 +7175,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:07:43Z",
+      "last_scraped_at": "2026-12-24T17:02:31Z",
       "igdb_id": 105417,
       "released_on": "2022-07-28",
       "platforms": [
@@ -7244,7 +7244,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:54Z",
+      "last_scraped_at": "2026-12-24T16:58:52Z",
       "igdb_id": 106847,
       "released_on": "2020-01-29",
       "platforms": [
@@ -7276,7 +7276,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:04:18Z",
+      "last_scraped_at": "2026-12-24T16:58:03Z",
       "igdb_id": 141536,
       "released_on": "2021-12-02",
       "platforms": [
@@ -7338,7 +7338,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-10T03:57:06Z",
+      "last_scraped_at": "2026-12-24T16:52:24Z",
       "igdb_id": 111469,
       "released_on": "2018-06-15",
       "platforms": [
@@ -7433,7 +7433,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:51Z",
+      "last_scraped_at": "2026-12-24T17:04:41Z",
       "igdb_id": 116166,
       "released_on": "2020-08-13",
       "platforms": [
@@ -7461,7 +7461,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:31Z",
+      "last_scraped_at": "2026-12-24T17:02:18Z",
       "igdb_id": 120551,
       "released_on": "2019-10-17",
       "platforms": [
@@ -7540,7 +7540,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:49Z",
+      "last_scraped_at": "2026-12-24T16:51:25Z",
       "igdb_id": 117843,
       "released_on": "2020-02-18",
       "platforms": [
@@ -7663,7 +7663,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:20Z",
+      "last_scraped_at": "2026-12-24T17:06:52Z",
       "igdb_id": 87672,
       "released_on": "2018-02-13",
       "platforms": [
@@ -7719,7 +7719,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:06:04Z",
+      "last_scraped_at": "2026-12-24T17:00:14Z",
       "igdb_id": 125373,
       "released_on": "2020-03-03",
       "platforms": [
@@ -8009,7 +8009,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:47Z",
+      "last_scraped_at": "2026-12-24T17:10:10Z",
       "igdb_id": 134483,
       "released_on": "2021-11-17",
       "platforms": [
@@ -8126,7 +8126,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:19Z",
+      "last_scraped_at": "2026-12-24T17:01:16Z",
       "igdb_id": 135796,
       "released_on": "2024-08-08",
       "platforms": [
@@ -8181,7 +8181,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:14:21Z",
+      "last_scraped_at": "2026-12-24T17:09:58Z",
       "igdb_id": 1183,
       "released_on": "2012-08-25",
       "platforms": [
@@ -8237,7 +8237,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:48Z",
+      "last_scraped_at": "2026-12-24T17:04:27Z",
       "igdb_id": 110069,
       "released_on": "2019-09-27",
       "platforms": [
@@ -8331,7 +8331,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:18Z",
+      "last_scraped_at": "2026-12-24T17:06:41Z",
       "igdb_id": 115851,
       "released_on": "2021-09-07",
       "platforms": [
@@ -8452,7 +8452,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:16:31Z",
+      "last_scraped_at": "2026-12-24T17:12:52Z",
       "igdb_id": 194208,
       "released_on": "2022-09-01",
       "platforms": [
@@ -8482,7 +8482,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:17Z",
+      "last_scraped_at": "2026-12-24T17:13:15Z",
       "igdb_id": 172357,
       "released_on": "2025-03-27",
       "platforms": [
@@ -8538,7 +8538,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:16:16Z",
+      "last_scraped_at": "2026-12-24T17:12:31Z",
       "igdb_id": 135243,
       "released_on": "2021-03-25",
       "platforms": [
@@ -8603,7 +8603,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:41Z",
+      "last_scraped_at": "2026-12-24T17:03:40Z",
       "igdb_id": 134799,
       "released_on": "2022-04-28",
       "platforms": [
@@ -8750,7 +8750,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:32Z",
+      "last_scraped_at": "2026-12-24T17:02:38Z",
       "igdb_id": 13561,
       "released_on": "2017-01-27",
       "platforms": [
@@ -8804,7 +8804,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:34Z",
+      "last_scraped_at": "2026-12-24T16:57:19Z",
       "igdb_id": 152765,
       "released_on": "2021-09-23",
       "platforms": [
@@ -8833,7 +8833,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:14Z",
+      "last_scraped_at": "2026-12-24T17:00:45Z",
       "igdb_id": 2155,
       "released_on": "2011-09-22",
       "platforms": [
@@ -8952,7 +8952,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:10:43Z",
+      "last_scraped_at": "2026-12-24T17:05:45Z",
       "igdb_id": 521,
       "released_on": "2004-09-14",
       "platforms": [
@@ -9038,7 +9038,7 @@
         "steam-owned"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:08:47Z",
+      "last_scraped_at": "2026-12-24T17:03:43Z",
       "igdb_id": 2963,
       "released_on": "2013-07-09",
       "platforms": [
@@ -9278,7 +9278,7 @@
         "restore-separate"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:15Z",
+      "last_scraped_at": "2026-12-24T17:00:51Z",
       "igdb_id": 8222,
       "released_on": "2015-04-02",
       "platforms": [
@@ -9510,7 +9510,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:17:07Z",
+      "last_scraped_at": "2026-12-24T17:13:35Z",
       "igdb_id": 432764,
       "released_on": "2026-10-09",
       "release_year": 2026,
@@ -9890,7 +9890,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:07Z",
+      "last_scraped_at": "2026-12-24T16:53:21Z",
       "igdb_id": 169994,
       "released_on": "2022-10-11",
       "platforms": [
@@ -10088,7 +10088,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:00Z",
+      "last_scraped_at": "2026-12-24T16:52:40Z",
       "igdb_id": 201752,
       "released_on": "2024-12-03",
       "platforms": [
@@ -10257,7 +10257,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:15Z",
+      "last_scraped_at": "2026-12-24T16:54:51Z",
       "igdb_id": 203909,
       "released_on": "2025-04-17",
       "platforms": [
@@ -10338,7 +10338,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:07:36Z",
+      "last_scraped_at": "2026-12-24T17:02:25Z",
       "igdb_id": 331188,
       "released_on": "2025-10-03",
       "platforms": [
@@ -10491,7 +10491,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:11:46Z",
+      "last_scraped_at": "2026-12-24T17:07:41Z",
       "igdb_id": 75235,
       "released_on": "2020-07-17",
       "platforms": [
@@ -10680,7 +10680,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:35Z",
+      "last_scraped_at": "2026-12-24T16:57:43Z",
       "igdb_id": 314944,
       "released_on": "2024-08-27",
       "platforms": [
@@ -10772,7 +10772,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-10T03:57:03Z",
+      "last_scraped_at": "2026-12-24T16:51:51Z",
       "igdb_id": 115846,
       "released_on": "2025-03-27",
       "platforms": [
@@ -10870,7 +10870,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:15:10Z",
+      "last_scraped_at": "2026-12-24T17:11:19Z",
       "igdb_id": 254871,
       "released_on": "2023-07-28",
       "platforms": [
@@ -10958,7 +10958,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:23Z"
+      "last_scraped_at": "2026-12-24T17:13:49Z"
     },
     "kingdom-hearts-hd-2-8-final-chapter-prologue": {
       "slug": "kingdom-hearts-hd-2-8-final-chapter-prologue",
@@ -10975,7 +10975,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:17:24Z",
+      "last_scraped_at": "2026-12-24T17:13:56Z",
       "igdb_id": 14159,
       "released_on": "2017-01-12",
       "platforms": [
@@ -11003,7 +11003,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:17:30Z"
+      "last_scraped_at": "2026-12-24T17:14:01Z"
     },
     "horizon-zero-dawn-remastered": {
       "slug": "horizon-zero-dawn-remastered",
@@ -11179,7 +11179,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:09Z",
+      "last_scraped_at": "2026-12-24T17:12:09Z",
       "igdb_id": 72812,
       "released_on": "2025-11-14",
       "platforms": [
@@ -11572,7 +11572,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:16Z",
+      "last_scraped_at": "2026-12-24T16:55:03Z",
       "igdb_id": 21,
       "released_on": "2010-02-09",
       "platforms": [
@@ -12188,7 +12188,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:03:50Z",
+      "last_scraped_at": "2026-12-24T16:57:28Z",
       "igdb_id": 116138,
       "released_on": "2019-05-16",
       "platforms": [
@@ -12616,7 +12616,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:20Z",
+      "last_scraped_at": "2026-12-24T17:01:22Z",
       "igdb_id": 74531,
       "released_on": "2018-03-01",
       "platforms": [
@@ -12729,7 +12729,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:09Z",
+      "last_scraped_at": "2026-12-24T17:00:20Z",
       "igdb_id": 116533,
       "released_on": "2021-03-25",
       "platforms": [
@@ -13127,7 +13127,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:04:24Z",
+      "last_scraped_at": "2026-12-24T16:58:09Z",
       "igdb_id": 2358,
       "released_on": "2012-10-16",
       "platforms": [
@@ -13253,7 +13253,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:03:14Z",
+      "last_scraped_at": "2026-12-24T16:56:17Z",
       "igdb_id": 89326,
       "released_on": "2018-09-18",
       "platforms": [
@@ -13501,7 +13501,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:55Z",
+      "last_scraped_at": "2026-12-24T17:05:04Z",
       "igdb_id": 177107,
       "released_on": "2012-10-17",
       "platforms": [
@@ -13525,7 +13525,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:33Z",
+      "last_scraped_at": "2026-12-24T16:57:06Z",
       "igdb_id": 3153,
       "released_on": "2008-08-27",
       "platforms": [
@@ -13584,7 +13584,7 @@
         "steam-owned"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:50Z",
+      "last_scraped_at": "2026-12-24T17:15:38Z",
       "igdb_id": 39,
       "released_on": "2002-08-29",
       "platforms": [
@@ -13610,7 +13610,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:13Z",
+      "last_scraped_at": "2026-12-24T17:00:40Z",
       "igdb_id": 6959,
       "released_on": "2008-03-25",
       "platforms": [
@@ -13638,7 +13638,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:25Z",
+      "last_scraped_at": "2026-12-24T17:07:15Z",
       "igdb_id": 721,
       "released_on": "2005-03-08",
       "platforms": [
@@ -13662,7 +13662,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:24Z",
+      "last_scraped_at": "2026-12-24T17:07:10Z",
       "igdb_id": 720,
       "released_on": "2002-03-26",
       "platforms": [
@@ -13689,7 +13689,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:51Z",
+      "last_scraped_at": "2026-12-24T17:10:40Z",
       "igdb_id": 9471,
       "released_on": "2004-11-30",
       "platforms": [
@@ -13925,7 +13925,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:56Z",
+      "last_scraped_at": "2026-12-24T16:59:03Z",
       "igdb_id": 654,
       "released_on": "2006-09-12",
       "platforms": [
@@ -13948,7 +13948,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:36Z",
+      "last_scraped_at": "2026-12-24T17:08:59Z",
       "igdb_id": 1597,
       "released_on": "1999-12-11",
       "platforms": [
@@ -14012,7 +14012,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:39Z",
+      "last_scraped_at": "2026-12-24T17:09:19Z",
       "igdb_id": 3270,
       "released_on": "2009-03-17",
       "platforms": [
@@ -14104,7 +14104,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:25Z",
+      "last_scraped_at": "2026-12-24T16:56:00Z",
       "igdb_id": 2853,
       "released_on": "2008-08-06",
       "platforms": [
@@ -14129,7 +14129,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:32Z",
+      "last_scraped_at": "2026-12-24T17:08:08Z",
       "igdb_id": 551,
       "released_on": "2007-03-13",
       "platforms": [
@@ -14328,7 +14328,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:02Z",
+      "last_scraped_at": "2026-12-24T17:11:45Z",
       "igdb_id": 749,
       "released_on": "1999-09-28",
       "platforms": [
@@ -14376,7 +14376,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:28Z",
+      "last_scraped_at": "2026-12-24T17:07:35Z",
       "igdb_id": 548,
       "released_on": "2008-11-07",
       "platforms": [
@@ -14500,7 +14500,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:56Z",
+      "last_scraped_at": "2026-12-24T17:15:49Z",
       "igdb_id": 2343,
       "released_on": "2001-07-21",
       "platforms": [
@@ -14721,7 +14721,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:33Z",
+      "last_scraped_at": "2026-12-24T17:08:16Z",
       "igdb_id": 499,
       "released_on": "2010-03-16",
       "platforms": [
@@ -14925,7 +14925,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:41Z",
+      "last_scraped_at": "2026-12-24T17:14:54Z",
       "igdb_id": 309518,
       "released_on": "2026-07-22",
       "platforms": [
@@ -14982,7 +14982,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:10Z",
+      "last_scraped_at": "2026-12-24T17:05:57Z",
       "igdb_id": 117194,
       "released_on": "2019-09-05",
       "platforms": [
@@ -15033,7 +15033,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:17Z",
+      "last_scraped_at": "2026-12-24T17:06:35Z",
       "igdb_id": 121898,
       "released_on": "2021-04-08",
       "platforms": [
@@ -15056,7 +15056,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:19Z",
+      "last_scraped_at": "2026-12-24T17:06:47Z",
       "igdb_id": 85636,
       "released_on": "2008-12-24",
       "platforms": [
@@ -15080,7 +15080,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:23Z",
+      "last_scraped_at": "2026-12-24T17:06:57Z",
       "igdb_id": 88392,
       "released_on": "2025-01-31",
       "platforms": [
@@ -15104,7 +15104,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:24Z",
+      "last_scraped_at": "2026-12-24T17:07:03Z",
       "igdb_id": 27091,
       "released_on": "2022-09-28",
       "platforms": [
@@ -15151,7 +15151,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:35Z",
+      "last_scraped_at": "2026-12-24T17:08:53Z",
       "igdb_id": 1594,
       "released_on": "1997-12-23",
       "platforms": [
@@ -15172,7 +15172,7 @@
         "mc-must-play"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:44Z",
+      "last_scraped_at": "2026-12-24T17:09:55Z",
       "igdb_id": 181,
       "released_on": "1998-10-30",
       "platforms": [
@@ -15196,7 +15196,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:14:32Z",
+      "last_scraped_at": "2026-12-24T17:10:17Z",
       "igdb_id": 3076,
       "released_on": "2012-10-29",
       "platforms": [
@@ -15252,7 +15252,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:49Z",
+      "last_scraped_at": "2026-12-24T17:10:23Z",
       "igdb_id": 10393,
       "released_on": "2011-08-15",
       "platforms": [
@@ -15303,7 +15303,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:59Z",
+      "last_scraped_at": "2026-12-24T17:11:25Z",
       "igdb_id": 133152,
       "released_on": "2020-05-11",
       "platforms": [
@@ -15331,7 +15331,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:01Z",
+      "last_scraped_at": "2026-12-24T17:11:38Z",
       "igdb_id": 233571,
       "released_on": "2023-01-26",
       "platforms": [
@@ -15364,7 +15364,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:05Z",
+      "last_scraped_at": "2026-12-24T17:11:52Z",
       "igdb_id": 9655,
       "released_on": "2015-01-19",
       "platforms": [
@@ -15390,7 +15390,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:08Z",
+      "last_scraped_at": "2026-12-24T17:12:03Z",
       "igdb_id": 7578,
       "released_on": "1995-10-31",
       "platforms": [
@@ -15421,7 +15421,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:10Z"
+      "last_scraped_at": "2026-12-24T17:12:15Z"
     },
     "kenshi": {
       "slug": "kenshi",
@@ -15462,7 +15462,7 @@
         "seed"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:20Z",
+      "last_scraped_at": "2026-12-24T17:13:29Z",
       "igdb_id": 276201,
       "released_on": "2026-08-05",
       "platforms": [
@@ -15607,7 +15607,7 @@
         "steam-wishlist"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:58Z",
+      "last_scraped_at": "2026-12-24T17:16:00Z",
       "igdb_id": 309469,
       "released_on": "2025-11-04",
       "platforms": [
@@ -18245,7 +18245,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:05Z",
+      "last_scraped_at": "2026-12-24T16:53:16Z",
       "igdb_id": 414796,
       "released_on": "2026-06-01",
       "platforms": [
@@ -18275,7 +18275,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:00:48Z",
+      "last_scraped_at": "2026-12-24T16:53:37Z",
       "igdb_id": 50907,
       "released_on": "2002-06-21",
       "platforms": [
@@ -18301,7 +18301,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:13Z",
+      "last_scraped_at": "2026-12-24T16:54:38Z",
       "igdb_id": 244040,
       "released_on": "2024-04-23",
       "platforms": [
@@ -18325,7 +18325,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:52Z",
+      "last_scraped_at": "2026-12-24T16:58:43Z",
       "igdb_id": 267439,
       "released_on": "2026-02-12",
       "platforms": [
@@ -18353,7 +18353,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:24Z",
+      "last_scraped_at": "2026-12-24T17:01:41Z",
       "igdb_id": 351210,
       "released_on": "2026-10-22",
       "platforms": [
@@ -18378,7 +18378,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:25Z",
+      "last_scraped_at": "2026-12-24T17:01:47Z",
       "igdb_id": 275251,
       "released_on": "2026-07-17",
       "platforms": [
@@ -18401,7 +18401,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:38Z",
+      "last_scraped_at": "2026-12-24T17:03:15Z",
       "igdb_id": 235852,
       "released_on": "2026-08-06",
       "platforms": [
@@ -18423,7 +18423,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:44Z",
+      "last_scraped_at": "2026-12-24T17:03:57Z",
       "igdb_id": 348061,
       "released_on": "2026-04-30",
       "platforms": [
@@ -18451,7 +18451,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:53Z",
+      "last_scraped_at": "2026-12-24T17:04:53Z",
       "igdb_id": 168654,
       "released_on": "2021-03-26",
       "platforms": [
@@ -18473,7 +18473,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:29Z",
+      "last_scraped_at": "2026-12-24T17:07:55Z",
       "igdb_id": 244178,
       "released_on": "2024-06-18",
       "platforms": [
@@ -18502,7 +18502,7 @@
         "mc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:00Z",
+      "last_scraped_at": "2026-12-24T17:11:32Z",
       "igdb_id": 252738,
       "released_on": "2026-02-05",
       "platforms": [
@@ -18525,7 +18525,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:13Z",
+      "last_scraped_at": "2026-12-24T17:12:37Z",
       "igdb_id": 28284,
       "released_on": "2026-04-20",
       "platforms": [
@@ -18552,7 +18552,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:18Z",
+      "last_scraped_at": "2026-12-24T17:13:21Z",
       "igdb_id": 258675,
       "released_on": "2026-01-14",
       "platforms": [
@@ -18578,7 +18578,7 @@
         "oc-year-2026-topbottom"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:29Z",
+      "last_scraped_at": "2026-12-24T17:14:26Z",
       "igdb_id": 76091,
       "released_on": "2026-03-31",
       "platforms": [
@@ -18959,7 +18959,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:42Z",
+      "last_scraped_at": "2026-12-24T16:58:22Z",
       "igdb_id": 1804,
       "released_on": "1999-11-18",
       "platforms": [
@@ -19052,7 +19052,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:24Z",
+      "last_scraped_at": "2026-12-24T17:14:08Z",
       "igdb_id": 381111,
       "released_on": "2026-04-23",
       "platforms": [
@@ -19150,7 +19150,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:32Z"
+      "last_scraped_at": "2026-12-24T17:14:33Z"
     },
     "fields-of-mistria": {
       "slug": "fields-of-mistria",
@@ -19201,7 +19201,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:52Z"
+      "last_scraped_at": "2026-12-24T17:04:46Z"
     },
     "empyrion-galactic-survival-dark-faction": {
       "slug": "empyrion-galactic-survival-dark-faction",
@@ -19214,7 +19214,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:02Z",
+      "last_scraped_at": "2026-12-24T17:05:39Z",
       "igdb_id": 294938,
       "released_on": "2024-02-06",
       "platforms": [
@@ -19259,7 +19259,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:00Z",
+      "last_scraped_at": "2026-12-24T17:05:27Z",
       "igdb_id": 18379,
       "released_on": "2024-06-07",
       "platforms": [
@@ -19282,7 +19282,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:36Z",
+      "last_scraped_at": "2026-12-24T17:14:49Z",
       "igdb_id": 59858,
       "released_on": "2018-10-24",
       "platforms": [
@@ -19307,7 +19307,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:54Z",
+      "last_scraped_at": "2026-12-24T16:51:56Z",
       "igdb_id": 25648,
       "released_on": "2019-10-22",
       "platforms": [
@@ -19330,7 +19330,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:59Z",
+      "last_scraped_at": "2026-12-24T16:59:20Z",
       "igdb_id": 76263,
       "released_on": "2023-03-08",
       "platforms": [
@@ -19352,7 +19352,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:03Z",
+      "last_scraped_at": "2026-12-24T16:59:38Z",
       "igdb_id": 54687,
       "released_on": "2022-10-24",
       "platforms": [
@@ -19404,7 +19404,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:03Z",
+      "last_scraped_at": "2026-12-24T16:52:59Z",
       "igdb_id": 106433,
       "released_on": "2019-08-16",
       "platforms": [
@@ -19429,7 +19429,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:58Z",
+      "last_scraped_at": "2026-12-24T16:52:18Z",
       "igdb_id": 127939,
       "released_on": "2019-01-11",
       "platforms": [
@@ -19470,7 +19470,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:40Z"
+      "last_scraped_at": "2026-12-24T17:03:35Z"
     },
     "diplomacy-is-not-an-option": {
       "slug": "diplomacy-is-not-an-option",
@@ -19483,7 +19483,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:33Z",
+      "last_scraped_at": "2026-12-24T17:02:45Z",
       "igdb_id": 132334,
       "released_on": "2024-10-04",
       "platforms": [
@@ -19503,7 +19503,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:22Z",
+      "last_scraped_at": "2026-12-24T17:01:35Z",
       "igdb_id": 109483,
       "released_on": "2020-10-06",
       "platforms": [
@@ -19570,7 +19570,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:50Z",
+      "last_scraped_at": "2026-12-24T16:51:37Z",
       "igdb_id": 221950,
       "released_on": "2022-10-28",
       "platforms": [
@@ -19593,7 +19593,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:57Z",
+      "last_scraped_at": "2026-12-24T16:59:09Z",
       "igdb_id": 70985,
       "released_on": "2019-05-30",
       "platforms": [
@@ -19613,7 +19613,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:46Z",
+      "last_scraped_at": "2026-12-24T16:51:10Z",
       "igdb_id": 11426,
       "released_on": "2009-08-15",
       "platforms": [
@@ -19633,7 +19633,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:48Z",
+      "last_scraped_at": "2026-12-24T16:51:20Z",
       "igdb_id": 136045,
       "released_on": "2020-07-22",
       "platforms": [
@@ -19654,7 +19654,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:55Z",
+      "last_scraped_at": "2026-12-24T16:52:02Z",
       "igdb_id": 67902,
       "released_on": "2023-06-16",
       "platforms": [
@@ -19678,7 +19678,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:17:57Z",
+      "last_scraped_at": "2026-12-24T16:52:08Z",
       "igdb_id": 19698,
       "released_on": "2017-07-17",
       "platforms": [
@@ -19704,7 +19704,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:01:14Z",
+      "last_scraped_at": "2026-12-24T16:54:08Z",
       "igdb_id": 28842,
       "released_on": "2017-08-31",
       "platforms": [
@@ -19727,7 +19727,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:12Z",
+      "last_scraped_at": "2026-12-24T16:54:32Z",
       "igdb_id": 298041,
       "released_on": "2025-04-23",
       "platforms": [
@@ -19774,7 +19774,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-10T03:57:28Z",
+      "last_scraped_at": "2026-12-24T16:55:19Z",
       "igdb_id": 6292,
       "released_on": "2014-12-17",
       "platforms": [
@@ -19799,7 +19799,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:19Z",
+      "last_scraped_at": "2026-12-24T16:55:24Z",
       "igdb_id": 261269,
       "released_on": "2024-02-14",
       "platforms": [
@@ -19823,7 +19823,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:20Z",
+      "last_scraped_at": "2026-12-24T16:55:30Z",
       "igdb_id": 290914,
       "released_on": "2024-10-28",
       "platforms": [
@@ -19844,7 +19844,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:22Z",
+      "last_scraped_at": "2026-12-24T16:55:43Z",
       "igdb_id": 103380,
       "released_on": "2018-06-14",
       "platforms": [
@@ -19871,7 +19871,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:23Z",
+      "last_scraped_at": "2026-12-24T16:55:49Z",
       "igdb_id": 120206,
       "released_on": "2023-06-14",
       "platforms": [
@@ -19894,7 +19894,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:27Z",
+      "last_scraped_at": "2026-12-24T16:56:07Z",
       "igdb_id": 10233,
       "released_on": "2014-04-30",
       "platforms": [
@@ -19921,7 +19921,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:28Z",
+      "last_scraped_at": "2026-12-24T16:56:12Z",
       "igdb_id": 204524,
       "released_on": "2023-05-23",
       "platforms": [
@@ -19948,7 +19948,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:29Z",
+      "last_scraped_at": "2026-12-24T16:56:26Z",
       "igdb_id": 281275,
       "released_on": "2023-12-28",
       "release_year": 2023,
@@ -19974,7 +19974,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:55Z",
+      "last_scraped_at": "2026-12-24T16:58:57Z",
       "igdb_id": 2010,
       "released_on": "2010-07-30",
       "platforms": [
@@ -19996,7 +19996,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:58Z",
+      "last_scraped_at": "2026-12-24T16:59:15Z",
       "igdb_id": 294661,
       "released_on": "2024-04-01",
       "platforms": [
@@ -20022,7 +20022,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:04Z",
+      "last_scraped_at": "2026-12-24T16:59:43Z",
       "igdb_id": 242408,
       "released_on": "2023-03-22",
       "platforms": [
@@ -20044,7 +20044,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:18Z",
+      "last_scraped_at": "2026-12-24T17:00:57Z",
       "igdb_id": 341592,
       "released_on": "2026-05-05",
       "platforms": [
@@ -20068,7 +20068,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:29Z",
+      "last_scraped_at": "2026-12-24T17:02:12Z",
       "igdb_id": 25791,
       "released_on": "2016-11-03",
       "platforms": [
@@ -20089,7 +20089,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:37Z",
+      "last_scraped_at": "2026-12-24T17:03:09Z",
       "igdb_id": 55935,
       "released_on": "2017-09-22",
       "platforms": [
@@ -20113,7 +20113,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:39Z",
+      "last_scraped_at": "2026-12-24T17:03:22Z",
       "igdb_id": 17832,
       "released_on": "2016-04-21",
       "platforms": [
@@ -20138,7 +20138,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:43Z",
+      "last_scraped_at": "2026-12-24T17:03:50Z",
       "igdb_id": 119416,
       "released_on": "2019-06-20",
       "platforms": [
@@ -20163,7 +20163,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:45Z"
+      "last_scraped_at": "2026-12-24T17:04:09Z"
     },
     "ebaseball-pro-spirit": {
       "slug": "ebaseball-pro-spirit",
@@ -20176,7 +20176,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:19:56Z",
+      "last_scraped_at": "2026-12-24T17:05:10Z",
       "igdb_id": 393762,
       "released_on": "2026-03-04",
       "platforms": [
@@ -20198,7 +20198,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:41Z",
+      "last_scraped_at": "2026-12-24T16:58:17Z",
       "igdb_id": 398967,
       "released_on": "2026-08-07",
       "platforms": [
@@ -20248,7 +20248,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:55Z"
+      "last_scraped_at": "2026-12-24T17:11:00Z"
     },
     "i-am-future-cozy-apocalypse-survival": {
       "slug": "i-am-future-cozy-apocalypse-survival",
@@ -20262,7 +20262,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:06Z"
+      "last_scraped_at": "2026-12-24T17:11:58Z"
     },
     "inzoi": {
       "slug": "inzoi",
@@ -20276,7 +20276,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:16:06Z",
+      "last_scraped_at": "2026-12-24T17:12:21Z",
       "igdb_id": 279051,
       "released_on": "2025-03-28",
       "platforms": [
@@ -20300,7 +20300,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:12Z",
+      "last_scraped_at": "2026-12-24T17:12:27Z",
       "igdb_id": 402304,
       "released_on": "2025-10-15",
       "platforms": [
@@ -20327,7 +20327,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:33Z",
+      "last_scraped_at": "2026-12-24T17:14:38Z",
       "igdb_id": 212089,
       "released_on": "2023-10-23",
       "platforms": [
@@ -20348,7 +20348,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:21:44Z",
+      "last_scraped_at": "2026-12-24T17:15:12Z",
       "igdb_id": 261627,
       "released_on": "2024-11-05",
       "platforms": [
@@ -20771,7 +20771,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-10T03:57:12Z"
+      "last_scraped_at": "2026-12-24T16:53:05Z"
     },
     "ark-survival-of-the-fittest": {
       "slug": "ark-survival-of-the-fittest",
@@ -20944,7 +20944,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:18:47Z",
+      "last_scraped_at": "2026-12-24T16:58:38Z",
       "igdb_id": 252840,
       "released_on": null,
       "platforms": [
@@ -21037,7 +21037,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:06:28Z",
+      "last_scraped_at": "2026-12-24T17:01:10Z",
       "igdb_id": 31699,
       "released_on": "2016-08-15",
       "platforms": [
@@ -21067,7 +21067,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:08:10Z",
+      "last_scraped_at": "2026-12-24T17:03:03Z",
       "igdb_id": 324687,
       "released_on": "2024-12-13",
       "platforms": [
@@ -21118,7 +21118,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:09:55Z",
+      "last_scraped_at": "2026-12-24T17:04:58Z",
       "igdb_id": 60900,
       "released_on": "2020-11-03",
       "platforms": [
@@ -21196,7 +21196,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:35Z",
+      "last_scraped_at": "2026-12-24T17:08:45Z",
       "igdb_id": 7833,
       "released_on": "1999-11-30",
       "platforms": [
@@ -21258,7 +21258,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T15:20:56Z",
+      "last_scraped_at": "2026-12-24T17:11:06Z",
       "igdb_id": 361830,
       "released_on": "2027-02-04",
       "platforms": [
@@ -21323,7 +21323,7 @@
         "restore-user-request"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:16:42Z",
+      "last_scraped_at": "2026-12-24T17:13:03Z",
       "igdb_id": 29714,
       "released_on": "2017-01-18",
       "platforms": [
@@ -22137,7 +22137,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:02:36Z",
+      "last_scraped_at": "2026-12-24T16:55:35Z",
       "igdb_id": 7334,
       "released_on": "2015-03-24",
       "platforms": [
@@ -22194,7 +22194,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:01:02Z",
+      "last_scraped_at": "2026-12-24T16:53:49Z",
       "igdb_id": 2148,
       "released_on": "1998-06-29",
       "platforms": [
@@ -22269,7 +22269,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-10T03:57:01Z",
+      "last_scraped_at": "2026-12-24T16:51:32Z",
       "igdb_id": 1691,
       "released_on": "2001-09-10",
       "platforms": [
@@ -22426,7 +22426,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:01:08Z",
+      "last_scraped_at": "2026-12-24T16:53:55Z",
       "igdb_id": 500,
       "released_on": "2009-08-25",
       "platforms": [
@@ -22902,7 +22902,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:01:21Z",
+      "last_scraped_at": "2026-12-24T16:54:15Z",
       "igdb_id": 2135,
       "released_on": "2014-09-20",
       "platforms": [
@@ -23039,7 +23039,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:05:46Z",
+      "last_scraped_at": "2026-12-24T16:59:55Z",
       "igdb_id": 296,
       "released_on": "2007-11-13",
       "platforms": [
@@ -23278,7 +23278,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-03T14:57:54Z",
+      "last_scraped_at": "2026-12-24T16:54:01Z",
       "igdb_id": 277,
       "released_on": "2005-06-21",
       "platforms": [
@@ -23543,7 +23543,7 @@
         "manual-mc-browse"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T13:59:49Z",
+      "last_scraped_at": "2026-12-24T16:52:35Z",
       "igdb_id": 109462,
       "released_on": "2020-03-20",
       "platforms": [
@@ -23790,7 +23790,7 @@
       ],
       "release_year": 2022,
       "hypes": 27,
-      "last_scraped_at": "2026-12-24T14:01:26Z"
+      "last_scraped_at": "2026-12-24T16:54:21Z"
     },
     "bayonetta-origins-cereza-and-the-lost-demon": {
       "slug": "bayonetta-origins-cereza-and-the-lost-demon",
@@ -23804,7 +23804,7 @@
         "bayonetta-expand"
       ],
       "status": "active",
-      "last_scraped_at": "2026-12-24T14:01:36Z",
+      "last_scraped_at": "2026-12-24T16:54:27Z",
       "igdb_id": 228528,
       "released_on": "2023-03-17",
       "platforms": [
