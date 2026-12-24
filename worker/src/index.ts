@@ -12,6 +12,11 @@ import {
   parseCookies,
   validateReturnTo,
 } from "./auth";
+import {
+  handleDeleteAccountMe,
+  handleGetAccountMe,
+  handlePatchAccountMe,
+} from "./account";
 import { type Env, jsonResponse } from "./env";
 import {
   handleCreateComment,
@@ -267,6 +272,23 @@ export default {
 
     if (request.method === "POST" && pathname === "/auth/logout") {
       return handleAuthLogout(request, env, corsHeaders);
+    }
+
+    if (pathname === "/account/me") {
+      if (request.method === "GET") {
+        return handleGetAccountMe(request, env, corsHeaders);
+      }
+      if (request.method === "PATCH") {
+        return handlePatchAccountMe(request, env, corsHeaders);
+      }
+      if (request.method === "DELETE") {
+        return handleDeleteAccountMe(request, env, corsHeaders);
+      }
+      return jsonResponse(
+        { error: "method_not_allowed" },
+        { status: 405 },
+        corsHeaders,
+      );
     }
 
     const gameReviewsMatch = pathname.match(/^\/games\/([^/]+)\/reviews$/);

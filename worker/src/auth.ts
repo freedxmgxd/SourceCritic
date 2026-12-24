@@ -64,7 +64,10 @@ export function getCorsHeaders(
       "Access-Control-Allow-Methods",
       "GET, POST, PUT, PATCH, DELETE, OPTIONS",
     );
-    headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    headers.set(
+      "Access-Control-Allow-Headers",
+      "Content-Type, Authorization, X-Confirm",
+    );
   }
 
   return headers;

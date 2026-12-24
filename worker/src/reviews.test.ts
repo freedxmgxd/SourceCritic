@@ -146,7 +146,11 @@ class FakeDb {
   writes: string[] = [];
   constructor(
     private readonly sessionUser: SessionUser | null,
-    private readonly review: { id: string; user_id: string } | null,
+    private readonly review: {
+      id: string;
+      user_id: string;
+      status?: string;
+    } | null,
   ) {}
   prepare(sql: string) {
     return new FakeStatement(this, sql);
@@ -158,6 +162,9 @@ class FakeDb {
   answer(sql: string) {
     if (sql.includes("FROM sessions")) return this.sessionUser;
     if (sql.includes("FROM user_reviews WHERE id")) return this.review;
+    if (sql.includes("SELECT status FROM user_reviews")) {
+      return this.review ? { status: this.review.status ?? "visible" } : null;
+    }
     return null;
   }
 }
@@ -316,6 +323,29 @@ describe("PUT /games/:slug/reviews/me guards", () => {
       new Headers(),
     );
     expect(res.status).toBe(400);
+  });
+
+  it("returns 403 when the author's existing review was hidden by a moderator", async () => {
+    const db = new FakeDb(author, {
+      id: "rev-1",
+      user_id: "author",
+      status: "hidden",
+    });
+    const res = await handleUpsertMyReview(
+      authedRequest("PUT", url, {
+        score: 80,
+        body: "a valid body here",
+        turnstile_token: "t",
+      }),
+      makeEnv(db),
+      "celeste",
+      new Headers(),
+    );
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({
+      error: "This review was hidden by a moderator and cannot be republished.",
+    });
+    expect(db.writes).toHaveLength(0);
   });
 
   it("returns 400 for an invalid platform before touching Turnstile or the DB", async () => {

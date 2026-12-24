@@ -71,6 +71,7 @@ describe("CORS header matching", () => {
     );
     expect(allowed.get("Access-Control-Allow-Credentials")).toBe("true");
     expect(allowed.get("Access-Control-Allow-Headers")).toContain("Authorization");
+    expect(allowed.get("Access-Control-Allow-Headers")).toContain("X-Confirm");
     expect(allowed.get("Vary")).toBe("Origin");
 
     const denied = getCorsHeaders("https://evil.com");

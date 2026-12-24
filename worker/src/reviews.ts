@@ -278,6 +278,22 @@ export async function handleUpsertMyReview(
     return jsonResponse({ error: platform.error }, { status: 400 }, corsHeaders);
   }
 
+  const existing = await env.DB.prepare(
+    `SELECT status FROM user_reviews WHERE game_slug = ?1 AND user_id = ?2`,
+  )
+    .bind(slug, user.id)
+    .first<{ status: string }>();
+  if (existing?.status === "hidden") {
+    return jsonResponse(
+      {
+        error:
+          "This review was hidden by a moderator and cannot be republished.",
+      },
+      { status: 403 },
+      corsHeaders,
+    );
+  }
+
   // Validated before Turnstile because siteverify tokens are single-use.
   const token = payload.turnstile_token;
   if (typeof token !== "string" || token.length === 0 || token.length > 2048) {
@@ -311,6 +327,7 @@ export async function handleUpsertMyReview(
        platform = excluded.platform,
        status = 'visible',
        updated_at = datetime('now')
+     WHERE user_reviews.status != 'hidden'
      RETURNING id, game_slug, user_id, score, body, platform, status, created_at, updated_at`,
   )
     .bind(
@@ -324,6 +341,21 @@ export async function handleUpsertMyReview(
     .first<Omit<ReviewRow, "display_name" | "avatar_url" | "votes_count" | "viewer_voted">>();
 
   if (!saved) {
+    const current = await env.DB.prepare(
+      `SELECT status FROM user_reviews WHERE game_slug = ?1 AND user_id = ?2`,
+    )
+      .bind(slug, user.id)
+      .first<{ status: string }>();
+    if (current?.status === "hidden") {
+      return jsonResponse(
+        {
+          error:
+            "This review was hidden by a moderator and cannot be republished.",
+        },
+        { status: 403 },
+        corsHeaders,
+      );
+    }
     return jsonResponse({ error: "save_failed" }, { status: 500 }, corsHeaders);
   }
 
