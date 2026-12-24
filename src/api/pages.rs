@@ -1583,39 +1583,60 @@ nav.sort button[data-sort][aria-current="true"][data-dir="desc"]::after { conten
 .port-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 .port-filter button {
   appearance: none;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  border: 1px solid var(--line);
-  background: transparent;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--gold, var(--accent)) 42%, var(--line));
+  background: var(--surface, transparent);
   color: var(--muted);
-  border-radius: 999px;
-  padding: 3px 10px;
+  border-radius: 2px;
+  padding: 5px 12px;
   font: inherit;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
 .port-filter button:hover {
+  border-color: var(--gold, var(--accent));
   background: var(--surface-hover);
   color: var(--ink);
 }
 .port-filter .port-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
   padding: 0;
   min-width: 0;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
+.port-filter .port-score::before {
+  content: "◆";
+  font-size: 0.45rem;
+  color: color-mix(in srgb, var(--gold, var(--accent)) 75%, transparent);
+}
 .port-filter button[aria-pressed="true"] {
-  border-color: var(--text);
+  border-color: var(--gold, var(--accent));
   color: var(--text);
-  background: color-mix(in srgb, var(--text) 8%, transparent);
+  background: color-mix(in srgb, var(--gold, var(--accent)) 12%, var(--surface, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold, var(--accent)) 45%, transparent);
+}
+.port-filter button[aria-pressed="true"] .port-score::before {
+  color: var(--gold, var(--accent));
 }
 .port-filter-meta {
   margin: 0 0 10px;
@@ -4028,6 +4049,7 @@ fn port_approx_date(game: &GameView, key: &str) -> Option<String> {
         })
 }
 
+#[allow(dead_code)]
 fn ports_section(game: &GameView, tagged: &[(&ReviewView, Vec<String>)]) -> String {
     let ports = catalog_port_keys(game);
     if ports.is_empty() {
@@ -5825,13 +5847,19 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         "<section class=\"reviews\" id=\"panel-critics\" role=\"tabpanel\" aria-labelledby=\"tab-critics\">\
          <h2 class=\"ur-visually-hidden\">Outlet reviews</h2>",
     );
-    if catalog_ports.len() > 1 {
+    let reviewed_ports: Vec<(&String, Option<f64>, usize)> = catalog_ports
+        .iter()
+        .filter_map(|key| {
+            let (port_score, count) = port_stat(&tagged, game.mu_global, Some(key));
+            (count > 0).then_some((key, port_score, count))
+        })
+        .collect();
+    if !reviewed_ports.is_empty() {
         reviews.push_str(
             "<div class=\"port-filter\" id=\"port-filter\" role=\"group\" aria-label=\"Filter by platform\">",
         );
         reviews.push_str(&port_chip("all", "All", score, scored, true));
-        for key in &catalog_ports {
-            let (port_score, count) = port_stat(&tagged, game.mu_global, Some(key));
+        for (key, port_score, count) in reviewed_ports {
             reviews.push_str(&port_chip(key, &platform_label(key), port_score, count, false));
         }
         reviews.push_str("</div>");
@@ -5965,7 +5993,6 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         consensus_score,
         &scored_reviews,
     );
-    let ports = ports_section(game, &tagged);
     format!(
         "{crumbs}<div class=\"game-hero\">{cover}<div class=\"text\">\
            <h1 class=\"page\">{title}</h1>\
@@ -5990,7 +6017,6 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
            <p class=\"lead\">The published score is adjusted by each outlet&apos;s history. See <a href=\"/score/\">how the score works</a>.</p>\
          </div></div>\
          {critics_say}\
-         {ports}\
          <div class=\"reviews-tabs\" id=\"reviews-tabs\">\
            <div class=\"reviews-tablist\" id=\"reviews-tablist\" role=\"tablist\" aria-label=\"Review sections\">\
              <button type=\"button\" class=\"reviews-tab\" id=\"tab-critics\" role=\"tab\" aria-selected=\"true\" aria-controls=\"panel-critics\">Critic reviews <span class=\"tab-count\">({scored})</span></button>\
@@ -6016,7 +6042,6 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         meta = meta,
         cover = cover,
         critics_say = critics_say,
-        ports = ports,
         reviews = reviews,
         user_reviews = user_reviews_section(&game.slug, &catalog_ports),
         more = more,

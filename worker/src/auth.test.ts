@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_RETURN_TO,
+  appendAuthFragment,
+  extractBearerToken,
   generateRandomToken,
   getCorsHeaders,
   hashSessionToken,
@@ -68,6 +70,7 @@ describe("CORS header matching", () => {
       "https://sourcecritic.com",
     );
     expect(allowed.get("Access-Control-Allow-Credentials")).toBe("true");
+    expect(allowed.get("Access-Control-Allow-Headers")).toContain("Authorization");
     expect(allowed.get("Vary")).toBe("Origin");
 
     const denied = getCorsHeaders("https://evil.com");
@@ -93,5 +96,19 @@ describe("session token hashing", () => {
     expect(a).toMatch(/^[0-9a-f]{64}$/);
     expect(b).toMatch(/^[0-9a-f]{64}$/);
     expect(a).not.toBe(b);
+  });
+
+  it("extracts Bearer tokens from Authorization headers", () => {
+    expect(extractBearerToken("Bearer abc123")).toBe("abc123");
+    expect(extractBearerToken("bearer deadbeef_01")).toBe("deadbeef_01");
+    expect(extractBearerToken("Basic abc123")).toBeNull();
+    expect(extractBearerToken("Bearer ")).toBeNull();
+    expect(extractBearerToken(null)).toBeNull();
+  });
+
+  it("appends sc_auth fragment to return_to URLs", () => {
+    expect(
+      appendAuthFragment("https://sourcecritic.com/game/celeste/#user-reviews", "tok123"),
+    ).toBe("https://sourcecritic.com/game/celeste/#sc_auth=tok123&sc_tab=user-reviews");
   });
 });

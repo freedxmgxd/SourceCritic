@@ -1,7 +1,7 @@
 import {
   OAUTH_STATE_COOKIE_NAME,
-  SESSION_COOKIE_NAME,
   SESSION_MAX_AGE_SECONDS,
+  appendAuthFragment,
   buildClearOAuthStateCookie,
   buildClearSessionCookie,
   buildOAuthStateCookie,
@@ -23,7 +23,7 @@ import {
   handleListReviews,
   handleUpsertMyReview,
 } from "./reviews";
-import { getSessionUser } from "./session";
+import { getSessionToken, getSessionUser } from "./session";
 
 export type { Env } from "./env";
 
@@ -197,7 +197,7 @@ async function handleGoogleAuthCallback(
     .run();
 
   const headers = new Headers();
-  headers.set("Location", returnTo);
+  headers.set("Location", appendAuthFragment(returnTo, sessionToken));
   headers.append("Set-Cookie", buildSessionCookie(sessionToken));
   headers.append("Set-Cookie", buildClearOAuthStateCookie());
 
@@ -218,8 +218,7 @@ async function handleAuthLogout(
   env: Env,
   corsHeaders: Headers,
 ): Promise<Response> {
-  const cookies = parseCookies(request.headers.get("Cookie"));
-  const sessionToken = cookies[SESSION_COOKIE_NAME];
+  const sessionToken = getSessionToken(request);
 
   if (sessionToken) {
     const tokenHash = await hashSessionToken(sessionToken);

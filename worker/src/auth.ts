@@ -144,3 +144,17 @@ export function buildOAuthStateCookie(state: string, returnTo: string): string {
 export function buildClearOAuthStateCookie(): string {
   return `${OAUTH_STATE_COOKIE_NAME}=; HttpOnly; Secure; SameSite=Lax; Path=/auth/google/callback; Max-Age=0`;
 }
+
+export function extractBearerToken(authHeader: string | null): string | null {
+  if (!authHeader) {
+    return null;
+  }
+  const match = /^Bearer\s+([A-Za-z0-9._~+/-]+=*)$/i.exec(authHeader.trim());
+  return match ? match[1] : null;
+}
+
+export function appendAuthFragment(returnTo: string, token: string): string {
+  const url = new URL(returnTo);
+  url.hash = `sc_auth=${encodeURIComponent(token)}&sc_tab=user-reviews`;
+  return url.toString();
+}

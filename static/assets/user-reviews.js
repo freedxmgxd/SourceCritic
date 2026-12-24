@@ -120,10 +120,48 @@
       });
     }
   }
+  var TOKEN_KEY = "sc_session_token";
+
+  function getStoredToken() {
+    try {
+      return window.localStorage.getItem(TOKEN_KEY) || "";
+    } catch (_e) {
+      return "";
+    }
+  }
+
+  function setStoredToken(token) {
+    try {
+      window.localStorage.setItem(TOKEN_KEY, token);
+    } catch (_e) {}
+  }
+
+  function clearStoredToken() {
+    try {
+      window.localStorage.removeItem(TOKEN_KEY);
+    } catch (_e) {}
+  }
+
+  function consumeAuthHash() {
+    var h = window.location.hash || "";
+    if (h.indexOf("#sc_auth=") !== 0) return false;
+    var params = new URLSearchParams(h.slice(1));
+    var token = params.get("sc_auth");
+    if (token) setStoredToken(token);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search + "#user-reviews",
+      );
+    }
+    return true;
+  }
+
   window.addEventListener("hashchange", function () {
     if (hashTargetsUsers()) activateTab("users", true);
   });
-  if (hashTargetsUsers()) {
+  if (consumeAuthHash() || hashTargetsUsers()) {
     activateTab("users", false);
   }
 
@@ -137,6 +175,10 @@
   function api(path, options) {
     var init = Object.assign({ credentials: "include" }, options || {});
     init.headers = Object.assign({ Accept: "application/json" }, init.headers || {});
+    var token = getStoredToken();
+    if (token && !init.headers.Authorization) {
+      init.headers.Authorization = "Bearer " + token;
+    }
     if (init.json !== undefined) {
       init.headers["Content-Type"] = "application/json";
       init.body = JSON.stringify(init.json);
@@ -150,6 +192,7 @@
         })
         .then(function (payload) {
           if (!res.ok) {
+            if (res.status === 401) clearStoredToken();
             var error = new Error((payload && payload.error) || "http_" + res.status);
             error.status = res.status;
             throw error;
@@ -383,6 +426,7 @@
       api("/auth/logout", { method: "POST" })
         .catch(function () {})
         .then(function () {
+          clearStoredToken();
           state.me = null;
           return refresh();
         });

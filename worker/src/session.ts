@@ -1,4 +1,9 @@
-import { SESSION_COOKIE_NAME, hashSessionToken, parseCookies } from "./auth";
+import {
+  SESSION_COOKIE_NAME,
+  extractBearerToken,
+  hashSessionToken,
+  parseCookies,
+} from "./auth";
 
 export interface SessionUser {
   id: string;
@@ -7,12 +12,20 @@ export interface SessionUser {
   role: string;
 }
 
+export function getSessionToken(request: Request): string | null {
+  const cookies = parseCookies(request.headers.get("Cookie"));
+  const fromCookie = cookies[SESSION_COOKIE_NAME];
+  if (fromCookie) {
+    return fromCookie;
+  }
+  return extractBearerToken(request.headers.get("Authorization"));
+}
+
 export async function getSessionUser(
   request: Request,
   db: D1Database,
 ): Promise<SessionUser | null> {
-  const cookies = parseCookies(request.headers.get("Cookie"));
-  const sessionToken = cookies[SESSION_COOKIE_NAME];
+  const sessionToken = getSessionToken(request);
   if (!sessionToken) {
     return null;
   }
