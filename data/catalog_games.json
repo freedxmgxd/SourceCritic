@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T13:54:50Z",
+  "updated_at": "2026-12-25T23:02:11Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -48284,7 +48284,8 @@
       "released_on": "2026-12-23",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "steamvr"
       ],
       "hypes": 0
     },
@@ -48661,7 +48662,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429968,
-      "released_on": "2026-12-25",
+      "released_on": "2026-12-24",
       "platforms": [
         "pc"
       ],
@@ -77170,7 +77171,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "2027"
     },
     "agecraft": {
       "slug": "agecraft",
@@ -79012,7 +79013,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 409316,
-      "released_on": null,
+      "released_on": "2026-12-24",
       "platforms": [
         "pc"
       ],
@@ -93507,10 +93508,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 25031,
-      "released_on": null,
+      "released_on": "2026-10-23",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "2026"

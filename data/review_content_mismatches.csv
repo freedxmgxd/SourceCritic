@@ -2737,7 +2737,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 6071,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043366p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 6091,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043265p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 55716,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043265p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-1489,castlevania-belmonts-curse,Castlevania: Belmont's Curse,ign,https://ign.com/articles/castlevania-belmonts-curse-review,80.0,,game_mismatch,Castlevania: Belmont’s Curse Brings Konami’s Beloved Series Into the Modern Era With a Fast-paced Focus on Action First - Review
 25105,champions-online,Champions Online,ign,https://pc.ign.com/articles/102/1025378p1.html,76.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 5053,chrono-cross,Chrono Cross,ign,https://psx.ign.com/reviews/12503.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 18520,chrono-trigger,Chrono Trigger,ign,https://ds.ign.com/articles/932/932438p1.html,88.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
@@ -2756,6 +2755,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 54603,dead-by-daylight,Dead by Daylight,ign,https://es.ign.com/dead-by-daylight-xbox-one/120268/review/dead-by-daylight-analisis-multiplataforma,60.0,90.0,score_mismatch,Dead by Daylight. Análisis multiplataforma
 26286,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding/157191/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
 54610,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding-ps4/157191/review/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
+26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,68.0,score_mismatch,Death Stranding Review - IGN
 26849,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-1/124789/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 54631,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-pc/124789/review/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 4828,devil-may-cry,Devil May Cry,ign,https://ps2.ign.com/reviews/15620.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
