@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T06:13:51Z",
+  "generated_at": "2026-12-25T14:01:32Z",
   "tolerance": 5.0,
   "mismatch_count": 5083,
-  "unchecked_count": 14216,
+  "unchecked_count": 14227,
   "totals_per_outlet": {
     "ign": 243,
     "gaming-nexus": 210,
@@ -30856,17 +30856,6 @@
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
     },
     {
-      "review_id": 26253,
-      "game_slug": "death-stranding",
-      "game_title": "Death Stranding",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
-      "our_score": 95.0,
-      "page_score": 68.0,
-      "reason": "score_mismatch",
-      "page_title": "Death Stranding Review - IGN"
-    },
-    {
       "review_id": 26849,
       "game_slug": "destiny-2",
       "game_title": "Destiny 2",
@@ -30942,6 +30931,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "\u3088\u308a\u4fbf\u5229\u3067\u30ea\u30c3\u30c1\u3001\u3060\u304c\u30d9\u30b9\u30c8\u30d0\u30fc\u30b8\u30e7\u30f3\u3068\u306f\u8a00\u3044\u5207\u308c\u306a\u3044\u300e\u30c9\u30e9\u30b4\u30f3\u30af\u30a8\u30b9\u30c8XI \u904e\u304e\u53bb\u308a\u3057\u6642\u3092\u6c42\u3081\u3066 S\u300f\u30ec\u30d3\u30e5\u30fc"
+    },
+    {
+      "review_id": 12955,
+      "game_slug": "dragons-dogma-2-dark-arisen",
+      "game_title": "Dragon's Dogma 2: Dark Arisen",
+      "outlet_slug": "ign",
+      "url": "https://ign.com/articles/dragons-dogma-2-dark-arisen-review",
+      "our_score": 80.0,
+      "page_score": "",
+      "reason": "dlc_mismatch",
+      "page_title": "Dragon\u2019s Dogma 2: Dark Arisen Is a Great Expansion Full of Interesting Characters, Vibrant Enemies, and a Deep New Area to Explore - Review"
     },
     {
       "review_id": 55399,

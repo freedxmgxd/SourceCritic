@@ -2756,7 +2756,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 54603,dead-by-daylight,Dead by Daylight,ign,https://es.ign.com/dead-by-daylight-xbox-one/120268/review/dead-by-daylight-analisis-multiplataforma,60.0,90.0,score_mismatch,Dead by Daylight. Análisis multiplataforma
 26286,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding/157191/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
 54610,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding-ps4/157191/review/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
-26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,68.0,score_mismatch,Death Stranding Review - IGN
 26849,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-1/124789/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 54631,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-pc/124789/review/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 4828,devil-may-cry,Devil May Cry,ign,https://ps2.ign.com/reviews/15620.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2764,6 +2763,7 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 18939,dragon-ball-fighterz,Dragon Ball FighterZ,ign,https://jp.ign.com/dragon-ball-fighterz/22580/review,89.0,,game_mismatch,ドラゴンボールへの愛とワクワクが溢れた格闘ゲーム「ドラゴンボール ファイターズ」レビュー
 21578,dragon-quest-xi-s-echoes-of-an-elusive-age,Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition,ign,https://jp.ign.com/dragon-quest-xi-s/39137/review/xi-s,92.0,,game_mismatch,より便利でリッチ、だがベストバージョンとは言い切れない『ドラゴンクエストXI 過ぎ去りし時を求めて S』レビュー
 54256,dragon-quest-xi-s-echoes-of-an-elusive-age,Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition,ign,https://jp.ign.com/dragon-quest-xi-s/39137/xi-s,92.0,,game_mismatch,より便利でリッチ、だがベストバージョンとは言い切れない『ドラゴンクエストXI 過ぎ去りし時を求めて S』レビュー
+12955,dragons-dogma-2-dark-arisen,Dragon's Dogma 2: Dark Arisen,ign,https://ign.com/articles/dragons-dogma-2-dark-arisen-review,80.0,,dlc_mismatch,"Dragon’s Dogma 2: Dark Arisen Is a Great Expansion Full of Interesting Characters, Vibrant Enemies, and a Deep New Area to Explore - Review"
 55399,due-process,Due Process,ign,https://ign.com/articles/2018/11/20/arrow-season-7-episode-6-due-process-review,87.0,,game_mismatch,"Arrow Season 7, Episode 6: ""Due Process"" Review - IGN"
 28277,east-india-company-gold,East India Company,ign,https://pc.ign.com/articles/100/1009404p1.html,77.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 43091,elden-ring-shadow-of-the-erdtree,Elden Ring: Shadow of the Erdtree,ign,https://ign.com/articles/elden-ring-shadow-of-the-erdtree-dlc-review,100.0,,dlc_mismatch,Elden Ring: Shadow of the Erdtree DLC Review - IGN

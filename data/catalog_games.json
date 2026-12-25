@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T06:07:34Z",
+  "updated_at": "2026-12-25T13:54:50Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -72005,7 +72005,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "atrum": {
       "slug": "atrum",
@@ -76505,7 +76505,7 @@
         "mac",
         "pc"
       ],
-      "hypes": 4,
+      "hypes": 5,
       "release_approx": "Q1 2027"
     },
     "starting-a-village-from-zero": {
