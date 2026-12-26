@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T13:12:07Z",
+  "updated_at": "2026-12-26T21:56:37Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -2775,7 +2775,9 @@
       "released_on": "2026-08-06",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "android",
+        "ios"
       ],
       "release_year": 2026,
       "hypes": 21
@@ -32036,7 +32038,8 @@
       "released_on": "2026-11-28",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "android"
       ],
       "hypes": 0
     },
@@ -48838,9 +48841,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 400286,
-      "released_on": "2026-12-28",
+      "released_on": "2027-01-29",
       "platforms": [
         "pc"
       ],
@@ -54729,7 +54732,8 @@
       "igdb_id": 143361,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 1,
       "release_approx": "2026"
@@ -59396,7 +59400,7 @@
         "web-browser"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "fecal-freighter": {
       "slug": "fecal-freighter",
@@ -70893,7 +70897,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 351254,
-      "released_on": null,
+      "released_on": "2027-01-29",
       "platforms": [
         "pc"
       ],
