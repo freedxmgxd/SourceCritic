@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T06:00:24Z",
+  "updated_at": "2026-12-26T13:12:07Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -95860,6 +95860,24 @@
       ],
       "hypes": 0,
       "release_approx": "1998"
+    },
+    "mysteriet-pa-greveholm": {
+      "slug": "mysteriet-pa-greveholm",
+      "title": "Mysteriet på Greveholm",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2026,
+      "igdb_id": 435001,
+      "released_on": "2026-12-24",
+      "platforms": [
+        "ios",
+        "pc"
+      ],
+      "hypes": 0
     }
   }
 }
