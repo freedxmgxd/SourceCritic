@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T23:02:11Z",
+  "updated_at": "2026-12-26T06:00:24Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -54714,7 +54714,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 4
+      "hypes": 5
     },
     "heart-of-muriet": {
       "slug": "heart-of-muriet",
@@ -66231,7 +66231,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0,
+      "hypes": 1,
       "release_approx": "Q4 2026"
     },
     "altermage": {
@@ -78270,7 +78270,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 1,
+      "hypes": 2,
       "release_approx": "2026"
     },
     "lost-skies": {
@@ -83556,7 +83556,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0,
+      "hypes": 1,
       "release_approx": "2026"
     },
     "totally-safe-railway-co": {
@@ -95822,6 +95822,44 @@
         "xbox-series"
       ],
       "hypes": 12
+    },
+    "gary-gadget-building-cars": {
+      "slug": "gary-gadget-building-cars",
+      "title": "Gary Gadget: Building Cars",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": null,
+      "igdb_id": 78099,
+      "platforms": [
+        "ios",
+        "pc",
+        "mac"
+      ],
+      "hypes": 0,
+      "release_approx": "1997"
+    },
+    "bygg-batar-med-mulle-meck": {
+      "slug": "bygg-batar-med-mulle-meck",
+      "title": "Bygg Båtar med Mulle Meck",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": null,
+      "igdb_id": 97733,
+      "platforms": [
+        "ios",
+        "pc",
+        "mac"
+      ],
+      "hypes": 0,
+      "release_approx": "1998"
     }
   }
 }
