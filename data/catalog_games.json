@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T05:52:37Z",
+  "updated_at": "2026-12-27T13:25:32Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -33456,7 +33456,9 @@
       "igdb_id": 432286,
       "released_on": "2026-11-30",
       "platforms": [
-        "web-browser"
+        "web-browser",
+        "android",
+        "ios"
       ],
       "hypes": 0
     },
@@ -52240,7 +52242,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "hexrite": {
       "slug": "hexrite",
@@ -53201,9 +53203,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 367984,
-      "released_on": null,
+      "released_on": "2027-01-25",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -77706,7 +77709,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "hexiv": {
       "slug": "hexiv",
@@ -80104,7 +80107,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 412606,
-      "released_on": null,
+      "released_on": "2027-01-25",
       "platforms": [
         "pc"
       ],
@@ -86034,7 +86037,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425997,
-      "released_on": null,
+      "released_on": "2026-12-24",
       "platforms": [
         "pc",
         "mac"
