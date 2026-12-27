@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T21:56:37Z",
+  "updated_at": "2026-12-27T05:52:37Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -35412,7 +35412,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431771,
-      "released_on": null,
+      "released_on": "2027-01-07",
       "platforms": [
         "pc"
       ],
@@ -49069,9 +49069,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 407228,
-      "released_on": "2026-12-30",
+      "released_on": "2027-01-29",
       "platforms": [
         "pc"
       ],
@@ -55585,7 +55585,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 247904,
-      "released_on": null,
+      "released_on": "2027-01-26",
       "platforms": [
         "pc"
       ],
@@ -58140,7 +58140,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 268251,
-      "released_on": null,
+      "released_on": "2027-01-25",
       "platforms": [
         "pc"
       ],
@@ -58348,7 +58348,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0
+      "hypes": 1
     },
     "haunted-room-urami-chan": {
       "slug": "haunted-room-urami-chan",
@@ -65621,7 +65621,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 266021,
-      "released_on": null,
+      "released_on": "2027-01-28",
       "platforms": [
         "pc"
       ],
@@ -65774,7 +65774,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 1,
+      "hypes": 2,
       "release_approx": "2026"
     },
     "gravity-blasters": {
@@ -68532,10 +68532,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 391773,
-      "released_on": null,
+      "released_on": "2026-01-26",
       "platforms": [
         "pc",
-        "linux"
+        "linux",
+        "mac"
       ],
       "hypes": 1,
       "release_approx": "2026"
@@ -72901,7 +72902,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 399406,
-      "released_on": null,
+      "released_on": "2027-01-26",
       "platforms": [
         "pc"
       ],
@@ -73066,7 +73067,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 399597,
-      "released_on": null,
+      "released_on": "2027-01-28",
       "platforms": [
         "pc"
       ],
@@ -73634,7 +73635,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 400520,
-      "released_on": null,
+      "released_on": "2027-01-29",
       "platforms": [
         "pc"
       ],
@@ -75805,9 +75806,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 349371,
-      "released_on": null,
+      "released_on": "2027-01-27",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 1,
       "release_approx": "Q4 2026"
@@ -77791,7 +77793,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 406825,
-      "released_on": null,
+      "released_on": "2027-01-28",
       "platforms": [
         "pc"
       ],
@@ -79939,7 +79941,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 411589,
-      "released_on": null,
+      "released_on": "2027-01-26",
       "platforms": [
         "pc"
       ],
@@ -82711,7 +82713,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 418546,
-      "released_on": null,
+      "released_on": "2027-01-29",
       "platforms": [
         "pc",
         "mac"
@@ -85096,7 +85098,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 250972,
-      "released_on": null,
+      "released_on": "2027-01-28",
       "platforms": [
         "linux",
         "pc"
@@ -86213,9 +86215,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 387448,
-      "released_on": "2026-12-31",
+      "released_on": "2027-01-26",
       "platforms": [
         "linux",
         "pc"
@@ -89822,7 +89824,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431385,
-      "released_on": null,
+      "released_on": "2027-01-29",
       "platforms": [
         "pc"
       ],
@@ -90042,9 +90044,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 421179,
-      "released_on": "2026-12-31",
+      "released_on": "2027-01-27",
       "platforms": [
         "pc"
       ],
@@ -91969,7 +91971,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 422435,
-      "released_on": null,
+      "released_on": "2027-01-26",
       "platforms": [
         "pc",
         "mac"
@@ -92672,7 +92674,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 425199,
-      "released_on": null,
+      "released_on": "2027-01-27",
       "platforms": [
         "pc"
       ],
@@ -92728,7 +92730,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 410975,
-      "released_on": null,
+      "released_on": "2027-01-29",
       "platforms": [
         "pc"
       ],
@@ -93604,7 +93606,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 432696,
-      "released_on": null,
+      "released_on": "2027-01-27",
       "platforms": [
         "pc"
       ],

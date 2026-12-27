@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-26T22:03:14Z",
+  "generated_at": "2026-12-27T05:58:28Z",
   "tolerance": 5.0,
   "mismatch_count": 5083,
-  "unchecked_count": 14221,
+  "unchecked_count": 14224,
   "totals_per_outlet": {
     "ign": 243,
     "gaming-nexus": 210,
@@ -30856,17 +30856,6 @@
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
     },
     {
-      "review_id": 26253,
-      "game_slug": "death-stranding",
-      "game_title": "Death Stranding",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
-      "our_score": 95.0,
-      "page_score": 68.0,
-      "reason": "score_mismatch",
-      "page_title": "Death Stranding Review - IGN"
-    },
-    {
       "review_id": 26849,
       "game_slug": "destiny-2",
       "game_title": "Destiny 2",
@@ -30975,6 +30964,17 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
+    },
+    {
+      "review_id": 43091,
+      "game_slug": "elden-ring-shadow-of-the-erdtree",
+      "game_title": "Elden Ring: Shadow of the Erdtree",
+      "outlet_slug": "ign",
+      "url": "https://ign.com/articles/elden-ring-shadow-of-the-erdtree-dlc-review",
+      "our_score": 100.0,
+      "page_score": "",
+      "reason": "dlc_mismatch",
+      "page_title": "Elden Ring: Shadow of the Erdtree DLC Review - IGN"
     },
     {
       "review_id": 28664,
