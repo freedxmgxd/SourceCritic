@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T13:25:32Z",
+  "updated_at": "2026-12-27T22:23:02Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -25665,7 +25665,9 @@
       "igdb_id": 429703,
       "released_on": "2026-11-23",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -37355,7 +37357,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 169445,
-      "released_on": "2026-12-02",
+      "released_on": "2026-12-19",
       "platforms": [
         "pc"
       ],
@@ -46226,7 +46228,8 @@
       "igdb_id": 419311,
       "released_on": "2026-12-15",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 6
     },
@@ -47807,9 +47810,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 419281,
-      "released_on": "2026-12-19",
+      "released_on": "2027-01-23",
       "platforms": [
         "mac",
         "pc"
@@ -48423,9 +48426,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 224612,
-      "released_on": "2026-12-24",
+      "released_on": "2027-01-22",
       "platforms": [
         "linux",
         "pc"
@@ -50370,7 +50373,7 @@
         "mac"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "compress-space": {
       "slug": "compress-space",
@@ -54477,7 +54480,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 372393,
-      "released_on": "2026-12-31",
+      "released_on": null,
       "platforms": [
         "pc"
       ],
@@ -60132,7 +60135,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 330073,
-      "released_on": null,
+      "released_on": "2027-01-22",
       "platforms": [
         "pc"
       ],
@@ -71601,7 +71604,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 397346,
-      "released_on": null,
+      "released_on": "2027-01-22",
       "platforms": [
         "pc"
       ],
@@ -73783,7 +73786,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 334359,
-      "released_on": null,
+      "released_on": "2027-01-21",
       "platforms": [
         "pc",
         "mac"
@@ -75752,7 +75755,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 226875,
-      "released_on": null,
+      "released_on": "2027-01-25",
       "platforms": [
         "pc"
       ],
@@ -78723,7 +78726,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "dwarven-mining-company": {
       "slug": "dwarven-mining-company",
@@ -83006,7 +83009,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 419731,
-      "released_on": null,
+      "released_on": "2027-01-22",
       "platforms": [
         "pc",
         "mac"
@@ -83062,7 +83065,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 420196,
-      "released_on": null,
+      "released_on": "2027-01-25",
       "platforms": [
         "pc"
       ],
@@ -84769,7 +84772,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 392256,
-      "released_on": null,
+      "released_on": "2027-01-22",
       "platforms": [
         "pc"
       ],
@@ -92271,7 +92274,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 304431,
-      "released_on": null,
+      "released_on": "2027-01-22",
       "platforms": [
         "pc"
       ],
@@ -93592,7 +93595,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 433026,
-      "released_on": "2027-01-01",
+      "released_on": "2027-02-01",
       "platforms": [
         "pc"
       ],
