@@ -123,6 +123,10 @@ pub fn export_static_site(db: &Database, out_dir: &Path) -> Result<ExportStats, 
         games.retain(|game| pages::withhold_page(game).is_none());
         fs::write(out_dir.join("games-index.json"), pages::games_index_json(&games))?;
     }
+    fs::write(
+        out_dir.join("feed.xml"),
+        pages::build_rss_feed(db).map_err(ExportError::Db)?,
+    )?;
     let og_dir = out_dir.join("og");
     let status = std::process::Command::new("python3")
         .args([

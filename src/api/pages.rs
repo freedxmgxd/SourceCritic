@@ -9,7 +9,7 @@ use axum::response::{Html, IntoResponse};
 use serde::Deserialize;
 
 use super::{AppState, lock};
-use crate::db::{GameView, OutletView, ReviewView};
+use crate::db::{GameView, OutletView, RecentReviewView, ReviewView};
 use crate::SITE_URL;
 
 const CSS: &str = r#"
@@ -822,12 +822,60 @@ header .site-nav a[aria-current="page"] {
 }
 .week-slide .release-row { padding: 10px 0; }
 .week-slide .release-row:first-of-type { border-top: none; }
+.week-carousel-empty {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+.week-carousel-empty a { color: var(--accent); }
+.recently-released {
+  margin: 0 0 28px;
+  padding: 16px 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel);
+}
+.recently-released h2 {
+  margin: 0 0 8px;
+  font-size: var(--fs-h2);
+}
+.recently-released .release-row { padding: 10px 0; }
+.recently-released .release-row:first-of-type { border-top: none; }
+.recently-reviewed {
+  margin: 0 0 28px;
+  padding: 16px 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel);
+}
+.recently-reviewed h2 {
+  margin: 0 0 8px;
+  font-size: var(--fs-h2);
+}
+.recent-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.recent-review:first-of-type { border-top: none; }
+.recent-review:last-of-type { border-bottom: none; }
+.recent-review strong { display: block; font-size: 1.05rem; }
+.recent-review strong a { color: inherit; text-decoration: none; }
+.recent-review strong a:hover { text-decoration: underline; }
+.recent-review small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.9rem; }
+.recent-review small a { color: var(--accent); text-decoration: none; }
+.recent-review small a:hover { text-decoration: underline; }
+.recent-review .score { margin-left: 0; }
 
 @media (max-width: 600px) {
   .week-carousel { padding: 12px 10px 8px; }
   .week-days { gap: 2px; }
   .week-days button { padding: 6px 2px; font-size: 0.7rem; }
   .week-days button small { font-size: 0.85rem; }
+  .recently-released { padding: 12px 10px 6px; }
+  .recently-reviewed { padding: 12px 10px 6px; }
 }
 
 .cover-frame {
@@ -2727,6 +2775,22 @@ const SITE_JS: &str = r#"
     else if (mode === "mu_prime") cmp = num(a, "data-mu-prime") - num(b, "data-mu-prime");
     else if (mode === "z") cmp = num(a, "data-z") - num(b, "data-z");
     else if (mode === "score") cmp = num(a, "data-score") - num(b, "data-score");
+    else if (mode === "released") {
+      var aReleased = a.getAttribute("data-released") || "";
+      var bReleased = b.getAttribute("data-released") || "";
+      if (!aReleased && !bReleased) cmp = 0;
+      else if (!aReleased) return 1;
+      else if (!bReleased) return -1;
+      else cmp = aReleased < bReleased ? -1 : aReleased > bReleased ? 1 : 0;
+    }
+    else if (mode === "newest") {
+      var aReviewed = a.getAttribute("data-reviewed") || "";
+      var bReviewed = b.getAttribute("data-reviewed") || "";
+      if (!aReviewed && !bReviewed) cmp = 0;
+      else if (!aReviewed) return 1;
+      else if (!bReviewed) return -1;
+      else cmp = aReviewed < bReviewed ? -1 : aReviewed > bReviewed ? 1 : 0;
+    }
     if (cmp === 0 && mode !== "title" && mode !== "name") {
       return text(a, "data-title").localeCompare(text(b, "data-title"));
     }
@@ -2909,6 +2973,14 @@ const SITE_JS: &str = r#"
       if (sort === "title") cmp = fold(a.title).localeCompare(fold(b.title));
       else if (sort === "reviews") cmp = Number(a.reviews) - Number(b.reviews);
       else if (sort === "mean") cmp = Number(a.mean) - Number(b.mean);
+      else if (sort === "released") {
+        var aReleased = a.released ? String(a.released) : "";
+        var bReleased = b.released ? String(b.released) : "";
+        if (!aReleased && !bReleased) cmp = 0;
+        else if (!aReleased) return 1;
+        else if (!bReleased) return -1;
+        else cmp = aReleased < bReleased ? -1 : aReleased > bReleased ? 1 : 0;
+      }
       else cmp = Number(a.score) - Number(b.score);
       if (cmp === 0) return fold(a.title).localeCompare(fold(b.title));
       return sign * cmp;
@@ -2942,7 +3014,8 @@ const SITE_JS: &str = r#"
       var cover = game.cover
         ? '<span class="cover-frame"><img class="cover" src="' + game.cover + '" alt="" width="56" height="75" loading="lazy" onerror="window.__scCoverFallback&&window.__scCoverFallback(this)"></span>'
         : '<span class="cover-ph" aria-hidden="true"></span>';
-      html += '<a class="row' + topClass + '" href="/game/' + game.slug + '/" data-score="' + score + '" data-mean="' + mean + '"><span class="meta">' +
+      var releasedAttr = game.released ? String(game.released).replace(/"/g, "") : "";
+      html += '<a class="row' + topClass + '" href="/game/' + game.slug + '/" data-score="' + score + '" data-mean="' + mean + '" data-reviews="' + (Number(game.reviews) || 0) + '" data-title="' + title + '" data-released="' + releasedAttr + '"><span class="meta">' +
         '<span class="row-rank" data-rank="' + rank + '" aria-hidden="true">' + rank + '</span>' +
         cover +
         '<span class="title-block"><strong>' + title + '</strong><small><span class="row-secondary" data-score-meta>' +
@@ -3497,20 +3570,20 @@ pub(super) async fn home(
     State(state): State<AppState>,
     Query(query): Query<GameListQuery>,
 ) -> impl IntoResponse {
-    let games = {
+    let (games, recent_reviews) = {
         let db = match lock(&state) {
             Ok(db) => db,
             Err(_) => return internal("lock poisoned".to_string()),
         };
-        match db.list_games() {
-            Ok(games) => games,
-            Err(error) => return internal(error.to_string()),
+        match load_home_catalog(&db) {
+            Ok(loaded) => loaded,
+            Err(error) => return internal(error),
         }
     };
     let sort = normalize_game_sort(query.sort.as_deref());
     let filters = normalize_game_filters(&query);
     let page = query.page.unwrap_or(1).max(1) as usize;
-    render_games_page(games, sort, &filters, page, None)
+    render_games_page(games, sort, &filters, page, None, &recent_reviews)
 }
 
 pub(super) async fn games_index(State(state): State<AppState>) -> impl IntoResponse {
@@ -3528,6 +3601,28 @@ pub(super) async fn games_index(State(state): State<AppState>) -> impl IntoRespo
         StatusCode::OK,
         [(axum::http::header::CONTENT_TYPE, "application/json")],
         games_index_json(&games),
+    )
+        .into_response()
+}
+
+pub(super) async fn rss_feed(State(state): State<AppState>) -> impl IntoResponse {
+    let xml = {
+        let db = match lock(&state) {
+            Ok(db) => db,
+            Err(_) => return internal("lock poisoned".to_string()).into_response(),
+        };
+        match build_rss_feed(&db) {
+            Ok(xml) => xml,
+            Err(error) => return internal(error).into_response(),
+        }
+    };
+    (
+        StatusCode::OK,
+        [(
+            axum::http::header::CONTENT_TYPE,
+            "application/rss+xml; charset=utf-8",
+        )],
+        xml,
     )
         .into_response()
 }
@@ -3733,19 +3828,36 @@ pub(super) async fn home_page(
     Path(page): Path<u32>,
     Query(query): Query<GameListQuery>,
 ) -> impl IntoResponse {
-    let games = {
+    let (games, recent_reviews) = {
         let db = match lock(&state) {
             Ok(db) => db,
             Err(_) => return internal("lock poisoned".to_string()),
         };
-        match db.list_games() {
-            Ok(games) => games,
-            Err(error) => return internal(error.to_string()),
+        match load_home_catalog(&db) {
+            Ok(loaded) => loaded,
+            Err(error) => return internal(error),
         }
     };
     let sort = normalize_game_sort(query.sort.as_deref());
     let filters = normalize_game_filters(&query);
-    render_games_page(games, sort, &filters, page.max(1) as usize, None)
+    render_games_page(
+        games,
+        sort,
+        &filters,
+        page.max(1) as usize,
+        None,
+        &recent_reviews,
+    )
+}
+
+fn load_home_catalog(
+    db: &crate::db::Database,
+) -> Result<(Vec<GameView>, Vec<RecentReviewView>), String> {
+    let games = db.list_games().map_err(|error| error.to_string())?;
+    let recent_reviews = db
+        .recent_dated_reviews(RECENTLY_REVIEWED_CAP, RECENTLY_REVIEWED_PER_GAME)
+        .map_err(|error| error.to_string())?;
+    Ok((games, recent_reviews))
 }
 
 fn render_games_page(
@@ -3754,6 +3866,7 @@ fn render_games_page(
     filters: &GameFilters,
     page: usize,
     path_override: Option<&str>,
+    recent_reviews: &[RecentReviewView],
 ) -> (StatusCode, Html<String>) {
     let week_source = games.clone();
     games.retain(|game| withhold_page(game).is_none());
@@ -3814,6 +3927,7 @@ fn render_games_page(
                 page,
                 page_count,
                 Some(&week_source),
+                Some(recent_reviews),
             ),
             Some(&path),
             &Seo {
@@ -3978,6 +4092,7 @@ fn normalize_game_sort(sort: Option<&str>) -> &'static str {
         Some("mean") => "mean",
         Some("title") => "title",
         Some("reviews") => "reviews",
+        Some("released") => "released",
         _ => "score",
     }
 }
@@ -4316,6 +4431,34 @@ fn format_release_day(value: &str) -> String {
     format!("{month} {d}, {y}")
 }
 
+fn review_byline(review: &ReviewView) -> String {
+    let mut bits = Vec::new();
+    if let Some(day) = review
+        .reviewed_on
+        .as_deref()
+        .filter(|value| ordinal_date(value).is_some())
+    {
+        bits.push(format!(
+            "<time datetime=\"{date}\">{day}</time>",
+            date = esc(day),
+            day = esc(&format_release_day(day)),
+        ));
+    }
+    if let Some(author) = review
+        .reviewer
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        bits.push(esc(author));
+    }
+    if bits.is_empty() {
+        String::new()
+    } else {
+        format!(" · {}", bits.join(" · "))
+    }
+}
+
 /// Released in the last 30 days. Games with no day-level date keep the 10-review rule.
 fn is_recent_on(released_on: Option<&str>, today: i64) -> bool {
     let Some(released) = released_on.and_then(ordinal_date) else {
@@ -4433,6 +4576,7 @@ fn normalize_review_sort(sort: Option<&str>) -> &'static str {
     match sort {
         Some("score") => "score",
         Some("z") => "z",
+        Some("newest") => "newest",
         _ => "name",
     }
 }
@@ -4450,6 +4594,16 @@ fn sort_games(games: &mut [GameView], sort: &str) {
             b.review_count
                 .cmp(&a.review_count)
                 .then_with(|| a.title.cmp(&b.title))
+        }),
+        "released" => games.sort_by(|a, b| {
+            let a_day = a.released_on.as_deref().and_then(ordinal_date);
+            let b_day = b.released_on.as_deref().and_then(ordinal_date);
+            match (a_day, b_day) {
+                (Some(left), Some(right)) => right.cmp(&left).then_with(|| a.title.cmp(&b.title)),
+                (Some(_), None) => std::cmp::Ordering::Less,
+                (None, Some(_)) => std::cmp::Ordering::Greater,
+                (None, None) => a.title.cmp(&b.title),
+            }
         }),
         _ => games.sort_by(|a, b| {
             b.agg_score
@@ -4494,6 +4648,18 @@ fn sort_game_reviews(reviews: &mut [ReviewView], sort: &str, mu_global: f64) {
                 .partial_cmp(&a.z_score)
                 .unwrap_or(std::cmp::Ordering::Equal)
                 .then_with(|| a.outlet_name.cmp(&b.outlet_name))
+        }),
+        "newest" => reviews.sort_by(|a, b| {
+            let a_day = a.reviewed_on.as_deref().and_then(ordinal_date);
+            let b_day = b.reviewed_on.as_deref().and_then(ordinal_date);
+            match (a_day, b_day) {
+                (Some(left), Some(right)) => right
+                    .cmp(&left)
+                    .then_with(|| a.outlet_name.cmp(&b.outlet_name)),
+                (Some(_), None) => std::cmp::Ordering::Less,
+                (None, Some(_)) => std::cmp::Ordering::Greater,
+                (None, None) => a.outlet_name.cmp(&b.outlet_name),
+            }
         }),
         _ => reviews.sort_by(|a, b| {
             a.outlet_name
@@ -4896,7 +5062,31 @@ fn week_carousel(all_games: &[GameView]) -> String {
     let today = today_ordinal();
     let (year, week) = iso_year_week(today);
     let monday = monday_of_iso_week(year, week);
-    let range = format_week_range(monday, monday + 6);
+    let sunday = monday + 6;
+    let range = format_week_range(monday, sunday);
+    let has_dated_release = all_games.iter().any(|game| {
+        release_date(game).is_some_and(|day| (monday..=sunday).contains(&day))
+            && release_calendar_game(game)
+    });
+    if !has_dated_release {
+        let (_, coming) = release_week_sections(all_games, monday, sunday);
+        let mut rows = String::new();
+        for game in coming.iter().take(3) {
+            rows.push_str(&release_out_row(game));
+        }
+        return format!(
+            "<section class=\"week-carousel\" id=\"week-carousel\" aria-label=\"This week&apos;s releases\">\
+               <div class=\"week-carousel-head\">\
+                 <h2>This week</h2>\
+                 <a href=\"/releases/\">{range}</a>\
+               </div>\
+               <p class=\"week-carousel-empty\">No dated releases this week. See the <a href=\"/releases/\">release calendar</a>.</p>\
+               {rows}\
+             </section>",
+            range = esc(&range),
+            rows = rows,
+        );
+    }
     let active = weekday_monday0(today) as usize;
     let mut tabs = String::new();
     let mut slides = String::new();
@@ -4969,6 +5159,240 @@ fn week_carousel(all_games: &[GameView]) -> String {
     )
 }
 
+const RECENTLY_RELEASED_CAP: usize = 8;
+const RECENTLY_REVIEWED_CAP: usize = 10;
+const RECENTLY_REVIEWED_PER_GAME: usize = 2;
+
+fn recently_released_games<'a>(all_games: &'a [GameView], today: i64) -> Vec<&'a GameView> {
+    let mut games: Vec<&GameView> = all_games
+        .iter()
+        .filter(|game| {
+            release_date(game).is_some_and(|day| (0..=30).contains(&(today - day)))
+                && game.review_count >= 1
+                && !under_review_floor(game)
+                && withhold_page(game).is_none()
+                && release_calendar_game(game)
+                && !release_title_is_junk(&game.title)
+        })
+        .collect();
+    games.sort_by(|a, b| {
+        let a_day = release_date(a).unwrap_or(0);
+        let b_day = release_date(b).unwrap_or(0);
+        b_day
+            .cmp(&a_day)
+            .then_with(|| b.hypes.cmp(&a.hypes))
+            .then_with(|| a.title.cmp(&b.title))
+    });
+    games.truncate(RECENTLY_RELEASED_CAP);
+    games
+}
+
+fn recently_released_section(all_games: &[GameView]) -> String {
+    let games = recently_released_games(all_games, today_ordinal());
+    if games.is_empty() {
+        return String::new();
+    }
+    let mut rows = String::new();
+    for game in games {
+        rows.push_str(&release_out_row(game));
+    }
+    format!(
+        "<section class=\"recently-released\" id=\"recently-released\" aria-label=\"Recently released\">\
+           <h2>Recently released</h2>\
+           {rows}\
+         </section>"
+    )
+}
+
+fn recently_reviewed_section(reviews: &[RecentReviewView]) -> String {
+    let rows: Vec<&RecentReviewView> = reviews
+        .iter()
+        .filter(|review| ordinal_date(&review.reviewed_on).is_some())
+        .take(RECENTLY_REVIEWED_CAP)
+        .collect();
+    if rows.is_empty() {
+        return String::new();
+    }
+    let mut html = String::from(
+        "<section class=\"recently-reviewed\" id=\"recently-reviewed\" aria-label=\"Recently reviewed\">\
+           <h2>Recently reviewed</h2>",
+    );
+    for review in rows {
+        let game_slug = public_slug(&review.game_slug, &review.game_title);
+        let raw = presented_raw(
+            &review.outlet_slug,
+            review.raw_score,
+            review.scale_max,
+            review.raw_score_norm,
+        );
+        html.push_str(&format!(
+            "<article class=\"recent-review\">\
+               <span><strong><a href=\"/game/{game_slug}/\">{title}</a></strong>\
+                 <small><a href=\"/outlet/{outlet_slug}/\">{outlet}</a> · \
+                   <time datetime=\"{date}\">{day}</time> · {raw}</small></span>\
+               {score}\
+             </article>",
+            game_slug = esc(&game_slug),
+            title = esc(&review.game_title),
+            outlet_slug = esc(&review.outlet_slug),
+            outlet = esc(&review.outlet_name),
+            date = esc(&review.reviewed_on),
+            day = esc(&format_release_day(&review.reviewed_on)),
+            raw = esc(&raw),
+            score = score_figure(review.raw_score_norm, "score score-compact", ""),
+        ));
+    }
+    html.push_str("</section>");
+    html
+}
+
+const RSS_FEED_CAP: usize = 50;
+
+struct RssItem {
+    date: String,
+    title: String,
+    link: String,
+    guid: String,
+}
+
+fn xml_esc(value: &str) -> String {
+    let mut out = String::with_capacity(value.len());
+    for ch in value.chars() {
+        match ch {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&apos;"),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+fn rss_weekday(ordinal: i64) -> &'static str {
+    match weekday_monday0(ordinal) {
+        0 => "Mon",
+        1 => "Tue",
+        2 => "Wed",
+        3 => "Thu",
+        4 => "Fri",
+        5 => "Sat",
+        _ => "Sun",
+    }
+}
+
+fn rss_pub_date(day: &str) -> Option<String> {
+    let ordinal = ordinal_date(day)?;
+    let (year, month, date) = civil_from_days(ordinal);
+    let month_name = MONTH_SHORT[(month as usize).saturating_sub(1)];
+    Some(format!(
+        "{}, {date:02} {month_name} {year} 00:00:00 GMT",
+        rss_weekday(ordinal)
+    ))
+}
+
+fn rss_feed_xml(games: &[GameView], reviews: &[RecentReviewView], today: i64) -> String {
+    let mut items = Vec::new();
+    for game in games {
+        let Some(day) = game.released_on.as_deref() else {
+            continue;
+        };
+        let Some(released) = ordinal_date(day) else {
+            continue;
+        };
+        if released > today || game.review_count < 1 || withhold_page(game).is_some() {
+            continue;
+        }
+        let slug = public_slug(&game.slug, &game.title);
+        let link = format!("{SITE_URL}/game/{slug}/");
+        items.push(RssItem {
+            date: day.to_string(),
+            title: format!("Released: {} ({})", game.title, format_release_day(day)),
+            guid: link.clone(),
+            link,
+        });
+    }
+    for review in reviews {
+        if ordinal_date(&review.reviewed_on).is_none() {
+            continue;
+        }
+        let slug = public_slug(&review.game_slug, &review.game_title);
+        let link = format!("{SITE_URL}/game/{slug}/");
+        let raw = presented_raw(
+            &review.outlet_slug,
+            review.raw_score,
+            review.scale_max,
+            review.raw_score_norm,
+        );
+        let guid = review
+            .review_url
+            .as_deref()
+            .map(str::trim)
+            .filter(|url| !url.is_empty())
+            .unwrap_or(&link)
+            .to_string();
+        items.push(RssItem {
+            date: review.reviewed_on.clone(),
+            title: format!(
+                "{} reviewed {}: {raw}",
+                review.outlet_name, review.game_title
+            ),
+            link,
+            guid,
+        });
+    }
+    items.sort_by(|a, b| b.date.cmp(&a.date).then_with(|| a.title.cmp(&b.title)));
+    items.truncate(RSS_FEED_CAP);
+    let last_build = items
+        .first()
+        .and_then(|item| rss_pub_date(&item.date))
+        .or_else(|| {
+            let (year, month, date) = civil_from_days(today);
+            rss_pub_date(&format!("{year:04}-{month:02}-{date:02}"))
+        })
+        .unwrap_or_default();
+    let mut body = String::new();
+    for item in &items {
+        let Some(pub_date) = rss_pub_date(&item.date) else {
+            continue;
+        };
+        body.push_str(&format!(
+            "    <item>\n\
+               <title>{}</title>\n\
+               <link>{}</link>\n\
+               <guid isPermaLink=\"{}\">{}</guid>\n\
+               <pubDate>{}</pubDate>\n\
+             </item>\n",
+            xml_esc(&item.title),
+            xml_esc(&item.link),
+            if item.guid == item.link { "true" } else { "false" },
+            xml_esc(&item.guid),
+            xml_esc(&pub_date),
+        ));
+    }
+    format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\
+         <rss version=\"2.0\">\n\
+           <channel>\n\
+             <title>SourceCritic</title>\n\
+             <link>{SITE_URL}/</link>\n\
+             <description>New releases and recent critic reviews from SourceCritic.</description>\n\
+             <lastBuildDate>{}</lastBuildDate>\n\
+         {body}  </channel>\n\
+         </rss>\n",
+        xml_esc(&last_build),
+    )
+}
+
+pub fn build_rss_feed(db: &crate::db::Database) -> Result<String, String> {
+    let games = db.list_games().map_err(|error| error.to_string())?;
+    let reviews = db
+        .feed_dated_reviews(500)
+        .map_err(|error| error.to_string())?;
+    Ok(rss_feed_xml(&games, &reviews, today_ordinal()))
+}
+
 fn game_list(
     games: &[GameView],
     sort: &str,
@@ -4980,6 +5404,7 @@ fn game_list(
     page: usize,
     page_count: usize,
     week_games: Option<&[GameView]>,
+    recent_reviews: Option<&[RecentReviewView]>,
 ) -> String {
     let mut html = String::from(
         "<h1 class=\"page\">Games</h1>\
@@ -4988,6 +5413,10 @@ fn game_list(
     if page <= 1 {
         if let Some(week) = week_games {
             html.push_str(&week_carousel(week));
+            html.push_str(&recently_released_section(week));
+        }
+        if let Some(reviews) = recent_reviews {
+            html.push_str(&recently_reviewed_section(reviews));
         }
     }
     html.push_str(&ad_unit("ad-home-end rect", "280px"));
@@ -5043,6 +5472,11 @@ fn game_list(
             .release_year
             .map(|year| year.to_string())
             .unwrap_or_default();
+        let released_attr = game
+            .released_on
+            .as_deref()
+            .filter(|value| ordinal_date(value).is_some())
+            .unwrap_or("");
         let mut bits_prefix = String::new();
         if let Some(year) = game.release_year {
             bits_prefix.push_str(&year.to_string());
@@ -5114,7 +5548,7 @@ fn game_list(
         html.push_str(&format!(
             "<a class=\"row{top_class}\" href=\"/game/{slug}/\" \
                 data-score=\"{score_n}\" data-mean=\"{mean_n}\" data-reviews=\"{reviews}\" \
-                data-title=\"{title_attr}\" data-year=\"{year}\" data-platforms=\"{plats}\" \
+                data-title=\"{title_attr}\" data-year=\"{year}\" data-platforms=\"{plats}\" data-released=\"{released}\" \
                 data-score-label=\"{score_label}\" data-mean-label=\"{mean_label}\">\
                <span class=\"meta\"><span class=\"row-rank\" data-rank=\"{rank}\" aria-hidden=\"true\">{rank}</span>{cover}<span class=\"title-block\"><strong>{title}</strong>\
                  <small><span class=\"row-secondary\" data-score-meta>{meta_html}</span><span class=\"row-dot row-secondary\"> · </span><span class=\"row-count\">{count}</span>{secondary}</small>{provisional}</span></span>\
@@ -5135,6 +5569,7 @@ fn game_list(
             reviews = game.review_count,
             year = esc(&year_attr),
             plats = esc(&platform_keys.join(" ")),
+            released = esc(released_attr),
             score_label = esc(&score_label),
             mean_label = esc(&mean_label),
             cover = cover,
@@ -5219,6 +5654,7 @@ fn game_sort_bar(sort: &str) -> String {
         ("mean", "Simple mean"),
         ("reviews", "Reviews"),
         ("title", "Title"),
+        ("released", "Newest release"),
     ];
     let mut html = String::from(
         "<nav class=\"sort\" aria-label=\"Sort by\"><span class=\"label\">Sort by</span>",
@@ -5930,10 +6366,16 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         .map(|text| format!("<p class=\"synopsis\">{}</p>", esc(&text)))
         .unwrap_or_default();
     let mut meta_bits = Vec::new();
-    if let Some(year) = game.release_year {
-        meta_bits.push(year.to_string());
-    }
-    if game.released_on.as_deref().and_then(ordinal_date).is_none() {
+    if let Some(day) = game
+        .released_on
+        .as_deref()
+        .filter(|value| ordinal_date(value).is_some())
+    {
+        meta_bits.push(format_release_day(day));
+    } else {
+        if let Some(year) = game.release_year {
+            meta_bits.push(year.to_string());
+        }
         if let Some(approx) = game
             .release_approx
             .as_deref()
@@ -5995,7 +6437,12 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         &format!("/game/{}", game.slug),
         sort,
         "name",
-        &[("name", "Outlet"), ("score", "Score"), ("z", "Z")],
+        &[
+            ("name", "Outlet"),
+            ("score", "Score"),
+            ("z", "Z"),
+            ("newest", "Newest"),
+        ],
     ));
     reviews.push_str("<div id=\"game-reviews\">");
     for (review, keys) in tagged.iter().filter(|(review, _)| counts_for_score(review)) {
@@ -6016,13 +6463,20 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
             .unwrap_or_default();
         let source = review_source(review.review_url.as_deref(), review.archive_url.as_deref());
         let plats = keys.join(" ");
+        let reviewed_attr = review
+            .reviewed_on
+            .as_deref()
+            .filter(|value| ordinal_date(value).is_some())
+            .unwrap_or("");
+        let byline = review_byline(review);
         reviews.push_str(&format!(
             "<div class=\"review\" data-title=\"{outlet_attr}\" data-score=\"{score_n}\" data-z=\"{z_n}\" \
-               data-mapped=\"{mapped_n}\" data-raw-norm=\"{norm_n}\" data-platforms=\"{plats}\">\
+               data-mapped=\"{mapped_n}\" data-raw-norm=\"{norm_n}\" data-platforms=\"{plats}\" \
+               data-reviewed=\"{reviewed}\">\
                <span><strong><a href=\"/outlet/{outlet_slug}/\">{outlet}</a></strong>\
                  <small>{raw} → {norm} · \
                    <span data-z-meta>Z {z}</span>\
-                   <span data-score-meta hidden>Score {mapped_sub}</span>\
+                   <span data-score-meta hidden>Score {mapped_sub}</span>{byline}\
                  </small>\
                </span>\
                <span data-score-display class=\"mapped\" title=\"This outlet&apos;s contribution to the game score\">Score {mapped_fig}</span>\
@@ -6042,6 +6496,8 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
             mapped_n = mapped,
             norm_n = review.raw_score_norm,
             plats = esc(&plats),
+            reviewed = esc(reviewed_attr),
+            byline = byline,
             excerpt = excerpt,
             source = source,
         ));
@@ -6729,6 +7185,7 @@ fn document(section: Section, title: &str, body: &str, path: Option<&str>, seo: 
            <title>{title_html}</title>\
            <meta name=\"description\" content=\"{description_html}\">\
            <link rel=\"canonical\" href=\"{canonical}\">\
+           <link rel=\"alternate\" type=\"application/rss+xml\" title=\"SourceCritic\" href=\"{SITE_URL}/feed.xml\">\
            <link rel=\"icon\" href=\"/favicon.ico?v=s2\" sizes=\"16x16 32x32 48x48\">\
            <link rel=\"icon\" href=\"/favicon-48.png?v=s2\" type=\"image/png\" sizes=\"48x48\">\
            <link rel=\"icon\" href=\"/icon-192.png?v=s2\" type=\"image/png\" sizes=\"192x192\">\
@@ -6841,6 +7298,9 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
 
     eprintln!("render: list_games");
     let all_games = db.list_games().map_err(|e| e.to_string())?;
+    let recent_reviews = db
+        .recent_dated_reviews(RECENTLY_REVIEWED_CAP, RECENTLY_REVIEWED_PER_GAME)
+        .map_err(|e| e.to_string())?;
     eprintln!("render: listed {} games", all_games.len());
     let mut games: Vec<GameView> = Vec::new();
     for game in &all_games {
@@ -6901,6 +7361,7 @@ pub fn render_all_pages(db: &crate::db::Database) -> Result<Vec<(String, String)
                     page,
                     page_count,
                     Some(&all_games),
+                    Some(&recent_reviews),
                 ),
                 Some(&path),
                 &Seo {
@@ -7437,7 +7898,13 @@ fn game_json_ld(game: &GameView, slug: &str) -> String {
     if !game.aliases.is_empty() {
         value["alternateName"] = serde_json::json!(game.aliases);
     }
-    if let Some(year) = game.release_year {
+    if let Some(day) = game
+        .released_on
+        .as_deref()
+        .filter(|value| ordinal_date(value).is_some())
+    {
+        value["datePublished"] = serde_json::Value::String(day.to_string());
+    } else if let Some(year) = game.release_year {
         value["datePublished"] = serde_json::Value::String(year.to_string());
     }
     if !under_review_floor(game) {
@@ -9627,6 +10094,459 @@ mod tests {
         assert!(!html.contains("Low Hype"), "{html}");
         assert!(!html.contains("<strong>Noise</strong>"), "{html}");
         assert_eq!(html.matches("class=\"release-row\"").count(), 3, "{html}");
+        assert!(html.contains("week-days"), "{html}");
+        assert!(html.contains("data-week-day"), "{html}");
+        assert!(!html.contains("No dated releases this week"), "{html}");
+    }
+
+    #[test]
+    fn week_carousel_falls_back_when_week_has_no_dated_releases() {
+        let today = today_ordinal();
+        let (year, week) = iso_year_week(today);
+        let monday = monday_of_iso_week(year, week);
+        let sunday = monday + 6;
+        let (y, m, d) = civil_from_days(sunday + 10);
+        let soon_day = format!("{y:04}-{m:02}-{d:02}");
+        let mut noise = dated_game("noise", "Noise", &{
+            let (ny, nm, nd) = civil_from_days(monday);
+            format!("{ny:04}-{nm:02}-{nd:02}")
+        }, &["pc"], 0);
+        noise.reviews.clear();
+        let mut first = dated_game("soon-a", "Coming First", &soon_day, &["pc"], 20);
+        first.reviews = vec![bare_review(
+            "Soon.",
+            "https://www.ign.com/articles/coming-first-review",
+            &[],
+        )];
+        let mut second = dated_game("soon-b", "Coming Second", &soon_day, &["pc"], 10);
+        second.reviews = vec![bare_review(
+            "Soon.",
+            "https://www.ign.com/articles/coming-second-review",
+            &[],
+        )];
+        let mut third = dated_game("soon-c", "Coming Third", &soon_day, &["pc"], 8);
+        third.reviews = vec![bare_review(
+            "Soon.",
+            "https://www.ign.com/articles/coming-third-review",
+            &[],
+        )];
+        let mut fourth = dated_game("soon-d", "Coming Fourth", &soon_day, &["pc"], 6);
+        fourth.reviews = vec![bare_review(
+            "Soon.",
+            "https://www.ign.com/articles/coming-fourth-review",
+            &[],
+        )];
+        let html = week_carousel(&[noise, first, second, third, fourth]);
+        assert!(html.contains("No dated releases this week"), "{html}");
+        assert!(html.contains("href=\"/releases/\""), "{html}");
+        assert!(!html.contains("No releases dated this day."), "{html}");
+        assert!(!html.contains("week-days"), "{html}");
+        assert!(!html.contains("data-week-day"), "{html}");
+        assert!(!html.contains("<strong>Noise</strong>"), "{html}");
+        assert!(html.contains("Coming First"), "{html}");
+        assert!(html.contains("Coming Second"), "{html}");
+        assert!(html.contains("Coming Third"), "{html}");
+        assert!(!html.contains("Coming Fourth"), "{html}");
+        assert_eq!(html.matches("class=\"release-row\"").count(), 3, "{html}");
+    }
+
+    fn iso_day(ordinal: i64) -> String {
+        let (y, m, d) = civil_from_days(ordinal);
+        format!("{y:04}-{m:02}-{d:02}")
+    }
+
+    fn reviewed_dated(slug: &str, title: &str, day: &str, hypes: i64) -> GameView {
+        let mut game = dated_game(slug, title, day, &["pc"], hypes);
+        game.reviews = vec![bare_review(
+            "Worth a look.",
+            &format!("https://www.ign.com/articles/{slug}-review"),
+            &[],
+        )];
+        game.review_count = 1;
+        game.agg_score = Some(80.0);
+        game.simple_mean = Some(80.0);
+        game
+    }
+
+    #[test]
+    fn recently_released_lists_reviewed_games_from_the_last_thirty_days() {
+        let today = today_ordinal();
+        let newest = reviewed_dated("silver-palace", "Silver Palace", &iso_day(today - 2), 10);
+        let same_day_low = reviewed_dated("stage-tour", "Stage Tour", &iso_day(today - 6), 5);
+        let same_day_high = reviewed_dated(
+            "layton",
+            "Professor Layton and the New World of Steam",
+            &iso_day(today - 6),
+            40,
+        );
+        let older_window = reviewed_dated("old-edge", "Old Edge", &iso_day(today - 30), 1);
+        let too_old = reviewed_dated("too-old", "Too Old", &iso_day(today - 31), 90);
+        let future = reviewed_dated("coming-soon", "Coming Soon", &iso_day(today + 3), 90);
+        let mut unreviewed = dated_game("unreviewed", "Unreviewed Hit", &iso_day(today - 1), &["pc"], 900);
+        unreviewed.review_count = 0;
+        let mut junk = reviewed_dated("bundle", "Hero Bundle", &iso_day(today - 1), 80);
+        junk.title = "Hero Bundle".into();
+        let mut vague = reviewed_dated("vague", "Vague Date", &iso_day(today - 1), 20);
+        vague.released_on = Some("2026".into());
+
+        let html = recently_released_section(&[
+            newest,
+            same_day_low,
+            same_day_high,
+            older_window,
+            too_old,
+            future,
+            unreviewed,
+            junk,
+            vague,
+        ]);
+        assert!(html.contains("<h2>Recently released</h2>"), "{html}");
+        let silver = html.find("Silver Palace").expect("newest dated game");
+        let layton = html.find("Professor Layton").expect("same-day hype tie-break");
+        let stage = html.find("Stage Tour").expect("same-day lower hype");
+        let edge = html.find("Old Edge").expect("day 30 is still recent");
+        assert!(silver < layton && layton < stage && stage < edge, "{html}");
+        assert!(!html.contains("Too Old"), "{html}");
+        assert!(!html.contains("Coming Soon"), "{html}");
+        assert!(!html.contains("Unreviewed Hit"), "{html}");
+        assert!(!html.contains("Hero Bundle"), "{html}");
+        assert!(!html.contains("Vague Date"), "{html}");
+        assert!(html.contains("/game/silver-palace/"), "{html}");
+        assert_eq!(html.matches("class=\"release-row\"").count(), 4, "{html}");
+    }
+
+    #[test]
+    fn recently_released_caps_at_eight_and_hides_when_empty() {
+        let today = today_ordinal();
+        let games: Vec<GameView> = (0..9)
+            .map(|index| {
+                reviewed_dated(
+                    &format!("recent-{index}"),
+                    &format!("Recent {index}"),
+                    &iso_day(today - index),
+                    10 - index,
+                )
+            })
+            .collect();
+        let html = recently_released_section(&games);
+        assert_eq!(html.matches("class=\"release-row\"").count(), 8, "{html}");
+        assert!(html.contains("Recent 0"), "{html}");
+        assert!(!html.contains("Recent 8"), "{html}");
+
+        let stale = reviewed_dated("stale", "Stale Title", &iso_day(today - 40), 5);
+        assert!(recently_released_section(&[stale]).is_empty());
+    }
+
+    #[test]
+    fn recently_released_renders_on_homepage_page_one_only() {
+        let today = today_ordinal();
+        let game = reviewed_dated("silver-palace", "Silver Palace", &iso_day(today - 2), 10);
+        let filters = GameFilters {
+            platform: "all".into(),
+            year: "all".into(),
+            min_reviews: 0,
+        };
+        let page_one = game_list(
+            std::slice::from_ref(&game),
+            "score",
+            &filters,
+            &[],
+            &[],
+            1,
+            1,
+            1,
+            1,
+            Some(std::slice::from_ref(&game)),
+            None,
+        );
+        let page_two = game_list(
+            std::slice::from_ref(&game),
+            "score",
+            &filters,
+            &[],
+            &[],
+            1,
+            1,
+            2,
+            2,
+            Some(std::slice::from_ref(&game)),
+            None,
+        );
+        assert!(page_one.contains("Recently released"), "{page_one}");
+        assert!(page_one.contains("data-sort=\"score\" aria-current=\"true\""), "{page_one}");
+        assert!(!page_two.contains("Recently released"), "{page_two}");
+        assert!(!page_two.contains("recently-released"), "{page_two}");
+    }
+
+    fn dated_review(
+        outlet_slug: &str,
+        outlet_name: &str,
+        game_slug: &str,
+        game_title: &str,
+        day: &str,
+        raw: f64,
+        scale: f64,
+    ) -> RecentReviewView {
+        RecentReviewView {
+            outlet_slug: outlet_slug.into(),
+            outlet_name: outlet_name.into(),
+            game_slug: game_slug.into(),
+            game_title: game_title.into(),
+            review_count: 1,
+            raw_score: Some(raw),
+            scale_max: Some(scale),
+            raw_score_norm: raw * 100.0 / scale,
+            reviewed_on: day.into(),
+            review_url: None,
+        }
+    }
+
+    #[test]
+    fn recently_reviewed_lists_dated_reviews_newest_first() {
+        let html = recently_reviewed_section(&[
+            dated_review(
+                "push-square",
+                "Push Square",
+                "silver-palace",
+                "Silver Palace",
+                "2026-12-22",
+                7.0,
+                10.0,
+            ),
+            dated_review(
+                "eurogamer",
+                "Eurogamer",
+                "world-of-warcraft-forever",
+                "World of Warcraft: Forever",
+                "2026-12-22",
+                4.0,
+                5.0,
+            ),
+            dated_review("ign", "IGN", "bioshock-infinite", "BioShock Infinite", "not-a-date", 9.4, 10.0),
+        ]);
+        assert!(html.contains("<h2>Recently reviewed</h2>"), "{html}");
+        let silver = html.find("Silver Palace").expect("silver palace");
+        let wow = html.find("World of Warcraft: Forever").expect("wow");
+        assert!(silver < wow, "{html}");
+        assert!(html.contains("href=\"/game/silver-palace/\""), "{html}");
+        assert!(html.contains("href=\"/outlet/push-square/\""), "{html}");
+        assert!(
+            html.contains("<time datetime=\"2026-12-22\">Dec 22, 2026</time>"),
+            "{html}"
+        );
+        assert!(html.contains("7/10"), "{html}");
+        assert!(!html.contains("BioShock Infinite"), "{html}");
+        assert!(recently_reviewed_section(&[]).is_empty());
+    }
+
+    #[test]
+    fn recently_reviewed_renders_on_homepage_page_one_only() {
+        let game = bare_game("silver-palace", "Silver Palace", 2026, &["pc"], Some(75.0));
+        let review = dated_review(
+            "push-square",
+            "Push Square",
+            "silver-palace",
+            "Silver Palace",
+            "2026-12-22",
+            7.0,
+            10.0,
+        );
+        let filters = GameFilters {
+            platform: "all".into(),
+            year: "all".into(),
+            min_reviews: 0,
+        };
+        let page_one = game_list(
+            std::slice::from_ref(&game),
+            "score",
+            &filters,
+            &[],
+            &[],
+            1,
+            1,
+            1,
+            1,
+            None,
+            Some(std::slice::from_ref(&review)),
+        );
+        let page_two = game_list(
+            std::slice::from_ref(&game),
+            "score",
+            &filters,
+            &[],
+            &[],
+            1,
+            1,
+            2,
+            2,
+            None,
+            Some(std::slice::from_ref(&review)),
+        );
+        assert!(page_one.contains("Recently reviewed"), "{page_one}");
+        assert!(!page_two.contains("Recently reviewed"), "{page_two}");
+        assert!(!page_two.contains("recently-reviewed"), "{page_two}");
+    }
+
+    #[test]
+    fn recent_dated_reviews_caps_two_per_game() {
+        let Ok(db) = crate::db::Database::open("sourcecritic.db") else {
+            return;
+        };
+        let reviews = db
+            .recent_dated_reviews(RECENTLY_REVIEWED_CAP, RECENTLY_REVIEWED_PER_GAME)
+            .expect("recent reviews");
+        assert!(!reviews.is_empty(), "local db should have dated reviews");
+        assert!(reviews.len() <= RECENTLY_REVIEWED_CAP);
+        let mut counts = std::collections::HashMap::<&str, usize>::new();
+        for review in &reviews {
+            assert!(ordinal_date(&review.reviewed_on).is_some(), "{}", review.reviewed_on);
+            *counts.entry(review.game_slug.as_str()).or_insert(0) += 1;
+        }
+        assert!(counts.values().all(|count| *count <= RECENTLY_REVIEWED_PER_GAME));
+        for pair in reviews.windows(2) {
+            assert!(pair[0].reviewed_on >= pair[1].reviewed_on);
+        }
+        let html = recently_reviewed_section(&reviews);
+        assert!(html.contains("Recently reviewed"), "{html}");
+        assert!(
+            html.contains("Silver Palace") || html.contains("World of Warcraft: Forever"),
+            "{html}"
+        );
+    }
+
+    #[test]
+    fn rss_feed_merges_releases_and_dated_reviews() {
+        let today = ordinal_date("2026-12-27").unwrap();
+        let mut silver = bare_game("silver-palace", "Silver Palace", 2026, &["pc"], Some(75.0));
+        silver.released_on = Some("2026-12-14".into());
+        silver.review_count = 1;
+        let mut future = bare_game("upcoming", "Upcoming Game", 2027, &["pc"], Some(80.0));
+        future.released_on = Some("2027-01-10".into());
+        future.review_count = 2;
+        let mut vague = bare_game("vague", "Vague Year", 2026, &["pc"], Some(70.0));
+        vague.released_on = Some("2026".into());
+        vague.review_count = 3;
+        let mut empty = bare_game("draft", "Draft Game", 2026, &["pc"], None);
+        empty.released_on = Some("2026-12-20".into());
+        empty.review_count = 0;
+        let mut amp = bare_game("r-and-c", "Ratchet & Clank", 2026, &["ps5"], Some(88.0));
+        amp.released_on = Some("2026-12-10".into());
+        amp.review_count = 4;
+        let mut review = dated_review(
+            "push-square",
+            "Push Square",
+            "silver-palace",
+            "Silver Palace",
+            "2026-12-22",
+            7.0,
+            10.0,
+        );
+        review.review_url = Some("https://www.pushsquare.com/reviews/ps5/silver-palace".into());
+        let xml = rss_feed_xml(
+            &[silver, future, vague, empty, amp],
+            &[review],
+            today,
+        );
+        assert!(xml.starts_with("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"), "{xml}");
+        assert!(xml.contains("<rss version=\"2.0\">"), "{xml}");
+        assert!(xml.contains("<title>SourceCritic</title>"), "{xml}");
+        assert!(xml.contains("<link>https://sourcecritic.com/</link>"), "{xml}");
+        assert!(
+            xml.contains("<lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>"),
+            "{xml}"
+        );
+        assert!(
+            xml.contains("<title>Push Square reviewed Silver Palace: 7/10</title>"),
+            "{xml}"
+        );
+        assert!(
+            xml.contains("<guid isPermaLink=\"false\">https://www.pushsquare.com/reviews/ps5/silver-palace</guid>"),
+            "{xml}"
+        );
+        assert!(
+            xml.contains("<title>Released: Silver Palace (Dec 14, 2026)</title>"),
+            "{xml}"
+        );
+        assert!(
+            xml.contains("<title>Released: Ratchet &amp; Clank (Dec 10, 2026)</title>"),
+            "{xml}"
+        );
+        assert!(xml.contains("<link>https://sourcecritic.com/game/silver-palace/</link>"), "{xml}");
+        assert!(!xml.contains("Upcoming Game"), "{xml}");
+        assert!(!xml.contains("Vague Year"), "{xml}");
+        assert!(!xml.contains("Draft Game"), "{xml}");
+        let review_at = xml.find("Push Square reviewed").expect("review item");
+        let silver_at = xml.find("Released: Silver Palace").expect("release item");
+        let ratchet_at = xml.find("Released: Ratchet").expect("older release");
+        assert!(review_at < silver_at && silver_at < ratchet_at, "{xml}");
+    }
+
+    #[test]
+    fn rss_feed_keeps_the_latest_fifty_items() {
+        let today = ordinal_date("2026-12-27").unwrap();
+        let mut games = Vec::new();
+        for index in 0..40 {
+            let day = format!("2026-11-{:02}", (index % 28) + 1);
+            let mut game = bare_game(
+                &format!("game-{index}"),
+                &format!("Game {index}"),
+                2026,
+                &["pc"],
+                Some(70.0),
+            );
+            game.released_on = Some(day);
+            game.review_count = 1;
+            games.push(game);
+        }
+        let reviews: Vec<RecentReviewView> = (0..20)
+            .map(|index| {
+                dated_review(
+                    "ign",
+                    "IGN",
+                    &format!("game-{index}"),
+                    &format!("Game {index}"),
+                    "2026-12-22",
+                    8.0,
+                    10.0,
+                )
+            })
+            .collect();
+        let xml = rss_feed_xml(&games, &reviews, today);
+        assert_eq!(xml.matches("<item>").count(), 50, "{xml}");
+        assert_eq!(xml.matches("IGN reviewed").count(), 20, "{xml}");
+    }
+
+    #[test]
+    fn shared_head_advertises_the_rss_feed() {
+        let html = document(
+            Section::Games,
+            "SourceCritic",
+            "<p>Home</p>",
+            Some("/"),
+            &Seo::default(),
+        );
+        assert!(
+            html.0.contains(
+                "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"SourceCritic\" href=\"https://sourcecritic.com/feed.xml\">"
+            ),
+            "{}",
+            html.0
+        );
+    }
+
+    #[test]
+    fn live_rss_feed_lists_recent_releases_and_reviews() {
+        let Ok(db) = crate::db::Database::open("sourcecritic.db") else {
+            return;
+        };
+        let xml = build_rss_feed(&db).expect("rss feed");
+        assert!(xml.contains("<rss version=\"2.0\">"), "{xml}");
+        assert!(xml.matches("<item>").count() <= RSS_FEED_CAP);
+        assert!(
+            xml.contains("Released: Silver Palace (Dec 14, 2026)")
+                || xml.contains("Push Square reviewed Silver Palace"),
+            "{xml}"
+        );
     }
 
     fn dated_game(slug: &str, title: &str, day: &str, platforms: &[&str], hypes: i64) -> GameView {
@@ -9741,7 +10661,10 @@ mod tests {
         let html = game_page(&vague, "name", &ctx);
         assert!(html.contains("2026"), "{html}");
         assert!(!html.contains("Dec 31, 2026"), "{html}");
-        assert!(html.contains("· 2026") || html.contains(">2026<"), "{html}");
+        assert!(
+            html.contains("<p class=\"muted\">2026 · PC</p>"),
+            "{html}"
+        );
     }
 
     #[test]
@@ -10217,7 +11140,7 @@ mod tests {
             year: "all".into(),
             min_reviews: 0,
         };
-        let html = game_list(&[game], "score", &filters, &[], &[], 1, 1, 1, 1, None);
+        let html = game_list(&[game], "score", &filters, &[], &[], 1, 1, 1, 1, None, None);
         assert_eq!(html.matches("provisional score").count(), 1, "{html}");
         assert!(
             html.contains("</small><span class=\"provisional\">provisional score</span>"),
@@ -10282,6 +11205,173 @@ mod tests {
         assert_eq!(hero_adjusted_score(&html), None);
         let ld = game_json_ld(&game, "orphan");
         assert!(!ld.contains("aggregateRating"), "{ld}");
+    }
+
+    #[test]
+    fn game_page_shows_full_release_day_when_known() {
+        let mut dated = bare_game(
+            "grand-theft-auto-vi",
+            "Grand Theft Auto VI",
+            2026,
+            &["PlayStation 5", "Xbox Series X/S"],
+            Some(97.0),
+        );
+        dated.released_on = Some("2026-11-19".into());
+        let mut year_only = bare_game(
+            "baldurs-gate-3",
+            "Baldur's Gate 3",
+            2023,
+            &["PC", "PlayStation 5", "Xbox Series X/S"],
+            Some(96.0),
+        );
+        year_only.released_on = None;
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let dated_ctx = PageCtx {
+            games: std::slice::from_ref(&dated),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let dated_html = game_page(&dated, "name", &dated_ctx);
+        assert!(
+            dated_html.contains("Nov 19, 2026 · PlayStation 5, Xbox Series X/S"),
+            "{dated_html}"
+        );
+        assert!(
+            !dated_html.contains(">2026 · PlayStation 5, Xbox Series X/S<"),
+            "{dated_html}"
+        );
+        let dated_ld = game_json_ld(&dated, "grand-theft-auto-vi");
+        assert!(
+            dated_ld.contains("\"datePublished\":\"2026-11-19\""),
+            "{dated_ld}"
+        );
+
+        let year_ctx = PageCtx {
+            games: std::slice::from_ref(&year_only),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let year_html = game_page(&year_only, "name", &year_ctx);
+        assert!(
+            year_html.contains("2023 · PC, PlayStation 5, Xbox Series X/S"),
+            "{year_html}"
+        );
+        let year_ld = game_json_ld(&year_only, "baldurs-gate-3");
+        assert!(year_ld.contains("\"datePublished\":\"2023\""), "{year_ld}");
+        assert!(!year_ld.contains("\"datePublished\":\"2023-"), "{year_ld}");
+    }
+
+    #[test]
+    fn game_page_shows_review_dates_authors_and_newest_sort() {
+        assert_eq!(normalize_review_sort(Some("newest")), "newest");
+        let mut game = bare_game("silver-palace", "Silver Palace", 2026, &["pc"], Some(75.0));
+        let mut dated = bare_review(
+            "A stylish detective RPG.",
+            "https://www.ign.com/articles/silver-palace-review",
+            &[],
+        );
+        dated.outlet_slug = "push-square".into();
+        dated.outlet_name = "Push Square".into();
+        dated.reviewed_on = Some("2026-12-22".into());
+        dated.reviewer = Some("Sammy Barker".into());
+        let mut older = bare_review(
+            "Worth a look.",
+            "https://www.eurogamer.net/silver-palace-review",
+            &[],
+        );
+        older.outlet_slug = "eurogamer".into();
+        older.outlet_name = "Eurogamer".into();
+        older.reviewed_on = Some("2026-12-10".into());
+        let mut undated = bare_review(
+            "No date stored.",
+            "https://www.gamespot.com/reviews/silver-palace-review/",
+            &[],
+        );
+        undated.outlet_slug = "gamespot".into();
+        undated.outlet_name = "GameSpot".into();
+        game.reviews = vec![undated, older, dated];
+        game.review_count = 3;
+        sort_game_reviews(&mut game.reviews, "newest", game.mu_global);
+        let outlets: Vec<&str> = game
+            .reviews
+            .iter()
+            .map(|review| review.outlet_name.as_str())
+            .collect();
+        assert_eq!(outlets, ["Push Square", "Eurogamer", "GameSpot"]);
+
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: std::slice::from_ref(&game),
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let html = game_page(&game, "newest", &ctx);
+        assert!(html.contains("data-sort=\"newest\""), "{html}");
+        assert!(html.contains(">Newest</button>"), "{html}");
+        assert!(
+            html.contains("<time datetime=\"2026-12-22\">Dec 22, 2026</time>"),
+            "{html}"
+        );
+        assert!(html.contains("Sammy Barker"), "{html}");
+        assert!(html.contains("data-reviewed=\"2026-12-22\""), "{html}");
+        assert!(
+            html.contains("<time datetime=\"2026-12-10\">Dec 10, 2026</time>"),
+            "{html}"
+        );
+        let gamespot = html
+            .split("<strong><a href=\"/outlet/gamespot/\">GameSpot</a></strong>")
+            .nth(1)
+            .expect("gamespot row")
+            .split("</div>")
+            .next()
+            .unwrap();
+        assert!(!gamespot.contains("<time"), "{gamespot}");
+        assert!(!gamespot.contains("Sammy Barker"), "{gamespot}");
+        assert!(html.contains("data-reviewed=\"\""), "{html}");
+        let push = html.find("Push Square").expect("dated newest row");
+        let euro = html.find("Eurogamer").expect("older dated row");
+        let spot = html.find("GameSpot").expect("undated row");
+        assert!(push < euro && euro < spot, "{html}");
+    }
+
+    #[test]
+    fn catalog_sort_released_puts_newest_dated_games_first() {
+        assert_eq!(normalize_game_sort(Some("released")), "released");
+        let mut newest = bare_game("silver-palace", "Silver Palace", 2026, &["pc"], Some(75.0));
+        newest.released_on = Some("2026-12-14".into());
+        let mut mid = bare_game("stage-tour", "Stage Tour", 2026, &["pc"], Some(80.0));
+        mid.released_on = Some("2026-12-10".into());
+        let mut undated = bare_game("baldurs-gate-3", "Baldur's Gate 3", 2023, &["pc"], Some(96.0));
+        undated.released_on = None;
+        let mut vague = bare_game("mudang", "Mudang Two Hearts", 2026, &["pc"], Some(70.0));
+        vague.released_on = Some("2026".into());
+        let mut games = vec![undated, mid, vague, newest];
+        sort_games(&mut games, "released");
+        let titles: Vec<&str> = games.iter().map(|game| game.title.as_str()).collect();
+        assert_eq!(
+            titles,
+            [
+                "Silver Palace",
+                "Stage Tour",
+                "Baldur's Gate 3",
+                "Mudang Two Hearts",
+            ]
+        );
+        let bar = game_sort_bar("released");
+        assert!(bar.contains("data-sort=\"released\""), "{bar}");
+        assert!(bar.contains("Newest release"), "{bar}");
+        assert!(
+            bar.contains("data-sort=\"released\" aria-current=\"true\""),
+            "{bar}"
+        );
     }
 
     #[test]
@@ -10521,6 +11611,8 @@ mod tests {
             sigma: 0.0,
             mu_prime: 0.0,
             sigma_prime: 0.0,
+            reviewed_on: None,
+            reviewer: None,
         }
     }
 

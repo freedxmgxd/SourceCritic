@@ -114,6 +114,9 @@ pub struct ReviewView {
     pub sigma: f64,
     pub mu_prime: f64,
     pub sigma_prime: f64,
+    /// ISO date (YYYY-MM-DD) of the critic review, when it is known.
+    pub reviewed_on: Option<String>,
+    pub reviewer: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -158,6 +161,22 @@ pub struct OutletReviewView {
     pub review_url: Option<String>,
     pub archive_url: Option<String>,
     pub verifiable: bool,
+}
+
+/// Latest dated critic review for the homepage "Recently reviewed" list.
+#[derive(Debug, Clone)]
+pub struct RecentReviewView {
+    pub outlet_slug: String,
+    pub outlet_name: String,
+    pub game_slug: String,
+    pub game_title: String,
+    pub review_count: i64,
+    pub raw_score: Option<f64>,
+    pub scale_max: Option<f64>,
+    pub raw_score_norm: f64,
+    pub reviewed_on: String,
+    /// Original article URL, when the stored review has one.
+    pub review_url: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -303,6 +322,21 @@ impl Database {
 
     pub fn list_outlets(&self) -> Result<Vec<OutletView>, DbError> {
         load_outlets(&self.conn, None)
+    }
+
+    /// Verifiable, counted critic reviews that already have `reviewed_on`.
+    /// Newest first; at most `per_game` rows from the same title, then `limit`.
+    pub fn recent_dated_reviews(
+        &self,
+        limit: usize,
+        per_game: usize,
+    ) -> Result<Vec<RecentReviewView>, DbError> {
+        load_recent_dated_reviews(&self.conn, limit, per_game)
+    }
+
+    /// Newest dated critic reviews for the public RSS feed. No per-game cap.
+    pub fn feed_dated_reviews(&self, limit: usize) -> Result<Vec<RecentReviewView>, DbError> {
+        load_recent_dated_reviews(&self.conn, limit, usize::MAX)
     }
 
     pub fn get_outlet(&self, slug: &str) -> Result<Option<OutletView>, DbError> {
@@ -582,6 +616,64 @@ fn load_game(conn: &Connection, slug: &str) -> Result<Option<GameView>, DbError>
     Ok(games.into_iter().next())
 }
 
+fn load_recent_dated_reviews(
+    conn: &Connection,
+    limit: usize,
+    per_game: usize,
+) -> Result<Vec<RecentReviewView>, DbError> {
+    if limit == 0 || per_game == 0 {
+        return Ok(Vec::new());
+    }
+    let mut stmt = conn.prepare(
+        "SELECT o.slug, o.name, g.slug, g.title, g.review_count,
+                r.raw_score, r.scale_max, r.raw_score_norm, r.reviewed_on,
+                r.review_url, r.archive_url
+         FROM reviews r
+         JOIN outlets o ON o.id = r.outlet_id
+         JOIN games g ON g.id = r.game_id
+         WHERE r.verifiable = 1
+           AND COALESCE(r.content_ok, 1) != 0
+           AND r.reviewed_on IS NOT NULL
+           AND TRIM(r.reviewed_on) != ''
+           AND r.raw_score IS NOT NULL
+           AND o.slug NOT IN ('metacritic-users', 'opencritic-recommend', 'kotaku')
+           AND g.review_count >= 1
+         ORDER BY r.reviewed_on DESC, r.id DESC",
+    )?;
+    let rows = stmt.query_map([], |row| {
+        Ok(RecentReviewView {
+            outlet_slug: row.get(0)?,
+            outlet_name: decode_entities(&row.get::<_, String>(1)?),
+            game_slug: row.get(2)?,
+            game_title: decode_entities(&row.get::<_, String>(3)?),
+            review_count: row.get(4)?,
+            raw_score: row.get(5)?,
+            scale_max: row.get(6)?,
+            raw_score_norm: row.get::<_, Option<f64>>(7)?.unwrap_or(0.0),
+            reviewed_on: row.get::<_, String>(8)?.trim().to_string(),
+            review_url: nonempty_url(row.get(9)?, row.get(10)?),
+        })
+    })?;
+    let mut picked = Vec::new();
+    let mut per_title: HashMap<String, usize> = HashMap::new();
+    for row in rows {
+        let row = row?;
+        if !row.raw_score.is_some_and(|score| score.is_finite()) {
+            continue;
+        }
+        let seen = per_title.entry(row.game_slug.clone()).or_insert(0);
+        if *seen >= per_game {
+            continue;
+        }
+        *seen += 1;
+        picked.push(row);
+        if picked.len() >= limit {
+            break;
+        }
+    }
+    Ok(picked)
+}
+
 fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, DbError> {
     let (mu_global, sigma_global) = global_moments(conn)?;
     // LEFT JOIN so calendar games with no reviews yet still load for /releases/.
@@ -592,7 +684,8 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
                       r.excerpt, r.review_url, r.archive_url, r.verifiable, r.platforms,
                       o.review_count, o.mu, o.sigma, o.mu_prime, o.sigma_prime,
                       g.released_on, COALESCE(g.hypes, 0), g.platform_releases,
-                      g.release_approx, g.platform_release_approx, g.aliases
+                      g.release_approx, g.platform_release_approx, g.aliases,
+                      r.reviewed_on, r.reviewer
                FROM games g
                LEFT JOIN reviews r ON r.game_id = g.id
                LEFT JOIN outlets o ON o.id = r.outlet_id
@@ -633,6 +726,8 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             release_approx: row.get(29)?,
             platform_release_approx: row.get(30)?,
             aliases: row.get(31)?,
+            reviewed_on: row.get(32)?,
+            reviewer: row.get(33)?,
         })
     })?;
 
@@ -690,6 +785,18 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             sigma: row.sigma.unwrap_or(0.0),
             mu_prime: row.mu_prime.unwrap_or(0.0),
             sigma_prime: row.sigma_prime.unwrap_or(0.0),
+            reviewed_on: row
+                .reviewed_on
+                .as_deref()
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .map(str::to_string),
+            reviewer: row
+                .reviewer
+                .as_deref()
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .map(decode_entities),
         });
     }
     Ok(games)
@@ -1310,6 +1417,8 @@ struct FlatRow {
     release_approx: Option<String>,
     platform_release_approx: Option<String>,
     aliases: Option<String>,
+    reviewed_on: Option<String>,
+    reviewer: Option<String>,
 }
 
 fn parse_aliases(raw: Option<&str>) -> Vec<String> {
@@ -1401,6 +1510,18 @@ fn parse_platform_years(raw: Option<&str>) -> Vec<(String, i32)> {
 }
 
 /// OpenCritic stored `&` as the custom entity `&a;`, which HTML-escapes to `&amp;a;`.
+fn nonempty_url(primary: Option<String>, fallback: Option<String>) -> Option<String> {
+    for value in [primary, fallback] {
+        if let Some(url) = value {
+            let trimmed = url.trim();
+            if !trimmed.is_empty() {
+                return Some(trimmed.to_string());
+            }
+        }
+    }
+    None
+}
+
 pub(crate) fn decode_entities(value: &str) -> String {
     let mut text = value.to_string();
     for _ in 0..4 {

@@ -83,6 +83,7 @@ pub fn app(db: Database) -> Router {
         .route("/releases/{stamp}", get(pages::releases_week))
         .route("/releases/{stamp}/", get(pages::releases_week))
         .route("/games-index.json", get(pages::games_index))
+        .route("/feed.xml", get(pages::rss_feed))
         .route("/assets/user-reviews.js", get(user_reviews_js))
         .route("/assets/account.js", get(account_js))
         .route("/reviews", post(create_reviews))

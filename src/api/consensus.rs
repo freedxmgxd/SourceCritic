@@ -966,6 +966,8 @@ mod tests {
             sigma: 0.0,
             mu_prime: 0.0,
             sigma_prime: 0.0,
+            reviewed_on: None,
+            reviewer: None,
         }
     }
 
