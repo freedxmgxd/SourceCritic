@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-28T01:26:00Z",
+  "generated_at": "2026-12-28T02:26:15Z",
   "tolerance": 5.0,
-  "mismatch_count": 5029,
-  "unchecked_count": 14227,
+  "mismatch_count": 5028,
+  "unchecked_count": 14228,
   "totals_per_outlet": {
     "ign": 238,
     "gaming-nexus": 210,
@@ -60,13 +60,13 @@
     "gameliner": 19,
     "ginx-tv": 19,
     "multiplayer-it": 19,
-    "nintendo-life": 19,
     "gamebiz": 18,
     "gamer-no": 18,
     "gamingtrend": 18,
     "ic-games": 18,
     "ign-korea": 18,
     "ms-xbox-world": 18,
+    "nintendo-life": 18,
     "yahoo": 18,
     "ign-au": 17,
     "impulsegamer": 17,
@@ -39850,17 +39850,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "Review: DRAGON BALL: Sparking! ZERO (Switch 2) - A Brilliant Brawler With A Colossal Roster"
-    },
-    {
-      "review_id": 57014,
-      "game_slug": "hollow-knight-silksong",
-      "game_title": "Hollow Knight: Silksong",
-      "outlet_slug": "nintendo-life",
-      "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/hollow-knight-silksong-sea-of-sorrow",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "dlc_mismatch",
-      "page_title": "Review: Hollow Knight: Silksong - Sea Of Sorrow (Switch 2) - DLC Worth Plundering"
     },
     {
       "review_id": 33872,

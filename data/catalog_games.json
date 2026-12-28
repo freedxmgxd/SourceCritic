@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T01:21:12Z",
+  "updated_at": "2026-12-28T02:15:15Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -54742,7 +54742,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 5
+      "hypes": 6
     },
     "heart-of-muriet": {
       "slug": "heart-of-muriet",
@@ -70484,7 +70484,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 260799,
-      "released_on": null,
+      "released_on": "2023-09-28",
       "platforms": [
         "ios",
         "switch",
@@ -95935,6 +95935,33 @@
         "pc"
       ],
       "hypes": 0
+    },
+    "hollow-knight-silksong-sea-of-sorrow": {
+      "slug": "hollow-knight-silksong-sea-of-sorrow",
+      "title": "Hollow Knight: Silksong - Sea of Sorrow",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "dlc-pickup:hobby-consolas"
+      ],
+      "status": "active",
+      "igdb_id": 381684,
+      "parent_slug": "hollow-knight-silksong",
+      "parent_igdb_id": 115289,
+      "platforms": [
+        "xbox-series",
+        "ps4",
+        "linux",
+        "switch-2",
+        "pc",
+        "ps5",
+        "mac",
+        "xbox-one",
+        "switch"
+      ],
+      "hypes": 9,
+      "released_on": "2026-12-11",
+      "release_year": 2026
     }
   }
 }
