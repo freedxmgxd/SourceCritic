@@ -1462,6 +1462,7 @@ def migrate_stored_dlc_reviews(
             base_game=base,
         )
         if dlc_game is None or dlc_game.get("slug") == base["slug"]:
+            print(f"  dlc-unresolved {slug} {url} ({review_title})")
             continue
         if created:
             new_games.add(dlc_game["slug"])

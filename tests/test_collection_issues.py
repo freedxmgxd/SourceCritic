@@ -265,6 +265,10 @@ class ValidationSignalTests(unittest.TestCase):
         self.assertTrue(vrc.about_game(title, {"titles": ["Metal Gear Solid: Ground Zeroes review"]}))
         self.assertFalse(vrc.about_game(title, {"titles": ["Metal Gear Solid 4: Ground Zeroes review"]}))
 
+    def test_igdb_update_type_counts_as_dlc(self):
+        self.assertTrue(dlc_discovery.is_dlc_igdb_row({"game_type": {"id": 14, "type": "Update"}}))
+        self.assertFalse(dlc_discovery.is_dlc_igdb_row({"game_type": {"id": 0, "type": "Main Game"}}))
+
     def test_dlc_tagline_is_trimmed(self):
         self.assertEqual(
             dlc_discovery.clean_dlc_title("Hollow Knight: Silksong - Sea Of Sorrow - DLC Worth Plundering"),

@@ -18,8 +18,11 @@ from game_identity import (
 )
 from review_scope import DLC_MARKER, blocks_with_context, is_dlc_marked, url_text
 
-DLC_GAME_TYPE_NAMES = frozenset({"expansion", "standalone_expansion", "dlc_addon", "dlc"})
-DLC_GAME_TYPE_IDS = frozenset({1, 2, 4})
+# IGDB files some reviewed expansions (e.g. Silksong's Sea of Sorrow) as "Update".
+DLC_GAME_TYPE_NAMES = frozenset(
+    {"expansion", "standalone_expansion", "dlc_addon", "dlc", "pack", "update"}
+)
+DLC_GAME_TYPE_IDS = frozenset({1, 2, 4, 13, 14})
 
 _igdb_cache: dict[str, object] = {}
 
@@ -183,7 +186,7 @@ def _fetch_igdb_dlc(review_title: str, base_game: dict | None = None) -> dict | 
             rows.extend(
                 igdb_post(
                     "games",
-                    f"fields {fields}; where parent_game = {int(base_id)}; limit 100;",
+                    f"fields {fields}; where parent_game = {int(base_id)}; sort first_release_date desc; limit 100;",
                     token=token,
                     client_id=client_id,
                 )
