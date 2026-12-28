@@ -6352,6 +6352,44 @@ fn similar_html(game: &GameView, ctx: &PageCtx<'_>) -> String {
     html
 }
 
+/// Links between a DLC/expansion page and its base game (issue #35).
+fn expansion_links_html(game: &GameView, ctx: &PageCtx<'_>) -> String {
+    let mut html = String::new();
+    if let Some(parent_slug) = game.parent_slug.as_deref() {
+        if let Some(parent) = ctx.games.iter().find(|other| other.slug == parent_slug) {
+            html.push_str(&format!(
+                "<p class=\"muted expansion-link\">Expansion for <a href=\"/game/{slug}/\">{title}</a></p>",
+                slug = esc(&published_slug(parent, ctx)),
+                title = esc(&parent.title),
+            ));
+        }
+    }
+    let mut children: Vec<&GameView> = ctx
+        .games
+        .iter()
+        .filter(|other| other.parent_slug.as_deref() == Some(game.slug.as_str()) && other.slug != game.slug)
+        .collect();
+    children.sort_by(|a, b| a.title.cmp(&b.title));
+    if !children.is_empty() {
+        let links: Vec<String> = children
+            .iter()
+            .map(|child| {
+                format!(
+                    "<a href=\"/game/{slug}/\">{title}</a>",
+                    slug = esc(&published_slug(child, ctx)),
+                    title = esc(&child.title),
+                )
+            })
+            .collect();
+        let label = if children.len() == 1 { "Expansion" } else { "Expansions" };
+        html.push_str(&format!(
+            "<p class=\"muted expansion-link\">{label}: {}</p>",
+            links.join(", ")
+        ));
+    }
+    html
+}
+
 fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
     let scored = game.reviews.iter().filter(|review| counts_for_score(review)).count();
     let under_floor = under_review_floor(game);
@@ -6597,6 +6635,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
            {buy}\
            {synopsis}\
            {meta}\
+           {expansions}\
            <p class=\"lead\">The published score is adjusted by each outlet&apos;s history. See <a href=\"/score/\">how the score works</a>.</p>\
          </div></div>\
          {critics_say}\
@@ -6623,6 +6662,7 @@ fn game_page(game: &GameView, sort: &str, ctx: &PageCtx<'_>) -> String {
         ad = ad_unit("ad-game rect", "280px"),
         synopsis = synopsis,
         meta = meta,
+        expansions = expansion_links_html(game, ctx),
         cover = cover,
         critics_say = critics_say,
         reviews = reviews,
@@ -7950,7 +7990,7 @@ fn native_scale(slug: &str) -> Option<f64> {
         | "gaming-nexus" | "noobfeed" | "gamespew" | "techraptor" | "monstervine"
         | "noisy-pixel" | "checkpoint-gaming" | "impulsegamer" | "digital-chumps"
         | "gaming-age" | "cubed3" | "playstation-universe" | "video-chums" | "atomix"
-        | "areajugones" | "hobby-consolas" | "meristation" | "vandal" | "3djuegos"
+        | "areajugones" | "meristation" | "vandal" | "3djuegos"
         | "multiplayer-it" | "everyeye-it" | "spaziogames" | "gamer-nl" | "xgn"
         | "the-games-machine" | "gameblast" | "psx-brasil" | "levelup" | "pure-xbox"
         | "rpg-site" | "attack-of-the-fanboy" | "stevivor" | "vgc" | "polygon" | "destructoid"
@@ -11444,6 +11484,7 @@ mod tests {
             platform_release_approx: Vec::new(),
             aliases: Vec::new(),
             synopsis: None,
+            parent_slug: None,
             agg_score: score,
             simple_mean: score,
             review_count: if score.is_some() { 5 } else { 0 },
@@ -11629,6 +11670,27 @@ mod tests {
         let mut sibling = bare_game("ori", "Ori", 2017, &["pc-microsoft-windows"], Some(85.0));
         sibling.reviews = game.reviews.clone();
         (game, sibling)
+    }
+
+    #[test]
+    fn expansion_pages_link_to_their_base_game_and_back() {
+        let (base, mut dlc) = user_reviews_fixture();
+        dlc.parent_slug = Some(base.slug.clone());
+        let games = vec![base.clone(), dlc.clone()];
+        let catalog = BestCatalog {
+            hubs: BTreeSet::new(),
+            years: BTreeSet::new(),
+        };
+        let slugs = BTreeMap::new();
+        let ctx = PageCtx {
+            games: &games,
+            catalog: &catalog,
+            slugs: &slugs,
+        };
+        let dlc_links = expansion_links_html(&dlc, &ctx);
+        assert!(dlc_links.contains(&format!("href=\"/game/{}/\"", published_slug(&base, &ctx))), "{dlc_links}");
+        let base_links = expansion_links_html(&base, &ctx);
+        assert!(base_links.contains(&format!("href=\"/game/{}/\"", published_slug(&dlc, &ctx))), "{base_links}");
     }
 
     #[test]

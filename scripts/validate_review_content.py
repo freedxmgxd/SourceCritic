@@ -126,7 +126,7 @@ def ensure_content_ok(db: sqlite3.Connection) -> None:
 def norm_text(value: str) -> str:
     text = unicodedata.normalize("NFD", value or "")
     text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
-    text = text.replace("'", "").replace("'", "").lower()
+    text = text.replace("'", "").replace("’", "").replace("‘", "").lower()
     text = re.sub(r"[^a-z0-9]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
@@ -157,6 +157,11 @@ ROMAN_TO_INT = {
     "xiii": "13",
     "xiv": "14",
     "xv": "15",
+    "xvi": "16",
+    "xvii": "17",
+    "xviii": "18",
+    "xix": "19",
+    "xx": "20",
 }
 
 
@@ -165,11 +170,24 @@ def fold_number_token(word: str) -> str:
     return ROMAN_TO_INT.get(word, word)
 
 
+_GTA_COMPACT = re.compile(r"^gta(ii|iii|iv|v|vi|vii|viii|ix|x|\d+)$")
+
+
 def tokens(value: str) -> list[str]:
     words = norm_text(value).split()
     out = []
     for w in words:
         if w in STOP:
+            continue
+        if w == "gta":
+            out.extend(("grand", "theft", "auto"))
+            continue
+        compact = _GTA_COMPACT.match(w)
+        if compact:
+            out.extend(("grand", "theft", "auto", fold_number_token(compact.group(1))))
+            continue
+        if w in ("v", "x"):
+            out.append(fold_number_token(w))
             continue
         if not (len(w) > 1 or w.isdigit()):
             continue
@@ -256,11 +274,14 @@ def iter_ld_json_blocks(html: str):
 def page_signals(html: str) -> dict:
     titles: list[str] = []
     reviewed: list[str] = []
+    # Inline SVG icons carry their own <title> ("Arrow", "Share via x"), which
+    # is page chrome and trips the TV/franchise checks.
+    html = re.sub(r"<svg\b.*?</svg>", " ", html, flags=re.I | re.S)
     for pat in (
         r'property="og:title" content="([^"]+)"',
         r'name="twitter:title" content="([^"]+)"',
         r"<title[^>]*>([^<]{1,300})</title>",
-        r"<h1[^>]*>([^<]{1,300})</h1>",
+        r"<h1[^>]*>((?:[^<]|<!--.*?-->){1,300})</h1>",
     ):
         for match in re.finditer(pat, html, re.I):
             text = re.sub(r"<[^>]+>", " ", unescape(match.group(1)))
@@ -336,7 +357,13 @@ def ratings_from_html(html: str) -> list[dict]:
 def extract_page_score(html: str, outlet_slug: str) -> float | None:
     ratings = ratings_from_html(html)
     if not ratings:
-        return None
+        from outlet_sources import html_fallback_score
+
+        pair = html_fallback_score(outlet_slug, html)
+        if pair is None:
+            return None
+        raw, best = pair
+        return max(0.0, min(100.0, raw / best * 100.0))
     rating = next(
         (
             r
@@ -385,6 +412,12 @@ def title_token_sets(game_title: str) -> list[set[str]]:
     if not needed:
         return []
     variants = [needed]
+    # "V"/"X" is sometimes dropped on pages ("Metal Gear Solid: Ground Zeroes",
+    # "Sonic Shadow Generations"); accept that only when the page names no other entry.
+    if any(w in ("v", "x") for w in norm_text(cleaned).split()):
+        without = needed - {"5", "10"}
+        if len(without) >= 2 and without != needed:
+            variants.append(without)
     trimmed = needed - OPTIONAL_TITLE_TOKENS
     if trimmed and trimmed != needed and len(trimmed) >= 2:
         variants.append(trimmed)
@@ -404,6 +437,18 @@ def tokens_cover(needed: set[str], haystack: set[str]) -> bool:
     return bool(needed) and needed.issubset(haystack)
 
 
+def _guard_optional_numeral(game_title: str, variants: list[set[str]], headline: str) -> list[set[str]]:
+    """Drop the V/X-less variant when the headline names a different numbered entry."""
+    words = norm_text(title_for_match(game_title)).split()
+    if not any(w in ("v", "x") for w in words):
+        return variants
+    own = {t for t in variants[0] if t.isdigit()}
+    seen = {t for t in tokens(headline) if t.isdigit() and len(t) <= 2}
+    if seen - own:
+        return [v for v in variants if own <= v]
+    return variants
+
+
 def about_game(game_title: str, signals: dict) -> bool:
     variants = title_token_sets(game_title)
     if not variants:
@@ -412,6 +457,7 @@ def about_game(game_title: str, signals: dict) -> bool:
     parts = list(signals.get("reviewed") or []) + list(signals.get("titles") or [])
     if not parts:
         return True  # no title signal → don't exclude on game match alone
+    variants = _guard_optional_numeral(game_title, variants, " ".join(parts[:3]))
     all_blob = norm_text(" ".join(parts))
     all_tokens = set(tokens(" ".join(parts)))
     # Prefer itemReviewed when present for positive game match.
@@ -482,10 +528,30 @@ def validate_row(row: sqlite3.Row) -> dict:
     signals = page_signals(html)
     if signals["titles"]:
         result["page_title"] = signals["titles"][0][:200]
+    if outlet == "tom-s-guide":
+        from outlet_sources import toms_guide_keywords, toms_guide_slug_title
+
+        kws = toms_guide_keywords(html)
+        if any(k.lower() in ("channel_gaming_accessories", "channel_gaming_hardware") for k in kws):
+            result["reason"] = "not_game"
+            return result
+        signals["titles"].extend(k for k in kws if "_" not in k)
+        slug_title = toms_guide_slug_title(url or fetch_url)
+        if slug_title:
+            signals["titles"].append(slug_title)
+    if outlet == "hobby-consolas":
+        from outlet_sources import hobby_consolas_title, page_heading
+        from pickup_outlet_reviews import prefer_headline_name
+        from review_scope import is_dlc_marked
+
+        heading = page_heading(html)
+        if signals["reviewed"] and (is_dlc_marked(heading) or is_dlc_marked((url or "").replace("-", " "))):
+            signals["reviewed"] = [prefer_headline_name(signals["reviewed"][0], hobby_consolas_title(heading))]
     if not about_game(game, signals):
         result["reason"] = "game_mismatch"
         return result
-    if dlc_scope_mismatch(game, url or fetch_url, signals):
+    is_dlc_page = "parent_slug" in row.keys() and bool(row["parent_slug"])
+    if not is_dlc_page and dlc_scope_mismatch(game, url or fetch_url, signals):
         result["reason"] = "dlc_mismatch"
         return result
     page_score = extract_page_score(html, outlet)
@@ -502,10 +568,12 @@ def validate_row(row: sqlite3.Row) -> dict:
 
 def scored_candidates(db: sqlite3.Connection) -> list[sqlite3.Row]:
     db.row_factory = sqlite3.Row
+    game_cols = {r[1] for r in db.execute("PRAGMA table_info(games)")}
+    parent_col = "g.parent_slug" if "parent_slug" in game_cols else "NULL AS parent_slug"
     rows = db.execute(
-        """
+        f"""
         SELECT r.id, r.review_url, r.archive_url, r.raw_score_norm, r.content_ok,
-               o.slug AS outlet_slug, g.slug AS game_slug, g.title
+               o.slug AS outlet_slug, g.slug AS game_slug, g.title, {parent_col}
         FROM reviews r
         JOIN outlets o ON o.id = r.outlet_id
         JOIN games g ON g.id = r.game_id
@@ -638,7 +706,8 @@ def main() -> None:
     # score_unchecked still counts; only clear mismatches / score clashes.
     counted_ids = ok_ids | unchecked_ids
     bad_ids = {r["review_id"] for r in mismatches}
-    rechecked_ids = {r["review_id"] for r in results}
+    # A failed fetch says nothing new, so the prior mismatch row stays.
+    rechecked_ids = counted_ids | bad_ids
 
     # Merge with prior mismatch report when running a subset, so build check
     # keeps previously found exclusions.
@@ -651,7 +720,18 @@ def main() -> None:
             ) or []
         except (OSError, json.JSONDecodeError):
             prior = []
-    by_id = {int(row["review_id"]): row for row in prior}
+    current_games = {
+        int(rid): gslug
+        for rid, gslug in db.execute(
+            "SELECT r.id, g.slug FROM reviews r JOIN games g ON g.id = r.game_id"
+        )
+    }
+    # A review moved to another game page (e.g. its own DLC page) invalidates the old report row.
+    by_id = {
+        int(row["review_id"]): row
+        for row in prior
+        if current_games.get(int(row["review_id"]), row.get("game_slug")) == row.get("game_slug")
+    }
     for row in mismatches:
         by_id[int(row["review_id"])] = row
     # Drop prior rows this run re-checked and no longer treats as a mismatch

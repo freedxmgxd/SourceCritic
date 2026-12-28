@@ -42,7 +42,7 @@ BLOCKED_SUFFIXES = ("opencritic.com", "metacritic.com")
 # Feeds we know. The rest of outlets.json is the catalog, with feed left null.
 KNOWN_FEEDS: dict[str, dict[str, str]] = {
     "ign": {"domain": "ign.com", "homepage": "https://www.ign.com/", "feed": "https://feeds.ign.com/ign/games-all", "scale_max": "10", "language": "en"},
-    "pc-gamer": {"domain": "pcgamer.com", "homepage": "https://www.pcgamer.com/", "feed": "https://www.pcgamer.com/rss/", "scale_max": "100", "language": "en"},
+    "pc-gamer": {"domain": "pcgamer.com", "homepage": "https://www.pcgamer.com/", "feed": "https://www.pcgamer.com/feeds/articletype/review/", "scale_max": "100", "language": "en"},
     "eurogamer": {"domain": "eurogamer.net", "homepage": "https://www.eurogamer.net/", "feed": "https://www.eurogamer.net/feed", "scale_max": "5", "language": "en"},
     "gamespot": {"domain": "gamespot.com", "homepage": "https://www.gamespot.com/", "feed": "https://www.gamespot.com/feeds/reviews/", "scale_max": "10", "language": "en"},
     "gamesradar": {"domain": "gamesradar.com", "homepage": "https://www.gamesradar.com/", "feed": "https://www.gamesradar.com/rss/", "scale_max": "5", "language": "en"},
@@ -53,6 +53,17 @@ KNOWN_FEEDS: dict[str, dict[str, str]] = {
     "push-square": {"domain": "pushsquare.com", "homepage": "https://www.pushsquare.com/", "feed": "https://www.pushsquare.com/feeds/latest", "scale_max": "10", "language": "en"},
     "nintendo-life": {"domain": "nintendolife.com", "homepage": "https://www.nintendolife.com/", "feed": "https://www.nintendolife.com/feeds/latest", "scale_max": "10", "language": "en"},
     "kotaku": {"domain": "kotaku.com", "homepage": "https://kotaku.com/", "feed": "https://kotaku.com/rss", "scale_max": "10", "language": "en"},
+    "metro-gamecentral": {"domain": "metro.co.uk", "homepage": "https://metro.co.uk/", "feed": "https://metro.co.uk/tag/games-reviews/feed/", "scale_max": "5", "language": "en"},
+    "hobby-consolas": {"domain": "hobbyconsolas.com", "homepage": "https://www.hobbyconsolas.com/", "feed": "https://www.hobbyconsolas.com/rss/tag/analisis", "scale_max": "100", "language": "es"},
+    "fextralife": {"domain": "fextralife.com", "homepage": "https://fextralife.com/", "feed": "https://fextralife.com/feed/reviews/", "scale_max": "10", "language": "en"},
+}
+
+# Outlets without a usable RSS feed that publish a browsable reviews index page.
+KNOWN_REVIEW_INDEXES: dict[str, dict[str, str]] = {
+    "easy-allies": {"domain": "easyallies.com", "homepage": "https://easyallies.com/", "review_index": "https://easyallies.com/reviews?orderBy=date", "scale_max": "10", "language": "en"},
+    "shacknews": {"domain": "shacknews.com", "homepage": "https://www.shacknews.com/", "review_index": "https://www.shacknews.com/topic/review/", "scale_max": "10", "language": "en"},
+    "playstation-lifestyle": {"domain": "playstationlifestyle.net", "homepage": "https://www.playstationlifestyle.net/", "review_index": "https://www.playstationlifestyle.net/review", "scale_max": "10", "language": "en"},
+    "tom-s-guide": {"domain": "tomsguide.com", "homepage": "https://www.tomsguide.com/", "review_index": "https://www.tomsguide.com/gaming/reviews", "scale_max": "5", "language": "en"},
 }
 
 _last_hit: dict[str, float] = {}
@@ -214,7 +225,7 @@ def build_outlets() -> None:
     for slug, entry in sorted(catalog.get("outlets", {}).items()):
         if slug in {"metacritic-users", "opencritic-recommend", "metacritic", "opencritic"}:
             continue
-        known = KNOWN_FEEDS.get(slug, {})
+        known = KNOWN_FEEDS.get(slug) or KNOWN_REVIEW_INDEXES.get(slug, {})
         homepage = known.get("homepage") or entry.get("homepage")
         domain = known.get("domain") or domain_of(homepage)
         sitemap = known.get("sitemap")
@@ -222,18 +233,19 @@ def build_outlets() -> None:
             if item and "sitemap" in str(item):
                 sitemap = item
                 break
-        outlets.append(
-            {
-                "slug": slug,
-                "name": entry.get("name") or slug,
-                "domain": domain,
-                "homepage": homepage,
-                "feed": known.get("feed"),
-                "sitemap": sitemap,
-                "scale_max": float(known.get("scale_max", "100")),
-                "language": known.get("language", "en"),
-            }
-        )
+        row = {
+            "slug": slug,
+            "name": entry.get("name") or slug,
+            "domain": domain,
+            "homepage": homepage,
+            "feed": known.get("feed"),
+            "sitemap": sitemap,
+            "scale_max": float(known.get("scale_max", "100")),
+            "language": known.get("language", "en"),
+        }
+        if known.get("review_index"):
+            row["review_index"] = known["review_index"]
+        outlets.append(row)
     OUTLETS_PATH.write_text(
         json.dumps(
             {
@@ -331,6 +343,8 @@ def load_catalog_index() -> dict[str, list[dict]]:
         rows = games.values()
     else:
         rows = games
+    from game_identity import fold_series_tokens
+
     for game in rows:
         if not isinstance(game, dict) or game.get("merged_into"):
             continue
@@ -339,18 +353,35 @@ def load_catalog_index() -> dict[str, list[dict]]:
         if not key:
             continue
         index.setdefault(key, []).append(game)
+        folded = fold_series_tokens(key)
+        if folded and folded != key:
+            index.setdefault(folded, []).append(game)
     return index
 
 
 def attach(index: dict[str, list[dict]], title: str, igdb_id: int | None) -> tuple[dict | None, str]:
+    from game_identity import fold_series_tokens
+
     if igdb_id is not None:
+        seen_slugs: set[str] = set()
+        hits: list[dict] = []
         for games in index.values():
-            hits = [game for game in games if game.get("igdb_id") == igdb_id]
-            if len(hits) == 1:
-                return hits[0], "igdb"
-            if len(hits) > 1:
-                return None, "ambiguous-igdb"
-    hits = index.get(norm_title(title), [])
+            for game in games:
+                if game.get("igdb_id") == igdb_id:
+                    ident = str(game.get("slug") or id(game))
+                    if ident not in seen_slugs:
+                        seen_slugs.add(ident)
+                        hits.append(game)
+        if len(hits) == 1:
+            return hits[0], "igdb"
+        if len(hits) > 1:
+            return None, "ambiguous-igdb"
+    key = norm_title(title)
+    hits = index.get(key, [])
+    if not hits:
+        folded = fold_series_tokens(key)
+        if folded and folded != key:
+            hits = index.get(folded, [])
     if len(hits) == 1:
         return hits[0], "title"
     if len(hits) > 1:
@@ -379,8 +410,12 @@ def collect_feed(outlet: dict, index: dict[str, list[dict]], queue: list[dict], 
             href = item.attrib.get("href") or (item.text or "")
             if href.startswith("http"):
                 links.append(href.strip())
+    from outlet_sources import candidate_rejection
+    from review_scope import non_game_reason
+
     for link in links[:40]:
-        if not re.search(r"review", link, re.I):
+        slug = outlet.get("slug") or ""
+        if candidate_rejection(slug, link, "") or non_game_reason(slug, link):
             continue
         try:
             page = decode_response(fetch(link))

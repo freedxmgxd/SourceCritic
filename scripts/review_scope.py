@@ -147,6 +147,20 @@ NON_GAME_PATH = re.compile(r"/entertainment/[^/]*?-(?:movies?|shows?|tv)(?:/|$)"
 NON_GAME_SECTION = re.compile(r"\b(movies?|shows?|tv)\b", re.I)
 NON_GAME_RULES: dict[str, dict] = {
     "gamesradar": {"path": NON_GAME_PATH, "section": NON_GAME_SECTION, "needs": "/entertainment/"},
+    "pc-gamer": {"path": re.compile(r"^/(?:hardware|movies-tv)(?:/|$)", re.I)},
+    "tom-s-guide": {"path": re.compile(r"^/gaming/(?:gaming-peripherals|handheld-gaming)(?:/|$)", re.I)},
+    "shacknews": {
+        "path": re.compile(
+            r"/article/\d+/[^/]*(?:-movie-review-score|-(?:controller|headset|headphones|earbuds|keyboard|mouse|monitor|chair|microphone|webcam|dock|adapter)-review-score)$",
+            re.I,
+        )
+    },
+    "metro-gamecentral": {
+        "path": re.compile(
+            r"(?:evercade|handheld|controller|headset|headphones|keyboard|gaming-mouse|gaming-chair|monitor|steam-deck-oled|rog-ally|legion-go|switch-2-pro-controller)[^/]*-review",
+            re.I,
+        )
+    },
 }
 
 
@@ -172,10 +186,12 @@ def non_game_reason(outlet_slug: str | None, url: str | None, section: str | Non
     if not rule or not url:
         return None
     path = urlparse(url).path.lower()
-    if rule["needs"] not in path:
+    needs = rule.get("needs")
+    if needs and needs not in path:
         return None
     if rule["path"].search(path):
         return "not-game"
-    if section and rule["section"].search(section):
+    sec_rule = rule.get("section")
+    if section and sec_rule and sec_rule.search(section):
         return "not-game"
     return None

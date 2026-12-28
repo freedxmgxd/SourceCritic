@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-27T22:30:35Z",
+  "generated_at": "2026-12-28T01:00:35Z",
   "totals": {
     "recovered": 0,
     "archived": 0,
-    "excluded": 102
+    "excluded": 76
   },
   "outlets": {
     "gamesradar": {
@@ -16,30 +16,20 @@
       "archived": 0,
       "excluded": 25
     },
-    "eurogamer": {
-      "recovered": 0,
-      "archived": 0,
-      "excluded": 21
-    },
-    "gamespot": {
+    "metro-gamecentral": {
       "recovered": 0,
       "archived": 0,
       "excluded": 15
-    },
-    "polygon": {
-      "recovered": 0,
-      "archived": 0,
-      "excluded": 4
     },
     "destructoid": {
       "recovered": 0,
       "archived": 0,
       "excluded": 2
     },
-    "ign": {
+    "hobby-consolas": {
       "recovered": 0,
       "archived": 0,
-      "excluded": 2
+      "excluded": 1
     }
   }
 }

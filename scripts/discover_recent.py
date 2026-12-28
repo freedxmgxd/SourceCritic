@@ -17,6 +17,7 @@ OpenCritic and Metacritic are not requested.
 from __future__ import annotations
 
 import argparse
+import functools
 import html
 import json
 import os
@@ -127,26 +128,52 @@ def collapse_words(value: str) -> str:
 
 def mentions(text: str, title: str, aliases: list[str] | None = None) -> bool:
     """True when text is the title, or the title with a publisher in front of it."""
+    from game_identity import fold_series_tokens
+
     hay = collapse_words(text)
+    if not hay:
+        return False
+    hay_folded = fold_series_tokens(hay)
     names = [title, *(aliases or [])]
     for name in names:
         needle = collapse_words(name)
-        if not hay or not needle:
+        if not needle:
             continue
         if hay == needle or hay.endswith(" " + needle):
             return True
+        needle_folded = fold_series_tokens(needle)
+        if needle_folded and (hay_folded == needle_folded or hay_folded.endswith(" " + needle_folded)):
+            return True
     return False
+
+
+@functools.lru_cache(maxsize=20000)
+def _fold_slug(slug: str) -> str:
+    from game_identity import fold_series_tokens
+
+    return fold_series_tokens(slug.replace("-", " ")).replace(" ", "-")
+
+
+@functools.lru_cache(maxsize=4096)
+def _fold_path(path: str) -> str:
+    return "/".join(_fold_slug(seg) if seg else "" for seg in path.split("/"))
 
 
 def slug_hit(url: str, game: dict) -> bool:
     """The article path contains this game's slug, not a longer edition slug."""
     path = urllib.parse.urlparse(url).path.lower()
+    folded_path = _fold_path(path)
     slugs = [slugify(game["title"])]
     if game.get("slug"):
         slugs.append(game["slug"])
     slugs.extend(slugify(alias) for alias in game.get("aliases") or [])
     for slug in slugs:
-        if slug and re.search(rf"(^|/){re.escape(slug)}(/|$|-review)", path):
+        if not slug:
+            continue
+        if re.search(rf"(^|/){re.escape(slug)}(/|$|-review)", path):
+            return True
+        folded_slug = _fold_slug(slug)
+        if folded_slug and re.search(rf"(^|/){re.escape(folded_slug)}(/|$|-review)", folded_path):
             return True
     return False
 
@@ -160,6 +187,18 @@ def same_game(review_title: str, game: dict, versions: dict[str, str]) -> bool:
     """Match a review title. Strip Deluxe/Remastered only when IGDB says so."""
     if mentions(review_title, game["title"], game.get("aliases")):
         return True
+    from game_identity import GENERIC_SUBTITLES, fold_series_tokens, match_key
+
+    # "Dawn of War 4" against "Warhammer 40,000: Dawn of War IV" (issue #25).
+    title = game["title"] or ""
+    if ":" in title:
+        suffix = fold_series_tokens(match_key(title.split(":", 1)[1]))
+        if (
+            len(suffix.split()) >= 2
+            and suffix not in GENERIC_SUBTITLES
+            and suffix == fold_series_tokens(match_key(review_title))
+        ):
+            return True
     review_norm = collapse_words(review_title)
     parent = versions.get(review_norm)
     if parent and parent == collapse_words(game["title"]):
@@ -1543,6 +1582,15 @@ def review_from_page(url: str, outlet: dict) -> dict | None:
         print(f"  page skip {url}: {error}")
         return None
     html = repair_mojibake(html) or html
+    from outlet_sources import SCALE_OVERRIDES
+
+    if (outlet.get("slug") or "") in SCALE_OVERRIDES:
+        from pickup_outlet_reviews import review_from_html
+
+        parsed = review_from_html(html, url, url, outlet)
+        if parsed is None or parsed.get("reject_reason"):
+            return None
+        return parsed
     scale = float(outlet.get("scale_max") or 100)
     for node in jsonld_reviews(html):
         title = reviewed_title(node, html, url, site_names=(outlet.get("name") or "",))
@@ -1642,10 +1690,34 @@ def rss_review_links(games: list[dict]) -> list[str]:
                 if not href.startswith("http"):
                     continue
                 href = href.split("#", 1)[0]
-                if not re.search(r"review", href, re.I) and not re.search(r"review", current_title, re.I):
+                from outlet_sources import candidate_rejection
+
+                if candidate_rejection(slug, href, current_title) or non_game_reason(slug, href):
                     continue
-                if any(slug_hit(href, game) or mentions(current_title, game["title"], game.get("aliases")) for game in games):
+                probe_title = current_title
+                if slug == "hobby-consolas":
+                    from outlet_sources import hobby_consolas_title
+
+                    probe_title = hobby_consolas_title(current_title)
+                if any(slug_hit(href, game) or mentions(probe_title, game["title"], game.get("aliases")) for game in games):
                     links.append(href)
+    from collect import KNOWN_REVIEW_INDEXES
+    from outlet_sources import candidate_rejection, review_index_items
+
+    for slug, known in KNOWN_REVIEW_INDEXES.items():
+        try:
+            items = review_index_items({"slug": slug, **known}, fetch)
+        except Exception as error:  # noqa: BLE001
+            print(f"  index skip {slug}: {error}")
+            continue
+        for entry in items:
+            href = entry.get("link") or ""
+            if not href or candidate_rejection(slug, href, "") or non_game_reason(slug, href):
+                continue
+            # PlayStation LifeStyle prefixes the slug with an article id.
+            probe = re.sub(r"/review/\d+-", "/review/", href)
+            if any(slug_hit(probe, game) for game in games):
+                links.append(href)
     return links
 
 

@@ -39,6 +39,8 @@ OUTLET_BY_HOST: dict[str, tuple[str, str]] = {
     "www.gamesradar.com": ("gamesradar", "GamesRadar+"),
     "gamespot.com": ("gamespot", "GameSpot"),
     "www.gamespot.com": ("gamespot", "GameSpot"),
+    "easyallies.com": ("easy-allies", "Easy Allies"),
+    "www.easyallies.com": ("easy-allies", "Easy Allies"),
 }
 
 ADAPTERS: dict[str, dict[str, Any]] = {
@@ -84,6 +86,15 @@ ADAPTERS: dict[str, dict[str, Any]] = {
         "search": None,
         "link_must": ("/reviews/",),
         "link_review": ("review",),
+    },
+    "easy-allies": {
+        "name": "Easy Allies",
+        "homepage": "https://easyallies.com/",
+        "hosts": ("easyallies.com",),
+        "search": None,
+        "review_index": "https://easyallies.com/reviews?orderBy=date",
+        "link_must": ("/review/",),
+        "link_review": ("/review/",),
     },
     # Live avault.com was sold. Reviews come from Wayback / Old PC Gaming via repair_avault.py.
     "adrenaline-vault": {
@@ -184,6 +195,13 @@ DEFAULT_BEST: dict[str, float] = {
     "eurogamer": 5.0,
     "gamesradar": 5.0,
     "gamespot": 10.0,
+    "easy-allies": 10.0,
+    "shacknews": 10.0,
+    "metro-gamecentral": 5.0,
+    "hobby-consolas": 100.0,
+    "playstation-lifestyle": 10.0,
+    "fextralife": 10.0,
+    "tom-s-guide": 5.0,
 }
 DEFAULT_WORST: dict[str, float] = {
     "eurogamer": 1.0,  # Eurogamer historically uses 1–5
@@ -243,6 +261,177 @@ def excerpt_from_html(html: str) -> str | None:
     return None
 
 
+def _strip_tags(fragment: str) -> str:
+    cleaned = re.sub(r"<!--.*?-->", "", fragment or "", flags=re.S)
+    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+    return re.sub(r"\s+", " ", unescape(cleaned)).strip()
+
+
+def easy_allies_index_links(html: str, base_url: str = "https://easyallies.com/reviews?orderBy=date") -> list[str]:
+    """Extract canonical /review/<slug> links from an Easy Allies index page in order."""
+    links: list[str] = []
+    seen: set[str] = set()
+    for href in re.findall(r'href=["\']([^"\']+)["\']', html or "", flags=re.I):
+        abs_url = urljoin(base_url, unescape(href))
+        parsed = urllib.parse.urlparse(abs_url)
+        host = (parsed.hostname or "").lower().removeprefix("www.")
+        if host != "easyallies.com":
+            continue
+        match = re.match(r"^/review/([a-z0-9][a-z0-9-]*)/?$", parsed.path, flags=re.I)
+        if not match:
+            continue
+        canonical = f"https://easyallies.com/review/{match.group(1).lower()}"
+        if canonical not in seen:
+            seen.add(canonical)
+            links.append(canonical)
+    return links
+
+
+def easy_allies_collect_index(
+    fetch_fn,
+    *,
+    index_url: str = "https://easyallies.com/reviews?orderBy=date",
+    max_pages: int = 1,
+) -> list[str]:
+    """Walk Easy Allies review index pages newest first."""
+    links: list[str] = []
+    seen: set[str] = set()
+    sep = "&" if "?" in index_url else "?"
+    for page in range(1, max_pages + 1):
+        page_url = index_url if page == 1 else f"{index_url}{sep}page={page}"
+        try:
+            body = fetch_fn(page_url)
+        except Exception:
+            if page == 1:
+                raise
+            break
+        html = body.decode("utf-8", "replace") if isinstance(body, (bytes, bytearray)) else str(body)
+        page_links = easy_allies_index_links(html, page_url)
+        fresh = [u for u in page_links if u not in seen]
+        if not fresh:
+            break
+        for u in fresh:
+            seen.add(u)
+            links.append(u)
+    return links
+
+
+def easy_allies_score(html: str) -> tuple[float, float] | None:
+    """Parse 'Final Score: X / 10' from an Easy Allies review page."""
+    text = _strip_tags(html)
+    text = re.sub(
+        r"\b(\d+)\s+(\d)/(\d)(?=\s+out\s+of)",
+        lambda m: str(int(m.group(1)) + int(m.group(2)) / int(m.group(3))),
+        text,
+        flags=re.I,
+    )
+    text = re.sub(r"(\d)\s*½", r"\1.5", text)
+    match = (
+        re.search(r"Final\s+Score\s*:\s*(\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)", text, flags=re.I)
+        or re.search(r"\bScore\s*:\s*(\d+(?:\.\d+)?)\s*/\s*(10)\b", text, flags=re.I)
+        or re.search(r"\b(\d+(?:\.\d+)?)\s+out\s+of\s+(5|10)\s+stars?\b", text, flags=re.I)
+    )
+    if not match:
+        return None
+    raw = float(match.group(1))
+    best = float(match.group(2))
+    if best <= 0 or raw < 0 or raw > best:
+        return None
+    return raw, best
+
+
+def parse_easy_allies_review(html: str, url: str) -> dict[str, Any] | None:
+    """Parse an Easy Allies text review page (issue #36)."""
+    score_pair = easy_allies_score(html)
+    if score_pair is None:
+        return None
+    raw, best = score_pair
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.I | re.S)
+    if not h1:
+        return None
+    heading = _strip_tags(h1.group(1))
+    title = re.sub(r"^Review\s*:\s*", "", heading, flags=re.I).strip()
+    title = re.sub(r"\s*\((?:PS[345]|Xbox[^)]*|PC|Switch[^)]*|Wii U|3DS)\)\s*$", "", title, flags=re.I).strip()
+    if not title:
+        return None
+
+    # Body after h1, split on <br> and block boundaries.
+    body = html[h1.end():]
+    lines_html = re.sub(r"<br\s*/?>|</p>|</div>|</li>", "\n", body, flags=re.I)
+    lines_html = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", lines_html, flags=re.I | re.S)
+    lines = [_strip_tags(line) for line in lines_html.split("\n")]
+    lines = [line for line in lines if line]
+
+    author = None
+    reviewed_on_plat = None
+    available_on_plat = None
+    excerpt_para = ""
+    meta_prefixes = (
+        "written by", "video edited by", "edited by", "reviewed on", "available on", "narrated by",
+        "produced by", "review copy", "review code", "copy provided", "code provided", "provided by",
+    )
+    seen_meta = False
+    for line in lines:
+        low = line.lower()
+        if low.startswith("written by"):
+            author = re.sub(r"^written\s+by\s*:?\s*", "", line, flags=re.I).strip() or None
+            seen_meta = True
+            continue
+        if low.startswith("reviewed on"):
+            reviewed_on_plat = re.sub(r"^reviewed\s+on\s*:?\s*", "", line, flags=re.I).strip() or None
+            seen_meta = True
+            continue
+        if low.startswith("available on"):
+            available_on_plat = re.sub(r"^available\s+on\s*:?\s*", "", line, flags=re.I).strip() or None
+            seen_meta = True
+            continue
+        if low.startswith(meta_prefixes):
+            seen_meta = True
+            continue
+        if low.startswith(("final score", "score:")):
+            break
+        if (seen_meta or len(line) > 60) and not excerpt_para:
+            excerpt_para = line
+            break
+
+    from platform_keys import mentioned_platforms
+
+    platforms = mentioned_platforms(reviewed_on_plat or "") or mentioned_platforms(available_on_plat or "")
+
+    # Date only when explicitly present on the page.
+    date_val = None
+    date_match = re.search(
+        r'<meta[^>]+(?:property|name)=["\'](?:article:published_time|datePublished|date)["\'][^>]+content=["\']([^"\']+)["\']',
+        html,
+        flags=re.I,
+    ) or re.search(r'<time[^>]+datetime=["\']([^"\']+)["\']', html, flags=re.I)
+    if date_match:
+        date_val = date_match.group(1).strip()
+
+    parsed_url = urllib.parse.urlparse(url)
+    path_match = re.match(r"^/review/([a-z0-9][a-z0-9-]*)/?$", parsed_url.path, flags=re.I)
+    canonical = f"https://easyallies.com/review/{path_match.group(1).lower()}" if path_match else url.split("#", 1)[0]
+
+    parts = re.split(r"(?<=[.!?])\s+", excerpt_para)
+    excerpt = " ".join(parts[:2]).strip()[:400]
+
+    return {
+        "title": title,
+        "score": round(max(0.0, min(100.0, raw / best * 100.0)), 2),
+        "raw_score": raw,
+        "scale_max": best,
+        "excerpt": excerpt,
+        "author": author,
+        "date": date_val,
+        "url": canonical,
+        "outlet_slug": "easy-allies",
+        "outlet_name": "Easy Allies",
+        "platforms": platforms,
+        "dlc_context": {"headline": heading, "extra": [], "keywords": []},
+        "section": None,
+    }
+
+
 def fetch_review_url(url: str) -> dict | None:
     """Fetch an outlet review URL and return a normalized review dict."""
     info = outlet_for_url(url)
@@ -253,6 +442,21 @@ def fetch_review_url(url: str) -> dict | None:
         final, html = http_text(url)
     except Exception:
         return None
+    if slug == "easy-allies":
+        parsed = parse_easy_allies_review(html, final)
+        if not parsed:
+            return None
+        return {
+            "publication": name,
+            "slug": slug,
+            "score": float(parsed["score"]),
+            "raw_score": parsed["raw_score"],
+            "scale_max": parsed["scale_max"],
+            "source": "outlet",
+            "url": parsed["url"],
+            "excerpt": parsed["excerpt"],
+            "platforms": parsed["platforms"],
+        }
     ratings = ratings_from_html(html)
     if not ratings:
         return None
@@ -343,10 +547,37 @@ def _guess_landed(slug: str, final: str) -> bool:
     return bool(re.search(rf"(^|/){re.escape(slug)}-review(/|$|-)", path))
 
 
+_EASY_ALLIES_INDEX: dict[str, str] | None = None
+
+
+def _easy_allies_key(value: str) -> str:
+    from game_identity import fold_series_tokens, match_key
+
+    return fold_series_tokens(match_key(value)).replace(" ", "")
+
+
+def easy_allies_lookup(title: str) -> str | None:
+    """Find a game's Easy Allies review by reading the review index once per run."""
+    global _EASY_ALLIES_INDEX
+    if _EASY_ALLIES_INDEX is None:
+        _EASY_ALLIES_INDEX = {}
+        try:
+            from collect import fetch
+
+            for link in easy_allies_collect_index(fetch, max_pages=25):
+                name = link.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
+                _EASY_ALLIES_INDEX.setdefault(_easy_allies_key(name), link)
+        except Exception:
+            pass
+    return _EASY_ALLIES_INDEX.get(_easy_allies_key(title))
+
+
 def search_review_url(adapter_id: str, title: str) -> str | None:
     cfg = ADAPTERS.get(adapter_id)
     if not cfg:
         return None
+    if adapter_id == "easy-allies":
+        return easy_allies_lookup(title)
     slug = slugify(title)
     # Direct guess first (fast path for PC Gamer / Eurogamer).
     guess_tmpl = cfg.get("guess")

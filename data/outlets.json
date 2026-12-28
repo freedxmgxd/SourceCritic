@@ -1701,8 +1701,9 @@
       "homepage": "https://easyallies.com/",
       "feed": null,
       "sitemap": null,
-      "scale_max": 5.0,
-      "language": "en"
+      "scale_max": 10.0,
+      "language": "en",
+      "review_index": "https://easyallies.com/reviews?orderBy=date"
     },
     {
       "slug": "echo-boomer",
@@ -2112,9 +2113,9 @@
       "name": "Fextralife",
       "domain": "fextralife.com",
       "homepage": "https://fextralife.com/",
-      "feed": null,
+      "feed": "https://fextralife.com/feed/reviews/",
       "sitemap": null,
-      "scale_max": 100.0,
+      "scale_max": 10.0,
       "language": "en"
     },
     {
@@ -4327,11 +4328,11 @@
       "slug": "hobby-consolas",
       "name": "Hobby Consolas",
       "domain": "hobbyconsolas.com",
-      "homepage": "https://hobbyconsolas.com/",
-      "feed": null,
+      "homepage": "https://www.hobbyconsolas.com/",
+      "feed": "https://www.hobbyconsolas.com/rss/tag/analisis",
       "sitemap": null,
-      "scale_max": 10.0,
-      "language": "en"
+      "scale_max": 100.0,
+      "language": "es"
     },
     {
       "slug": "honest-gaming-reviews",
@@ -5386,9 +5387,9 @@
       "name": "Metro GameCentral",
       "domain": "metro.co.uk",
       "homepage": "https://metro.co.uk/",
-      "feed": null,
-      "sitemap": null,
-      "scale_max": 10.0,
+      "feed": "https://metro.co.uk/tag/games-reviews/feed/",
+      "sitemap": "https://metro.co.uk/sitemap.xml?yyyy=2026",
+      "scale_max": 5.0,
       "language": "en"
     },
     {
@@ -6393,7 +6394,7 @@
       "name": "PC Gamer",
       "domain": "pcgamer.com",
       "homepage": "https://www.pcgamer.com/",
-      "feed": "https://www.pcgamer.com/rss/",
+      "feed": "https://www.pcgamer.com/feeds/articletype/review/",
       "sitemap": "https://www.pcgamer.com/sitemap.xml",
       "scale_max": 100.0,
       "language": "en"
@@ -6819,11 +6820,12 @@
       "slug": "playstation-lifestyle",
       "name": "PlayStation LifeStyle",
       "domain": "playstationlifestyle.net",
-      "homepage": "https://playstationlifestyle.net/",
+      "homepage": "https://www.playstationlifestyle.net/",
       "feed": null,
       "sitemap": null,
       "scale_max": 10.0,
-      "language": "en"
+      "language": "en",
+      "review_index": "https://www.playstationlifestyle.net/review"
     },
     {
       "slug": "playstation-official-magazine-australia",
@@ -7880,11 +7882,12 @@
       "slug": "shacknews",
       "name": "Shacknews",
       "domain": "shacknews.com",
-      "homepage": "https://shacknews.com/article/",
+      "homepage": "https://www.shacknews.com/",
       "feed": null,
       "sitemap": null,
       "scale_max": 10.0,
-      "language": "en"
+      "language": "en",
+      "review_index": "https://www.shacknews.com/topic/review/"
     },
     {
       "slug": "shindig",
@@ -9090,11 +9093,12 @@
       "slug": "tom-s-guide",
       "name": "Tom's Guide",
       "domain": "tomsguide.com",
-      "homepage": "https://tomsguide.com/",
+      "homepage": "https://www.tomsguide.com/",
       "feed": null,
       "sitemap": null,
-      "scale_max": 100.0,
-      "language": "en"
+      "scale_max": 5.0,
+      "language": "en",
+      "review_index": "https://www.tomsguide.com/gaming/reviews"
     },
     {
       "slug": "tom-s-hardware-italia",

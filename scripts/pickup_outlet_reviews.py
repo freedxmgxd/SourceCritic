@@ -36,8 +36,23 @@ from adapters import canon_platforms, download_cover, is_hub_url, repair_mojibak
 from release_guard import keeps_stored_release, known_release_days  # noqa: E402
 from review_scope import article_section, blocks_with_context, non_game_reason  # noqa: E402
 from series_guard import wrong_series_entry  # noqa: E402
+from outlet_sources import (  # noqa: E402
+    HTML_FALLBACK_OUTLETS,
+    candidate_rejection,
+    fallback_review_from_html,
+    hobby_consolas_title,
+    https_url,
+    meta_content,
+    outlet_scale,
+    page_heading,
+    page_rejection,
+    review_index_items,
+    toms_guide_keywords,
+    toms_guide_title,
+)
 from collect import (  # noqa: E402
     KNOWN_FEEDS,
+    KNOWN_REVIEW_INDEXES,
     MIN_INTERVAL_SECONDS,
     USER_AGENT,
     _last_hit,
@@ -597,13 +612,22 @@ def sync_release_window(con: sqlite3.Connection, today: date) -> tuple[int, dict
 def load_match_games(con: sqlite3.Connection) -> list[dict]:
     games: list[dict] = []
     catalog_igdb = load_catalog_igdb_index()
+    cols = {row[1] for row in con.execute("PRAGMA table_info(games)")}
+    parents = (
+        dict(con.execute("SELECT slug, parent_slug FROM games WHERE parent_slug IS NOT NULL").fetchall())
+        if "parent_slug" in cols
+        else {}
+    )
     for row in list_db_games(con):
         item = {
             "id": row["id"],
             "slug": row["slug"],
             "title": row["title"],
             "aliases": [],
+            "released_on": row.get("released_on"),
         }
+        if row["slug"] in parents:
+            item["parent_slug"] = parents[row["slug"]]
         for igdb_id, slug in catalog_igdb.items():
             if slug == row["slug"]:
                 item["igdb_id"] = igdb_id
@@ -648,7 +672,7 @@ def outlet_entries(filter_slugs: set[str] | None) -> list[dict]:
     if OUTLETS_PATH.exists():
         for outlet in json.loads(OUTLETS_PATH.read_text(encoding="utf-8")).get("outlets") or []:
             slug = outlet.get("slug")
-            if slug and outlet.get("feed"):
+            if slug and (outlet.get("feed") or outlet.get("review_index")):
                 by_slug[slug] = outlet
     for slug, known in KNOWN_FEEDS.items():
         if not known.get("feed"):
@@ -660,6 +684,20 @@ def outlet_entries(filter_slugs: set[str] | None) -> list[dict]:
                 "name": slug,
                 "domain": known["domain"],
                 "feed": known["feed"],
+                "scale_max": float(known["scale_max"]),
+            },
+        )
+    for slug, known in KNOWN_REVIEW_INDEXES.items():
+        if not known.get("review_index"):
+            continue
+        by_slug.setdefault(
+            slug,
+            {
+                "slug": slug,
+                "name": slug,
+                "domain": known["domain"],
+                "feed": None,
+                "review_index": known["review_index"],
                 "scale_max": float(known["scale_max"]),
             },
         )
@@ -688,6 +726,8 @@ def match_game(
     guard = guard_title or review_title
 
     def blocked(game: dict) -> bool:
+        if game.get("parent_slug"):
+            return False
         return blocks_with_context(game.get("title") or "", guard, url, dlc_context)
 
     hit = find_canonical_game(
@@ -718,6 +758,31 @@ def match_game(
             return None if blocked(resolved) else resolved
         return None if blocked(game) else {"slug": slug, **game}
     return None
+
+
+_YEAR_SUFFIX = re.compile(r"\s*\(((?:19|20)\d{2})\)\s*$")
+
+
+def disambiguate_by_year(matched: dict, games: list[dict], review_date: str | None) -> dict:
+    """When a catalog title is disambiguated by year, pick the edition closest to the review."""
+    title = matched.get("title") or ""
+    found = _YEAR_SUFFIX.search(title)
+    if not found or not review_date or not re.match(r"\d{4}", str(review_date)):
+        return matched
+    from game_identity import fold_series_tokens, match_key
+
+    base = fold_series_tokens(match_key(_YEAR_SUFFIX.sub("", title)))
+    year = int(str(review_date)[:4])
+    siblings = []
+    for game in games:
+        other = game.get("title") or ""
+        other_year = _YEAR_SUFFIX.search(other)
+        if other_year and fold_series_tokens(match_key(_YEAR_SUFFIX.sub("", other))) == base:
+            siblings.append((abs(int(other_year.group(1)) - year), game))
+    if len(siblings) < 2:
+        return matched
+    siblings.sort(key=lambda pair: pair[0])
+    return siblings[0][1]
 
 
 def review_from_article(
@@ -764,14 +829,30 @@ def dlc_context(node: dict, html: str) -> dict:
 def review_from_html(
     html: str, url: str, feed_link: str, outlet: dict, *, feed_title: str | None = None
 ) -> dict | None:
-    scale = float(outlet.get("scale_max") or 100)
+    scale = outlet_scale(outlet)
     outlet_slug = outlet.get("slug") or ""
     skip_score = outlet_slug == "kotaku"
     headline = headline_game_name(html, feed_title) if outlet_slug in HEADLINE_TITLE_OUTLETS else None
     for node in jsonld_reviews(html):
         title = reviewed_title(node, html, url, site_names=(outlet.get("name") or "",))
+        title = html_lib.unescape(title) if title else title
         if headline:
             title = prefer_headline_name(title, headline)
+        if outlet_slug == "hobby-consolas":
+            from review_scope import is_dlc_marked
+
+            item = node.get("itemReviewed") if isinstance(node.get("itemReviewed"), dict) else {}
+            heading = page_heading(html) or feed_title or title
+            from_heading = hobby_consolas_title(heading)
+            if not item.get("name"):
+                title = from_heading
+            elif is_dlc_marked(heading) or is_dlc_marked(url.replace("-", " ")):
+                # itemReviewed can name the base game on a DLC review.
+                title = prefer_headline_name(title, from_heading)
+        elif outlet_slug == "tom-s-guide":
+            title = toms_guide_title(title, url, toms_guide_keywords(html))
+        elif outlet_slug == "metro-gamecentral":
+            title = re.sub(r"\s+(?:PS5|PS4|PC|Xbox Series X|Switch 2|Switch|final)$", "", title, flags=re.I).strip()
         if REVIEW_IN_PROGRESS.search(title):
             continue
         score = None if skip_score else rating_to_100(node, scale)
@@ -794,16 +875,23 @@ def review_from_html(
             continue
         excerpt = repair_mojibake(excerpt_of(str(node.get("reviewBody") or node.get("description") or ""))) or ""
         canonical = canonical.split("#", 1)[0]
+        if outlet_slug == "shacknews":
+            canonical = https_url(canonical)
         from platform_keys import attributed_platforms
 
-        return {
+        author = author_name(node)
+        published = node.get("datePublished")
+        if outlet_slug in ("hobby-consolas", "fextralife"):
+            published = published or meta_content(html, "article:published_time")
+            author = author or meta_content(html, "article:author") or meta_content(html, "author")
+        result = {
             "title": repair_mojibake(title) or title,
             "score": None if score is None else round(score, 2),
             "raw_score": raw,
             "scale_max": best,
             "excerpt": excerpt,
-            "author": author_name(node),
-            "date": node.get("datePublished"),
+            "author": author,
+            "date": published,
             "url": canonical,
             "outlet_slug": outlet.get("slug"),
             "outlet_name": outlet.get("name"),
@@ -811,6 +899,12 @@ def review_from_html(
             "dlc_context": dlc_context(node, html),
             "section": article_section(html),
         }
+        rejection = page_rejection(outlet_slug, html, canonical, result["title"])
+        if rejection:
+            result["reject_reason"] = rejection
+        return result
+    if outlet_slug in HTML_FALLBACK_OUTLETS:
+        return fallback_review_from_html(html, url, outlet, feed_title=feed_title)
     return None
 
 
@@ -857,29 +951,41 @@ def pickup_outlet(
     index: dict[str, list[dict]],
     new_games: set[str],
 ) -> tuple[int, int, Counter[str]]:
+    from dlc_discovery import blocked_base_game, looks_like_dlc, resolve_dlc_game
+
     reasons: Counter[str] = Counter()
     added = 0
     feed = outlet.get("feed")
-    if not feed:
+    review_index = outlet.get("review_index")
+    if not feed and not review_index:
         return 0, added, reasons
     slug = outlet.get("slug") or "outlet"
     if slug == "kotaku":
         return 0, added, reasons
     cutoff = datetime(today.year, today.month, today.day, tzinfo=timezone.utc) - timedelta(days=days)
+    from_index = bool(review_index and not feed)
     try:
-        root = ET.fromstring(fetch(feed))
+        if from_index:
+            items = review_index_items(outlet, fetch, days=days)
+        else:
+            items = iter_feed_items(ET.fromstring(fetch(feed)))
     except Exception:  # noqa: BLE001
         reasons["feed-error"] += 1
         return 0, added, reasons
     found = 0
     seen_urls: set[str] = set()
-    for item in iter_feed_items(root):
+    consecutive_old = 0
+    for item in items:
         link = (item.get("link") or "").split("#", 1)[0]
         title = item.get("title") or ""
         if not link.startswith("http"):
             reasons["no-link"] += 1
             continue
-        if not re.search(r"review", link, re.I) and not re.search(r"review", title, re.I):
+        pre_reject = candidate_rejection(slug, link, title)
+        if pre_reject:
+            reasons[pre_reject] += 1
+            continue
+        if REVIEW_IN_PROGRESS.search(link) or REVIEW_IN_PROGRESS.search(title):
             reasons["not-review"] += 1
             continue
         if non_game_reason(outlet.get("slug"), link):
@@ -906,16 +1012,36 @@ def pickup_outlet(
             reasons["fetch-error"] += 1
             continue
         if parsed is None:
-            reasons["no-jsonld"] += 1
-            print(f"  no-jsonld {slug} {link}")
+            if slug in HTML_FALLBACK_OUTLETS or slug == "metro-gamecentral":
+                reasons["no-score"] += 1
+                print(f"  no-score {slug} {link}")
+            else:
+                reasons["no-jsonld"] += 1
+                print(f"  no-jsonld {slug} {link}")
             continue
         url = parsed.get("url")
         if not url or is_hub_url(url):
             reasons["hub"] += 1
             continue
+        if parsed.get("reject_reason"):
+            reasons[parsed["reject_reason"]] += 1
+            continue
         if non_game_reason(outlet.get("slug"), url, parsed.get("section")):
             reasons["not-game"] += 1
             continue
+        if from_index:
+            page_date = parse_feed_datetime(str(parsed.get("date") or ""))
+            if page_date is not None:
+                if page_date.tzinfo is None:
+                    page_date = page_date.replace(tzinfo=timezone.utc)
+                if page_date < cutoff:
+                    found -= 1
+                    reasons["old"] += 1
+                    consecutive_old += 1
+                    if consecutive_old >= 3:
+                        break
+                    continue
+            consecutive_old = 0
         if parsed.get("score") is None:
             reasons["no-score"] += 1
             continue
@@ -924,8 +1050,48 @@ def pickup_outlet(
         matched = match_game(
             review_title, url, games, versions, index, dlc_context=parsed.get("dlc_context")
         )
+        if matched is None and looks_like_dlc(review_title, url, parsed.get("dlc_context")):
+            base = blocked_base_game(review_title, url, games, parsed.get("dlc_context"))
+            if base is not None:
+                from dlc_discovery import _key as dlc_key, clean_dlc_title, link_existing_dlc_page
+
+                own = dlc_key(base.get("title") or "")
+                if own and dlc_key(clean_dlc_title(review_title)) == own and link_existing_dlc_page(
+                    con, base, games, catalog_path=CATALOG_PATH
+                ):
+                    dlc_game, created = base, False
+                else:
+                    dlc_game, created = resolve_dlc_game(
+                        con,
+                        review_title,
+                        url,
+                        games,
+                        parsed.get("dlc_context"),
+                        catalog_path=CATALOG_PATH,
+                        outlet=slug,
+                        base_game=base,
+                    )
+                if dlc_game is None:
+                    reasons["dlc-unresolved"] += 1
+                    print(f"  dlc-unresolved {slug} {url}")
+                    continue
+                if created:
+                    new_games.add(dlc_game["slug"])
+                if stored_review_owner(con, slug, url) == base["slug"]:
+                    move_review_to_game(con, slug, url, base["slug"], dlc_game["slug"])
+                store_picked_review(con, dlc_game["slug"], parsed)
+                added += 1
+                continue
         if matched is None:
             meta_preview = metadata_for_title(review_title)
+            if slug == "easy-allies" and not parsed.get("date"):
+                released = parse_feed_datetime(str((meta_preview or {}).get("released_on") or ""))
+                if released is not None and released.tzinfo is None:
+                    released = released.replace(tzinfo=timezone.utc)
+                if released is None or released < cutoff - timedelta(days=30):
+                    found -= 1
+                    reasons["old"] += 1
+                    continue
             igdb_id = None
             if meta_preview and meta_preview.get("igdb_id") is not None:
                 try:
@@ -942,6 +1108,8 @@ def pickup_outlet(
                 dlc_context=parsed.get("dlc_context"),
                 guard_title=review_title,
             )
+        if matched is not None:
+            matched = disambiguate_by_year(matched, games, parsed.get("date"))
         if matched is not None and wrong_series_entry(review_title, url, matched.get("title") or ""):
             reasons["wrong-series-entry"] += 1
             print(f"  wrong-series-entry {slug} {url} -> {matched.get('title')}")
@@ -993,6 +1161,16 @@ def pickup_outlet(
                     )
         else:
             game_slug = matched.get("slug") or slugify(matched.get("title") or "")
+            if slug == "easy-allies" and not parsed.get("date"):
+                # Undated Easy Allies index: use the game's release day to bound the window.
+                released = parse_feed_datetime(str(matched.get("released_on") or ""))
+                if released is not None:
+                    if released.tzinfo is None:
+                        released = released.replace(tzinfo=timezone.utc)
+                    if released < cutoff - timedelta(days=30):
+                        found -= 1
+                        reasons["old"] += 1
+                        continue
             wanted = title_match_keys(review_title, versions=versions)
             have = title_match_keys(matched.get("title") or "", versions=versions)
             for alias in matched.get("aliases") or []:
@@ -1010,13 +1188,100 @@ def pickup_outlet(
             naive = slugify((meta_preview or {}).get("title") or review_title)
             if naive and naive != game_slug:
                 print(f"merged: {slug} {url} -> {game_slug}")
-        upsert_review(con, game_slug, parsed)
-        if parsed.get("archive_url"):
-            store_archive_url(con, game_slug, parsed)
-            print(f"  archived copy {slug} {url} -> {parsed['archive_url']}")
-        con.commit()
+        owner = stored_review_owner(con, slug, url)
+        if owner is not None and owner != game_slug:
+            reasons["wrong-game"] += 1
+            print(f"  already-stored {slug} {url} on {owner}, not {game_slug}")
+            continue
+        store_picked_review(con, game_slug, parsed)
         added += 1
     return found, added, reasons
+
+
+def stored_review_owner(con: sqlite3.Connection, outlet_slug: str, url: str) -> str | None:
+    """Game slug that already holds this outlet review URL, if any."""
+    from dedupe_reviews import normalize_review_url
+
+    norm = normalize_review_url(url, outlet_slug)
+    if not norm:
+        return None
+    path = urllib.parse.urlparse(url).path.rstrip("/")
+    for game_slug, existing in con.execute(
+        """SELECT g.slug, r.review_url FROM reviews r
+           JOIN outlets o ON o.id=r.outlet_id JOIN games g ON g.id=r.game_id
+           WHERE o.slug=? AND r.review_url LIKE ?""",
+        (outlet_slug, f"%{path}%"),
+    ):
+        if normalize_review_url(existing, outlet_slug) == norm:
+            return game_slug
+    return None
+
+
+def move_review_to_game(con: sqlite3.Connection, outlet_slug: str, url: str, source: str, target: str) -> None:
+    """Re-home a stored review URL from one game page to another."""
+    from dedupe_reviews import normalize_review_url
+
+    norm = normalize_review_url(url, outlet_slug)
+    target_id = con.execute("SELECT id FROM games WHERE slug=?", (target,)).fetchone()
+    if not norm or target_id is None:
+        return
+    for rid, existing in con.execute(
+        """SELECT r.id, r.review_url FROM reviews r
+           JOIN outlets o ON o.id=r.outlet_id JOIN games g ON g.id=r.game_id
+           WHERE o.slug=? AND g.slug=?""",
+        (outlet_slug, source),
+    ).fetchall():
+        if normalize_review_url(existing, outlet_slug) == norm:
+            con.execute(
+                "UPDATE reviews SET game_id=?, content_ok=1, verifiable=1 WHERE id=?",
+                (target_id[0], rid),
+            )
+    con.commit()
+
+
+def store_picked_review(con: sqlite3.Connection, game_slug: str, parsed: dict) -> None:
+    """Upsert a parsed review, folding an unverifiable URL-less row for the same outlet."""
+    from dedupe_reviews import normalize_review_url
+
+    url = parsed.get("url")
+    outlet_slug = parsed.get("outlet_slug") or ""
+    if url and outlet_slug:
+        rows = con.execute(
+            """SELECT r.id, r.review_url, r.raw_score_norm, r.verifiable
+               FROM reviews r JOIN outlets o ON o.id=r.outlet_id JOIN games g ON g.id=r.game_id
+               WHERE o.slug=? AND g.slug=?""",
+            (outlet_slug, game_slug),
+        ).fetchall()
+        norm = normalize_review_url(url, outlet_slug)
+        has_same = any(normalize_review_url(r[1], outlet_slug) == norm for r in rows)
+        if not has_same:
+            for rid, existing_url, existing_score, verifiable in rows:
+                if not (existing_url or "").strip() and not verifiable:
+                    if parsed.get("score") is not None and abs(float(existing_score) - float(parsed["score"])) <= 5.0:
+                        con.execute("UPDATE reviews SET review_url=? WHERE id=?", (url, rid))
+                        break
+    upsert_review(con, game_slug, parsed)
+    if url and outlet_slug and parsed.get("raw_score") is not None and parsed.get("scale_max"):
+        # Refresh the stored scale on rows that were previously unverifiable.
+        for rid, existing_url, existing_score, verifiable in con.execute(
+            """SELECT r.id, r.review_url, r.raw_score_norm, r.verifiable
+               FROM reviews r JOIN outlets o ON o.id=r.outlet_id JOIN games g ON g.id=r.game_id
+               WHERE o.slug=? AND g.slug=?""",
+            (outlet_slug, game_slug),
+        ).fetchall():
+            if (
+                not verifiable
+                and normalize_review_url(existing_url, outlet_slug) == normalize_review_url(url, outlet_slug)
+                and abs(float(existing_score) - float(parsed["score"])) <= 5.0
+            ):
+                con.execute(
+                    "UPDATE reviews SET raw_score=?, scale_max=?, raw_score_norm=?, review_url=? WHERE id=?",
+                    (parsed["raw_score"], parsed["scale_max"], parsed["score"], url, rid),
+                )
+    if parsed.get("archive_url"):
+        store_archive_url(con, game_slug, parsed)
+        print(f"  archived copy {outlet_slug} {url} -> {parsed['archive_url']}")
+    con.commit()
 
 
 def store_archive_url(con: sqlite3.Connection, game_slug: str, review: dict) -> None:
@@ -1031,6 +1296,187 @@ def store_archive_url(con: sqlite3.Connection, game_slug: str, review: dict) -> 
              AND (archive_url IS NULL OR trim(archive_url)='')""",
         (review["archive_url"], outlet_id, review.get("url"), game_slug),
     )
+
+
+def reverify_outlet_reviews(con: sqlite3.Connection, outlet: dict) -> int:
+    """Re-check stored reviews of one outlet against the outlet's own pages.
+
+    Confirms game and score before setting verifiable=1, and refreshes the stored
+    raw score/scale. For Easy Allies, URL-less rows are looked up in the review index.
+    """
+    from game_identity import fold_series_tokens, match_key
+
+    slug = outlet.get("slug") or ""
+    games = load_match_games(con)
+    by_slug = {g["slug"]: g for g in games}
+    index = load_catalog_index()
+    rows = con.execute(
+        """SELECT r.id, g.slug, g.title, r.review_url, r.raw_score_norm, r.verifiable, r.scale_max
+           FROM reviews r JOIN outlets o ON o.id=r.outlet_id JOIN games g ON g.id=r.game_id
+           WHERE o.slug=?""",
+        (slug,),
+    ).fetchall()
+
+    ea_index: dict[str, str] = {}
+    if slug == "easy-allies" and any(not (r[3] or "").strip() for r in rows):
+        from outlet_adapters import easy_allies_collect_index
+
+        for link in easy_allies_collect_index(fetch, max_pages=25):
+            key = fold_series_tokens(match_key(link.rsplit("/", 1)[-1].replace("-", " ")))
+            ea_index.setdefault(key, link)
+            ea_index.setdefault(key.replace(" ", ""), link)
+
+    target_scale = outlet_scale(outlet)
+    verified = 0
+    for rid, game_slug, game_title, url, score, verifiable, stored_scale in rows:
+        url = (url or "").strip()
+        if verifiable and (slug != "easy-allies" or stored_scale == target_scale):
+            continue
+        if verifiable and slug == "easy-allies" and stored_scale == 5.0 and url:
+            # Older Easy Allies reviews are genuinely scored out of 5 stars.
+            try:
+                probe = review_from_article(url, url, outlet)
+            except Exception:  # noqa: BLE001
+                continue
+            if probe and probe.get("scale_max") == stored_scale:
+                continue
+        if not url and slug == "easy-allies":
+            game = by_slug.get(game_slug) or {"slug": game_slug, "title": game_title}
+            candidates = [game_title, game_slug.replace("-", " "), *(game.get("aliases") or [])]
+            candidates.append(re.sub(r"^Sid Meier'?s\s+", "", game_title, flags=re.I))
+            for cand in candidates:
+                key = fold_series_tokens(match_key(cand))
+                url = (
+                    ea_index.get(key, "")
+                    or ea_index.get(key.replace(" ", ""), "")
+                    or ea_index.get(f"{key} ps4", "")
+                    or ea_index.get(f"{key} ps5", "")
+                )
+                if not url:
+                    year_hits = [v for k, v in ea_index.items() if re.fullmatch(rf"{re.escape(key)} (?:19|20)\d\d", k)]
+                    if len(year_hits) == 1:
+                        url = year_hits[0]
+                if url:
+                    break
+        if not url:
+            continue
+        try:
+            parsed = review_from_article(url, url, outlet)
+        except Exception:  # noqa: BLE001
+            continue
+        if not parsed or parsed.get("reject_reason") or parsed.get("score") is None:
+            continue
+        if abs(float(parsed["score"]) - float(score)) > 5.0:
+            continue
+        matched = match_game(parsed["title"], parsed["url"], games, {}, index, dlc_context=parsed.get("dlc_context"))
+        if matched is None and slug == "easy-allies":
+            from validate_review_content import about_game
+
+            if about_game(game_title, {"titles": [parsed["title"]], "reviewed": [parsed["title"]]}) and not wrong_series_entry(
+                re.sub(r"\s*\((?:19|20)\d\d\)\s*$", "", parsed["title"]), "", game_title
+            ):
+                matched = {"slug": game_slug}
+        if matched is None or matched.get("slug") != game_slug:
+            continue
+        from dedupe_reviews import _platforms_json, normalize_date
+
+        con.execute(
+            """UPDATE reviews SET review_url=?, raw_score=?, scale_max=?, raw_score_norm=?,
+                   reviewer=COALESCE(reviewer, ?), reviewed_on=COALESCE(reviewed_on, ?),
+                   excerpt=COALESCE(NULLIF(excerpt, ''), ?), platforms=COALESCE(platforms, ?),
+                   content_ok=1, verifiable=1
+               WHERE id=?""",
+            (
+                parsed["url"],
+                parsed["raw_score"],
+                parsed["scale_max"],
+                parsed["score"],
+                parsed.get("author"),
+                normalize_date(parsed.get("date")),
+                parsed.get("excerpt") or None,
+                _platforms_json(parsed),
+                rid,
+            ),
+        )
+        con.commit()
+        verified += 1
+    print(f"reverify {slug}: checked={len(rows)} verified={verified}")
+    return verified
+
+
+def migrate_stored_dlc_reviews(
+    con: sqlite3.Connection,
+    outlet: dict,
+    games: list[dict],
+    new_games: set[str],
+) -> int:
+    """Move stored DLC reviews that were rejected on a base game onto their own DLC page."""
+    from dlc_discovery import (
+        _key as dlc_key,
+        clean_dlc_title,
+        link_existing_dlc_page,
+        resolve_dlc_game,
+        stored_dlc_mismatches,
+    )
+    from review_scope import is_dlc_marked
+
+    slug = outlet.get("slug") or ""
+    rows = stored_dlc_mismatches(DATA / "review_content_mismatches.json", slug)
+    if not rows:
+        return 0
+    by_slug = {g.get("slug"): g for g in games}
+    moved = 0
+    for entry in rows:
+        base = by_slug.get(entry.get("game_slug"))
+        url = entry.get("url") or ""
+        page_title = entry.get("page_title") or ""
+        if base is None or base.get("parent_slug") or not url or not page_title:
+            continue
+        row = con.execute(
+            """SELECT r.id FROM reviews r JOIN outlets o ON o.id=r.outlet_id JOIN games g ON g.id=r.game_id
+               WHERE o.slug=? AND g.slug=? AND (r.review_url=? OR r.archive_url=?)""",
+            (slug, base["slug"], url, url),
+        ).fetchone()
+        if row is None:
+            continue
+        review_title = clean_dlc_title(reviewed_title({}, f"<title>{page_title}</title>", url))
+        own = dlc_key(base.get("title") or "")
+        seen = dlc_key(review_title)
+        if own and (seen == own or (seen.startswith(own + " ") and is_dlc_marked(seen[len(own):]))):
+            # The page may already be the expansion itself; then the review stays here.
+            if link_existing_dlc_page(con, base, games, catalog_path=CATALOG_PATH):
+                con.execute("UPDATE reviews SET content_ok=1, verifiable=1 WHERE id=?", (row[0],))
+                con.commit()
+                moved += 1
+                continue
+            if seen == own:
+                continue
+        dlc_game, created = resolve_dlc_game(
+            con,
+            review_title,
+            url,
+            games,
+            {"headline": page_title, "extra": [], "keywords": []},
+            catalog_path=CATALOG_PATH,
+            outlet=slug,
+            base_game=base,
+        )
+        if dlc_game is None or dlc_game.get("slug") == base["slug"]:
+            continue
+        if created:
+            new_games.add(dlc_game["slug"])
+            by_slug[dlc_game["slug"]] = dlc_game
+        target = con.execute("SELECT id FROM games WHERE slug=?", (dlc_game["slug"],)).fetchone()
+        if target is None:
+            continue
+        con.execute(
+            "UPDATE reviews SET game_id=?, content_ok=1, verifiable=1 WHERE id=?",
+            (target[0], row[0]),
+        )
+        con.commit()
+        moved += 1
+        print(f"  dlc-moved: {slug} {url} {base['slug']} -> {dlc_game['slug']}")
+    return moved
 
 
 def pickup_reviews(
@@ -1059,6 +1505,9 @@ def pickup_reviews(
             new_games=new_games,
         )
         slug = outlet.get("slug") or "outlet"
+        moved = migrate_stored_dlc_reviews(con, outlet, games, new_games)
+        if moved:
+            print(f"  dlc-migrated {slug}: {moved}")
         # Rejected among found candidates (after review-keyword + date window filters).
         rejected = max(0, found - added)
         total_found += found
@@ -1123,6 +1572,7 @@ def run(
         relax_review_uniqueness(con)
         ensure_column(con, "games", "released_on", "TEXT")
         ensure_column(con, "games", "cover_path", "TEXT")
+        ensure_column(con, "games", "parent_slug", "TEXT")
         versions: dict[str, str] = {}
         calendar_count = 0
         if not skip_releases:
@@ -1163,11 +1613,22 @@ def main() -> None:
     parser.add_argument("--skip-releases", action="store_true")
     parser.add_argument("--skip-reviews", action="store_true")
     parser.add_argument("--self-check", action="store_true")
+    parser.add_argument("--reverify", action="store_true", help="Re-verify stored reviews of --outlet")
     args = parser.parse_args()
     if args.self_check:
         self_check()
         return
     outlet_filter = set(args.outlet) if args.outlet else None
+    if args.reverify:
+        if not outlet_filter:
+            parser.error("--reverify requires --outlet")
+        con = sqlite3.connect(args.db)
+        try:
+            for outlet in outlet_entries(outlet_filter):
+                reverify_outlet_reviews(con, outlet)
+        finally:
+            con.close()
+        return
     run(
         args.db,
         days=args.days,

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 PICKUP_DAYS="${PICKUP_DAYS:-14}"
-OUTLETS="ign,pc-gamer,eurogamer,gamespot,gamesradar,rock-paper-shotgun,polygon,destructoid,vg247,push-square,nintendo-life"
+OUTLETS="ign,pc-gamer,eurogamer,gamespot,gamesradar,rock-paper-shotgun,polygon,destructoid,vg247,push-square,nintendo-life,easy-allies,shacknews,metro-gamecentral,hobby-consolas,playstation-lifestyle,fextralife,tom-s-guide"
 
 echo "==> Outlet review pickup (days=${PICKUP_DAYS})"
 python3 scripts/pickup_outlet_reviews.py --db sourcecritic.db --days "$PICKUP_DAYS"

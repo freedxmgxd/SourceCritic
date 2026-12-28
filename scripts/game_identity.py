@@ -55,37 +55,122 @@ def collapse_words(value: str) -> str:
     return " ".join(kept)
 
 
+ROMAN_TO_ARABIC = {
+    "ii": "2",
+    "iii": "3",
+    "iv": "4",
+    "v": "5",
+    "vi": "6",
+    "vii": "7",
+    "viii": "8",
+    "ix": "9",
+    "x": "10",
+    "xi": "11",
+    "xii": "12",
+    "xiii": "13",
+    "xiv": "14",
+    "xv": "15",
+    "xvi": "16",
+    "xvii": "17",
+    "xviii": "18",
+    "xix": "19",
+    "xx": "20",
+}
+
+# Well-known franchise abbreviations used in outlet headlines (e.g. "GTA 6" / "GTA VI").
+FRANCHISE_ABBREVS = {
+    "gta": ("grand", "theft", "auto"),
+}
+_GTA_COMPACT = re.compile(r"^gta(ii|iii|iv|v|vi|vii|viii|ix|x|\d+)$")
+
+
+def fold_series_tokens(normalized: str) -> str:
+    """Fold roman series numerals onto arabic and expand known franchise abbreviations.
+
+    Only folds roman numerals after the first token (so 'V Rising' or 'X' stays intact),
+    and preserves the numeric value itself so 'Final Fantasy VII' != 'Final Fantasy VIII'.
+    """
+    words = normalized.split()
+    if not words:
+        return ""
+    out: list[str] = []
+    for idx, word in enumerate(words):
+        if idx == 0 and word in FRANCHISE_ABBREVS and len(words) >= 2:
+            out.extend(FRANCHISE_ABBREVS[word])
+            continue
+        if idx == 0:
+            compact = _GTA_COMPACT.match(word)
+            if compact:
+                out.extend(FRANCHISE_ABBREVS["gta"])
+                num = compact.group(1)
+                out.append(ROMAN_TO_ARABIC.get(num, num))
+                continue
+        if idx > 0 and word in ROMAN_TO_ARABIC:
+            out.append(ROMAN_TO_ARABIC[word])
+        else:
+            out.append(word)
+    return " ".join(out)
+
+
 def match_key(title: str) -> str:
     """Lowercase, strip punctuation/&/and, drop a trailing 'review' token."""
     cleaned = TRAILING_REVIEW.sub("", title or "").strip()
     return collapse_words(cleaned)
 
 
+# Subtitles too generic to identify a game on their own ("X: The Game").
+GENERIC_SUBTITLES = {
+    "the game",
+    "the video game",
+    "the videogame",
+    "complete edition",
+    "definitive edition",
+    "deluxe edition",
+    "ultimate edition",
+    "gold edition",
+    "enhanced edition",
+    "special edition",
+    "directors cut",
+    "game of the year edition",
+    "remastered edition",
+    "anniversary edition",
+}
+
+
+def _add_match_key(keys: set[str], key: str) -> None:
+    if not key:
+        return
+    keys.add(key)
+    folded = fold_series_tokens(key)
+    if folded:
+        keys.add(folded)
+
+
 def title_match_keys(title: str, *, versions: dict[str, str] | None = None) -> set[str]:
     """Keys that identify the same game for matching.
 
     Includes the full normalized title, a leading-franchise suffix after ':',
-    and (only when IGDB versions says so) the edition-stripped form.
+    roman/arabic numeral folds (issue #25), and (only when IGDB versions says so)
+    the edition-stripped form.
     """
     keys: set[str] = set()
     raw = (title or "").strip()
     if not raw:
         return keys
     primary = match_key(raw)
-    if primary:
-        keys.add(primary)
+    _add_match_key(keys, primary)
     if ":" in raw:
         after = raw.split(":", 1)[1].strip()
         after_key = match_key(after)
         # Require at least two tokens so "Mafia" alone does not claim "Omertà: Mafia Novel".
-        if after_key and len(after_key.split()) >= 2:
-            keys.add(after_key)
+        if after_key and len(after_key.split()) >= 2 and after_key not in GENERIC_SUBTITLES:
+            _add_match_key(keys, after_key)
     if versions:
         parent = versions.get(collapse_words(raw)) or versions.get(match_key(raw))
         stripped = match_key(EDITION_SUFFIX.sub("", raw))
         if parent and stripped and stripped != primary:
-            keys.add(stripped)
-            keys.add(match_key(parent))
+            _add_match_key(keys, stripped)
+            _add_match_key(keys, match_key(parent))
     return keys
 
 
@@ -254,7 +339,7 @@ def find_canonical_game(
         # Also accept the stored slug as a key (seed may use a short slug).
         slug = game.get("slug") or ""
         if slug:
-            have.add(match_key(slug.replace("-", " ")))
+            _add_match_key(have, match_key(slug.replace("-", " ")))
         if keys_overlap(wanted, have):
             hits.append(game)
     if not hits:

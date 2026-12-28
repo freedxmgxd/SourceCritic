@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T16:51:04Z",
+  "updated_at": "2026-12-28T00:56:26Z",
   "outlets": {
     "but-why-tho": {
       "slug": "but-why-tho",
@@ -1240,10 +1240,11 @@
       "name": "Easy Allies",
       "homepage": "https://easyallies.com/",
       "review_index_urls": [],
-      "scrape_adapter": "via_aggregator",
+      "scrape_adapter": "custom:easy-allies",
       "scale": "0-100",
       "discovered_via": [
-        "seed"
+        "seed",
+        "outlet-adapters"
       ],
       "status": "active",
       "last_scraped_at": null
@@ -2796,7 +2797,9 @@
       "slug": "metro-gamecentral",
       "name": "Metro GameCentral",
       "homepage": "https://metro.co.uk/",
-      "review_index_urls": [],
+      "review_index_urls": [
+        "https://metro.co.uk/sitemap.xml?yyyy=2026"
+      ],
       "scrape_adapter": "via_aggregator",
       "scale": "0-100",
       "discovered_via": [

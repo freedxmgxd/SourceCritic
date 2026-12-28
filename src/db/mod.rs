@@ -139,6 +139,8 @@ pub struct GameView {
     /// Approximate IGDB label for a platform that has no day-precision date.
     pub platform_release_approx: Vec<(String, String)>,
     pub synopsis: Option<String>,
+    /// Base game slug when this page is a DLC or expansion.
+    pub parent_slug: Option<String>,
     pub agg_score: Option<f64>,
     pub simple_mean: Option<f64>,
     pub review_count: i64,
@@ -233,6 +235,7 @@ impl Database {
         ensure_column(&self.conn, "games", "release_approx", "TEXT")?;
         ensure_column(&self.conn, "games", "platform_release_approx", "TEXT")?;
         ensure_column(&self.conn, "games", "aliases", "TEXT")?;
+        ensure_column(&self.conn, "games", "parent_slug", "TEXT")?;
         ensure_column(&self.conn, "games", "hypes", "INTEGER NOT NULL DEFAULT 0")?;
         ensure_column(&self.conn, "reviews", "excerpt", "TEXT")?;
         ensure_column(&self.conn, "reviews", "review_url", "TEXT")?;
@@ -685,7 +688,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
                       o.review_count, o.mu, o.sigma, o.mu_prime, o.sigma_prime,
                       g.released_on, COALESCE(g.hypes, 0), g.platform_releases,
                       g.release_approx, g.platform_release_approx, g.aliases,
-                      r.reviewed_on, r.reviewer
+                      r.reviewed_on, r.reviewer, g.parent_slug
                FROM games g
                LEFT JOIN reviews r ON r.game_id = g.id
                LEFT JOIN outlets o ON o.id = r.outlet_id
@@ -728,6 +731,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
             aliases: row.get(31)?,
             reviewed_on: row.get(32)?,
             reviewer: row.get(33)?,
+            parent_slug: row.get(34)?,
         })
     })?;
 
@@ -755,6 +759,7 @@ fn load_games(conn: &Connection, slug: Option<&str>) -> Result<Vec<GameView>, Db
                     row.platform_release_approx.as_deref(),
                 ),
                 synopsis: row.synopsis.as_deref().map(decode_entities),
+                parent_slug: row.parent_slug.filter(|value| !value.trim().is_empty()),
                 agg_score: row.agg_score,
                 simple_mean: row.simple_mean,
                 review_count: row.review_count,
@@ -1419,6 +1424,7 @@ struct FlatRow {
     aliases: Option<String>,
     reviewed_on: Option<String>,
     reviewer: Option<String>,
+    parent_slug: Option<String>,
 }
 
 fn parse_aliases(raw: Option<&str>) -> Vec<String> {
