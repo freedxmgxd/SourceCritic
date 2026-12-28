@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T22:23:02Z",
+  "updated_at": "2026-12-28T01:21:12Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -1440,7 +1440,10 @@
         "xbox-one"
       ],
       "release_year": 2024,
-      "hypes": 63
+      "hypes": 63,
+      "parent_slug": "elden-ring",
+      "parent_igdb_id": 119133,
+      "release_approx": "2026"
     },
     "devil-may-cry": {
       "slug": "devil-may-cry",
@@ -4237,7 +4240,8 @@
         "super-famicom"
       ],
       "release_year": 1993,
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "Apr 1997"
     },
     "orbitals": {
       "slug": "orbitals",
@@ -9930,7 +9934,8 @@
         "ps5"
       ],
       "release_year": 2025,
-      "hypes": 115
+      "hypes": 115,
+      "release_approx": "2027"
     },
     "arc-raiders": {
       "slug": "arc-raiders",
@@ -11658,7 +11663,8 @@
         "switch"
       ],
       "release_year": 2017,
-      "hypes": 3
+      "hypes": 3,
+      "release_approx": "2017"
     },
     "bioshock-remastered": {
       "slug": "bioshock-remastered",
@@ -11703,7 +11709,8 @@
         "switch"
       ],
       "release_year": 2016,
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "2016"
     },
     "tribes-of-midgard": {
       "slug": "tribes-of-midgard",
@@ -15531,7 +15538,8 @@
         "xbox-one",
         "switch"
       ],
-      "hypes": 10
+      "hypes": 10,
+      "release_approx": "Q4 2026"
     },
     "lost-ember": {
       "slug": "lost-ember",
@@ -16294,7 +16302,8 @@
         "ps5",
         "oculus-rift"
       ],
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "2026"
     },
     "pico-park": {
       "slug": "pico-park",
@@ -17104,7 +17113,8 @@
         "ps5"
       ],
       "release_year": 2020,
-      "hypes": 6
+      "hypes": 6,
+      "release_approx": "2027"
     },
     "stalker-2-heart-of-chornobyl-cost-of-hope": {
       "slug": "stalker-2-heart-of-chornobyl-cost-of-hope",
@@ -20473,7 +20483,8 @@
         "ps5",
         "xbox-series"
       ],
-      "hypes": 4
+      "hypes": 4,
+      "release_approx": "Dec 2026"
     },
     "path-of-exile-2": {
       "slug": "path-of-exile-2",
@@ -21207,7 +21218,8 @@
         "mac"
       ],
       "release_year": 1999,
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "1999"
     },
     "grandchase": {
       "slug": "grandchase",
@@ -34667,7 +34679,8 @@
         "mac",
         "xbox-one"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "Dec 2026"
     },
     "ai-empire-tycoon": {
       "slug": "ai-empire-tycoon",
@@ -49732,7 +49745,8 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "crimson-frontier": {
       "slug": "crimson-frontier",
@@ -49971,7 +49985,8 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 2
+      "hypes": 2,
+      "release_approx": "2026"
     },
     "slain-2-the-beast-within": {
       "slug": "slain-2-the-beast-within",
@@ -50690,7 +50705,8 @@
         "ps5",
         "pc"
       ],
-      "hypes": 4
+      "hypes": 4,
+      "release_approx": "2026"
     },
     "teios-journey": {
       "slug": "teios-journey",
@@ -53538,7 +53554,8 @@
         "linux",
         "pc"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "baradroid-a-gay-visual-novel": {
       "slug": "baradroid-a-gay-visual-novel",
@@ -53558,7 +53575,8 @@
         "switch",
         "pc"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "the-tag-along-obsession": {
       "slug": "the-tag-along-obsession",
@@ -54597,7 +54615,8 @@
         "ps5",
         "pc"
       ],
-      "hypes": 3
+      "hypes": 3,
+      "release_approx": "2026"
     },
     "death-ring": {
       "slug": "death-ring",
@@ -55014,7 +55033,8 @@
         "steamvr",
         "meta-quest"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "Q4 2026"
     },
     "brownies-adventure-the-final-resolution": {
       "slug": "brownies-adventure-the-final-resolution",
@@ -55839,7 +55859,8 @@
         "xbox-series",
         "pc"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "brainshell": {
       "slug": "brainshell",
@@ -56100,7 +56121,8 @@
         "android",
         "ios"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "dungeons-of-the-amber-griffin": {
       "slug": "dungeons-of-the-amber-griffin",
@@ -56252,7 +56274,8 @@
         "pc",
         "ios"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "the-tale-of-mara-moa": {
       "slug": "the-tale-of-mara-moa",
@@ -56964,7 +56987,8 @@
         "meta-quest",
         "steamvr"
       ],
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "2026"
     },
     "feudums": {
       "slug": "feudums",
@@ -57110,7 +57134,8 @@
         "switch",
         "pc"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "shardpunk-2": {
       "slug": "shardpunk-2",
@@ -69852,7 +69877,8 @@
         "mac",
         "xbox-one"
       ],
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "2026"
     },
     "d-mar-lucidium-grimmgart": {
       "slug": "d-mar-lucidium-grimmgart",
@@ -70243,7 +70269,8 @@
         "ps5",
         "pc"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "hexistence": {
       "slug": "hexistence",
@@ -70457,11 +70484,17 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 260799,
-      "released_on": "2026-12-31",
+      "released_on": null,
       "platforms": [
-        "ios"
+        "ios",
+        "switch",
+        "ps4",
+        "ps5",
+        "xbox-one",
+        "xbox-series"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "yami-mura": {
       "slug": "yami-mura",
@@ -71518,7 +71551,8 @@
         "vita",
         "switch"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "fate-trigger": {
       "slug": "fate-trigger",
@@ -74271,7 +74305,8 @@
         "xbox-one",
         "switch"
       ],
-      "hypes": 3
+      "hypes": 3,
+      "release_approx": "2026"
     },
     "spectral-protocol": {
       "slug": "spectral-protocol",
@@ -74856,7 +74891,8 @@
         "ps5",
         "pc"
       ],
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "Q4 2026"
     },
     "world-in-the-abyss": {
       "slug": "world-in-the-abyss",
@@ -76593,7 +76629,8 @@
         "pc",
         "ps5"
       ],
-      "hypes": 63
+      "hypes": 63,
+      "release_approx": "Q4 2026"
     },
     "dayz": {
       "slug": "dayz",
@@ -76745,7 +76782,8 @@
         "pc",
         "ps5"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "Q4 2026"
     },
     "under-heaven-or-hell": {
       "slug": "under-heaven-or-hell",
@@ -78302,7 +78340,8 @@
         "xbox-series",
         "pc"
       ],
-      "hypes": 6
+      "hypes": 6,
+      "release_approx": "2026"
     },
     "micro-rpg": {
       "slug": "micro-rpg",
@@ -78785,7 +78824,8 @@
         "ps5",
         "xbox-one"
       ],
-      "hypes": 16
+      "hypes": 16,
+      "release_approx": "2026"
     },
     "100-yen-exorcist": {
       "slug": "100-yen-exorcist",
@@ -83885,7 +83925,8 @@
         "ios",
         "mac"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "super-terrestrial": {
       "slug": "super-terrestrial",
@@ -92164,7 +92205,8 @@
         "pc",
         "ps5"
       ],
-      "hypes": 3
+      "hypes": 3,
+      "release_approx": "Jan 2027"
     },
     "pay-your-space-debt": {
       "slug": "pay-your-space-debt",
@@ -95162,7 +95204,8 @@
         "snes",
         "super-famicom"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "1994"
     },
     "barbie-rewind": {
       "slug": "barbie-rewind",
@@ -95431,7 +95474,8 @@
         "ps1",
         "xbox-series"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "1996"
     },
     "ridge-racer-2": {
       "slug": "ridge-racer-2",
@@ -95511,7 +95555,8 @@
         "family-computer",
         "wii-u"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "1985"
     },
     "atlantis-no-nazo": {
       "slug": "atlantis-no-nazo",

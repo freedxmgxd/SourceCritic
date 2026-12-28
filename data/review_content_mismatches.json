@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T01:00:32Z",
+  "generated_at": "2026-12-28T01:26:00Z",
   "tolerance": 5.0,
-  "mismatch_count": 5037,
-  "unchecked_count": 14220,
+  "mismatch_count": 5029,
+  "unchecked_count": 14227,
   "totals_per_outlet": {
-    "ign": 244,
+    "ign": 238,
     "gaming-nexus": 210,
     "eurogamer-italy": 167,
     "gamersky": 142,
@@ -117,7 +117,6 @@
     "eurogamer-germany": 11,
     "game-critics": 11,
     "gamesurf": 11,
-    "metro-gamecentral": 11,
     "pnn": 11,
     "screen-rant": 11,
     "the-escapist": 11,
@@ -127,6 +126,7 @@
     "game-rant": 10,
     "gameblast": 10,
     "gaming-boulevard": 10,
+    "metro-gamecentral": 10,
     "niche-gamer": 10,
     "nowgamer": 10,
     "pc-powerplay": 10,
@@ -485,7 +485,6 @@
     "pixel-byte": 1,
     "player-it": 1,
     "playground-ru": 1,
-    "polygon": 1,
     "powerpyx": 1,
     "projectn": 1,
     "psx-extreme": 1,
@@ -30195,17 +30194,6 @@
       "page_title": "We're getting things ready"
     },
     {
-      "review_id": 23143,
-      "game_slug": "another-crab-s-treasure",
-      "game_title": "Another Crab's Treasure",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/another-crabs-treasure-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Another Crab\u2019s Treasure Review - IGN"
-    },
-    {
       "review_id": 55390,
       "game_slug": "ark-2",
       "game_title": "ARK 2",
@@ -30426,17 +30414,6 @@
       "page_title": "Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
     },
     {
-      "review_id": 1489,
-      "game_slug": "castlevania-belmonts-curse",
-      "game_title": "Castlevania: Belmont's Curse",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/castlevania-belmonts-curse-review",
-      "our_score": 80.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Castlevania: Belmont\u2019s Curse Brings Konami\u2019s Beloved Series Into the Modern Era With a Fast-paced Focus on Action First - Review"
-    },
-    {
       "review_id": 25105,
       "game_slug": "champions-online",
       "game_title": "Champions Online",
@@ -30635,17 +30612,6 @@
       "page_title": "An\u00e1lisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
     },
     {
-      "review_id": 26253,
-      "game_slug": "death-stranding",
-      "game_title": "Death Stranding",
-      "outlet_slug": "ign",
-      "url": "https://www.ign.com/articles/2019/11/01/death-stranding-review",
-      "our_score": 95.0,
-      "page_score": 68.0,
-      "reason": "score_mismatch",
-      "page_title": "Death Stranding Review - IGN"
-    },
-    {
       "review_id": 26849,
       "game_slug": "destiny-2",
       "game_title": "Destiny 2",
@@ -30756,17 +30722,6 @@
       "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
     },
     {
-      "review_id": 43091,
-      "game_slug": "elden-ring-shadow-of-the-erdtree",
-      "game_title": "Elden Ring: Shadow of the Erdtree",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/elden-ring-shadow-of-the-erdtree-dlc-review",
-      "our_score": 100.0,
-      "page_score": "",
-      "reason": "dlc_mismatch",
-      "page_title": "Elden Ring: Shadow of the Erdtree DLC Review - IGN"
-    },
-    {
       "review_id": 28664,
       "game_slug": "eve-online",
       "game_title": "EVE Online",
@@ -30842,17 +30797,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-    },
-    {
-      "review_id": 29044,
-      "game_slug": "final-fantasy-xvi",
-      "game_title": "Final Fantasy XVI",
-      "outlet_slug": "ign",
-      "url": "https://ign.com/articles/final-fantasy-16-review",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Final Fantasy 16 Review - IGN"
     },
     {
       "review_id": 29106,
@@ -31095,17 +31039,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "IGN Brasil"
-    },
-    {
-      "review_id": 56640,
-      "game_slug": "grand-theft-auto-chinatown-wars",
-      "game_title": "Grand Theft Auto: Chinatown Wars",
-      "outlet_slug": "ign",
-      "url": "https://ds.ign.com/articles/962/962794p1.html",
-      "our_score": 92.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Video Game News, Reviews, and Walkthroughs - IGN"
     },
     {
       "review_id": 3466,
@@ -38071,17 +38004,6 @@
       "page_title": "Dispatch full season review \u2013 the telltale signs of a narrative gem"
     },
     {
-      "review_id": 4796,
-      "game_slug": "elden-ring-shadow-of-the-erdtree",
-      "game_title": "Elden Ring: Shadow of the Erdtree",
-      "outlet_slug": "metro-gamecentral",
-      "url": "https://metro.co.uk/2024/06/18/elden-ring-shadow-erdtree-dlc-review-king-soulslikes-21057799?ico=mosaic_gaming",
-      "our_score": 90.0,
-      "page_score": "",
-      "reason": "dlc_mismatch",
-      "page_title": "Elden Ring: Shadow Of The Erdtree DLC review - expanding the king of Soulslikes"
-    },
-    {
       "review_id": 20514,
       "game_slug": "florence",
       "game_title": "Florence",
@@ -43998,17 +43920,6 @@
       "page_score": "",
       "reason": "game_mismatch",
       "page_title": "The Legend of Zelda: Ocarina of Time remake review - hey, listen, it's a 10/10"
-    },
-    {
-      "review_id": 16917,
-      "game_slug": "hellblade-senuas-sacrifice",
-      "game_title": "Hellblade: Senua's Sacrifice",
-      "outlet_slug": "polygon",
-      "url": "https://polygon.com/2017/9/6/16256058/hellblade-senuas-sacrifice-review",
-      "our_score": 85.0,
-      "page_score": "",
-      "reason": "game_mismatch",
-      "page_title": "Hellblade: Senua\u2019s Sacrifice review"
     },
     {
       "review_id": 15980,

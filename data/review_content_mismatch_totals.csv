@@ -1,5 +1,5 @@
 outlet_slug,excluded
-ign,244
+ign,238
 gaming-nexus,210
 eurogamer-italy,167
 gamersky,142
@@ -112,7 +112,6 @@ elderplayers,11
 eurogamer-germany,11
 game-critics,11
 gamesurf,11
-metro-gamecentral,11
 pnn,11
 screen-rant,11
 the-escapist,11
@@ -122,6 +121,7 @@ digital-trends,10
 game-rant,10
 gameblast,10
 gaming-boulevard,10
+metro-gamecentral,10
 niche-gamer,10
 nowgamer,10
 pc-powerplay,10
@@ -480,7 +480,6 @@ pcworld,1
 pixel-byte,1
 player-it,1
 playground-ru,1
-polygon,1
 powerpyx,1
 projectn,1
 psx-extreme,1
@@ -520,4 +519,4 @@ wade-d-mcginnis,1
 wolf-s-gaming-blog,1
 xbox-exclusive,1
 xbox-nation-magazine,1
-TOTAL,5037
+TOTAL,5029

@@ -2696,7 +2696,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 3362,the-legend-of-zelda-the-wind-waker,The Legend of Zelda: The Wind Waker,ic-games,https://ic-games.co.uk/index.php?location=1&articleid=112&x=335&y=10,94.0,,game_mismatch,We're getting things ready
 5713,tom-clancys-splinter-cell-chaos-theory,Tom Clancy's Splinter Cell: Chaos Theory,ic-games,https://ic-games.co.uk/index.php?location=1&articleid=2751,94.0,,game_mismatch,We're getting things ready
 42556,world-of-warcraft,World of Warcraft,ic-games,https://ic-games.co.uk/index.php?location=1&articleid=2530,94.0,,game_mismatch,We're getting things ready
-23143,another-crab-s-treasure,Another Crab's Treasure,ign,https://ign.com/articles/another-crabs-treasure-review,80.0,,game_mismatch,Another Crab’s Treasure Review - IGN
 55390,ark-2,ARK 2,ign,https://ign.com/articles/2016/09/20/batman-the-telltale-seres-episode-2-children-of-arkham-review,80.0,,game_mismatch,Batman: The Telltale Series Episode 2: Children of Arkham Review - IGN
 56113,assassins-creed-ii,Assassin's Creed II,ign,https://www.ign.com/articles/2019/05/24/assassins-creed-iii-remastered-for-switch-review,50.0,,game_mismatch,Assassin's Creed III Remastered for Switch Review - IGN
 57004,assassins-creed-ii,Assassin's Creed II,ign,https://www.ign.com/articles/2019/05/24/assassins-creed-iii-remastered-for-switch-review,50.0,,game_mismatch,Assassin's Creed III Remastered for Switch Review - IGN
@@ -2717,7 +2716,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 6071,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043366p1.html,95.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 6091,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043265p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 55716,call-of-duty-modern-warfare-2,Call of Duty: Modern Warfare 2,ign,https://xbox360.ign.com/articles/104/1043265p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
-1489,castlevania-belmonts-curse,Castlevania: Belmont's Curse,ign,https://ign.com/articles/castlevania-belmonts-curse-review,80.0,,game_mismatch,Castlevania: Belmont’s Curse Brings Konami’s Beloved Series Into the Modern Era With a Fast-paced Focus on Action First - Review
 25105,champions-online,Champions Online,ign,https://pc.ign.com/articles/102/1025378p1.html,76.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 5053,chrono-cross,Chrono Cross,ign,https://psx.ign.com/reviews/12503.html,97.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 18520,chrono-trigger,Chrono Trigger,ign,https://ds.ign.com/articles/932/932438p1.html,88.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
@@ -2736,7 +2734,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 54603,dead-by-daylight,Dead by Daylight,ign,https://es.ign.com/dead-by-daylight-xbox-one/120268/review/dead-by-daylight-analisis-multiplataforma,60.0,90.0,score_mismatch,Dead by Daylight. Análisis multiplataforma
 26286,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding/157191/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
 54610,death-stranding,Death Stranding,ign,https://es.ign.com/death-stranding-ps4/157191/review/analisis-de-death-stranding-lo-nuevo-de-hideo-kojima-para-ps4,87.0,68.0,score_mismatch,"Análisis de Death Stranding, lo nuevo de Hideo Kojima para PS4"
-26253,death-stranding,Death Stranding,ign,https://www.ign.com/articles/2019/11/01/death-stranding-review,95.0,68.0,score_mismatch,Death Stranding Review - IGN
 26849,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-1/124789/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 54631,destiny-2,Destiny 2,ign,https://es.ign.com/destiny-2-pc/124789/review/destiny-2-analisis-para-pc,88.0,80.0,score_mismatch,Destiny 2. Análisis para PC
 4828,devil-may-cry,Devil May Cry,ign,https://ps2.ign.com/reviews/15620.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2747,7 +2744,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 12955,dragons-dogma-2-dark-arisen,Dragon's Dogma 2: Dark Arisen,ign,https://ign.com/articles/dragons-dogma-2-dark-arisen-review,80.0,,dlc_mismatch,"Dragon’s Dogma 2: Dark Arisen Is a Great Expansion Full of Interesting Characters, Vibrant Enemies, and a Deep New Area to Explore - Review"
 55399,due-process,Due Process,ign,https://ign.com/articles/2018/11/20/arrow-season-7-episode-6-due-process-review,87.0,,game_mismatch,"Arrow Season 7, Episode 6: ""Due Process"" Review - IGN"
 28277,east-india-company-gold,East India Company,ign,https://pc.ign.com/articles/100/1009404p1.html,77.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-43091,elden-ring-shadow-of-the-erdtree,Elden Ring: Shadow of the Erdtree,ign,https://ign.com/articles/elden-ring-shadow-of-the-erdtree-dlc-review,100.0,,dlc_mismatch,Elden Ring: Shadow of the Erdtree DLC Review - IGN
 28664,eve-online,EVE Online,ign,https://pc.ign.com/articles/425/425535p1.html,80.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
 14756,fallout-3,Fallout 3,ign,https://xbox360.ign.com/articles/924/924165p1.html,96.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 14807,fallout-3,Fallout 3,ign,https://xbox360.ign.com/articles/924/924158p1.html,88.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -2755,7 +2751,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 4595,final-fantasy-ix,Final Fantasy IX,ign,https://psx.ign.com/reviews/12190.html,92.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 43201,final-fantasy-vii-remake-intergrade,Final Fantasy VII Remake Intergrade,ign,https://ign.com/articles/final-fantasy-7-remake-intergrade-episode-intermission-dlc-review,80.0,,game_mismatch,Final Fantasy 7 Remake: Intergrade - Episode: INTERmission Review - IGN
 28844,final-fantasy-xiv-online,Final Fantasy XIV Online,ign,https://pc.ign.com/articles/112/1123824p1.html,55.0,,game_mismatch,"PC Games, Wikis, Cheats, Walkthroughs, News, Reviews & Videos - IGN"
-29044,final-fantasy-xvi,Final Fantasy XVI,ign,https://ign.com/articles/final-fantasy-16-review,90.0,,game_mismatch,Final Fantasy 16 Review - IGN
 29106,final-fantasy-xvi,Final Fantasy XVI,ign,https://jp.ign.com/final-fantasy-xvi/68878/review/xvi,80.0,,game_mismatch,『ファイナルファンタジーXVI』レビュー ファイナルファンタジーとは何かを探る旅路
 12397,fire-emblem-fortunes-weave,Fire Emblem: Fortune's Weave,ign,https://jp.ign.com/fire-emblem-fortunes-weave/84535,100.0,,game_mismatch,『ファイアーエムブレム 万紫千紅』レビュー、これは「ファイアーエムブレム」の満漢全席！
 29149,flipnote-studio,Flipnote Studio,ign,https://ds.ign.com/articles/101/1013689p1.html,90.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
@@ -2778,7 +2773,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 3866,gran-turismo-3-a-spec,Gran Turismo 3: A-Spec,ign,https://ps2.ign.com/reviews/13846.html,98.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 32214,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962778p1.html,95.0,,game_mismatch,IGN Brasil
 32236,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,IGN Brasil
-56640,grand-theft-auto-chinatown-wars,Grand Theft Auto: Chinatown Wars,ign,https://ds.ign.com/articles/962/962794p1.html,92.0,,game_mismatch,"Video Game News, Reviews, and Walkthroughs - IGN"
 3466,grand-theft-auto-double-pack,Grand Theft Auto Double Pack,ign,https://xbox.ign.com/articles/457/457994p1.html,94.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 1980,grand-theft-auto-iii,Grand Theft Auto III,ign,https://ps2.ign.com/reviews/15548.html,96.0,,game_mismatch,"PlayStation Games, Wikis, Cheats, News, Reviews & Videos - IGN"
 323,grand-theft-auto-iv,Grand Theft Auto IV,ign,https://xbox360.ign.com/articles/869/869381p1.html,100.0,,game_mismatch,"Xbox Games, Wikis, Cheats, News, Reviews & Videos - IGN"
@@ -3412,7 +3406,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 1583,castlevania-belmonts-curse,Castlevania: Belmont's Curse,merlin-in-kazan,https://merlininkazani.com/castlevania-belmonts-curse-inceleme-263540,80.0,,game_mismatch,Castlevania: Belmont’s Curse (PS5) İncelemesi
 24796,brawlhalla,Brawlhalla,metro-gamecentral,https://metro.co.uk/2020/09/07/best-new-mobile-games-on-ios-and-android-september-2020-round-up-13231596,80.0,,game_mismatch,Best new mobile games on iOS and Android – September 2020 round-up
 27495,dispatch,Dispatch,metro-gamecentral,https://metro.co.uk/2025/11/17/dispatch-full-season-review-telltale-signs-a-narrative-gem-24724267,80.0,,game_mismatch,Dispatch full season review – the telltale signs of a narrative gem
-4796,elden-ring-shadow-of-the-erdtree,Elden Ring: Shadow of the Erdtree,metro-gamecentral,https://metro.co.uk/2024/06/18/elden-ring-shadow-erdtree-dlc-review-king-soulslikes-21057799?ico=mosaic_gaming,90.0,,dlc_mismatch,Elden Ring: Shadow Of The Erdtree DLC review - expanding the king of Soulslikes
 20514,florence,Florence,metro-gamecentral,https://metro.co.uk/2018/03/01/mobile-game-february-2018-round-up-the-best-new-gaming-apps-on-ios-and-android-7350013,70.0,,game_mismatch,Mobile game February 2018 round-up – the best new gaming apps on iOS and Android
 33624,killer-klowns-from-outer-space-the-game,Transport Manager: The Game,metro-gamecentral,https://metro.co.uk/2024/06/04/killer-klowns-outer-space-game-review-popcorn-gaming-20970502?ico=mosaic_gaming,50.0,,game_mismatch,Killer Klowns from Outer Space: The Game review - popcorn gaming
 13582,rhythm-heaven-groove,Rhythm Heaven Groove,metro-gamecentral,https://metro.co.uk/2026/07/02/rhythm-paradise-groove-review-nintendos-final-switch-1-game-29017693,80.0,,game_mismatch,Rhythm Paradise Groove review - Nintendo’s final Switch 1 game
@@ -3951,7 +3944,6 @@ review_id,game_slug,game_title,outlet_slug,url,our_score,page_score,reason,page_
 29002,final-fantasy-xvi,Final Fantasy XVI,pocket-lint,https://pocket-lint.com/final-fantasy-16-review,100.0,,game_mismatch,Final Fantasy 16 review: Bloody brilliant
 14394,resident-evil-village,Resident Evil Village Gold Edition,pocket-tactics,https://pockettactics.com/resident-evil-village/review,80.0,,game_mismatch,Resident Evil Village Switch 2 review - a port as perfect as Lady D
 761,the-legend-of-zelda-ocarina-of-time-2026,The Legend of Zelda: Ocarina of Time (2026),pocket-tactics,https://pockettactics.com/zelda-ocarina-of-time/review,100.0,,game_mismatch,"The Legend of Zelda: Ocarina of Time remake review - hey, listen, it's a 10/10"
-16917,hellblade-senuas-sacrifice,Hellblade: Senua's Sacrifice,polygon,https://polygon.com/2017/9/6/16256058/hellblade-senuas-sacrifice-review,85.0,,game_mismatch,Hellblade: Senua’s Sacrifice review
 15980,castlevania-lords-of-shadow-mirror-of-fate,Castlevania: Lords of Shadow - Mirror of Fate,post-arcade-national-post,https://business.financialpost.com/2013/03/06/review-castlevania-mirror-of-fate-is-not-the-castlevania-you-remember,80.0,,game_mismatch,Review - Castlevania: Mirror of Fate is not the Castlevania you remember
 2953,elden-ring,Elden Ring,post-arcade-national-post,https://financialpost.com/technology/gaming/winter-game-roundup-three-to-try-one-to-pass-by,90.0,,game_mismatch,"Winter game roundup: Three to try, one to pass by"
 35606,middle-earth-shadow-of-mordor,Middle-earth: Shadow of Mordor,post-arcade-national-post,https://business.financialpost.com/2014/09/26/shadow-of-mordor-review-more-than-you-thought-you-ever-needed-to-know-about-orc-hierarchies?__lsa=ccca-1167,70.0,,game_mismatch,Shadow of Mordor review: More than you (thought) you ever needed to know about Orc hierarchies
