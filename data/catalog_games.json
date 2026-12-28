@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T02:15:15Z",
+  "updated_at": "2026-12-28T06:44:31Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -43351,9 +43351,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 425762,
-      "released_on": "2026-12-10",
+      "released_on": "2027-01-15",
       "platforms": [
         "pc"
       ],
@@ -59076,7 +59076,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 4,
+      "hypes": 5,
       "release_approx": "2026"
     },
     "do-crimes": {
