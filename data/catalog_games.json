@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T22:34:10Z",
+  "updated_at": "2026-12-29T07:15:13Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -47681,9 +47681,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 223356,
-      "released_on": "2026-12-18",
+      "released_on": "2027-01-18",
       "platforms": [
         "pc"
       ],
@@ -48138,9 +48138,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 319971,
-      "released_on": "2026-12-22",
+      "released_on": "2027-01-18",
       "platforms": [
         "linux",
         "pc"
@@ -50573,7 +50573,8 @@
       "released_on": null,
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "linux"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -57440,7 +57441,8 @@
       "igdb_id": 326779,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -66453,9 +66455,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 388917,
-      "released_on": null,
+      "released_on": "2027-01-18",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 3,
       "release_approx": "2026"
@@ -71334,7 +71337,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 396417,
-      "released_on": null,
+      "released_on": "2027-01-13",
       "platforms": [
         "pc",
         "linux"
@@ -73384,7 +73387,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 399899,
-      "released_on": null,
+      "released_on": "2027-01-19",
       "platforms": [
         "pc"
       ],
@@ -77419,7 +77422,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 406397,
-      "released_on": null,
+      "released_on": "2027-01-15",
       "platforms": [
         "pc",
         "switch"
@@ -79860,9 +79863,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 411351,
-      "released_on": null,
+      "released_on": "2027-01-15",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "Q4 2026"
@@ -82099,7 +82103,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 416045,
-      "released_on": null,
+      "released_on": "2027-01-18",
       "platforms": [
         "pc"
       ],
@@ -84742,7 +84746,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 361817,
-      "released_on": null,
+      "released_on": "2027-01-18",
       "platforms": [
         "pc"
       ],
@@ -85734,7 +85738,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424709,
-      "released_on": null,
+      "released_on": "2027-01-18",
       "platforms": [
         "pc"
       ],
