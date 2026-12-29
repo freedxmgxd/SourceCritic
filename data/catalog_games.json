@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T07:15:13Z",
+  "updated_at": "2026-12-29T20:08:01Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -43385,9 +43385,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 411882,
-      "released_on": "2026-12-10",
+      "released_on": "2027-01-12",
       "platforms": [
         "pc"
       ],
@@ -46255,9 +46255,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 424971,
-      "released_on": "2026-12-15",
+      "released_on": "2027-01-12",
       "platforms": [
         "pc"
       ],
@@ -47421,11 +47421,12 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 428396,
-      "released_on": "2026-12-18",
+      "released_on": "2027-01-14",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -48579,9 +48580,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 432269,
-      "released_on": "2026-12-24",
+      "released_on": "2027-01-05",
       "platforms": [
         "pc"
       ],
@@ -48964,9 +48965,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 415355,
-      "released_on": "2026-12-29",
+      "released_on": "2027-01-13",
       "platforms": [
         "pc"
       ],
@@ -52700,7 +52701,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "trip-movie-mosaic-shounen-alice-satsujin-jiken": {
       "slug": "trip-movie-mosaic-shounen-alice-satsujin-jiken",
@@ -58765,7 +58766,8 @@
       "igdb_id": 342312,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -61278,7 +61280,8 @@
       "igdb_id": 302610,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -62064,7 +62067,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 347046,
-      "released_on": null,
+      "released_on": "2027-01-12",
       "platforms": [
         "pc"
       ],
@@ -64994,7 +64997,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "Q4 2026"
+      "release_approx": "Jan 2027"
     },
     "bomboban": {
       "slug": "bomboban",
@@ -68518,7 +68521,7 @@
         "pc"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "Q1 2027"
     },
     "shadow-dwellers-deliverance": {
       "slug": "shadow-dwellers-deliverance",
@@ -71321,7 +71324,8 @@
       "igdb_id": 396399,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -71533,7 +71537,7 @@
         "linux"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "2027"
     },
     "floral-flowlove": {
       "slug": "floral-flowlove",
@@ -73423,7 +73427,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 400139,
-      "released_on": null,
+      "released_on": "2027-01-12",
       "platforms": [
         "pc"
       ],
@@ -73461,7 +73465,8 @@
       "igdb_id": 400151,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -80726,7 +80731,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 413675,
-      "released_on": null,
+      "released_on": "2027-01-12",
       "platforms": [
         "pc"
       ],
@@ -81295,7 +81300,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414571,
-      "released_on": null,
+      "released_on": "2026-10-31",
       "platforms": [
         "pc"
       ],
@@ -81576,7 +81581,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "stay-in-your-lane": {
       "slug": "stay-in-your-lane",
@@ -83467,7 +83472,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 419225,
-      "released_on": null,
+      "released_on": "2027-01-13",
       "platforms": [
         "pc"
       ],
@@ -86358,9 +86363,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 423235,
-      "released_on": null,
+      "released_on": "2027-01-12",
       "platforms": [
         "pc"
       ],
@@ -87788,7 +87793,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 378416,
-      "released_on": null,
+      "released_on": "2027-01-12",
       "platforms": [
         "linux",
         "pc"
@@ -91855,7 +91860,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 366205,
-      "released_on": null,
+      "released_on": "2027-01-12",
       "platforms": [
         "pc",
         "linux"
@@ -92397,9 +92402,10 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 418795,
-      "released_on": null,
+      "released_on": "2027-01-12",
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "Jan 2027"
@@ -95969,6 +95975,26 @@
       "hypes": 9,
       "released_on": "2026-12-11",
       "release_year": 2026
+    },
+    "raiden-dx": {
+      "slug": "raiden-dx",
+      "title": "Raiden DX",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": null,
+      "igdb_id": 8857,
+      "platforms": [
+        "ps5",
+        "switch-2",
+        "arcade",
+        "ps1"
+      ],
+      "hypes": 0,
+      "release_approx": "1994"
     }
   }
 }
