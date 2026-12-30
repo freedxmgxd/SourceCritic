@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T20:08:01Z",
+  "updated_at": "2026-12-30T06:37:16Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -20965,7 +20965,7 @@
         "pc"
       ],
       "release_year": 2027,
-      "hypes": 116,
+      "hypes": 117,
       "release_approx": "2027"
     },
     "countryballs-conquest": {
@@ -34315,10 +34315,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414970,
-      "released_on": null,
+      "released_on": "2026-12-29",
       "platforms": [
         "linux",
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "Dec 2026"
@@ -34373,7 +34374,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 421654,
-      "released_on": null,
+      "released_on": "2027-01-07",
       "platforms": [
         "pc",
         "mac"
@@ -34408,9 +34409,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 422634,
-      "released_on": "2026-12-01",
+      "released_on": "2027-01-12",
       "platforms": [
         "pc"
       ],
@@ -45556,9 +45557,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 417258,
-      "released_on": "2026-12-14",
+      "released_on": "2027-01-05",
       "platforms": [
         "pc"
       ],
@@ -47665,9 +47666,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 296464,
-      "released_on": "2026-12-18",
+      "released_on": "2027-01-06",
       "platforms": [
         "pc"
       ],
@@ -51501,7 +51502,7 @@
         "ps5"
       ],
       "hypes": 1,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "ripley-remembered": {
       "slug": "ripley-remembered",
@@ -53721,7 +53722,7 @@
         "pc"
       ],
       "hypes": 5,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "microsoft-flight-simulator-2024": {
       "slug": "microsoft-flight-simulator-2024",
@@ -57862,7 +57863,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 258191,
-      "released_on": null,
+      "released_on": "2026-12-28",
       "platforms": [
         "pc"
       ],
@@ -58327,7 +58328,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 8,
+      "hypes": 7,
       "release_approx": "Q1 2027"
     },
     "elemency-island": {
@@ -58401,7 +58402,7 @@
         "pc"
       ],
       "hypes": 3,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "d": {
       "slug": "d",
@@ -59620,7 +59621,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "infernae": {
       "slug": "infernae",
@@ -60816,7 +60817,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "whiskers-and-wizardry": {
       "slug": "whiskers-and-wizardry",
@@ -61412,7 +61413,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "island-of-winds": {
       "slug": "island-of-winds",
@@ -64134,10 +64135,12 @@
       "igdb_id": 306085,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "omicrox": {
       "slug": "omicrox",
@@ -66068,7 +66071,8 @@
       "released_on": null,
       "platforms": [
         "linux",
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -71790,7 +71794,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 397506,
-      "released_on": null,
+      "released_on": "2027-01-05",
       "platforms": [
         "pc"
       ],
@@ -73561,7 +73565,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "2026"
+      "release_approx": "Jan 2027"
     },
     "the-kingsward": {
       "slug": "the-kingsward",
@@ -75510,7 +75514,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 376815,
-      "released_on": null,
+      "released_on": "2027-01-08",
       "platforms": [
         "pc"
       ],
@@ -78575,7 +78579,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "field-day": {
       "slug": "field-day",
@@ -79778,7 +79782,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 410658,
-      "released_on": null,
+      "released_on": "2027-01-11",
       "platforms": [
         "pc"
       ],
@@ -81391,7 +81395,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414522,
-      "released_on": null,
+      "released_on": "2027-01-01",
       "platforms": [
         "pc"
       ],
@@ -82217,7 +82221,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 416561,
-      "released_on": null,
+      "released_on": "2027-01-05",
       "platforms": [
         "pc"
       ],
@@ -83154,7 +83158,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 420408,
-      "released_on": null,
+      "released_on": "2027-01-06",
       "platforms": [
         "pc"
       ],
@@ -84113,9 +84117,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 422397,
-      "released_on": null,
+      "released_on": "2027-01-04",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0,
       "release_approx": "Q4 2026"
@@ -85597,7 +85602,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424623,
-      "released_on": null,
+      "released_on": "2027-01-08",
       "platforms": [
         "pc",
         "mac"
@@ -85687,7 +85692,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424841,
-      "released_on": null,
+      "released_on": "2026-12-28",
       "platforms": [
         "pc",
         "mac",
@@ -85817,9 +85822,10 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 425097,
-      "released_on": null,
+      "released_on": "2026-12-28",
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -88727,7 +88733,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 390237,
-      "released_on": null,
+      "released_on": "2026-12-28",
       "platforms": [
         "mac",
         "pc"
@@ -91841,7 +91847,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 410221,
-      "released_on": null,
+      "released_on": "2027-01-04",
       "platforms": [
         "pc",
         "linux"
@@ -92103,7 +92109,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 406107,
-      "released_on": null,
+      "released_on": "2027-01-11",
       "platforms": [
         "linux",
         "mac",
@@ -92140,7 +92146,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 424550,
-      "released_on": null,
+      "released_on": "2027-01-07",
       "platforms": [
         "pc"
       ],
@@ -92773,7 +92779,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 425174,
-      "released_on": null,
+      "released_on": "2027-01-11",
       "platforms": [
         "pc"
       ],
@@ -95767,7 +95773,7 @@
         "ps5"
       ],
       "release_approx": "2028",
-      "hypes": 332
+      "hypes": 333
     },
     "new": {
       "slug": "new",
@@ -95995,6 +96001,23 @@
       ],
       "hypes": 0,
       "release_approx": "1994"
+    },
+    "doukyuusei-2-winter-heat": {
+      "slug": "doukyuusei-2-winter-heat",
+      "title": "Doukyuusei 2: Winter Heat",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 411729,
+      "released_on": "2027-01-27",
+      "platforms": [
+        "pc"
+      ],
+      "hypes": 0
     }
   }
 }
