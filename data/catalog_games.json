@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T23:48:58Z",
+  "updated_at": "2026-12-31T06:29:38Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -43836,7 +43836,8 @@
         "ps5",
         "xbox-series"
       ],
-      "hypes": 2
+      "hypes": 2,
+      "release_approx": "2026"
     },
     "delivery-claus-santa-saves-christmas": {
       "slug": "delivery-claus-santa-saves-christmas",
@@ -54730,7 +54731,8 @@
         "pc",
         "linux"
       ],
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "Q4 2026"
     },
     "ardenfall": {
       "slug": "ardenfall",
@@ -58385,7 +58387,8 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "2027"
     },
     "haunted-room-urami-chan": {
       "slug": "haunted-room-urami-chan",
@@ -62312,7 +62315,8 @@
         "mac",
         "pc"
       ],
-      "hypes": 9
+      "hypes": 9,
+      "release_approx": "2026"
     },
     "quadremor": {
       "slug": "quadremor",
@@ -64908,7 +64912,8 @@
         "xbox-series",
         "linux"
       ],
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "2026"
     },
     "rudravati-curse-of-bhankilla": {
       "slug": "rudravati-curse-of-bhankilla",
@@ -71394,7 +71399,8 @@
         "xbox-series",
         "pc"
       ],
-      "hypes": 15
+      "hypes": 15,
+      "release_approx": "2026"
     },
     "fortune-teller-simulator": {
       "slug": "fortune-teller-simulator",
@@ -74597,7 +74603,8 @@
         "pc",
         "mac"
       ],
-      "hypes": 3
+      "hypes": 3,
+      "release_approx": "2026"
     },
     "line-forge-blacksmith": {
       "slug": "line-forge-blacksmith",
@@ -81526,7 +81533,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 414939,
-      "released_on": null,
+      "released_on": "2026-07-10",
       "platforms": [
         "pc"
       ],
@@ -85626,7 +85633,8 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 8
+      "hypes": 8,
+      "release_approx": "2026"
     },
     "speed-card-eatery": {
       "slug": "speed-card-eatery",
@@ -88854,7 +88862,8 @@
         "ps5",
         "xbox-series"
       ],
-      "hypes": 1
+      "hypes": 1,
+      "release_approx": "Q4 2026"
     },
     "gu-fighters": {
       "slug": "gu-fighters",
@@ -95777,7 +95786,7 @@
         "ps5"
       ],
       "release_approx": "2028",
-      "hypes": 333
+      "hypes": 332
     },
     "new": {
       "slug": "new",
@@ -96062,6 +96071,27 @@
         "arcade"
       ],
       "hypes": 0
+    },
+    "fate-extra-record": {
+      "slug": "fate-extra-record",
+      "title": "Fate/Extra Record",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 142911,
+      "released_on": "2027-01-28",
+      "platforms": [
+        "ps4",
+        "ps5",
+        "switch",
+        "pc",
+        "switch-2"
+      ],
+      "hypes": 11
     }
   }
 }
