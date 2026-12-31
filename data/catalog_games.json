@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31T06:29:38Z",
+  "updated_at": "2026-12-31T19:57:11Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -3291,7 +3291,8 @@
       "platforms": [
         "xbox-series",
         "pc",
-        "ps5"
+        "ps5",
+        "switch-2"
       ],
       "release_year": 2026,
       "hypes": 6
@@ -28625,7 +28626,9 @@
       "igdb_id": 431828,
       "released_on": "2026-11-25",
       "platforms": [
-        "pc"
+        "pc",
+        "linux",
+        "mac"
       ],
       "hypes": 0
     },
@@ -31162,7 +31165,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429567,
-      "released_on": "2026-11-27",
+      "released_on": "2026-12-11",
       "platforms": [
         "pc"
       ],
@@ -34896,7 +34899,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 428854,
-      "released_on": null,
+      "released_on": "2026-12-22",
       "platforms": [
         "pc"
       ],
@@ -38942,7 +38945,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429433,
-      "released_on": null,
+      "released_on": "2026-12-03",
       "platforms": [
         "xbox-one",
         "xbox-series",
@@ -47339,7 +47342,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432584,
-      "released_on": "2026-12-17",
+      "released_on": "2026-12-16",
       "platforms": [
         "pc"
       ],
@@ -48107,9 +48110,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 424735,
-      "released_on": "2026-12-22",
+      "released_on": "2027-02-25",
       "platforms": [
         "pc"
       ],
@@ -48429,7 +48432,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 432020,
-      "released_on": "2026-12-24",
+      "released_on": "2026-12-25",
       "platforms": [
         "pc"
       ],
@@ -54067,7 +54070,8 @@
         "mac",
         "linux"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "2026"
     },
     "trade-anchor": {
       "slug": "trade-anchor",
@@ -65654,7 +65658,7 @@
         "linux"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "swordeye": {
       "slug": "swordeye",
@@ -70524,7 +70528,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 392945,
-      "released_on": null,
+      "released_on": "2026-11-15",
       "platforms": [
         "pc"
       ],
@@ -73717,7 +73721,8 @@
       "released_on": null,
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "linux"
       ],
       "hypes": 0,
       "release_approx": "2027"
@@ -75078,7 +75083,8 @@
       "igdb_id": 403244,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "2026"
@@ -77500,7 +77506,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "heartlines": {
       "slug": "heartlines",
@@ -78806,7 +78812,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "2027"
     },
     "karate-rogue": {
       "slug": "karate-rogue",
@@ -79920,7 +79926,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 411718,
-      "released_on": null,
+      "released_on": "2027-02-01",
       "platforms": [
         "pc",
         "mac"
@@ -81848,7 +81854,8 @@
         "steamvr",
         "meta-quest"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "Q4 2026"
     },
     "revertices": {
       "slug": "revertices",
@@ -81925,7 +81932,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "2027"
     },
     "satsubatsu-succubus": {
       "slug": "satsubatsu-succubus",
@@ -83225,7 +83232,7 @@
         "mac"
       ],
       "hypes": 0,
-      "release_approx": "Q1 2027"
+      "release_approx": "Q2 2027"
     },
     "the-blue-cut-hook": {
       "slug": "the-blue-cut-hook",
@@ -83261,7 +83268,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Jul 2027"
     },
     "codex-arcana-grimoire-of-monsters": {
       "slug": "codex-arcana-grimoire-of-monsters",
@@ -83596,7 +83603,7 @@
         "mac"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q2 2027"
     },
     "tom-lander-the-exiled-king": {
       "slug": "tom-lander-the-exiled-king",
@@ -83891,7 +83898,7 @@
         "mac"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "titanic-escape-simulator": {
       "slug": "titanic-escape-simulator",
@@ -84123,9 +84130,9 @@
         "igdb-window"
       ],
       "status": "active",
-      "release_year": 2026,
+      "release_year": 2027,
       "igdb_id": 422397,
-      "released_on": "2027-01-04",
+      "released_on": "2027-01-14",
       "platforms": [
         "pc",
         "linux"
@@ -84202,7 +84209,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "i-just-wanted-to-fish": {
       "slug": "i-just-wanted-to-fish",
@@ -85279,7 +85286,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 365049,
-      "released_on": null,
+      "released_on": "2027-04-06",
       "platforms": [
         "pc"
       ],
@@ -85302,7 +85309,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Jan 2027"
     },
     "tower-of-insolence": {
       "slug": "tower-of-insolence",
@@ -85340,7 +85347,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "vcr83": {
       "slug": "vcr83",
@@ -85948,7 +85955,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Jan 2027"
     },
     "magical-magic-world-2": {
       "slug": "magical-magic-world-2",
@@ -93541,7 +93548,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 433142,
-      "released_on": "2026-12-18",
+      "released_on": "2026-12-25",
       "platforms": [
         "pc"
       ],
@@ -96092,6 +96099,23 @@
         "switch-2"
       ],
       "hypes": 11
+    },
+    "revenger-before-origin": {
+      "slug": "revenger-before-origin",
+      "title": "Revenger Before Origin",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2027,
+      "igdb_id": 423660,
+      "released_on": "2027-01-26",
+      "platforms": [
+        "pc"
+      ],
+      "hypes": 0
     }
   }
 }
