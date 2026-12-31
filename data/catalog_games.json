@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T06:37:16Z",
+  "updated_at": "2026-12-30T23:48:58Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -6784,7 +6784,7 @@
       "status": "active",
       "last_scraped_at": "2026-12-10T03:57:48Z",
       "igdb_id": 28168,
-      "released_on": "2019-09-26",
+      "released_on": "2019-09-27",
       "platforms": [
         "ps4",
         "pc",
@@ -35080,7 +35080,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 430261,
-      "released_on": null,
+      "released_on": "2026-12-27",
       "platforms": [
         "pc"
       ],
@@ -39153,7 +39153,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 431539,
-      "released_on": null,
+      "released_on": "2026-11-30",
       "platforms": [
         "ios",
         "android",
@@ -48324,7 +48324,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 423887,
-      "released_on": "2026-12-24",
+      "released_on": "2026-12-26",
       "platforms": [
         "pc"
       ],
@@ -48375,10 +48375,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 426554,
-      "released_on": "2026-12-24",
+      "released_on": "2026-12-25",
       "platforms": [
         "linux",
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0
     },
@@ -49074,7 +49075,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 373276,
-      "released_on": "2026-12-30",
+      "released_on": "2026-12-29",
       "platforms": [
         "mac",
         "pc"
@@ -60965,7 +60966,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2028"
     },
     "digested": {
       "slug": "digested",
@@ -64375,7 +64376,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q2 2027"
     },
     "backroom-cleaners": {
       "slug": "backroom-cleaners",
@@ -71140,7 +71141,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 395994,
-      "released_on": null,
+      "released_on": "2026-12-22",
       "platforms": [
         "pc"
       ],
@@ -71256,7 +71257,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 4,
+      "hypes": 3,
       "release_approx": "2026"
     },
     "onii-chan-continue-secret-love-with-yuri": {
@@ -73966,7 +73967,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "grim-dice": {
       "slug": "grim-dice",
@@ -78925,7 +78926,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 372402,
-      "released_on": "2026-12-31",
+      "released_on": "2026-12-28",
       "platforms": [
         "pc"
       ],
@@ -79362,7 +79363,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "guildrun": {
       "slug": "guildrun",
@@ -82925,7 +82926,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "tunnelborn": {
       "slug": "tunnelborn",
@@ -85510,11 +85511,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 424509,
-      "released_on": null,
+      "released_on": "2026-12-26",
       "platforms": [
         "pc"
       ],
-      "hypes": 0,
+      "hypes": 1,
       "release_approx": "Q4 2026"
     },
     "greedy-getaways": {
@@ -87437,10 +87438,11 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 373035,
-      "released_on": null,
+      "released_on": "2026-12-22",
       "platforms": [
         "linux",
-        "pc"
+        "pc",
+        "mac"
       ],
       "hypes": 0,
       "release_approx": "Q4 2026"
@@ -88078,7 +88080,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 429114,
-      "released_on": null,
+      "released_on": "2026-12-28",
       "platforms": [
         "pc"
       ],
@@ -88249,7 +88251,8 @@
       "released_on": null,
       "platforms": [
         "mac",
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0,
       "release_approx": "Q4 2026"
@@ -88379,7 +88382,8 @@
       "igdb_id": 388633,
       "released_on": null,
       "platforms": [
-        "pc"
+        "pc",
+        "linux"
       ],
       "hypes": 0,
       "release_approx": "Q4 2026"
@@ -92668,7 +92672,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 430951,
-      "released_on": null,
+      "released_on": "2026-12-28",
       "platforms": [
         "pc",
         "mac"
@@ -96016,6 +96020,46 @@
       "released_on": "2027-01-27",
       "platforms": [
         "pc"
+      ],
+      "hypes": 0
+    },
+    "unloop": {
+      "slug": "unloop",
+      "title": "UnLoop",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 2025,
+      "igdb_id": 311147,
+      "released_on": "2025-09-05",
+      "platforms": [
+        "pc",
+        "meta-quest",
+        "steamvr"
+      ],
+      "hypes": 0
+    },
+    "kung-fu-taikun": {
+      "slug": "kung-fu-taikun",
+      "title": "Kung-Fu Taikun",
+      "aliases": [],
+      "external": {},
+      "discovered_via": [
+        "igdb-window"
+      ],
+      "status": "active",
+      "release_year": 1984,
+      "igdb_id": 40220,
+      "released_on": "1984-03-01",
+      "platforms": [
+        "xbox-series",
+        "pc",
+        "ps5",
+        "switch-2",
+        "arcade"
       ],
       "hypes": 0
     }
