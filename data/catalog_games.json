@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-01T07:02:07Z",
+  "updated_at": "2027-01-01T19:58:02Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -69231,7 +69231,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q2 2027"
     },
     "the-other-order": {
       "slug": "the-other-order",
@@ -69434,7 +69434,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q4 2027"
     },
     "mirealle": {
       "slug": "mirealle",
@@ -69972,7 +69972,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "dunthera": {
       "slug": "dunthera",
@@ -70488,7 +70488,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 394952,
-      "released_on": null,
+      "released_on": "2026-07-27",
       "platforms": [
         "web-browser"
       ],
@@ -71885,7 +71885,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "2027"
     },
     "frostrail": {
       "slug": "frostrail",
@@ -92521,7 +92521,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 428652,
-      "released_on": null,
+      "released_on": "2027-01-27",
       "platforms": [
         "pc"
       ],
@@ -94849,7 +94849,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 433333,
-      "released_on": "2026-12-31",
+      "released_on": null,
       "platforms": [
         "pc"
       ],
