@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31T19:57:11Z",
+  "updated_at": "2027-01-01T07:02:07Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -3524,7 +3524,8 @@
       "released_on": "2026-04-07",
       "platforms": [
         "pc",
-        "mac"
+        "mac",
+        "switch-2"
       ],
       "release_year": 2026,
       "hypes": 4
@@ -75914,7 +75915,7 @@
       "status": "active",
       "release_year": 2026,
       "igdb_id": 404495,
-      "released_on": null,
+      "released_on": "2027-02-11",
       "platforms": [
         "pc"
       ],
@@ -86249,7 +86250,7 @@
         "pc"
       ],
       "hypes": 2,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q1 2027"
     },
     "cube-dash": {
       "slug": "cube-dash",
@@ -92153,7 +92154,8 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 0
+      "hypes": 0,
+      "release_approx": "Jan 2027"
     },
     "buggos-death-squad": {
       "slug": "buggos-death-squad",
@@ -95793,7 +95795,7 @@
         "ps5"
       ],
       "release_approx": "2028",
-      "hypes": 332
+      "hypes": 333
     },
     "new": {
       "slug": "new",
