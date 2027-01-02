@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-02T06:26:13Z",
+  "updated_at": "2027-01-02T18:30:03Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -87842,7 +87842,7 @@
         "switch"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "still-rooms": {
       "slug": "still-rooms",
@@ -92374,7 +92374,7 @@
       "status": "active",
       "release_year": 2027,
       "igdb_id": 418379,
-      "released_on": null,
+      "released_on": "2027-01-19",
       "platforms": [
         "pc"
       ],
@@ -96100,7 +96100,7 @@
         "pc",
         "switch-2"
       ],
-      "hypes": 11
+      "hypes": 12
     },
     "revenger-before-origin": {
       "slug": "revenger-before-origin",
