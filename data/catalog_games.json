@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-01T19:58:02Z",
+  "updated_at": "2027-01-02T06:26:13Z",
   "games": {
     "grand-theft-auto-vi": {
       "slug": "grand-theft-auto-vi",
@@ -50052,7 +50052,7 @@
         "switch"
       ],
       "hypes": 0,
-      "release_approx": "2026"
+      "release_approx": "2027"
     },
     "questing": {
       "slug": "questing",
@@ -74737,7 +74737,7 @@
         "pc"
       ],
       "hypes": 0,
-      "release_approx": "Q4 2026"
+      "release_approx": "Q3 2027"
     },
     "cozy-campfire-club": {
       "slug": "cozy-campfire-club",
@@ -90028,7 +90028,7 @@
         "ps5",
         "xbox-series"
       ],
-      "hypes": 60,
+      "hypes": 59,
       "release_approx": "2026"
     },
     "rush-against-traffic": {
@@ -90368,7 +90368,7 @@
       "platforms": [
         "pc"
       ],
-      "hypes": 5,
+      "hypes": 4,
       "release_approx": "Q4 2027"
     },
     "dance-of-the-flock": {
@@ -95795,7 +95795,7 @@
         "ps5"
       ],
       "release_approx": "2028",
-      "hypes": 333
+      "hypes": 334
     },
     "new": {
       "slug": "new",
